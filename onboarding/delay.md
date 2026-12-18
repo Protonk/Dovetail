@@ -22,6 +22,6 @@ Can a reader who interleaves the two sorts of request soundly decide positive ra
 
 ## Return
 
-Look back at your first entry for Thursday. Keep it, replace it, or qualify it. Mention one fact you used and one detail you could have gone without. If a new premise made a difference, name it.
+Return to Alice and Bob's agreement at four on Tuesday. Keep, replace or qualify the entry you were willing to sign then. Mention one fact you used and one detail you could have gone without. If a new premise made a difference, name it.
 
 A conjecture for the next pupil is that the matching twist in the last card can always be chosen to match one more number too. Apply the **same additional twist by 5** to the reference and to the proposed match, then ask for $r_1$ of each. Is there any warrant for the conjecture so far? Offer a small test or obstacle to pass on. It is fine to replace this with a sharper question of your own.

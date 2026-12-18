@@ -8,7 +8,9 @@ Can a reader learn a useful move and also find where to stop using it? Keep a re
 2. **Learn.** Give one worked move with its hypotheses. Change one price or one bound. Then put the reader in charge of the observation schedule. On leaving, each reader can set the next problem.
 3. **Leave something out.** No literature tour, software setup, proof search or curve database. Ask which detail could be deleted. When making the next version, remove a detail only after checking whether someone used it for a different valid argument.
 
-The design owes two things to *One Bit Is All You Need, And You Ain't Got It* (`4, 8b, 9–10, 15 in the Markdown at c69eaa2 of Underhand). Ask for the proposed measurement before disclosing its result. Change what can be observed at the join and see whether the earlier reasoning survives. The analogy supplies questions. It supplies no arithmetic premise.
+The design owes two things to *One Bit Is All You Need, And You Ain't Got It* (sections 4, 8b, 9–10, 15 in the Markdown at c69eaa2 of Underhand). Ask for the proposed measurement before disclosing its result. Change what can be observed at the join and see whether the earlier reasoning survives. The analogy supplies questions. It supplies no arithmetic premise.
+
+The [first sitting](../sol-luna-01/record.md) used the wording at `f11dfeb`. Later packets name Tuesday's agreement explicitly on the return card. The archive preserves the original prompts and the three separate visits.
 
 ## What changes across seats
 
