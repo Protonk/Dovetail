@@ -1,0 +1,9 @@
+model (1, -1, 0, -79, 289) Δ 468892 N 234446 a2 -1
+points [(-10, 7), (-9, 19), (-8, 23), (-7, 25)] witness primes for masks 1..15 [17, 5, 5, 5, 5, 11, 11, 11, 11, 5, 5, 5, 5, 13, 13]
+q bracket times 10000000000000000 9871073057096488 9871073057096489
+f(1) in millionths 44963440 44963935 included tail radius <= 248
+L/2 in millionths -1 1 included tail radius <= 1
+cells 492
+completed order 2 / (2·2!) in millionths -221871 221871 included tail radius <= 1
+cells 492
+completed order 4 / (2·4!) in millionths 4076838 4888221 included tail radius <= 1

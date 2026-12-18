@@ -1,0 +1,16 @@
+389, L/2 in millionths -4 5
+Twists (133, -70756, -28231644) (0, -505215529, 4367588248205) q bracket times 10000000000000000 9981846499451422 9981846499451423
+3 counts 6 1
+5 counts 9 4
+23 counts 30 25
+37 counts 45 35
+41 counts 45 45
+23 projected P,Q (14, 1) (14, 22)
+37 projected P,Q (22, 1) (1, 12)
+f(1) in millionths 183989733 184287907 included tail radius <= 149087
+L/2 in millionths -15 15 included tail radius <= 15
+completed second / 4 in millionths 3395756 4420847 included tail radius <= 15
+f(1) in millionths 944262479 944560653 included tail radius <= 149087
+L/2 in millionths 7965803 7965832 included tail radius <= 15
+B0 period in millionths 816589 816590
+B twist ratio in millionths 224999588 225000403

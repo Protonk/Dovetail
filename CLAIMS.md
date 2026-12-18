@@ -19,3 +19,14 @@ Mathematical argument + example | Every deterministic transcript-only odd-prime 
 Computation + external theorems | On 11a3, 37a1, 389a1 the displayed point, descent, sign and analytic checks give (a,b) = (0,0),(1,1),(2,2). | [KSW@5] [DD@28] [PARITY@5] [WILES@4], [derivation](notes/small.md), `python3 experiments/small.py`
 Computation | On 389a1 truncating at 65 with an invalid order-zero bound falsely excludes zero. For prime powers the damped factor is 2/(pᵐ+1). | [QUANTIFIERS] §10 [MESTRE@10], `python3 experiments/controls.py`
 Analogy | Under integer translations the two specified domino records have equal means and different coverage. No equivalence with rank has been constructed. | [LANDFALL@7] [MARGINALS@4] [GT@8], [comparison](notes/audit.md), `python3 experiments/controls.py`
+
+## Second reading · 18 December 2026
+
+Status | Quantifiers and assumptions | Evidence and replay
+---|---|---
+Computation + external theorem | For 389a1 the saved enclosure and semistable denominator force b = 2 without using independent points. | [NUMSYM@4] and [gap](notes/four.md), `python3 experiments/companions.py`, too-small tail in `experiments/controls.py`
+Computation + external theorems | On Stein (1.4.1), a ≥ 4 and b ∈ {2,4}. The second derivative is unresolved. Stein's designation of rank four is separate. | [STEIN@16] [NUMSYM@4], [derivation and controls](notes/four.md), `python3 experiments/four.py`
+Mathematical equivalence | For each uniformly enclosable family a total computable positive lower bound on nonzero magnitudes exists iff the family has a total zero test. No such new test for derivatives asserted. | [Both algorithms and zero branch](notes/four.md), compare [tail](notes/arithmetic.md)
+External theorem + deduction | Over all number fields and quadratic characters, 5-Selmer queries agree for the two displayed +133 twists, including identified subspaces. The sign of the trace at 3 separates them. | [COMPANION@4]–[COMPANION@7] [COMPANION@17], [inputs](notes/companions.md), `python3 experiments/companions.py`
+Computation + external theorems | For this selected pair A,B the analytic orders are 2,0 and a(A) ≥ 2. No twist frequency claim. | [TWISTS@2] [INTEGRAL@3] [OPTIMAL] [ECDB@18] [AGM@18], [bounds](notes/companions.md), `python3 experiments/companions.py`
+External implication + application | Equal 5-Selmer dimensions and no rational 5-torsion transfer the bound under the stated ordinary, surjectivity and nonvanishing hypotheses on B. Here a = 2,0 and the 25→5 lift images are full, zero. | [WILES@4] [IWASAWA@24], [argument](notes/companions.md), `python3 experiments/companions.py`. Direct pairing check [PAIRING@5] [PAIRING@21] remains a proposal.
