@@ -37,7 +37,7 @@ cat "$audit/out"
 if grep -q 'sorryAx' "$audit/out"; then exit 1; fi
 python3 -m unittest discover -s experiments -v
 for name in walk curves reader controls; do python3 "experiments/$name.py"; done
-for name in small companions four; do
+for name in small companions four five; do
     record="notes/$name-run.txt"
     if [ "$name" = small ]; then record=notes/first-run.txt; fi
     python3 "experiments/$name.py" > "$audit/small"

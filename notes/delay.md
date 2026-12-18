@@ -52,4 +52,18 @@ Follow a halting run on $E$. Take $M$ the lcm of the queried moduli and $m$ the 
 * Reveal the full equation. The constructed inputs differ immediately. A marked rational point class of nonzero image in $E(\mathbb Q)/2E(\mathbb Q)$ would also settle positivity here. Neither observation is in the contract.
 * The [5-Selmer pair](companions.md) has a different quantifier order. One pair agrees on **all named quadratic twists** at depth one. Here the pair changes with the finite depth, and the distribution theorem treats one family at a time.
 
-**Question for the next reader.** Can we require the same agreement through depth $m$ also on twisting both inputs by one fixed nonsquare, say 5? First check whether the new target already has cap zero at level one, and whether a parity constraint links the two tests. Marginal densities alone do not prove simultaneous occurrence. Even the weaker question with just one extra level-one answer is worth separating.
+## What if the reader can name another twist?
+
+For every $M,m$ in the argument, **can we also insist on** $r_1(E^{5d})=r_1(E^5)$? Here $E^d$ denotes a twist, not a power. The extra observation is just that one dimension. This is the conjecture on the last card. The theorem used above gives marginal distributions. Intersecting two positive-density events could give the empty set.
+
+**A first check.** Over $\mathbb Q$, the twist by 5 itself already exchanges two ranks without changing the 2-Selmer subspace. The canonical identification on 2-torsion identifies their ambient cohomology. Use [LOCAL2@7] Lemma 2.10 for $\mathbb Q(\sqrt5)$.
+
+* The real place and 389 split. Indeed $5^{194}\equiv1\bmod389$.
+* At 5 the 2-division cubic has no root modulo 5, so there is no local 2-torsion. This particular test fails at 3 where $f(1)=-3$.
+* Every other finite place, including 2, is unramified in the quadratic extension and has good reduction on $E$.
+
+Thus all the local conditions agree. In particular $r_1(E^5)=2$. Twisting again by 5 gives back $E$ up to rational isomorphism. Neither of the two level-one answers distinguishes these twists.
+
+For the rank of $E^5$, fix $y^2+y=x^3+5x^2-50x+31$ as chosen by this question. No rank table was used. [First run](five-run.txt), `python3 experiments/five.py`. By [TWISTS@2] use $N=9725$ and the coefficients of $E$ multiplied by the quadratic character mod 5. Check against direct counts at 2,3,5,7,11. With the [same completion](arithmetic.md), $M_{\rm series}=300$, alternating degrees 11 and 10 and outward rounding at $10^{-16}$, we get $q=e^{-2\pi/\sqrt N}\in [9382732808737147,9382732808737148]10^{-16}$. Include the [same series and Fricke tails](companions.md). In millionths, $f(1)\in[27061833,27061930]$ (radius at most 49 from the tail), giving sign $+1$. Then $L(1)/2\in[4454627,4454628]$ (tail radius at most 1). By [WILES@4] rank is zero and Sha finite [IWASAWA@23]. The pair therefore works for the two first-level observations alone. No drop at level two has been checked, and the two displayed equations already differ modulo 2.
+
+**One sufficient restriction to test.** In the earlier construction include 5 in $V_0$. If each prime dividing $d$ either splits in $\mathbb Q(\sqrt5)$ or has no local 2-torsion on $E$, apply the same lemma to $E^d$. Twisting preserves the 2-torsion action. The new bad primes are now covered and the old places still work. Thus $r_1(E^{5d})=r_1(E^d)=2$. What remains is to realize the late drop under that restriction, or find another way. Restricting **every prime dividing a variable integer** is stronger than fixing the twists at a finite list of places. Nothing above shows the density theorem survives it.

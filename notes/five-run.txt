@@ -1,0 +1,3 @@
+model (0, 5, 1, -50, 31) N 9725 M 300 q bracket times 10000000000000000 9382732808737147 9382732808737148
+f(1) in millionths 27061833 27061930 included tail radius <= 49
+L/2 in millionths 4454627 4454628 included tail radius <= 1

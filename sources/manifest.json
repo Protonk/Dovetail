@@ -1279,6 +1279,25 @@
           "pages": 65
         }
       ]
+    },
+    "LOCAL2": {
+      "author": "Barry Mazur and Karl Rubin",
+      "title": "Ranks of twists of elliptic curves and Hilbert’s tenth problem",
+      "version": "arXiv:0904.3709v3",
+      "url": "https://arxiv.org/pdf/0904.3709#page=7",
+      "passage": "§2 Lemma 2.10 p.7 (PDF 7)",
+      "pdf_page": 7,
+      "question": "When does a second twist leave every local Kummer condition unchanged?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/LOCAL2.pdf",
+          "url": "https://arxiv.org/pdf/0904.3709",
+          "sha256": "3254bed3e6ebfa9f9bd8268ba66526e7b44374ea514d03795fb34e883d9c905a",
+          "role": "text",
+          "pages": 26
+        }
+      ]
     }
   }
 }
