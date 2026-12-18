@@ -2,7 +2,7 @@
 
 18 December 2026 · [Findings](README.md) · [Plan](../tie/plan.md) · [First impressions](first/marks.csv) · [Full review](full/marks.csv) · [Log](raw/log.md)
 
-The [desk](raw/plan.json) used revision `61522b2`, prepared at 17:12:02 UTC. Seed 20261219 shuffled seats only. Each combination of model, opening and first changed rule occurred once. [Roster and packet hashes](raw/roster.csv) identify Sol (`gpt-6.2-sol`) and Luna (`gpt-6-luna`). All seats used the requested models with service defaults, no parent history and the [same invitation](../flight/README.md#at-the-first-sitting) with player path and seat substituted.
+The [desk](raw/plan.json) used revision `61522b2`, prepared at 17:12:02 UTC. Seed 20261219 shuffled seats only. Each combination of model, opening and first changed rule occurred once. [Roster and packet hashes](raw/roster.csv) identify Sol (`gpt-6.2-sol`) and Luna (`gpt-6-luna`). All seats used the requested models with service defaults, no parent history and the [same invitation](../flight/first.md#at-the-first-sitting) with player path and seat substituted.
 
 Seat | Model | First card alone | First change | All eight cards | Separate return
 ---|---|---|---|---|---

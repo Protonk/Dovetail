@@ -4,62 +4,49 @@ import argparse
 import csv
 from datetime import datetime, timezone
 import hashlib
-from itertools import product
 import json
 from pathlib import Path
-import random
 import shutil
-import subprocess
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-MODELS = ("gpt-6.2-sol", "gpt-6-luna")
-TOPICS = ("zero", "companions")
-ORDERS = ("meeting-first", "offer-first")
+CARDS = ROOT / "onboarding/cards.md"
+STAGES = ("tuesday", "thursday", "friday", "curves", "every")
 
 
-def sections(topic, names):
-    _, *blocks = (ROOT / "onboarding" / (topic+".md")).read_text().split("\n## ")
+def packet():
+    _, *blocks = CARDS.read_text().split("\n## ")
     cards = {}
     for block in blocks:
         name, body = block.split("\n", 1)
         cards[name.lower()] = body.strip()
-    if tuple(cards) != names or len(blocks) != len(names) or not all(cards.values()):
-        raise ValueError("Check the card boundaries in "+topic)
+    if tuple(cards) != STAGES or len(blocks) != len(cards) or not all(cards.values()):
+        raise ValueError("Check the card boundaries in "+str(CARDS))
     return cards
-
-
-def packet(topic, order):
-    meeting, _ = (ROOT / "onboarding/README.md").read_text().split("<!-- end of opening -->")
-    room = sections(topic, ("offer", "tool", "transfer"))
-    first = {"meeting": meeting.strip(), "offer": room.pop("offer")}
-    if order == "offer-first":
-        first = dict(reversed(list(first.items())))
-    return {**first, **room, **sections("delay", ("wait", "twists", "return"))}
-
-
-def roster(seed, topics=TOPICS, orders=ORDERS):
-    # Each half contains every pair of factor levels, even if we pause at four.
-    rng = random.Random(seed)
-    seats = []
-    for half in rng.sample([0, 1], 2):
-        block = [(MODELS[i], topics[j], orders[(i+j+half)%2])
-                 for i,j in product(range(2), repeat=2)]
-        rng.shuffle(block)
-        seats.extend(block)
-    return [(f"{i:02}", *row) for i, row in enumerate(seats, 1)]
 
 
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def prepare(path, seed, *, seats=None, make_packet=packet):
-    revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
-    seats = roster(seed) if seats is None else seats
-    packets = [(row, make_packet(*row[2:])) for row in seats]
+def prepare(path, seats=1, *, replay=None):
+    if replay is None:
+        if seats < 1:
+            raise ValueError("Give at least one seat")
+        cards = packet()
+        packets = [((f"{i:02}", "", "finality", "dated"), cards) for i in range(1,seats+1)]
+        source = {"cards": digest(CARDS), "desk": digest(Path(__file__))}
+        player = HERE / "play.py"
+    else:
+        if replay not in ("01","02") or seats != 1:
+            raise ValueError("A replay keeps the recorded roster")
+        raw = HERE.parent / ("sol-luna-"+replay) / "raw"
+        packets = [(tuple(row[k] for k in ("seat","model","topic","order")), cards)
+                   for row,cards,_,_ in sessions(raw)]
+        source = {"replay": replay, "plan": digest(raw/"plan.json")}
+        player = raw / "play.py"
     path.mkdir(parents=True, exist_ok=False)
-    shutil.copyfile(HERE / "play.py", path / "play.py")
+    shutil.copyfile(player, path / "play.py")
     with (path / "roster.csv").open("x", newline="") as stream:
         writer = csv.writer(stream, lineterminator="\n")
         writer.writerow(["seat", "model", "topic", "order", "sha256"])
@@ -69,7 +56,7 @@ def prepare(path, seed, *, seats=None, make_packet=packet):
             file = seat / "cards.json"
             file.write_text(json.dumps(cards, ensure_ascii=False, indent=2)+"\n")
             writer.writerow([*row, digest(file)])
-    plan = dict(source=revision, seed=seed, prepared=datetime.now(timezone.utc).isoformat(),
+    plan = dict(source=source, seats=len(packets), prepared=datetime.now(timezone.utc).isoformat(),
                 roster=digest(path/"roster.csv"), player=digest(path/"play.py"))
     (path / "plan.json").write_text(json.dumps(plan, indent=2)+"\n")
     (path / "log.md").write_text("# Facilitator log\n")
@@ -81,7 +68,9 @@ def sessions(path):
         raise ValueError("Changed roster or player")
     with (path / "roster.csv").open() as stream:
         rows = list(csv.DictReader(stream))
-    if [row["seat"] for row in rows] != [row[0] for row in roster(plan["seed"])]:
+    # Both historical plans have eight saved seats and no seats field.
+    count = plan.get("seats", 8)
+    if not rows or [row["seat"] for row in rows] != [f"{i:02}" for i in range(1,count+1)]:
         raise ValueError("Missing or reordered seats")
     for row in rows:
         seat = path / row["seat"]
@@ -120,6 +109,19 @@ def archive(path, out):
         raise ValueError("Missing answers at " + ", ".join(unfinished))
     if path.resolve() in out.resolve().parents:
         raise ValueError("Keep the archive outside the desk")
+    # Rebuilding a saved sitting must not substitute checkout times for answer dates.
+    dates_file = path / "times.csv"
+    saved = {}
+    if dates_file.exists():
+        with dates_file.open(newline="") as stream:
+            entries = list(csv.DictReader(stream))
+        keys = [(row["seat"],stage) for row,cards,_,_ in rows for stage in cards]
+        if [(r["seat"],r["stage"]) for r in entries] != keys:
+            raise ValueError("Changed dates or answer order")
+        for (seat,stage), item in zip(keys,entries):
+            if digest(path/seat/(stage+".md")) != item["sha256"]:
+                raise ValueError("Changed saved reply")
+            saved[seat,stage] = datetime.fromisoformat(item["modified_utc"])
     out.mkdir(parents=True, exist_ok=False)
     raw = out / "raw"
     raw.mkdir()
@@ -140,7 +142,7 @@ def archive(path, out):
             body = []
             for stage, answer in replies.items():
                 shutil.copy2(answer, raw/seat)
-                stamp = datetime.fromtimestamp(answer.stat().st_mtime, timezone.utc)
+                stamp = saved.get((seat,stage)) or datetime.fromtimestamp(answer.stat().st_mtime, timezone.utc)
                 times.writerow([seat, stage, stamp.isoformat(), digest(answer)])
                 body.extend(["## "+stage, cards[stage], "### Reply", answer.read_text()])
                 review.writerow([seat,stage,"","","",""])
@@ -155,7 +157,9 @@ def main():
     subs = parser.add_subparsers(dest="action", required=True)
     prep = subs.add_parser("prepare")
     prep.add_argument("path", type=Path)
-    prep.add_argument("--seed", type=int, default=20261218)
+    choice = prep.add_mutually_exclusive_group()
+    choice.add_argument("--seats", type=int, default=1)
+    choice.add_argument("--replay", choices=("01","02"), help="use a historical packet and roster")
     subs.add_parser("status").add_argument("path", type=Path)
     collect = subs.add_parser("archive")
     collect.add_argument("path", type=Path)
@@ -163,7 +167,7 @@ def main():
     args = parser.parse_args()
     try:
         if args.action == "prepare":
-            prepare(args.path, args.seed)
+            prepare(args.path, args.seats, replay=args.replay)
         elif args.action == "status":
             status(args.path)
         else:

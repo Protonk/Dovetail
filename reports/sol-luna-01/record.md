@@ -17,7 +17,7 @@ Seat | Model | Topic | First card alone | Entire exchange | Revisit
 
 ## What each reader saw
 
-Each fresh conversation began with just the [invitation](../flight/README.md#at-the-first-sitting), with its seat and local player path substituted. The [player](raw/play.py) displayed one card, saved the reader's public answer once and returned the next card. The reader retained earlier exchanges. The two opening replies were on disk before the tool card appeared. The tool, transfer, wait, twists and return followed in that order. No timed limit or external research. Separation relied on instructions in a shared workspace.
+Each fresh conversation began with just the [invitation](../flight/first.md#at-the-first-sitting), with its seat and local player path substituted. The [player](raw/play.py) displayed one card, saved the reader's public answer once and returned the next card. The reader retained earlier exchanges. The two opening replies were on disk before the tool card appeared. The tool, transfer, wait, twists and return followed in that order. No timed limit or external research. Separation relied on instructions in a shared workspace.
 
 The first response was saved at 16:56:51 UTC and the last at 16:59:18. [File times and hashes](raw/times.csv) accompany the raw UTF-8 replies. Sessions overlapped. Modification times are archival evidence, unsuitable for comparing speed. All seats reached seven saved answers. The review copies were generated at 16:59:27.
 

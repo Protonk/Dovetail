@@ -1,6 +1,6 @@
 # What does a tie cost?
 
-18 December 2026 · [Game](../../onboarding/tie.md) · [Class](../sol-luna-02/README.md) · [The swap](../sol-luna-02/return/README.md)
+18 December 2026 · [Game](../flight/cards/tie.md) · [Class](../sol-luna-02/README.md) · [The swap](../sol-luna-02/return/README.md)
 
 These are arguments after the sitting. The game is synthetic. The [last section](#back-to-the-twists) says which premises carry it back to the arithmetic reader.
 
@@ -23,7 +23,7 @@ At equality no positive charge can accompany the maximum, and no individual tail
 
 **Remove the stated margins.** The opening question requires only a strict win on each rival. Its infimum bill is zero. With probability $2^{-m}$ run the one-penny rule, otherwise guess with a fair coin without buying. Every rival keeps a positive edge, now $2^{-m-h-1}$. A zero bill would force $D=0$ almost surely and replay would lose the strict edge even at height zero.
 
-**Free observations.** On the [tags card](../../onboarding/tie.md#tags), fix $h$. In $A\cap\{D\le h\}$ first keep only runs using moduli at most $n$. Invoke the promise once with the least common multiple of $1,\ldots,n$. One rival captures all these errors, so this event has mass at most $1/2-d_h$. The events increase to the desired event since each halt saw finitely many moduli. The rival may change with $n$. Choosing a different one for each tape would give no bound on their combined mass.
+**Free observations.** On the [tags card](../flight/cards/tie.md#tags), fix $h$. In $A\cap\{D\le h\}$ first keep only runs using moduli at most $n$. Invoke the promise once with the least common multiple of $1,\ldots,n$. One rival captures all these errors, so this event has mass at most $1/2-d_h$. The events increase to the desired event since each halt saw finitely many moduli. The rival may change with $n$. Choosing a different one for each tape would give no bound on their combined mass.
 
 ## Three questions from the class
 

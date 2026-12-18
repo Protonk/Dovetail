@@ -1,6 +1,6 @@
 # May the reference tie? · Second sitting
 
-18 December 2026 · [Try the cards](../../onboarding/tie.md) · [Record](record.md) · [A question from the class](return/README.md) · [Proofs](../tie/price.md)
+18 December 2026 · [Try the cards](../flight/cards/tie.md) · [Record](record.md) · [A question from the class](return/README.md) · [Proofs](../tie/price.md)
 
 [08 in the first class](../sol-luna-01/visits/08-1.md) found a way to tie on the reference and win strictly more than half the time against each finite rival. We gave that problem to eight fresh readers. The reference always replies 2. Rival $h$ replies 2 through depth $h$ and 0 thereafter. The readers may toss fair coins and must stop almost surely.
 

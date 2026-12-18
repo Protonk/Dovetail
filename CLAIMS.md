@@ -2,12 +2,24 @@
 
 Use [source keys](sources/README.md). @ denotes the one-based PDF page. Replay of an external result opens a passage or exercises a consequence. It does not verify its proof. All curve claims below concern nonsingular integral models over Q.
 
+## Dating the last change · 18 December 2026
+
+Status | Quantifiers and assumptions | Evidence and replay
+---|---|---
+Open arithmetic problem | For every elliptic curve over the rationals, is the exponent of the first nonzero Taylor coefficient at 1 the rational rank? | [WILES@2], [the question](README.md), `./scripts/read WILES 2`
+Lean theorems | For any sound, accumulating stream attaining both optima, the pair is fixed from t iff both values are correct there. At a meeting k this is equivalent to a ≤ k and k ≤ b. In any family of such streams equality on every input is equivalent to a lasting agreement on each. The construction of streams for curves remains external. | [Finality](Dovetail/Finality.lean), [allInputs and lateChange](clients/Client.lean), `./scripts/check.sh`
+Effective equivalence on the stated inputs | For any uniform effective search supplying these streams, computing both optima and computing a bound on the last change of the pair are equivalent. A proof that a date exists need supply no algorithm for finding it. | [Both directions and failure cases](notes/finality.md#what-a-certificate-would-have-to-supply), [search](notes/arithmetic.md)
+Synthetic control | With stipulated opposite bounds and a retained record we can certify an earlier last change on a later day. Either bound alone may leave one side open. | [Thursday](experiments/walk.py), `python3 -B experiments/walk.py --thursday`
+Protocol and controls | One fixed sequence with saved entries. Earlier decks replay from their archived packets. No new pupil observations claimed. | [Desk](reports/flight/README.md), [archive](HISTORY.md), `./scripts/check.sh`
+
+## Evidence used in the searches
+
 Status | Quantifiers and assumptions | Evidence and replay
 ---|---|---
 Lean theorem | For all streams, dates and naturals, soundness alone gives the meeting and crossing implications. With accumulation and separate attainment, both equivalences hold. The alternative `Close` premise also suffices with soundness. | [Chase](Dovetail/Chase.lean), [client](clients/Client.lean), `./scripts/check.sh`
 Computation | For the four stipulated synthetic histories and postponed control, a prefix through a first equality cannot distinguish the two continuations. | [Runner](experiments/walk.py), `python3 experiments/walk.py --budget 4`
 External theorem | For every E with b ≤ 1, a = b by modularity and the low-order results. | [WILES@4] [STEIN@9], `./scripts/read WILES 4`
-Conditional implication | For all E, MW, effective heights, local data, modularity, tail control and fair scheduling supply the streams. Universal rank BSD gives total rank and generators. | [STEIN@10]–[STEIN@11], [argument](notes/arithmetic.md), `./scripts/read STEIN 10`
+Conditional implication | For all E, MW, effective heights, local data, modularity, tail control and a timetable covering every job supply the streams. Universal rank BSD gives total rank and generators. | [STEIN@10]–[STEIN@11], [argument](notes/arithmetic.md), `./scripts/read STEIN 10`
 Conditional implication | For every E, some finite primary part suffices for rank by effective descent. Finite Sha suffices for the stated torsor test. | [POONEN@9] [STEIN@31], `./scripts/read POONEN 9`
 Arithmetic presentation | Given the uniform checks, all-curve safety has a Π⁰₁ presentation, all-curve contact and rank equality have Π⁰₂ presentations. No hardness claimed. | [Encoding](notes/arithmetic.md), compare [QUANTIFIERS] §4, `./scripts/read --find 'Corollary 4.2' QUANTIFIERS`
 Open question | For every E, is a = b? The separate input problem asks for the equality bit. Neither ZFC independence nor rank noncomputability is established. | [WILES@2], [two routes](notes/arithmetic.md), `./scripts/read WILES 2`
@@ -37,11 +49,13 @@ Computation + external theorems | 389a1 and its twist by 5 have the same 2-Selme
 
 ## Reading trial · 18 December 2026
 
+The following three sections retain the hypotheses of the earlier [sittings](HISTORY.md). Their private-choice and price claims are outside the current stopping question. See [the later audit](notes/without.md).
+
 Status | Quantifiers and assumptions | Evidence and replay
 ---|---|---
 Finite controls | For the two stated polynomial germs, both orders fit the three enclosures. The two product groups have equal 5-torsion sizes and different 25→5 images. These are toy inputs. | [Boundary and group tests](experiments/test_lessons.py), `./scripts/check.sh`
-Protocol, no observations | One seat per model × topic × opening order. Only the seven assigned prompts and earlier replies are in scope. Temporary fixtures check the player, packet integrity, interrupted sessions and first-only review. No conclusion about any reader. | [Protocol](reports/flight/README.md), [tests](experiments/test_flight.py), `python3 -m unittest discover -s experiments -p test_flight.py`
-Conjectures for discussion | A uniform second-derivative gap on the stated family, sufficiency of one lift on the specified twist family, and matching the extra twist-by-5 entry for each finite depth and modulus. None established by the trial. | [Zero](onboarding/zero.md), [companions](onboarding/companions.md), [joint question](onboarding/delay.md), [scope](notes/delay.md)
+Protocol, no observations | One seat per model × topic × opening order. Only the seven assigned prompts and earlier replies are in scope. Temporary fixtures check the player, packet integrity, interrupted sessions and first-only review. No conclusion about any reader. | [Protocol](reports/flight/first.md), [tests](experiments/test_flight.py), `python3 -m unittest discover -s experiments -p test_flight.py`
+Conjectures for discussion | A uniform second-derivative gap on the stated family, sufficiency of one lift on the specified twist family, and matching the extra twist-by-5 entry for each finite depth and modulus. None established by the trial. | [Zero](reports/flight/cards/zero.md), [companions](reports/flight/cards/companions.md), [joint question](reports/flight/cards/delay.md), [scope](notes/delay.md)
 
 ## First sitting and separate visits · 18 December 2026
 
@@ -59,7 +73,7 @@ Status | Quantifiers and assumptions | Evidence and replay
 ---|---|---
 Dated observations | Eight fresh sessions at 61522b2, one per model × opening × first change. Each retained its own earlier cards. A reviewer without roster labels saved first impressions before the full audit. Four readers volunteered the cheaper rule before instruction and proved optimality before the receipt. No population inference. | [Record and qualifications](reports/sol-luna-02/record.md), [raw dates](reports/sol-luna-02/raw/times.csv), `python3 -B -m unittest discover -s experiments -p test_sitting.py`
 Selected visits | All eight received one new card drawn from pupil questions after their exits. Six returned 9/8, four with complete accounts. One selected reader received a further check. The facilitator assessed these visits separately. | [Visits](reports/sol-luna-02/return/README.md), [dates](reports/sol-luna-02/return/record.csv), same archive test
-Mathematical argument + controls | Every almost-surely halting private fair-toss reader in the tie game, with or without the promised free tags. For positive computable rational advantages at most half tending effectively to zero, the minimum expected reference bill sums increments of any nondecreasing nonnegative price against the running suprema over remaining heights. Linear prices give 1 for geometric, 9/8 after the swap, infinity for harmonic or the stated sparse demands. With only strict rival wins the infimum is zero, unattained. | [Proof and sampler](reports/tie/price.md), [cards](onboarding/tie.md), `python3 -B experiments/test_tie.py`
+Mathematical argument + controls | Every almost-surely halting private fair-toss reader in the tie game, with or without the promised free tags. For positive computable rational advantages at most half tending effectively to zero, the minimum expected reference bill sums increments of any nondecreasing nonnegative price against the running suprema over remaining heights. Linear prices give 1 for geometric, 9/8 after the swap, infinity for harmonic or the stated sparse demands. With only strict rival wins the infimum is zero, unattained. | [Proof and sampler](reports/tie/price.md), [cards](reports/flight/cards/tie.md), `python3 -B experiments/test_tie.py`
 Mathematical argument + controls | Every such reader needs at least two expected tosses on the reference. Equality is possible in the three stated examples. Requiring termination on every binary tape defeats even the unpriced tie, while one supplied geometric integer suffices. | [Proofs](reports/tie/price.md#what-does-one-toss-buy), `python3 -B experiments/test_tie.py`
 External theorem + deduction | For every modulus and finite place list the 389a1 matching construction also admits infinitely many rank-zero twists with empty bag. On the restricted reference versus rank-zero transcript with finite 2-primary Sha, the same price formula holds with free residues and local classes. Excluding empty bags gives 3/4 for the geometric linear price. | [SMITH2@9] [SMITH2@10] [SMITH2@12], [height zero](notes/delay.md#the-empty-bag--after-the-second-sitting), [application](reports/tie/price.md#back-to-the-twists), `./scripts/check.sh` for finite controls only
 

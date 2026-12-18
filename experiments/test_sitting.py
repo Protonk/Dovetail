@@ -47,6 +47,7 @@ class Sitting(unittest.TestCase):
         with TemporaryDirectory() as tmp:
             copy = Path(tmp) / "review"
             flight.archive(raw,copy)
+            self.assertEqual((copy/"raw/times.csv").read_bytes(),(raw/"times.csv").read_bytes())
             for view in ("first","full"):
                 for doc in (copy/view).glob("*.md"):
                     self.assertEqual(doc.read_bytes(),(folder/view/doc.name).read_bytes())

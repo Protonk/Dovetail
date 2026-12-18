@@ -46,6 +46,8 @@ Follow a halting run on $E$. Take $M$ the lcm of the queried moduli and $m$ the 
 
 **Effectivity.** Given the list, enumerate positive squarefree $d$ satisfying the local tests. Assuming exact halting algorithms for finite Selmer groups as in [SMITH1@2], test the ranks through $m+1$ and search for $z$ modulo $4M$. The density argument guarantees success. No rank oracle or computation of an infinite group enters. Generating the original list by running an arbitrary reader may itself diverge. The obstruction only needs existence for a finite list.
 
+## Earlier scoring rule
+
 **Private randomness.** Even success probability strictly above $1/2$ on every input is impossible. Couple runs by the same private tape. If yes on $E$ has probability greater than $1/2$, restrict to yes runs using only the first $n$ queries in a fixed enumeration of the query *alphabet*. These events increase to the yes event since each halt uses finitely many queries. For some $n$ the restricted mass still exceeds $1/2$. A single foil matching that finite alphabet answers yes on **all those tapes**. No conditioning on a lucky stopping time is needed. Divergence counts as failure.
 
 On a [return visit](../reports/sol-luna-01/visits/README.md) a reader gave a rule attaining a tie on the reference while winning strictly on each rank-zero input. The proof above is sharp at half. [Reader.jointUse](../Dovetail/Reader.lean) and [Mixed.oneFoil](../clients/Client.lean) check the finite replay in the alternative proof using finitely many accepting coin prefixes.

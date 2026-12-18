@@ -19,10 +19,27 @@ class Desk(unittest.TestCase):
         self.addCleanup(folder.cleanup)
         self.desk = Path(folder.name)/"run"
         self.out = Path(folder.name)/"keep"
-        flight.prepare(self.desk, 20261218)
+        flight.prepare(self.desk)
+
+    def test_current(self):
+        [(row,cards,replies,missing)] = flight.sessions(self.desk)
+        self.assertEqual(list(cards), ["tuesday","thursday","friday","curves","every"])
+        first = play.deal(self.desk,"01")
+        self.assertIn("Monday", first)
+        self.assertNotIn("Friday",first)
+        self.assertNotIn("389a1",first)
+        self.assertFalse(replies)
+        self.assertEqual(list(cards),missing)
+        self.assertNotRegex(str(cards).lower(),r"\b(coins?|random|toss(es)?|probability)\b")
+        with self.assertRaises(FileExistsError):
+            flight.prepare(self.desk)
+        with self.assertRaises(ValueError):
+            flight.prepare(self.out, 0)
 
     def test_routes(self):
-        rows = list(flight.sessions(self.desk))
+        flight.prepare(self.out,replay="01")
+        self.compare_saved("01")
+        rows = list(flight.sessions(self.out))
         self.assertEqual(len(rows),8)
         self.assertEqual(len({r["sha256"] for r, *_ in rows}),4)
         for half in (rows[:4],rows[4:]):
@@ -35,25 +52,29 @@ class Desk(unittest.TestCase):
             self.assertEqual(list(cards)[2:],["tool","transfer","wait","twists","return"])
             self.assertFalse(replies)
             self.assertEqual(missing,list(cards))
-            text = play.deal(self.desk,row["seat"])
+            text = play.deal(self.out,row["seat"])
             for later in list(cards.values())[1:]:
                 self.assertNotIn(later,text)
             self.assertNotIn("remainder of the repository",text)
             self.assertNotIn(row["model"],text)
-        with self.assertRaises(FileExistsError):
-            flight.prepare(self.desk,42)
+
+    def compare_saved(self, number):
+        raw = flight.HERE.parent/("sol-luna-"+number)/"raw"
+        for name in ("roster.csv","play.py",*(f"{n:02}/cards.json" for n in range(1,9))):
+            self.assertEqual((self.out/name).read_bytes(),(raw/name).read_bytes())
 
     def test_tie_routes(self):
         tie.prepare(self.out)
+        self.compare_saved("02")
         rows = list(flight.sessions(self.out))
         self.assertEqual(len(rows),8)
         self.assertEqual(len({r["sha256"] for r,*_ in rows}),4)
         for row,cards,answers,missing in rows:
             names = list(cards)
-            self.assertEqual(names[:2],[row["topic"], next(k for k in tie.OPEN if k != row["topic"])])
+            self.assertEqual(names[:2],[row["topic"], next(k for k in ("tie","strict") if k != row["topic"])])
             self.assertEqual(names[2],"lesson")
             self.assertEqual(names[3],row["order"])
-            self.assertEqual(set(names[3:5]),set(tie.CHANGE))
+            self.assertEqual(set(names[3:5]),set(("price","stop")))
             self.assertEqual(names[5:],["receipt","tags","exit"])
             self.assertEqual(missing,names)
             self.assertFalse(answers)
@@ -78,7 +99,7 @@ class Desk(unittest.TestCase):
         with self.assertRaises(ValueError):
             flight.archive(self.desk,self.out)
         self.assertFalse(self.out.exists())
-        (self.desk/n/"return.md").write_text("skipped")
+        (self.desk/n/"every.md").write_text("skipped")
         with self.assertRaises(ValueError):
             list(flight.sessions(self.desk))
 
@@ -92,25 +113,31 @@ class Desk(unittest.TestCase):
             path.write_bytes(original)
 
     def test_archive(self):
-        for row, cards, _, _ in flight.sessions(self.desk):
+        many = self.desk.parent/"paired"
+        flight.prepare(many,2)
+        self.assertEqual(len(list(flight.sessions(many))),2)
+        for row, cards, _, _ in flight.sessions(many):
             for stage in cards:
-                result = play.deal(self.desk,row["seat"],stage,"fixture-"+stage+"\n")
+                result = play.deal(many,row["seat"],stage,"fixture-"+stage+"\n")
             self.assertIn("DONE",result)
             with self.assertRaises(ValueError):
-                play.deal(self.desk,row["seat"],"return","rewrite")
-        flight.archive(self.desk,self.out)
+                play.deal(many,row["seat"],"every","rewrite")
+        flight.archive(many,self.out)
         with contextlib.redirect_stdout(io.StringIO()) as capture:
             flight.status(self.out/"raw")
-        self.assertIn("8 complete",capture.getvalue())
-        for row, cards, _, _ in flight.sessions(self.desk):
+        self.assertIn("2 complete",capture.getvalue())
+        for row, cards, _, _ in flight.sessions(many):
             seat = row["seat"]
             first = (self.out/"first"/(seat+".md")).read_text()
             full = (self.out/"full"/(seat+".md")).read_text()
             self.assertEqual(first.count("fixture-"),1)
             self.assertIn("fixture-"+next(iter(cards)),first)
-            self.assertEqual(full.count("fixture-"),7)
-            self.assertNotIn(row["model"],full)
-            self.assertEqual((self.out/"raw"/seat/"return.md").read_text(),"fixture-return\n")
-        self.assertEqual(len((self.out/"raw/times.csv").read_text().splitlines()),57)
+            self.assertEqual(full.count("fixture-"),5)
+            self.assertNotIn("sha256",full)
+            self.assertEqual((self.out/"raw"/seat/"every.md").read_text(),"fixture-every\n")
+        self.assertEqual(len((self.out/"raw/times.csv").read_text().splitlines()),11)
         with self.assertRaises(FileExistsError):
-            flight.archive(self.desk,self.out)
+            flight.archive(many,self.out)
+        (self.out/"raw/01/every.md").write_text("different reply")
+        with self.assertRaisesRegex(ValueError,"Changed saved reply"):
+            flight.archive(self.out/"raw",self.out.parent/"changed")

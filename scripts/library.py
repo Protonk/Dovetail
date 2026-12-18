@@ -82,8 +82,9 @@ def validate():
             if path.suffix == ".pdf" and not path.read_bytes().startswith(b"%PDF-"):
                 sys.exit("not PDF "+str(path))
             count += 1
-    docs = [Path("AGENTS.md"), Path("README.md"), Path("CLAIMS.md"), Path("RETURN.md"), INDEX]
-    for folder in ("notes", "onboarding", "reports/flight", "reports/sol-luna-01",
+    docs = [Path("AGENTS.md"), Path("README.md"), Path("CLAIMS.md"), Path("RETURN.md"),
+            Path("HISTORY.md"), INDEX]
+    for folder in ("notes", "onboarding", "reports/flight", "reports/flight/cards", "reports/sol-luna-01",
                    "reports/tie", "reports/sol-luna-02"):
         docs.extend(Path(folder).glob("*.md"))
     docs.append(Path("reports/sol-luna-01/visits/README.md"))

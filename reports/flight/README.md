@@ -1,64 +1,30 @@
-# A first class at Dovetail · 18 December 2026
+# Read one date at a time
 
-Start a reader at the desk. Give a person with pencil and paper [Thursday](../../onboarding/README.md). This page is for the facilitator.
-
-Can a reader learn a useful move and also find where to stop using it? Keep a reader's testable objection even when it misses the intended question. A conjecture earns its place here if it gives someone else something to try.
-
-1. **Unlearn.** Get a dated entry for the file before anyone offers a theorem. Ask for a prediction on a second problem before supplying the missing information.
-2. **Learn.** Give one worked move with its hypotheses. Change one price or one bound. Then put the reader in charge of the observation schedule. On leaving, each reader can set the next problem.
-3. **Leave something out.** No literature tour, software setup, proof search or curve database. Ask which detail could be deleted. When making the next version, remove a detail only after checking whether someone used it for a different valid argument.
-
-The design owes two things to *One Bit Is All You Need, And You Ain't Got It* (sections 4, 8b, 9–10, 15 in the Markdown at c69eaa2 of Underhand). Ask for the proposed measurement before disclosing its result. Change what can be observed at the join and see whether the earlier reasoning survives. The analogy supplies questions. It supplies no arithmetic premise.
-
-The [first sitting](../sol-luna-01/record.md) used the wording at `f11dfeb`. Later packets name Tuesday's agreement explicitly on the return card. The archive preserves the original prompts and the three separate visits.
-
-## What changes across seats
-
-Eight initial seats cross two models, two topics and two orders exactly once. Each model gets both orders on each topic. Each half of the roster balances all pairs of these factors. The first dry shuffle put every offer-first reader before every meeting-first reader, so we changed the allocation before inviting anyone. The order swaps just the first two cards. Both openings precede the tool. A reader seeing the meeting first may carry its vocabulary into the offer. A reader seeing the offer first may instead invent a new way to buy information for Thursday. Look for the words and the construction in their accounts. This is a pilot with one observation per cell. It cannot estimate model effects.
-
-Card | Purpose
----|---
-Meeting and offer | A first public account for each, in assigned order
-Tool | Spend one new fact on the original question
-Transfer | Change the derivative order or loosen the size bound, then propose a real test
-Wait | Let the reader choose how far to skip
-Twists | Give the arithmetic existence premise and ask for the adaptive argument
-Return | Revisit Thursday and leave a conjecture or an obstacle for a peer
-
-The only texts at the desk come from [the opening](../../onboarding/README.md), [a zero](../../onboarding/zero.md), [two companions](../../onboarding/companions.md) and [waiting](../../onboarding/delay.md). The run uses Swirl's one-card desk, roster and review pattern, adapted from `reports/flight` at `a480d95b88e4ec67f6be274c98e5c291d15c2d9f`. No sibling checkout or service is needed to run the desk.
-
-## Prepare without contacting a reader
-
-From a clean Dovetail checkout run the following with Python 3.9 or newer. Keep the work directory outside the checkout. Use an unused path. Keep its location for the session.
+Use [the five cards](../../onboarding/cards.md) to ask when the last change of two numbers can be certified. The default desk gives one reader the same sequence as the [pencil exercise](../../onboarding/README.md). It makes no model calls and needs only Python 3.9 or newer. No repository metadata or sibling checkout is needed.
 
 ~~~sh
 work=$(mktemp -d)
-python3 reports/flight/flight.py prepare "$work/run" --seed 20261218
-python3 reports/flight/flight.py status "$work/run"
-cat "$work/run/roster.csv"
+python3 -B reports/flight/flight.py prepare "$work/run"
+python3 -B "$work/run/play.py" 01
 ~~~
 
-The seed shuffles seats only. The plan records the source revision, UTC preparation date and digests of the roster and player. The roster fixes the requested model, packet digest and order. Each packet includes the literal prompts. Preserve leading zeros. Preparing and checking a desk makes no model calls.
+For a group, add `--seats 3` to the preparation command for three numbered seats, for example. Each receives the same cards. Keep the working directory for the session. The plan records UTC preparation time and hashes of the source cards, desk, player and roster. The roster records packet hashes. Reader names are optional. Record the actual reading environment, interruptions, extra information and restarts in `run/log.md`.
 
-## At the first sitting
+Give each reader just their player command and these directions.
 
-When authorized, seat each reader once, with no parent history. In Codex use `fork_turns="none"` and the model in that row, `gpt-6.2-sol` or `gpt-6-luna`. Use available slots in roster order and wait for a free slot before continuing. Substitute the absolute path and two-digit seat in this invitation. Send only the invitation.
+> Read only the cards as they are dealt. Save a short public account before taking each next card. A precise uncertainty is useful. Keep your first answer even if you change your mind.
 
-> You are a fresh reader in a pencil-and-paper exercise. This is a card-only reading outside the repository. The cards are your entire assignment. Run only `python3 /absolute/path/run/play.py 01` and the answer commands it gives until DONE in this turn. Work alone with the cards you have seen. No other files, network or agents. Give short public mathematical answers for the record. A reason, a counterexample or a precise uncertainty is useful. No private reasoning. Finish with your seat number and one snag, if any.
-
-Isolation in the shared workspace relies on instructions. A seat has a packet on disk. Exclusive creation prevents ordinary revisions through the player. The hashes are checks for accidental change. They do not protect against a participant editing files directly. Record any exposure in `run/log.md` with UTC time, seat, actual model, last card seen and what the facilitator supplied. Also log interruptions, refusals, lost context, and any resumption. Do not score service failures or replace them silently. A reader with intact context may rerun the initial command to resume. A fresh context needs a new seat in a separately recorded run.
-
-## Preserve first, then review
+The player prints the command to save each reply. Rerun the initial command to resume. A new context gets a new seat. Card order and exclusive file creation protect against ordinary mistakes. Someone reading files directly can see later cards.
 
 ~~~sh
-python3 reports/flight/flight.py status "$work/run"
-python3 reports/flight/flight.py archive "$work/run" "$work/review"
+python3 -B reports/flight/flight.py status "$work/run"
+python3 -B reports/flight/flight.py archive "$work/run" "$work/review"
 ~~~
 
-Archive refuses missing or out-of-order answers, changed packets or reuse of an existing report. Leave a partial run intact. The `raw` folder contains prompts, full replies, roster, log, checksums and file modification dates in UTC. Keep it separate.
+Archive once after everyone finishes. Keep `raw` unchanged. Let a fresh reviewer see only `first` and save what the reader thought could still move. Preserve that account before sharing `full` or the [mathematical notes](../../notes/finality.md). On each later entry record what the additional proof ruled out, which date it justified, and whether the example is a stream or a curve. Keep disagreements. The final card tests whether the reader can say what must hold for **every** curve.
 
-* Give a first reviewer **only** `first`. Each numbered sheet contains exactly the first prompt and reply. Save a description of what the reader tried and where the reviewer first hesitated. No answer key yet.
-* Then give that reviewer `full` and [the guide](rubric.md). Both review folders omit model labels. The full exchange necessarily shows order and topic. Record marks and reasons alongside the original first description. Preserve disagreements before reconciling them. Only then consult the roster.
-* Choose two contrasting pupil questions for a later sitting. Pass on the exact question and its stated assumptions with the author's proposed answer covered. Ask a new reader to try the cheapest test and state what would make them abandon it. Keep this exchange separate from the eight independent accounts.
+## Recorded sittings
 
-Keep the next edit small. Record one belief worth giving up, one method a reader successfully used elsewhere, and one line worth removing or restoring. A refusal, a missing premise and a failed construction call for different edits.
+The [first protocol](first.md) and [second protocol](../tie/plan.md) describe earlier questions. Their original packets, dates, first impressions and reviews are kept in [01](../sol-luna-01/record.md) and [02](../sol-luna-02/record.md). To check a saved sitting use `python3 -B reports/flight/flight.py status reports/sol-luna-01/raw` or change 01 to 02. To deal an earlier exercise with blank answers, add `--replay 01` or `--replay 02` to preparation in a new directory. It uses the actual recorded assignments. The old seeds are historical metadata. Rebuilding a saved archive preserves the recorded UTC times.
+
+The [tests](../../experiments/test_flight.py) compare both earlier decks byte for byte and check interruption, a missing answer, reordering and changed content. [Archive checks](../../experiments/test_sitting.py) reconstruct both views and check marks and visits.

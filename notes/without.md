@@ -16,7 +16,7 @@ That is the part of the second class's saving that survives on this slip. Nobody
 
 ## Where the reader acquired a measure
 
-The first invitation to private randomness occurs in [Twists](../onboarding/delay.md#twists). The original [opening](../onboarding/README.md) required no such thing. The [first return](../reports/sol-luna-01/visits/plan.md) stipulated fair tosses and almost-sure stopping. The [second class](../onboarding/tie.md) made those the starting rules and added a price list. These are changes to the problem.
+The first invitation to private randomness occurs in [Twists](../reports/flight/cards/delay.md#twists). The original [opening](../reports/flight/cards/README.md) required no such thing. The [first return](../reports/sol-luna-01/visits/plan.md) stipulated fair tosses and almost-sure stopping. The [second class](../reports/flight/cards/tie.md) made those the starting rules and added a price list. These are changes to the problem.
 
 Operation | What was supplied | What remains without it
 ---|---|---
@@ -71,7 +71,7 @@ Source of apparent fairness | Finding
 [Reductions and logical objections](audit.md#recent-leads-and-the-missing-maps) | Testing every class, listing all finite fibres and searching for proofs require coverage. Selecting a successful output first would presuppose the missing decision. Truth, a uniform terminating search and provability in ZFC retain separate quantifiers.
 [Dominoes, patches and invariant laws](audit.md#the-demon-and-the-branch) | Delete the uniform phase. The two periodic coverage lists still have the same total over four sites and differ on exact coverage. A specified invariant probability is extra data. Keep those results in their own setting. Finite branching can supply a compatible branch in ordinary mathematics, without drawing a branch or computing one.
 [Underhand](audit.md#local-precedents) [UNDERHAND] | In §15, reversing one piece preserves both separate records and reverses the answer at the join. The two cases suffice. Length in §7 and the counting measure and degree bound in §16 are explicit. Neither sets odds on the two joins. Here every finite collection can be matched, while the matching input can change as the collection grows.
-[Reading desk](../reports/flight/README.md) | A seeded shuffle arranged seats. The balance is a fact about the printed roster and can be checked by listing its cells. Each class covered eight assignments once. Selected returns, a changed exercise, conversational memory, a common provider and a reviewer preclude treating the files as independent replication. Neither frequencies of model behavior nor training effects were estimated.
+[Reading desk](../reports/flight/first.md) | A seeded shuffle arranged seats. The balance is a fact about the printed roster and can be checked by listing its cells. Each class covered eight assignments once. Selected returns, a changed exercise, conversational memory, a common provider and a reviewer preclude treating the files as independent replication. Neither frequencies of model behavior nor training effects were estimated.
 
 ## Scope and replay
 

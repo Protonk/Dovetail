@@ -1,6 +1,6 @@
 # Two runs with the same reply
 
-A proposed replacement for the last question on the [receipt](../../onboarding/tie.md#receipt). Deal the three parts one at a time.
+A proposed replacement for the last question on the [receipt](../flight/cards/tie.md#receipt). Deal the three parts one at a time.
 
 ## Same tosses
 
