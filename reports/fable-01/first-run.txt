@@ -1,0 +1,46 @@
+model (1, -1, 0, -79, 289) Δ 468892 N 234446 a2 -1
+least period in millionths 1486335 1486336
+prime 5 trace -4
+m 5 q times 10^16 9974080596129943 9974080596129944 each tail ≤ 1 / 10^9
+  1 in 15999999 16000001 millionths -> 16
+  2 in -16000001 -15999999 millionths -> -16
+m 25 q times 10^16 9994810736328550 9994810736328551 each tail ≤ 21 / 10^9
+  1 in -10000001 -9999999 millionths -> -10
+  2 in 15999999 16000001 millionths -> 16
+  3 in 15999999 16000001 millionths -> 16
+  4 in -14000001 -13999999 millionths -> -14
+  6 in -10000001 -9999999 millionths -> -10
+  7 in 11999999 12000001 millionths -> 12
+  8 in 11999999 12000001 millionths -> 12
+  9 in -16000001 -15999999 millionths -> -16
+  11 in -14000001 -13999999 millionths -> -14
+  12 in 7999999 8000001 millionths -> 8
+weights [1, 1, 1, 1, 1] coefficients mod 5 [0, 0, 0, 0, 1]
+prime 7 trace -5
+m 7 q times 10^16 9981479277206306 9981479277206307 each tail ≤ 1 / 10^9
+  1 in -1 1 millionths -> 0
+  2 in -1 1 millionths -> 0
+  3 in -1 1 millionths -> 0
+m 49 q times 10^16 9997352079941899 9997352079941900 each tail ≤ 13407982 / 10^9
+  1 in 1963917 2036085 millionths -> 2
+  2 in -4036082 -3963915 millionths -> -4
+  3 in 3963917 4036084 millionths -> 4
+  4 in -36083 36085 millionths -> 0
+  5 in -36083 36085 millionths -> 0
+  6 in 3963917 4036084 millionths -> 4
+  8 in -36084 36084 millionths -> 0
+  9 in -4036082 -3963915 millionths -> -4
+  10 in -36084 36084 millionths -> 0
+  11 in -2036083 -1963915 millionths -> -2
+  12 in 3963917 4036085 millionths -> 4
+  13 in -4036083 -3963916 millionths -> -4
+  15 in -2036083 -1963915 millionths -> -2
+  16 in -36083 36085 millionths -> 0
+  17 in -36083 36085 millionths -> 0
+  18 in 1963917 2036085 millionths -> 2
+  19 in -36085 36083 millionths -> 0
+  20 in -36083 36085 millionths -> 0
+  22 in -36083 36085 millionths -> 0
+  23 in 3963917 4036085 millionths -> 4
+  24 in -4036083 -3963916 millionths -> -4
+weights [4, 4, 4, 4, 4, 4, 4] coefficients mod 7 [0, 0, 0, 0, 0, 0, 4]

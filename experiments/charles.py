@@ -1,0 +1,111 @@
+"""Finite inputs to the ordinary p-adic rank bound on Stein (1.4.1).
+
+See reports/fable-01 for normalization, external theorems and negative controls.
+"""
+from fractions import Fraction as F
+from math import comb, factorial, gcd
+
+from companions import (S, ceil, count, exp_poly, fourier, pi_hi, pi_lo, plus,
+                        rhs, sqrt_box)
+from four import BASIS, C, N, curve
+
+M = 50_000
+
+
+def period():
+    # For v² = cubic(u) in four.py the original differential is du/v.
+    roots = []
+    for lo in (-41, 20, 22):
+        hi = lo + 1
+        assert rhs(C, lo)*rhs(C, hi) < 0
+        for _ in range(50):
+            mid = F(lo + hi, 2)
+            if rhs(C, mid)*rhs(C, lo) < 0:
+                hi = mid
+            else:
+                lo = mid
+        roots.append((lo, hi))
+    x, y, z = roots
+    al, ah = sqrt_box(z[0]-x[1], z[1]-x[0])
+    bl, bh = sqrt_box(z[0]-y[1], z[1]-y[0])
+    for _ in range(6):
+        al, ah, (bl, bh) = (al+bl)/2, (ah+bh)/2, sqrt_box(al*bl, ah*bh)
+    return 2*pi_lo/ah, 2*pi_hi/bl  # least real period
+
+
+def cosine(j, m):
+    k = 2*min(j, m-j)
+    x = k*pi_lo/m
+    # Taylor through degree 25. Bound the argument error using |sin| ≤ 1.
+    c = sum((-1)**i*x**(2*i)/factorial(2*i) for i in range(13))
+    error = x**26/factorial(26) + k*(pi_hi-pi_lo)/m
+    return (c-error)*S//1, ceil((c+error)*S)
+
+
+def product(a, b):
+    values = [u*v for u in a for v in b]
+    return min(values), max(values)
+
+
+def symbols(coeffs, m, omega):
+    """Enclose 2 Re λ(a/m)/Ω+ and return the unique integers, when isolated."""
+    rl, rh = sqrt_box(N, N)
+    ql = exp_poly(2*pi_hi/(m*rl), 9)//1
+    qh = ceil(exp_poly(2*pi_lo/(m*rh), 8))
+    assert 0 < ql <= qh < S
+    groups = [[0, 0] for _ in range(m)]
+    l = h = S
+    for i, v in enumerate(coeffs[1:], 1):
+        l, h = l*ql//S, -(-h*qh//S)
+        box = groups[i % m]
+        box[0] += min(l*v, h*v)//i
+        box[1] -= -max(l*v, h*v)//i
+    tail = F(2*h*qh, S*(S-qh))
+    cos = [cosine(j, m) for j in range(m)]
+    units = [a for a in range(m) if gcd(a, m) == 1]
+    def integral(a):
+        terms = [product(g, cos[j*a % m]) for j, g in enumerate(groups)]
+        return [F(sum(x), S*S) for x in zip(*terms)]
+    pieces = {a: integral(a) for a in units}
+    result = {}
+    print("m", m, "q times 10^16", ql, qh, "each tail ≤", ceil(tail*10**9), "/ 10^9")
+    for a in units:
+        u = pow(N*a, -1, m)
+        # Fricke eigenvalue −1 for global sign +1.
+        lo = pieces[a][0] + pieces[u][0] - 2*tail
+        hi = pieces[a][1] + pieces[u][1] + 2*tail
+        l, h = product((lo, hi), (2/omega[1], 2/omega[0]))
+        assert ceil(l) == h//1, (a, m, l, h)
+        result[a] = ceil(l)
+        if a < m-a:
+            print(" ", a, "in", l*10**6//1, ceil(h*10**6), "millionths ->", result[a])
+    assert all(result[a] == result[m-a] for a in units)
+    return result
+
+
+def polynomial(p, ap, small, large):
+    """Trivial component for 1+p. Stein–Wuthrich use both real components."""
+    alpha = ap % p
+    weights = []
+    for j in range(p):
+        value = 0
+        for a in range(1, p):
+            x = pow(a, p, p*p)*pow(1+p, j, p*p) % (p*p)
+            value += (alpha*large[x] - small[x % p])
+        weights.append(value*pow(4*alpha**3, -1, p) % p)
+    return weights, [sum(comb(j, k)*w for j, w in enumerate(weights)) % p for k in range(p)]
+
+
+def calculate(c):
+    omega = period()
+    print("least period in millionths", omega[0]*10**6//1, ceil(omega[1]*10**6))
+    for p in (5, 7):
+        print("prime", p, "trace", c[p])
+        small = symbols(c, p, omega)
+        large = symbols(c, p*p, omega)
+        weights, coeffs = polynomial(p, c[p], small, large)
+        print("weights", weights, "coefficients mod", p, coeffs)
+
+
+if __name__ == "__main__":
+    calculate(fourier(C, M, 1, {2: curve()}))
