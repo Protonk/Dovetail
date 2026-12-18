@@ -38,12 +38,12 @@ def packet(topic, order):
     return {**first, **room, **sections("delay", ("wait", "twists", "return"))}
 
 
-def roster(seed):
+def roster(seed, topics=TOPICS, orders=ORDERS):
     # Each half contains every pair of factor levels, even if we pause at four.
     rng = random.Random(seed)
     seats = []
     for half in rng.sample([0, 1], 2):
-        block = [(MODELS[i], TOPICS[j], ORDERS[(i+j+half)%2])
+        block = [(MODELS[i], topics[j], orders[(i+j+half)%2])
                  for i,j in product(range(2), repeat=2)]
         rng.shuffle(block)
         seats.extend(block)
@@ -54,9 +54,10 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def prepare(path, seed):
+def prepare(path, seed, *, seats=None, make_packet=packet):
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
-    packets = [(row, packet(*row[2:])) for row in roster(seed)]
+    seats = roster(seed) if seats is None else seats
+    packets = [(row, make_packet(*row[2:])) for row in seats]
     path.mkdir(parents=True, exist_ok=False)
     shutil.copyfile(HERE / "play.py", path / "play.py")
     with (path / "roster.csv").open("x", newline="") as stream:
