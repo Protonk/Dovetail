@@ -48,6 +48,19 @@ Follow a halting run on $E$. Take $M$ the lcm of the queried moduli and $m$ the 
 
 On a [return visit](../reports/sol-luna-01/visits/README.md) a reader gave a rule attaining a tie on the reference while winning strictly on each rank-zero input. The proof above is sharp at half. [Reader.jointUse](../Dovetail/Reader.lean) and [Mixed.oneFoil](../clients/Client.lean) check the finite replay in the alternative proof using finitely many accepting coin prefixes.
 
+## The empty bag · after the second sitting
+
+The [price question](../reports/tie/price.md) needs one more case. A depth is always positive, but a rank-zero bag may have **height zero**. For each fixed $M$ and finite $S$ as above, are there matching twists with $r_1=0$? The assertion about $m\ge1$ alone leaves this open.
+
+Yes. Keep steps 1–3 above, including the prescribed trivial local characters and the even parity. In [Smith II, Case 2.13 and Theorem 2.14](https://arxiv.org/pdf/2207.05143v2#page=9) [SMITH2@9] [SMITH2@10] [SMITH2@12], use the all-zero sequence. Its initial mass is
+$$
+P(0\mid\infty)=\lim_{n\to\infty}P(0\mid 2n)
+=\prod_{k\ge1}(1-2^{1-2k})\ge 1-\sum_{k\ge1}2^{1-2k}=\tfrac13 .
+$$
+The inequality follows by multiplying one factor at a time. Subsequent transitions have probability one. Positive limiting mass again gives infinitely many twists. The Kummer identity at level one forces rank zero and no 2-torsion in Sha, hence trivial 2-primary part. Apply step 6 unchanged. The same search now tests just $r_1=0$. No particular twist was computed.
+
+This supplies a match through **zero paid questions** for any finite set of free observations. It fixes the first term of the bill. Without the empty bag, a reader can save a quarter penny on the geometric offer. See the [comparison](../reports/tie/price.md#back-to-the-twists) and [finite controls](../experiments/test_tie.py).
+
 ## Controls and a next question
 
 * Move one level further on a **fixed** foil. The answer drops. With a given exponent bound $2^h$, $r_{h+1}=a$ on the entire promised class. Without a bound, a zero reply still certifies rank zero. Any pair with finite primary parts and all levels equal has equal rank by eventual stabilization.
