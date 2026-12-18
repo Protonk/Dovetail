@@ -58,4 +58,33 @@ theorem equal_iff (sound : s.Sound a b) (acc : s.Accumulates) (hit : s.Attains a
     obtain ⟨l, u⟩ := (s.fixed_iff sound acc hit t).mp fix
     exact l.symm.trans (Bound.finite.inj (Eq.trans (Eq.symm meet) u))
 
+variable {t u j k : Nat}
+
+-- Bob must have a finite report. Use integers so a negative gap is visible.
+theorem signed_slack (sound : s.Sound a b) (atT : s.B t = finite j) :
+    ((a : Int) - b) - ((s.A t : Int) - j) =
+      ((a - s.A t : Nat) : Int) + ((j - b : Nat) : Int) := by
+  obtain ⟨l, r⟩ := sound t
+  rw [atT] at r
+  change b ≤ j at r
+  omega
+
+theorem signed_progress (acc : s.Accumulates) (tu : t ≤ u)
+    (atT : s.B t = finite j) (atU : s.B u = finite k) :
+    (s.A t : Int) - j ≤ (s.A u : Int) - k := by
+  obtain ⟨l, r⟩ := acc t u tu
+  rw [atT, atU] at r
+  change k ≤ j at r
+  omega
+
+-- An independent upper bound matching today's signed lower bound closes the pair.
+theorem signed_close (sound : s.Sound a b) (acc : s.Accumulates) (hit : s.Attains a b)
+    (atT : s.B t = finite j) :
+    s.FixedFrom t ↔ (a : Int) - b ≤ (s.A t : Int) - j := by
+  rw [s.fixed_iff sound acc hit, atT, Bound.finite.injEq]
+  obtain ⟨l, r⟩ := sound t
+  rw [atT] at r
+  change b ≤ j at r
+  omega
+
 end Dovetail.Reports

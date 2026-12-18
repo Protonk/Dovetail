@@ -8,6 +8,13 @@ Start with the dated reports $(2,6),(4,4),(4,4)$. At Tuesday's meeting only $b\l
 
 Suppose Thursday brings a proof of $a\le4$. This excludes the first continuation. Bob could still lower his entry. On Friday a proof of vanishing in orders 0 through 3 gives $b\ge4$. Both entries were already correct on Tuesday. Monday's pair differed, so we can date the last change precisely. In this stipulated file Tuesday is the date we can certify and Friday is the earliest date we have the evidence to do it.
 
+Now change Thursday. Bob drops to two. On Friday we receive proofs of $a\le4$ and $b\ge2$. Someone who closed the file at the meeting missed the crossing.
+
+History | When is the equality question decided? | Last change of the pair | When can we certify that date?
+---|---|---|---
+Both stay at four | Friday, yes | Tuesday | Friday
+Bob drops to two | Thursday, no | Thursday | Friday
+
 The [replay](../experiments/walk.py) accepts the opposite bounds as additional hypotheses. It retains the first day of the current pair, carries the bounds forward and rejects a later contradiction. It never treats the end of the input as a promise. Run `python3 -B experiments/walk.py --thursday`. To see a jump, a delayed crossing and two different timeouts use `python3 -B experiments/walk.py --budget 4 --log`. Repeat with `--delay 1` or `--guard`. The latter explicitly assumes $a\le b$.
 
 ## What is proved about reports
@@ -30,9 +37,27 @@ One theorem implying $a\le b$ would give both at once. Conversely either separat
 
 A final pair may be unequal. A provisional [yes/no display](appointments.md#alice-and-bob-need-two-amendments) can stay “no” while the pair goes from $(0,2)$ to $(1,2)$ and stays there. A strict crossing settles inequality even if both numbers can still change. An improving evidence log can also keep growing after the pair is final.
 
+## How much change is left?
+
+[Astra's observation](../reports/transition/review.md) gives a single quantity to measure. Once Bob has a finite report, use **signed integers** $d_t=A_t-B_t$ and $D=a-b$. By accumulation $d_t$ can only increase. By soundness
+
+$$
+D-d_t=(a-A_t)+(B_t-b).
+$$
+
+Each term on the right is nonnegative. Each unit of improvement by either worker spends exactly one unit of this difference. In particular
+$$
+F(t)\iff D\le d_t.
+$$
+See `signed_slack`, `signed_progress` and `signed_close` in [Finality](../Dovetail/Finality.lean). The last equivalence uses attainment. Without it a pair might stay wrong forever. The sign does work here. Along $(0,1),(1,1),(2,1)$ with no further changes, the absolute difference reaches its final value on day zero.
+
+An independent upper bound $D\le U$ leaves at most $U-d_t$ further unit improvements between the workers. Even one remaining unit could take arbitrarily long. The [replay function `date_pairs`](../experiments/walk.py) carries such bounds forward. Each gives $a\le B_t+U$ and $b\ge A_t-U$. It checks for contradictions as new entries arrive. It relies on the caller to prove the bound. The [controls](../experiments/test_finality.py) include a negative final difference, a false bound exposed later and a bound that falls one unit short.
+
+On [Stein's file](four.md#try-to-spend-it-again) $d_t=0$. Suppose one could prove **only** $D\le1$. The four points would imply $b\ge3$. The two remaining candidates for $b$ are 2 and 4, so Bob's four would be safe. The inequalities would still allow Alice to reach five. The [client `oneShort`](../clients/Client.lean) verifies the implication. We have no such upper bound in this file. The pair $(5,4)$ tests the stated premises alone.
+
 ## Return to Clay
 
-Use the full [signed equation and the two effective searches](arithmetic.md), with nonzero discriminant. Each elliptic curve over the rationals admits an integral presentation. [Wiles, printed and PDF p. 2](https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf#page=2) [WILES@2] specifies a nonzero leading coefficient at the exponent equal to the rational rank. He omits finitely many Euler factors. Restoring the standard local factors preserves order at 1. At a good prime the local denominator there is $\#E(\mathbb F_p)/p>0$, at a multiplicative prime it is $1\pm1/p$, and at an additive prime it is 1. The completion in our computations also multiplies by a unit near 1. Neither the refined leading constant nor a statement only about positive rank replaces this order assertion.
+Use the full [signed equation and the two effective searches](arithmetic.md), with nonzero discriminant. Each elliptic curve over the rationals admits an integral presentation. [Wiles, printed and PDF p. 2](https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf#page=2) [WILES@2] specifies a nonzero leading coefficient at the exponent equal to the rational rank. He omits the primes dividing $2\Delta$. Restoring the standard local factors preserves order at 1. At a good prime the local denominator there is $\#E(\mathbb F_p)/p>0$, at a multiplicative prime it is $1\pm1/p$, and at an additive prime it is 1. The completion in our computations also multiplies by a unit near 1. It preserves the first nonzero index even though later coefficients may change. The refined leading constant is a separate question.
 
 Under the stream hypotheses on **each** input the [client `allInputs`](../clients/Client.lean) gives
 $$
@@ -49,12 +74,20 @@ Duty | Why it matters | Control if left out
 For every input, eventually $B_t\le A_t$ | Equivalent to $b\le a$ | Constant $(0,1)$ never reaches contact. A rule about every meeting holds vacuously.
 For every input and every date, $A_t\le B_t$ | Equivalent to $a\le b$ | A jump from $(0,1)$ to $(2,1)$ reaches contact without equality. A later crossing can also undo a meeting.
 
-Together the first contact is equality and every subsequent pair agrees with it. Either duty alone is insufficient. These controls are stream examples.
+Together these imply that first contact is equality and every subsequent pair agrees with it. Either duty alone is insufficient. These controls are stream examples. In signed terms the duties are $D\ge0$ and $D\le0$ on every input. Assuming a zero upper bound at the outset would spend one of the two inequalities we seek.
 
 ## What a certificate would have to supply
 
-A quantified claim about all future days is itself a problem to prove. A candidate finite certificate needs a stated input, a check that terminates, and a proof that passing excludes both kinds of revision. On a particular curve use a rank upper bound and proofs that all lower coefficients vanish. On [389a1](small.md) both are available. On [Stein's example](four.md) the independent points, exact central zero, even sign and nonzero fourth coefficient leave $a\ge4$ and $b\in\{2,4\}$. The saved enclosure of $\widetilde\Lambda''(1)/4$ is $[-221871,221871]10^{-6}$ including tails. A nonzero second derivative would force a crossing. Proving it zero would still leave the rank cap to supply. Neither file purports to record the actual earliest calendar day of its numerical witnesses.
+A quantified claim about all future days is itself a problem to prove. A candidate finite certificate needs a stated input, a check that terminates, and a proof that passing excludes both kinds of revision. On a particular curve use a rank upper bound and proofs that all lower coefficients vanish. On [389a1](389.md) both are available. In the [new timetable](389-run.txt) the same last revision at tick 1 can be certified at tick 3 or 4 depending on the allowed theorems. On [Stein's example](four.md) the independent points, exact central zero, even sign and nonzero fourth coefficient leave $a\ge4$ and $b\in\{2,4\}$. The saved enclosure of $\widetilde\Lambda''(1)/4$ is $[-221871,221871]10^{-6}$ including tails. A nonzero second derivative would force a crossing. Proving it zero would still leave the rank cap to supply.
 
-For a **uniform algorithm** there is a useful distinction. On all valid equations a total procedure returning any bound on the pair's final date is equivalent to computing both numbers, given the fixed effective searches. From the bound run through that date. From the numbers run until both appear together, which terminates by accumulation and attainment. Both directions need only finite simulation besides the indicated procedure. On an invalid input check the discriminant first. A wrong proposed pair can make the second search diverge. Merely deciding whether the numbers are equal need supply neither number. If rank BSD holds, a constant yes decides that bit and the first-contact algorithm separately computes both.
+Fix the effective searches and their timetable. On all valid equations, three **uniform computational tasks** are equivalent.
+
+1. Given any upper bound on the last revision date, simulate through that date and read both numbers.
+2. Given both numbers, subtract to get the signed difference $D$.
+3. Given $D$, run from the start until Bob reports a finite index and $d_t=D$. The identity proves that this first hit gives the exact date. Attainment guarantees a hit.
+
+Each direction uses only the supplied procedure and ordinary computation. Reject singular equations first. A guessed difference above the truth makes the last procedure run forever. A smaller guess might be skipped entirely or stop the search too soon. Moreover [a rival matching a finite transcript](small.md#odd-prime-reader) may have a different equation. The transcript obstruction leaves algorithms using the whole equation untouched.
+
+Merely deciding whether the numbers are equal need supply neither number. If rank BSD holds, a constant yes decides that bit and the first-contact algorithm separately computes both.
 
 Truth in the standard integers, a finite object a reader can check today and a proof in a specified formal theory carry different requirements. [The arithmetic presentation](arithmetic.md#what-logic-this-buys) makes the metatheory explicit. The equivalence above changes the form of the target. It supplies no proof of either missing universal inequality.

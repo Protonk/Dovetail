@@ -26,7 +26,10 @@ def double(a, b, p, x, y):
         return u, (m*(x-u)-y-1) % p
 
 
-def algebra(n, a, b, basis):
+def rank_cap(n, a, b):
+    """Apply the case analysis in notes/small.md to the three saved models."""
+    if not any((n, a, b) == row[:3] for row in MODELS):
+        raise ValueError("no descent argument here for this model")
     # discriminant of the 2-division polynomial with t=2x, equal to 4Δ
     h, k = 2*a, 4*b
     d = h*h*k*k-4*k**3-8*h**3-108+36*h*k
@@ -39,6 +42,13 @@ def algebra(n, a, b, basis):
     assert f(0) == 2 and (roots == {} or
            (roots == {3: [1], 5: [], 7: []} and f(1) == -3))
     print(f"Δ={d//4}, f(t)=t³+({h})t²+({k})t+2, Minkowski ≤ {bound}, odd roots {roots}")
+    return 1 if d < 0 else 2
+
+
+def point_witnesses(n, a, b, basis):
+    """Check every nonempty subset sum for the indicated lists only."""
+    if (n, a, b, basis) not in MODELS:
+        raise ValueError("no subset list here for these points")
     combos = list(basis)
     if len(basis) == 2:
         assert basis == [(0, 0), (1, 0)] and a == 1
@@ -53,7 +63,13 @@ def algebra(n, a, b, basis):
                     break
         else:
             raise ValueError("no independence certificate found")
-    return 1 if d < 0 else 2
+    return len(basis)
+
+
+def algebra(n, a, b, basis):
+    cap = rank_cap(n, a, b)
+    point_witnesses(n, a, b, basis)
+    return cap
 
 
 def coefficients(n, a, b, size):

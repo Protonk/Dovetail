@@ -1,0 +1,31 @@
+389a1 (0,1,1,-2,0), new release order, 48 coefficients
+0  Two independent point classes
+  (0, 0) outside 2E(F_11)
+  (1, 0) outside 2E(F_3)
+  (-2, -1) outside 2E(F_3)
+1  Sign and second coefficient
+  sign 1
+  u_2 in [371891,387582] / 10^6, tails included
+2  Constant term
+  u_0 in [-4,5] / 10^6, tails included
+3  Cubic field and Brumer–Kramer bound
+Δ=389, f(t)=t³+(2)t²+(-8)t+2, Minkowski ≤ 8, odd roots {3: [1], 5: [], 7: []}
+4  Denominator and period bound, even sign
+period
+  0  (2,-)  rank cap -  order floor 0  pair open
+  1  (2,2)  rank cap -  order floor 0  pair open
+  2  (2,2)  rank cap -  order floor 0  pair open
+  3  (2,2)  rank cap 2  order floor 0  pair open
+  4  (2,2)  rank cap 2  order floor 2  fixed since 1, certified at 4
+low order
+  0  (2,-)  rank cap -  order floor 2  pair open
+  1  (2,2)  rank cap -  order floor 2  pair open
+  2  (2,2)  rank cap -  order floor 2  pair open
+  3  (2,2)  rank cap 2  order floor 2  fixed since 1, certified at 3
+  4  (2,2)  rank cap 2  order floor 2  fixed since 1, certified at 3
+without rank cap
+  0  (2,-)  rank cap -  order floor 0  pair open
+  1  (2,2)  rank cap -  order floor 0  pair open
+  2  (2,2)  rank cap -  order floor 0  pair open
+  3  (2,2)  rank cap -  order floor 0  pair open
+  4  (2,2)  rank cap -  order floor 2  pair open

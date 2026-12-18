@@ -31,6 +31,8 @@ trap 'rm -f "$audit/Audit.lean" "$audit/out" "$audit/small"; rmdir "$audit"' EXI
     echo '#print axioms Dovetail.Reader.jointUse'
     echo '#print axioms Dovetail.Reader.noYes'
     echo '#print axioms Dovetail.Reader.obstructionByStage'
+    for n in signed_slack signed_progress signed_close; do echo "#print axioms Dovetail.Reports.$n"; done
+    echo '#print axioms oneShort'
     for n in online learns interval forced; do echo "#print axioms Dovetail.Revision.$n"; done
     echo '#print axioms Mixed.oneFoil'
     echo '#print axioms Mixed.obstruction'
@@ -46,9 +48,10 @@ cat "$audit/out"
 if grep -q 'sorryAx' "$audit/out"; then exit 1; fi
 python3 -m unittest discover -s experiments -v
 for name in walk curves reader controls; do python3 "experiments/$name.py"; done
-for name in small companions four five; do
+for name in small companions four five dated389; do
     record="notes/$name-run.txt"
     if [ "$name" = small ]; then record=notes/first-run.txt; fi
+    if [ "$name" = dated389 ]; then record=notes/389-run.txt; fi
     python3 "experiments/$name.py" > "$audit/small"
     cat "$audit/small"
     diff -u "$record" "$audit/small"

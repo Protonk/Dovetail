@@ -17,6 +17,11 @@ theorem lateChange : late.Agrees 0 ∧ ¬ late.FixedFrom 0 := by
   have bad : (1 : Nat) = 0 := (done 1 (Nat.zero_le _)).1
   contradiction
 
+-- Exactly the inequalities in Stein's file, with a hypothetical additional bound.
+theorem oneShort (a b : Nat) (points : 4 ≤ a) (orders : b = 2 ∨ b = 4)
+    (extra : (a : Int) - b ≤ 1) : b = 4 ∧ (a = 4 ∨ a = 5) := by
+  omega
+
 -- The equation and the two arithmetic constructions are supplied by the caller.
 theorem allInputs {E : Type} (logs : E → Reports) (rank order : E → Nat)
     (sound : ∀ e, (logs e).Sound (rank e) (order e))

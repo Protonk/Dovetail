@@ -1,4 +1,4 @@
-"""Finite synthetic reports. No elliptic curve data."""
+"""Date accumulated reports. The command-line examples are synthetic."""
 from argparse import ArgumentParser
 from dataclasses import dataclass
 from fractions import Fraction
@@ -70,41 +70,74 @@ def dates(events, certificates):
     None means no new bound on that side. The second date is when both values
     were first certified, which may be later than the change it certifies.
     """
-    upper, lower = None, 0
+    return date_pairs(accumulate(events), certificates)
+
+
+def date_pairs(pairs, certificates, *, gap_bounds=None):
+    """Compare reports to stipulated bounds. gap_bounds[t] bounds rank − order above."""
+    upper, lower, gap = None, 0, None
     previous, since, known = None, None, None
-    for t, pair in enumerate(accumulate(events)):
+    for t, pair in enumerate(pairs):
         a, b = pair
+        if type(a) is not int or a < 0 or (b is not None and (type(b) is not int or b < 0)):
+            raise ValueError("invalid report")
+        if previous is not None:
+            x, y = previous
+            if a < x or (y is not None and (b is None or b > y)):
+                raise ValueError("lost evidence")
         if previous != pair:
             previous, since = pair, t
-        u, l = certificates.get(t, (None,None))
-        if any(type(x) is not int or x < 0 for x in (u,l) if x is not None):
+        u, l = certificates.get(t, (None, None))
+        if any(type(x) is not int or x < 0 for x in (u, l) if x is not None):
             raise ValueError("bounds must be natural numbers")
+        if gap_bounds is not None and t in gap_bounds:
+            g = gap_bounds[t]
+            if type(g) is not int:
+                raise ValueError("signed bound must be an integer")
+            gap = g if gap is None else min(gap, g)
+        if gap is not None:
+            # A_t − gap ≤ order and, once Bob reports, rank ≤ B_t + gap.
+            lower = max(lower, a - gap)
+            if b is not None:
+                upper = b + gap if upper is None else min(upper, b + gap)
         if u is not None:
-            upper = u if upper is None else min(u,upper)
+            upper = u if upper is None else min(u, upper)
         if l is not None:
-            lower = max(l,lower)
+            lower = max(l, lower)
         if (upper is not None and a > upper) or (b is not None and b < lower):
             raise ValueError(f"contradictory evidence at date {t}")
         if known is None and a == upper and b == lower:
             known = t
-        yield t, pair, (upper,lower), None if known is None else (since,known)
+        yield t, pair, (upper, lower), None if known is None else (since, known)
 
 
-def thursday():
+def continuations():
     """Keep the evidence prefix fixed and vary the later observations."""
     common = [(2,6),(4,4),(4,4)]
-    print("Synthetic. Dates begin Monday at 0. Extra bounds are stipulated.")
-    for label, history, extra in (
+    return (
         ("wait", common+[(4,4)]*2, {}),
         ("Alice moves", common+[(5,4),(5,4)], {}),
         ("Bob moves", common+[(4,2),(4,2)], {}),
         ("cap only", common+[(4,4)]*2, {3:(4,None)}),
         ("both bounds", common+[(4,4)]*2, {3:(4,None),4:(None,4)}),
-    ):
+        ("unequal and final", common+[(4,2)]*2, {4:(4,2)}),
+    )
+
+
+def thursday():
+    print("Synthetic. Each extra bound is stipulated at the indicated date.")
+    days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
+    for label, history, extra in continuations():
         print(label)
         for t, (a,b), (cap,floor), proven in dates(reports(history),extra):
-            status = "open" if proven is None else f"fixed since {proven[0]}, certified at {proven[1]}"
-            print(f"  {t}  reports ({a},{b})  rank cap {cap}  order floor {floor}  {status}")
+            status = "pair open" if proven is None else (
+                f"fixed since {days[proven[0]]}, certified {days[proven[1]]}")
+            if a > b or (cap is not None and cap < floor):
+                verdict = "unequal"
+            else:
+                verdict = "equal" if proven else "undecided"
+            print(f"  {days[t]:9} ({a},{b})  gap ≥ {a-b:2}  rank cap {cap if cap is not None else '-'}"
+                  f"  order floor {floor}  {verdict}, {status}")
 
 
 def run(history, budget, stop, guard=False):
@@ -140,7 +173,7 @@ if __name__ == "__main__":
     parser.add_argument("--delay", type=int, default=0)
     parser.add_argument("--guard", action="store_true", help="add a ≤ b")
     parser.add_argument("--log", action="store_true")
-    parser.add_argument("--thursday", action="store_true", help="show the five fixed classroom records")
+    parser.add_argument("--thursday", action="store_true", help="compare the fixed classroom records")
     args = parser.parse_args()
     if args.thursday:
         if args.guard or args.log or args.delay or args.budget != 5:
