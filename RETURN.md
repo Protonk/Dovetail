@@ -12,9 +12,11 @@ After [Opus and Sol](reports/opus-sol-01/README.md), try [the day Bob wrote four
 
 [What kind of problem is this?](notes/zero.md) Try to tell two from four using Stein's four quotients. Then look at [the three zeros Gross used](notes/gross.md). On a single equation we could also look for one exact relation that forces vanishing. Charles has already checked the factors needed to [bring a zero back from either tower](notes/zero.md#what-charles-could-contribute-to-such-an-argument).
 
-[Astra's second sitting](reports/astra-01/return.md) gives [five paths at denominator 25](notes/paths.md). Check the multiplier of the unknown before trying to prove a proposed relation. The reflection works on 389a1 too, where the weighted sum is positive. What changes when paths with different endpoints are joined?
+[Astra's second sitting](reports/astra-01/return.md) gives [five groups of paths at denominator 25](notes/paths.md). Check the multiplier of the unknown before trying to prove a proposed relation. The reflection works on 389a1 too, where the weighted sum is positive.
 
-* For the original curve, the interval for $\widetilde\Lambda''(1)/4$ is still $[-221871,221871]10^{-6}$ with tails included. A proof of vanishing would close the file at four. A certified nonzero value would force a crossing. Compare the two [synthetic germs](notes/four.md#try-to-spend-it-again).
+[What is lost at a cut?](notes/join.md) The join with twenty base paths cancels the second moment on both Stein and a [control of conductor 997](notes/contrast.md). At the fourth moment the boundary term disappears while the interior still measures Bob's derivative. Two of Stein's groups with identical unweighted sums separate sharply under the logarithmic weight. What arithmetic information could control just the sum?
+
+* For the original curve, the [first interval](notes/four-run.txt) for $\widetilde\Lambda''(1)/4$ was $[-221871,221871]10^{-6}$. The [weighted sum](notes/contrast.md#what-can-be-signed) narrows it to within $[-3.4,3.4]10^{-9}$ with tails included. A proof of vanishing would close the file at four. A certified nonzero value would force a crossing. Compare the two [synthetic germs](notes/four.md#try-to-spend-it-again).
 * If an idea uses nonvanishing of central twists, explain how it gets information at the trivial character in the complex variable. The [two towers](notes/charles.md#what-returns-to-bob) already supply infinitely many nonzero twisted values.
 * In a universal argument, identify which inequality it establishes and on what family. Test the proposed inference on [389a1](notes/389.md) and the [false zero exclusion](notes/small.md#can-either-side-finish).
 

@@ -12,15 +12,15 @@ from four import C, N, curve
 M = 50_000
 
 
-def period():
-    # For v² = cubic(u) in four.py the original differential is du/v.
+def period(cubic=C, starts=(-41, 20, 22)):
+    """Least period for du/v with v² = cubic(u), one root per unit interval."""
     roots = []
-    for lo in (-41, 20, 22):
+    for lo in starts:
         hi = lo + 1
-        assert rhs(C, lo)*rhs(C, hi) < 0
+        assert rhs(cubic, lo)*rhs(cubic, hi) < 0
         for _ in range(50):
             mid = F(lo + hi, 2)
-            if rhs(C, mid)*rhs(C, lo) < 0:
+            if rhs(cubic, mid)*rhs(cubic, lo) < 0:
                 hi = mid
             else:
                 lo = mid

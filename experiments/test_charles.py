@@ -10,6 +10,8 @@ from tempfile import TemporaryDirectory
 from unittest import TestCase
 
 import charles
+import contrast
+import join
 from companions import count, plus
 from four import BASIS, C, N, curve, tests
 from reader import prime
@@ -63,6 +65,22 @@ class Charles(TestCase):
         self.assertEqual(self.first, (RECORDS / "first-run.txt").read_text())
         self.assertEqual(self.second, (RECORDS / "second-run.txt").read_text())
         self.assertEqual(self.z[49], self.again)
+
+    def test_centered_log_weights(self):
+        with redirect_stdout(StringIO()) as recorded:
+            print(*self.second.splitlines()[:2], sep="\n")
+            difference, total = contrast.run(self.c, N)
+            contrast.run(join.coefficients(), join.N)
+        self.assertEqual(recorded.getvalue(), (HERE.parent / "notes/contrast-run.txt").read_text())
+        self.assertGreater(difference[0], 185)
+        self.assertTrue(total[0] < 0 < total[1])
+        self.assertLess(max(map(abs, total))/80, F(34, 10**10))
+        # Check the difference on a second mesh, including the unweighted equality.
+        v = contrast.DIFFERENCE
+        lo, hi, _ = contrast.integrate(self.c, N, v, order=0, mesh=10)
+        self.assertTrue(lo < 0 < hi)
+        lo, hi, _ = contrast.integrate(self.c, N, v, mesh=10)
+        self.assertLess(max(lo, difference[0]), min(hi, difference[1]))
 
     def test_local_inputs(self):
         self.assertEqual(len(tests(BASIS)), 15)

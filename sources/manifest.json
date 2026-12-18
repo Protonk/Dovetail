@@ -1394,6 +1394,63 @@
           "pages": 26
         }
       ]
+    },
+    "PHONGSTURM": {
+      "author": "D. H. Phong and Jacob Sturm",
+      "title": "On stability and the convergence of the Kähler-Ricci flow",
+      "version": "arXiv:math/0412185v1",
+      "url": "https://arxiv.org/pdf/math/0412185#page=8",
+      "passage": "§3 (3.4)–(3.7) p.8 (PDF 8)",
+      "pdf_page": 8,
+      "question": "Which part of a gradient can a metric-independent invariant kill?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/PHONGSTURM.pdf",
+          "url": "https://arxiv.org/pdf/math/0412185",
+          "sha256": "f4bd35ddf6009f4b64b480156322b620dc4e43cb966b6398d3558d05f68c2d83",
+          "role": "text",
+          "pages": 18
+        }
+      ]
+    },
+    "PERELMAN": {
+      "author": "Grisha Perelman",
+      "title": "Ricci flow with surgery on three-manifolds",
+      "version": "arXiv:math/0303109v1",
+      "url": "https://arxiv.org/pdf/math/0303109#page=20",
+      "passage": "§8.1 lemma and proof pp.20–21 (PDF 20–21)",
+      "pdf_page": 20,
+      "question": "What controls the error at a single surgery?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/PERELMAN.pdf",
+          "url": "https://arxiv.org/pdf/math/0303109",
+          "sha256": "6290421ec45e459a16a5ecad86d1162eecfed9f2c2646c7b2728f0503de8f706",
+          "role": "text",
+          "pages": 22
+        }
+      ]
+    },
+    "LAI": {
+      "author": "Yi Lai",
+      "title": "Producing 3D Ricci flows with non-negative Ricci curvature via singular Ricci flows",
+      "version": "arXiv:2004.05291v2",
+      "url": "https://arxiv.org/pdf/2004.05291#page=27",
+      "passage": "Thm 5.1 and (5.6) pp.19–21, Prop 5.4 p.25, Thm 5.5 and Cor 5.6 pp.27–28 (PDF same)",
+      "pdf_page": 27,
+      "question": "Why is the mass loss exactly zero on the singular flow?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/LAI.pdf",
+          "url": "https://arxiv.org/pdf/2004.05291",
+          "sha256": "e1023c45cd94d9b5ee56aa460bf9aca946d8e12a9f6033555ae16245ef5d7d0c",
+          "role": "text",
+          "pages": 50
+        }
+      ]
     }
   }
 }

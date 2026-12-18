@@ -1,0 +1,8 @@
+traces 32299 a_117223 1
+model (1, -1, 0, -79, 289) Δ 468892 N 234446 a2 -1
+N 234446 M 50000 sign +1, denominator 25, step 1/8 through 12
+v (-1, -1, 1, 0, 1) least period times v.D* / 2, in trillionths 185426455637321 185426456180258 included radius <= 267264
+v (1, 1, 1, 1, 1) least period times v.D* / 2, in trillionths -270492 270484 included radius <= 267264
+N 997 M 3200 sign +1, denominator 25, step 1/8 through 12
+v (-1, -1, 1, 0, 1) least period times v.D* / 2, in trillionths 183423096744854 183423096747695 included radius <= 1342
+v (1, 1, 1, 1, 1) least period times v.D* / 2, in trillionths 72022949131638 72022949134380 included radius <= 1342

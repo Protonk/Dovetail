@@ -55,6 +55,15 @@ Conditional implication | Every triple of the four named points on Stein's equat
 Mathematical argument and exact controls | For Stein's equation with the stated lower vanishings, the five-column determinant is $32000\sum_j D_j$ and $\sum_j D_j=40L''(E,1)/\Omega^+$. The displayed distribution relation cancels the multiplier. Centered reflection preserves the sum and allows either outcome. | [Derivation and tests](notes/paths.md), [NUMSYM@9], [integers](reports/fable-01/first-run.txt), `./scripts/check.sh`
 Computation with external inputs | On 389a1 at denominator 25, the unweighted translates span the sum-zero space and the weighted sum is positive. The same type of reflection and distribution identities hold. No independent vanishing relation for Stein's equation obtained. | [Bounds and hypotheses](notes/paths.md#try-to-prove-a-false-zero), [NUMSYM@4] [NUMSYM@9], [record](reports/astra-01/control.txt), `python3 -B experiments/astra.py`
 
+## What is lost at a cut? · 18 December 2026
+
+Status | Quantifiers and assumptions | Evidence and replay
+---|---|---
+External comparisons | In normalized Kähler–Ricci flow a vanishing Futaki character kills the holomorphic projection in (3.6). In dimension three a single surgery admits an eigenvalue loss bound under the §8.1 hypotheses. On a singular flow Lai's conjugate heat kernel has full mass at earlier times under Proposition 5.4. No implication for elliptic curves is assumed. | [Readings and hypotheses](notes/join.md#three-readings-from-ricci-flow), [PHONGSTURM@8] [PERELMAN@20] [PERELMAN@21] [LAI@20] [LAI@25] [LAI@27] [LAI@28], `./scripts/read LAI 28`
+Arithmetic identity | For normalized weight-two forms of elliptic curves with sign $+1$, $a_5=-4$ at a good prime and central zero, the stated twenty joins have $R_2=0$ and $R_4=48(\log 5)^2L''(E,1)$. The correction at the cut tends to zero for each fixed moment. No independent vanishing of $R_4$ proved. | [Cut and shifts](notes/join.md#an-actual-join), [STEIN@12] [NUMSYM@9], [controls](experiments/test_join.py)
+Computation with external arithmetic | On the fixed conductor-997 model the sign, trace at 5 and reflection match Stein's. The second moment cancellation holds with complex order two. No rank comparison asserted. | [Input](notes/join-input.md), [lower zero, sign and intervals](notes/contrast.md), [NUMSYM@4] [AGM@18], [first run](notes/join-run.txt), `python3 -B experiments/join.py`
+Analytic bounds and computation | On both specified equations the centered difference times the least period exceeds 183. Stein's two unweighted entries coincide. The total gives $\lvert\widetilde\Lambda''(1)/4\rvert<3.4\cdot10^{-9}$ there, unresolved. | [Quadrature and tails](notes/contrast.md#why-a-finite-mesh-works), [NUMSYM@9], [record](notes/contrast-run.txt), `./scripts/check.sh`
+
 ## Evidence used in the searches
 
 Status | Quantifiers and assumptions | Evidence and replay

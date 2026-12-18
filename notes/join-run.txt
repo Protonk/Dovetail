@@ -1,0 +1,21 @@
+model (0,-4,1,0,0) N 997 a2, a5, a7, a997 0 -4 -2 1
+M 160 q times 10000000000000000 8195576993947661 8195576993947662
+Fricke fixed value in millionths -2877529 -2877528 included tail radius <= 1
+sign +1
+L(1)/2 in millionths -1 1 included tail radius <= 1
+cells 269
+completed second / 4 in millionths 872743 928512 included tail radius <= 31
+least period in millionths 1576631 1576632
+M 3200 reflection [1, 0, 4, 3, 2]
+m 25 q times 10^16 9920719748775342 9920719748775343 each tail ≤ 3 / 10^9
+1 in millionths -1 1 -> 0
+2 in millionths 1999999 2000001 -> 2
+3 in millionths 1999999 2000001 -> 2
+4 in millionths 1999999 2000001 -> 2
+6 in millionths -2000001 -1999999 -> -2
+7 in millionths -2000001 -1999999 -> -2
+8 in millionths -1 1 -> 0
+9 in millionths -2000001 -1999999 -> -2
+11 in millionths 1999999 2000001 -> 2
+12 in millionths -2000001 -1999999 -> -2
+five sums -4 -4 8 -8 8
