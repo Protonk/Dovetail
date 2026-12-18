@@ -1,5 +1,7 @@
 # Dovetail
 
+**First visit?** Try [Would you pay for Thursday?](onboarding/README.md) before reading further. For a group use the [one-card desk](reports/flight/README.md). The discussion below gives away the opening.
+
 **If Alice and Bob agree, what have they learned that neither of them assumed in agreeing to stop?**
 
 Given an integral Weierstrass equation of nonzero discriminant, Alice certifies independent rational points. Bob certifies nonzero derivatives at 1. Write $a=\operatorname{rank}E(\mathbb Q)$ and $b=\operatorname{ord}_{s=1} L(E,s)$. Rank BSD asks whether $a=b$ for **every** such curve [WILES@2].
@@ -53,6 +55,16 @@ python3 experiments/controls.py
 ```
 
 [Witnesses and the three-curve table](notes/small.md) separate unconditional algebraic bounds, analytic intervals and exact vanishing. [Six readings](notes/readings.md) identify the stopping rules. [Arithmetic obligations](notes/arithmetic.md) explain when curves supply the streams. [The audit](notes/audit.md) compares the conjectures, follows the filters and records failed reductions.
+
+## Three questions for a second reading
+
+* [What did it cost to call a zero?](notes/four.md) A denominator theorem settles the saved interval on 389a1. At (4,4) on Stein's example, what would settle the second derivative?
+* [What can two curves lend one another?](notes/companions.md) The same 5-Selmer data support a transferred upper bound on a selected pair. Can one tell which classes come from points by asking which lift?
+* [How long can the first drop be?](notes/delay.md) A rank-zero twist can match a finite run of local questions and 2-power bounds on 389a1. What if the reader gets to name one further twist?
+
+Each calculation has a replay and a record of the first run. See the [ledger](CLAIMS.md) for the boundary between local checks and imported results.
+
+## Which question are we asking?
 
 There are four different questions. A finite reduction transcript cannot always decide positive rank. Restoring the equation breaks that obstruction immediately. A uniform algorithm returning **rank** would follow from rank BSD by Stein's search, or separately from suitable descent termination. An algorithm deciding **equality on input E** could simply say yes if rank BSD holds, and would reveal neither number. Finally, **independence from ZFC** concerns proofs of the universal sentence and its negation. Truth without provability would still make the search total in the standard integers. This pass settles none of the last three in general.
 

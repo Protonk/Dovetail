@@ -34,3 +34,11 @@ Lean theorem | For every deterministic rule, any halt uses a finite list. If eac
 External theorem + deduction | For each finite list of residue moduli, local places and 2-power depths on 389a1, infinitely many rank-zero twists match with finite 2-primary Sha, dropping at the chosen next depth. Displayed models may be nonminimal. | [SMITH1@2] [SMITH2@10] [SMITH2@12], [hypotheses, search and controls](notes/delay.md), `python3 -m unittest discover -s experiments -p test_delay.py`. No specific foil computed.
 Mathematical consequence | On precisely that transcript, no deterministic total decision for positive rank and no private-tape rule with success greater than half on every promised input. | [Coupled runs](notes/delay.md), `./scripts/check.sh` for the deterministic step only
 Computation + external theorems | 389a1 and its twist by 5 have the same 2-Selmer subspace and ranks 2 and 0. Twisting each again by 5 still gives equal first-level answers. No general simultaneous matching claimed. | [LOCAL2@7] [TWISTS@2] [WILES@4] [IWASAWA@23], [calculation and sufficient restriction](notes/delay.md), `python3 experiments/five.py`
+
+## Reading trial · 18 December 2026
+
+Status | Quantifiers and assumptions | Evidence and replay
+---|---|---
+Finite controls | For the two stated polynomial germs, both orders fit the three enclosures. The two product groups have equal 5-torsion sizes and different 25→5 images. These are toy inputs. | [Boundary and group tests](experiments/test_lessons.py), `./scripts/check.sh`
+Protocol, no observations | One seat per model × topic × opening order. Only the seven assigned prompts and earlier replies are in scope. Temporary fixtures check the player, packet integrity, interrupted sessions and first-only review. No conclusion about any reader. | [Protocol](reports/flight/README.md), [tests](experiments/test_flight.py), `python3 -m unittest discover -s experiments -p test_flight.py`
+Conjectures for discussion | A uniform second-derivative gap on the stated family, sufficiency of one lift on the specified twist family, and matching the extra twist-by-5 entry for each finite depth and modulus. None established by the trial. | [Zero](onboarding/zero.md), [companions](onboarding/companions.md), [joint question](onboarding/delay.md), [scope](notes/delay.md)

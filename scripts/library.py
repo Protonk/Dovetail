@@ -82,7 +82,10 @@ def validate():
             if path.suffix == ".pdf" and not path.read_bytes().startswith(b"%PDF-"):
                 sys.exit("not PDF "+str(path))
             count += 1
-    for doc in [Path("AGENTS.md"), Path("README.md"), Path("CLAIMS.md"), Path("RETURN.md"), INDEX, *Path("notes").glob("*.md")]:
+    docs = [Path("AGENTS.md"), Path("README.md"), Path("CLAIMS.md"), Path("RETURN.md"), INDEX]
+    for folder in ("notes", "onboarding", "reports/flight"):
+        docs.extend(Path(folder).glob("*.md"))
+    for doc in docs:
         content = doc.read_text()
         for key, page in re.findall(r'\[([A-Z][A-Z0-9-]*)(?:@(\d+))?\]', content):
             if key not in DB or (page and not 1 <= int(page) <= DB[key]["files"][0].get("pages", 0)):

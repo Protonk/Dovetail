@@ -1,5 +1,15 @@
 # Return here · 18 December 2026
 
+## Ready for a first class
+
+Start with the [desk](reports/flight/README.md) or the [pencil exercise](onboarding/README.md). Keep the early accounts even if a pupil later changes their mind. At preparation time no pupils have been seated.
+
+The [answer at 389](notes/four.md) now uses a denominator theorem on the saved interval. Direct modular-symbol basis work remains available. The same argument stops short at Stein's order-two coefficient. The [companion pair](notes/companions.md) suggests testing a lift, with the selection of +133 recorded. The [late drop argument](notes/delay.md) leads to a concrete joint question about twisting again by 5. The first-level check succeeds. A simultaneous late drop is a conjecture here.
+
+Use `./scripts/check.sh` for the current replays. The new adaptive replay theorem needs no axioms. Its bounded-query client uses propext and Quot.sound. The existence of the arithmetic matches is an external deduction.
+
+## Earlier entry, before the second reading
+
 From this checkout run `./scripts/check.sh`. Lean 4.33.1 built the library and client and replayed both modules. The main chase uses propext. The variant with slack also uses Quot.sound. Python 3.9.6 ran 14 tests. The catalogue has 49 entries, including 36 PDFs. Six full texts are absent locally. Manin p.68 was read online. See [gaps](sources/README.md).
 
 **Attempted claim** — a first meeting determines both ranks. With true (a,b) = (1,0), take (0,0) then (1,0) forever. Stopping at the first report proves only b = 0 and a ≥ 0. Continuing proves a ≥ 1 > b. Supply a ≤ b and the early reader can conclude both zero, while the long reader rejects the premise. This is synthetic. Run `python3 experiments/walk.py --budget 4 --guard` for the larger example and remove `--guard` to compare.
