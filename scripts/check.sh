@@ -15,6 +15,7 @@ for folder in ("Dovetail", "clients"):
 PY
 lake build Client
 lake env leanchecker Dovetail.Chase
+lake env leanchecker Dovetail.Reader
 lake env leanchecker Client
 audit=$(mktemp -d)
 trap 'rm -f "$audit/Audit.lean" "$audit/out" "$audit/small"; rmdir "$audit"' EXIT
@@ -24,6 +25,9 @@ trap 'rm -f "$audit/Audit.lean" "$audit/out" "$audit/small"; rmdir "$audit"' EXI
     for n in noCross fromContact meeting crossing synchronize fromSafe toContact chase approximate; do
         echo "#print axioms Dovetail.Reports.$n"
     done
+    echo '#print axioms Dovetail.Reader.finiteUse'
+    echo '#print axioms Dovetail.Reader.noYes'
+    echo '#print axioms Mixed.obstruction'
     echo '#print axioms atStop'
     echo '#print axioms hidden'
     echo '#print axioms bothShort'
