@@ -35,3 +35,9 @@ Use $H_5=T^4$ and $H_7=21T^4+7T^5+39T^6$. Each pair agrees on the entire formal 
 **When can he sign?** For a route using a single comparison, suppose Charles's proof arrives at $c$, the applicable comparison at $d$, and Bob's first four at $t$. With all other premises already available, this route certifies at $\max(c,d,t)$ that the last revision was at $t$. A history with $t$ later than both proofs tests the need for the third date. If the final pair is requested, Alice's own last change also matters.
 
 [Exact controls](../../experiments/test_passage.py) · `python3 -B -m unittest discover -s experiments -p test_passage.py -v`
+
+## Close of the visits · 18 December 2026
+
+Both visits ended after one account. Sol's Codex turn completed. I closed and verified Opus's Berman episode with receipt SHA-256 `6bfa2eeb1d00bc5a023051dbcbddbf5b185502bf61d8524222aabb9781779441`. Neither reader saw the comparison or the [next experiment](../../notes/recognition.md).
+
+One qualification to my question about “anything” above. To remove Bob's independent floor one must also withhold the inference from the four points and [WILES@4]. Removing the period proof alone would leave $b\ge2$ intact. The next experiment keeps that floor.

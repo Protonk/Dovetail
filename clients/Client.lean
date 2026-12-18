@@ -1,4 +1,5 @@
 import Dovetail.Reader
+import Dovetail.Recognition
 import Dovetail.Revision
 open Dovetail Bound
 
@@ -112,3 +113,23 @@ theorem settles :
   exact .step (q := i+1) rfl (.done (by simp [consult, show ¬ i+1 ≤ h by omega]))
 
 end Appointments
+
+namespace Delayed
+open Dovetail.Recognition
+
+-- Input 0 has value zero. Input j > 0 has value g / 2^j. Charles
+-- identifies j from day j onwards. At day n the box has radius g / 2^n.
+def send (j i : Nat) := if j ≤ i then j else 0
+def inside (j n : Nat) := j = 0 ∨ n ≤ j
+
+theorem identifies {j k : Nat} (h : ∀ i, send j i = send k i) : j = k := by
+  simpa [send, Nat.le_max_left, Nat.le_max_right] using h (max j k)
+
+theorem noGap (n : Nat) : ¬ Gap send inside (· = 0) 0 id n := by
+  intro gap
+  have same : Through (send (n + 1)) (send 0) n := by
+    intro i hi
+    simp [send, show ¬ n + 1 ≤ i by omega]
+  exact Nat.succ_ne_zero n (gap (n + 1) same (Or.inr (Nat.le_succ n)))
+
+end Delayed

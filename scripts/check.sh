@@ -17,6 +17,7 @@ lake build Client
 lake env leanchecker Dovetail.Chase
 lake env leanchecker Dovetail.Finality
 lake env leanchecker Dovetail.Reader
+lake env leanchecker Dovetail.Recognition
 lake env leanchecker Dovetail.Revision
 lake env leanchecker Client
 audit=$(mktemp -d)
@@ -31,6 +32,8 @@ trap 'rm -f "$audit/Audit.lean" "$audit/out" "$audit/small"; rmdir "$audit"' EXI
     echo '#print axioms Dovetail.Reader.jointUse'
     echo '#print axioms Dovetail.Reader.noYes'
     echo '#print axioms Dovetail.Reader.obstructionByStage'
+    for n in finite certifies_iff transfer; do echo "#print axioms Dovetail.Recognition.$n"; done
+    for n in identifies noGap; do echo "#print axioms Delayed.$n"; done
     for n in signed_slack signed_progress signed_close; do echo "#print axioms Dovetail.Reports.$n"; done
     echo '#print axioms oneShort'
     for n in online learns interval forced; do echo "#print axioms Dovetail.Revision.$n"; done
