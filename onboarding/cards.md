@@ -2,7 +2,7 @@
 
 ## Tuesday
 
-Alice and Bob are studying one elliptic curve over the rationals. Alice certifies independent rational points. Her best count can rise. Bob certifies nonzero Taylor coefficients of the L-function at 1. His smallest successful index can fall. Each retains all the dated evidence. Eventually their reports reach the rank $a$ and the index $b$ of the first nonzero coefficient. Nobody rings a bell.
+Alice and Bob are studying one elliptic curve over the rationals. Alice certifies independent rational points. Her best count can rise. Bob certifies nonzero Taylor coefficients of the completed L-function at 1. His smallest successful index can fall. Each retains all the dated evidence. Eventually their reports reach the rank $a$ and the index $b$ of the first nonzero coefficient. Nobody rings a bell.
 
 Day | Alice | Bob
 ---|---:|---:
@@ -22,6 +22,8 @@ Which entries are settled now? Give two continuations if you think a decision re
 On Friday you receive an independent proof that the coefficients at indices 0 through 3 all vanish. The reports still read $(4,4)$.
 
 The file has two blanks, “last change of the pair” and “first day this file justified that date”. Fill them in, or explain why you cannot. Does a fresh proof have to change either worker's best number?
+
+Try a different ending from Wednesday. On Thursday Bob lowers his entry to two. On Friday the pair still reads $(4,2)$ and you receive proofs of $a\le4$ and $b\ge2$. Fill in the same two blanks. On which day could you settle whether the final numbers agree?
 
 ## Curves
 

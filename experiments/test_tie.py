@@ -1,4 +1,7 @@
-"""Finite controls for reports/tie/price.md. All sums use fractions."""
+"""Archive controls for reports/tie/price.md, conditional on that class's weights.
+
+All checks are finite identities over fractions. No instructions are sampled.
+"""
 from fractions import Fraction as F
 from itertools import product
 import unittest

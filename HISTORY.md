@@ -10,6 +10,7 @@ Earlier question | What it contributed to the last revision | What to keep separ
 [First class](reports/sol-luna-01/record.md) | Eight first accounts, 56 replies, [return visits](reports/sol-luna-01/visits/README.md) and an unexpected tie rule | [Original exercise](reports/flight/cards/README.md), [protocol](reports/flight/first.md) and [review](reports/flight/rubric.md)
 [Second class](reports/sol-luna-02/record.md) | Eight new accounts, 64 replies and [a question from the class](reports/sol-luna-02/return/README.md) | [Earlier cards](reports/flight/cards/tie.md) and [prices](reports/tie/price.md) depend on a stipulated law.
 [Withdraw the coin](notes/without.md) | [Two forced revisions](notes/appointments.md), named duties, and [what the twist counts cost](notes/counts.md) | The bound on changes concerns a provisional equality display. It does not certify either number.
+[Can we date the last change?](reports/transition/README.md) | An independent reading of the plain copy led to [the signed difference](notes/finality.md#how-much-change-is-left) and [a dated arithmetic example](notes/389.md). | The new timetable controls when evidence is released. The original calculations retain their own chronology.
 
 ### Controls from the former introduction
 

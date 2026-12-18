@@ -43,7 +43,8 @@ class Delay(unittest.TestCase):
         m = lcm(4,6)
         self.assertEqual((m, m % 4, m % 6), (12,0,0))
 
-    def test_tie_on_reference(self):
+    def test_archived_tie_on_reference(self):
+        # Replay the first class's stipulated weights for the binary prefixes.
         half = Fraction(1,2)
         # First head at j has mass 2^-j. For j past h the finite bag is empty.
         for bag in ([], [1], [2,2], [1,6,6]):
@@ -61,7 +62,8 @@ class Delay(unittest.TestCase):
         self.assertEqual(sum(half*half for j in (1,2) if cap(0,[2,2],j)>0),half)
 
     def test_alternating_step(self):
-        # The matrices [[0,b],[b,0]] over F_2. Staying and dropping each cost 1/2.
+        # Count all ordered strings of matrices [[0,b],[b,0]] over F_2.
+        # For each fixed prefix there is one extension of each kind.
         for m in range(1,7):
             cases = list(product(range(2), repeat=m))
             hits = sum(bits.index(1) == m-1 for bits in cases if 1 in bits)
