@@ -9,6 +9,7 @@ import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "reports/flight"))
 import flight
 import play
+import tie
 sys.path.pop(0)
 
 
@@ -41,6 +42,26 @@ class Desk(unittest.TestCase):
             self.assertNotIn(row["model"],text)
         with self.assertRaises(FileExistsError):
             flight.prepare(self.desk,42)
+
+    def test_tie_routes(self):
+        tie.prepare(self.out)
+        rows = list(flight.sessions(self.out))
+        self.assertEqual(len(rows),8)
+        self.assertEqual(len({r["sha256"] for r,*_ in rows}),4)
+        for row,cards,answers,missing in rows:
+            names = list(cards)
+            self.assertEqual(names[:2],[row["topic"], next(k for k in tie.OPEN if k != row["topic"])])
+            self.assertEqual(names[2],"lesson")
+            self.assertEqual(names[3],row["order"])
+            self.assertEqual(set(names[3:5]),set(tie.CHANGE))
+            self.assertEqual(names[5:],["receipt","tags","exit"])
+            self.assertEqual(missing,names)
+            self.assertFalse(answers)
+            opening = play.deal(self.out,row["seat"])
+            self.assertIn("Every finite",opening)
+            self.assertNotIn("first head",opening)
+            self.assertNotIn("pennies",opening)
+            self.assertNotIn(cards[names[1]],opening)
 
     def test_order(self):
         row, cards, _, _ = next(flight.sessions(self.desk))

@@ -19,14 +19,20 @@ def rows(path):
         return list(csv.DictReader(stream))
 
 
-class FirstSitting(unittest.TestCase):
-    def test_evidence(self):
-        raw = SITTING / "raw"
+class Sitting(unittest.TestCase):
+    def test_first(self):
+        self.check_archive(SITTING, 56)
+
+    def test_tie(self):
+        self.check_archive(REPORTS/"sol-luna-02", 64)
+
+    def check_archive(self, folder, total):
+        raw = folder / "raw"
         sessions = list(flight.sessions(raw))
         self.assertEqual(len(sessions),8)
         logged = rows(raw / "times.csv")
         expected = [(r["seat"],stage) for r,cards,_,_ in sessions for stage in cards]
-        self.assertEqual(len(expected),56)
+        self.assertEqual(len(expected),total)
         self.assertEqual([(r["seat"],r["stage"]) for r in logged],expected)
         prior = {}
         for entry in logged:
@@ -43,18 +49,27 @@ class FirstSitting(unittest.TestCase):
             flight.archive(raw,copy)
             for view in ("first","full"):
                 for doc in (copy/view).glob("*.md"):
-                    self.assertEqual(doc.read_bytes(),(SITTING/view/doc.name).read_bytes())
+                    self.assertEqual(doc.read_bytes(),(folder/view/doc.name).read_bytes())
                 def keys(path):
                     return {(r["seat"],r["stage"]) for r in rows(path/"marks.csv")}
-                self.assertEqual(keys(copy/view),keys(SITTING/view))
-        self.assertTrue(all(not r["support"] for r in rows(SITTING/"first/marks.csv")))
-        self.assertTrue(all(r["support"] in ("S","I","X","O") for r in rows(SITTING/"full/marks.csv")))
+                self.assertEqual(keys(copy/view),keys(folder/view))
+        self.assertTrue(all(not r["support"] for r in rows(folder/"first/marks.csv")))
+        self.assertTrue(all(r["support"] in ("S","I","X","O") for r in rows(folder/"full/marks.csv")))
 
     def test_visits(self):
-        folder = SITTING/"visits"
+        self.check_visits(SITTING/"visits",
+                          ["plan.md","04-1.md","06-1.md","08-1.md","04-2.md","06-2.md"])
+
+    def test_swapped(self):
+        self.check_visits(REPORTS/"sol-luna-02/return",
+                          ["card.md", *(f"{i:02}.md" for i in range(1,9)),
+                           "check.md","06-check.md"])
+
+    def check_visits(self, folder, expected):
         recorded = rows(folder/"record.csv")
-        self.assertEqual([r["document"] for r in recorded],
-                         ["plan.md","04-1.md","06-1.md","08-1.md","04-2.md","06-2.md"])
+        self.assertEqual([r["document"] for r in recorded],expected)
+        dates = [datetime.fromisoformat(r["saved_utc"]) for r in recorded]
+        self.assertEqual(dates,sorted(dates))
         for entry in recorded:
             self.assertEqual(flight.digest(folder/entry["document"]),entry["sha256"])
 
