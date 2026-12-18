@@ -32,7 +32,7 @@ theorem finiteUse {next : Rule Q R} {reply : Q → R} {h b}
     exact replay other fun j hj => agree j (List.mem_cons_of_mem _ hj)
 
 -- Pool the questions of finitely many accepting runs *before* choosing a match.
--- Each rule can represent a different fixed stream of private coins.
+-- Each rule is a named procedure, with any private instructions fixed.
 theorem jointUse {reply : Q → R} (rules : List (Rule Q R))
     (runs : ∀ next ∈ rules, Ends next reply [] true) :
     ∃ asks : List Q, ∀ other : Q → R, (∀ q ∈ asks, other q = reply q) →
@@ -58,5 +58,72 @@ theorem noYes (observe : X → Q → R) (positive : X → Prop) (target : X)
   obtain ⟨qs, replay⟩ := finiteUse run
   obtain ⟨x, neg, same⟩ := matchList qs
   exact neg (sound x (replay _ same))
+
+theorem unique {next : Rule Q R} {reply : Q → R} {h a b}
+    (x : Ends next reply h a) (y : Ends next reply h b) : a = b := by
+  induction x with
+  | done e =>
+    cases y with
+    | done f => rw [e] at f; exact Move.stop.inj f
+    | step f _ => rw [e] at f; contradiction
+  | step e _ ih =>
+    cases y with
+    | done f => rw [e] at f; contradiction
+    | step f rest =>
+      rw [e] at f
+      cases Move.ask.inj f
+      exact ih rest
+
+-- A standard for which sets of named readers suffice. Names carry no weights.
+abbrev Standard (I : Type) := (I → Prop) → Prop
+
+variable {I : Type}
+
+-- When the whole set suffices, so does some stage of every increasing exhaustion.
+def AtSomeStage (P : Standard I) : Prop :=
+  ∀ (A : I → Prop) (C : Nat → I → Prop),
+    (∀ i, A i ↔ ∃ n, C n i) →
+    (∀ n m, n ≤ m → ∀ i, C n i → C m i) →
+    P A → ∃ n, P (C n)
+
+theorem ceiling (size : Q → Nat) (qs : List Q) : ∃ n, ∀ q ∈ qs, size q ≤ n := by
+  induction qs with
+  | nil => exact ⟨0, by simp⟩
+  | cons q qs ih =>
+    obtain ⟨n, le⟩ := ih
+    refine ⟨max (size q) n, fun j hj => ?_⟩
+    rcases List.mem_cons.mp hj with rfl | h
+    · exact Nat.le_max_left _ _
+    · exact Nat.le_trans (le _ h) (Nat.le_max_right _ _)
+
+-- At each stage one opposite input defeats every member of that stage.
+-- The set of names can be infinite. Divergence earns neither answer.
+theorem obstructionByStage (size : Q → Nat) (observe : X → Q → R)
+    (target : X) (rival : X → Prop)
+    (matchesAt : ∀ n, ∃ x, rival x ∧
+      ∀ q, size q ≤ n → observe x q = observe target q)
+    (rules : I → Rule Q R) (P N : Standard I)
+    (stage : AtSomeStage P)
+    (overlap : ∀ A B, P A → N B → ∃ i, A i ∧ B i)
+    (ref : P fun i => Ends (rules i) (observe target) [] true)
+    (others : ∀ x, rival x → N fun i => Ends (rules i) (observe x) [] false) :
+    False := by
+  let C := fun (n : Nat) (i : I) =>
+    ∀ reply : Q → R, (∀ q, size q ≤ n → reply q = observe target q) →
+      Ends (rules i) reply [] true
+  have exhaust : ∀ i, Ends (rules i) (observe target) [] true ↔ ∃ n, C n i := by
+    intro i
+    constructor
+    · intro run
+      obtain ⟨qs, replay⟩ := finiteUse run
+      obtain ⟨n, le⟩ := ceiling size qs
+      exact ⟨n, fun reply same => replay reply fun q h => same q (le _ h)⟩
+    · rintro ⟨n, all⟩
+      exact all _ (fun _ _ => rfl)
+  obtain ⟨n, enough⟩ := stage _ C exhaust
+    (fun _ _ nm _ hit reply same => hit reply (fun q h => same q (Nat.le_trans h nm))) ref
+  obtain ⟨x, neg, same⟩ := matchesAt n
+  obtain ⟨i, first, second⟩ := overlap _ _ enough (others x neg)
+  exact Bool.noConfusion (unique (first _ same) second)
 
 end Dovetail.Reader

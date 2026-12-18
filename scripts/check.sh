@@ -16,6 +16,7 @@ PY
 lake build Client
 lake env leanchecker Dovetail.Chase
 lake env leanchecker Dovetail.Reader
+lake env leanchecker Dovetail.Revision
 lake env leanchecker Client
 audit=$(mktemp -d)
 trap 'rm -f "$audit/Audit.lean" "$audit/out" "$audit/small"; rmdir "$audit"' EXIT
@@ -28,8 +29,11 @@ trap 'rm -f "$audit/Audit.lean" "$audit/out" "$audit/small"; rmdir "$audit"' EXI
     echo '#print axioms Dovetail.Reader.finiteUse'
     echo '#print axioms Dovetail.Reader.jointUse'
     echo '#print axioms Dovetail.Reader.noYes'
+    echo '#print axioms Dovetail.Reader.obstructionByStage'
+    for n in online learns interval forced; do echo "#print axioms Dovetail.Revision.$n"; done
     echo '#print axioms Mixed.oneFoil'
     echo '#print axioms Mixed.obstruction'
+    for n in named common noStage settles; do echo "#print axioms Appointments.$n"; done
     echo '#print axioms atStop'
     echo '#print axioms hidden'
     echo '#print axioms bothShort'

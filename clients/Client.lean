@@ -1,5 +1,5 @@
 import Dovetail.Reader
-import Dovetail.Chase
+import Dovetail.Revision
 open Dovetail Bound
 
 theorem atStop (s : Reports) (a b t : Nat) (h : s.Sound a b)
@@ -31,16 +31,6 @@ open Dovetail.Reader
 -- Replies can be encoded as lists of naturals. See notes/delay.md for the input.
 abbrev Query := Bool × Nat
 
-private theorem ceiling (qs : List Query) : ∃ n, ∀ q ∈ qs, q.2 ≤ n := by
-  induction qs with
-  | nil => exact ⟨0, by simp⟩
-  | cons x xs ih =>
-    obtain ⟨n, bound⟩ := ih
-    refine ⟨max x.2 n, fun q h => ?_⟩
-    rcases List.mem_cons.mp h with rfl | hm
-    · exact Nat.le_max_left _ _
-    · exact Nat.le_trans (bound _ hm) (Nat.le_max_right _ _)
-
 theorem oneFoil {X : Type} (rank : X → Nat)
     (see : X → Query → List Nat) (target : X)
     (foils : ∀ n, ∃ x, rank x = 0 ∧ ∀ q : Query, q.2 ≤ n → see x q = see target q)
@@ -48,7 +38,7 @@ theorem oneFoil {X : Type} (rank : X → Nat)
     (runs : ∀ next ∈ rules, Ends next (see target) [] true) :
     ∃ x, rank x = 0 ∧ ∀ next ∈ rules, Ends next (see x) [] true := by
   obtain ⟨qs, replay⟩ := jointUse rules runs
-  obtain ⟨n, bound⟩ := ceiling qs
+  obtain ⟨n, bound⟩ := ceiling Prod.snd qs
   obtain ⟨x, zero, agree⟩ := foils n
   exact ⟨x, zero, replay _ (fun q h => agree q (bound q h))⟩
 
@@ -63,3 +53,42 @@ theorem obstruction {X : Type} (rank : X → Nat)
   exact Nat.ne_of_gt (sound x (accept next List.mem_cons_self)) zero
 
 end Mixed
+
+namespace Appointments
+open Dovetail.Reader
+
+-- A single named reader can witness a sufficient group at a bounded stage.
+theorem named (i : Nat) : AtSomeStage (fun A => A i) :=
+  fun _ _ cover _ hit => (cover i).mp hit
+
+-- Require every sufficiently late appointment to be right, separately on each input.
+def lateEnough : Standard Nat := fun A => ∃ k, ∀ i, k ≤ i → A i
+
+theorem common (A B : Nat → Prop) (a : lateEnough A) (b : lateEnough B) :
+    ∃ i, A i ∧ B i := by
+  obtain ⟨k, u⟩ := a
+  obtain ⟨j, v⟩ := b
+  exact ⟨max k j, u _ (Nat.le_max_left _ _), v _ (Nat.le_max_right _ _)⟩
+
+theorem noStage : ¬ AtSomeStage lateEnough := by
+  intro stage
+  obtain ⟨n, k, tail⟩ := stage (fun _ => True) (fun n i => i ≤ n)
+    (fun i => ⟨fun _ => ⟨i, Nat.le_refl i⟩, fun _ => trivial⟩)
+    (fun _ _ le _ h => Nat.le_trans h le) ⟨0, fun _ _ => trivial⟩
+  have := tail (k+n+1) (by omega)
+  omega
+
+-- Appointment i asks at depth i+1. A positive reply says reference.
+def consult (i : Nat) : Rule Nat Nat
+  | [] => .ask (i+1)
+  | (_, a) :: _ => .stop (decide (0 < a))
+
+theorem settles :
+    lateEnough (fun i => Ends (consult i) (fun _ => 2) [] true) ∧
+    ∀ h : Nat, lateEnough (fun i =>
+      Ends (consult i) (fun j => if j ≤ h then 2 else 0) [] false) := by
+  refine ⟨⟨0, fun i _ => .step (q := i+1) rfl (.done rfl)⟩, fun h => ⟨h, ?_⟩⟩
+  intro i hi
+  exact .step (q := i+1) rfl (.done (by simp [consult, show ¬ i+1 ≤ h by omega]))
+
+end Appointments
