@@ -114,7 +114,7 @@
       "title": "The Birch and Swinnerton-Dyer Conjecture, a Computational Approach",
       "version": "online book draft",
       "url": "https://wstein.org/books/bsd/bsd.pdf",
-      "passage": "Thm 1.2, Props 1.3, 1.5 pp.3–5, §§1.3–4 pp.6–9, §2.2 pp.24–26",
+      "passage": "Thm 1.2, Props 1.3, 1.5 pp.3–5, §§1.3–4 pp.6–10 (PDF 12–16), (1.4.1) p.10, §2.2 pp.24–26",
       "pdf_page": 9,
       "question": "When does equality enter, and what does knowing rank buy?",
       "status": "pdf",
@@ -1069,6 +1069,214 @@
           "sha256": "64b46603e174462e5bb32d242852eb7f0afe6e519f26534e42fd3f178a16b885",
           "role": "text",
           "pages": 94
+        }
+      ]
+    },
+    "NUMSYM": {
+      "author": "Christian Wuthrich",
+      "title": "Numerical modular symbols for elliptic curves",
+      "version": "arXiv:1608.06423v2",
+      "url": "https://arxiv.org/pdf/1608.06423#page=4",
+      "passage": "pp.1, 3–4, §2 after Prop. 1 (PDF same)",
+      "pdf_page": 4,
+      "question": "How small must a nonzero semistable central value be allowed to get?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/NUMSYM.pdf",
+          "url": "https://arxiv.org/pdf/1608.06423",
+          "sha256": "bb53ae8eb4030fd2ddd154c1c340e3d4af40b0c2f07c13ee8eab41880ce1377a",
+          "role": "text",
+          "pages": 25
+        }
+      ]
+    },
+    "COMPANION": {
+      "author": "Barry Mazur and Karl Rubin",
+      "title": "Selmer companion curves",
+      "version": "arXiv:1203.0620v2",
+      "url": "https://arxiv.org/pdf/1203.0620#page=4",
+      "passage": "Thm 3.1 and Rem 3.2 pp.4–5, Ex 4.6 and Prop 4.7 pp.6–7, App A.1 p.17 (PDF same)",
+      "pdf_page": 4,
+      "question": "How much of the 5-Selmer data agrees over all twists and extensions?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/COMPANION.pdf",
+          "url": "https://arxiv.org/pdf/1203.0620",
+          "sha256": "f755d30230e4a482d1ca5a8624e1d3bc3978adbd898b3a347593b7bc0611ecc0",
+          "role": "text",
+          "pages": 21
+        }
+      ]
+    },
+    "PAIRING": {
+      "author": "Adam Morgan and Alexander Smith",
+      "title": "The Cassels–Tate pairing for finite Galois modules",
+      "version": "arXiv:2103.08530v3",
+      "url": "https://arxiv.org/pdf/2103.08530#page=5",
+      "passage": "Thm 1.3 and Ex 1.4 p.5, Prop 4.4 p.21 (PDF same)",
+      "pdf_page": 5,
+      "question": "Can one subtract two obstructions to lifting after identifying the end terms?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/PAIRING.pdf",
+          "url": "https://arxiv.org/pdf/2103.08530",
+          "sha256": "af05dc6b94929ef2ec3a39922937ca899194e6e0c38642defc194a199d597c68",
+          "role": "text",
+          "pages": 45
+        }
+      ]
+    },
+    "INTEGRAL": {
+      "author": "Hanneke Wiersema and Christian Wuthrich",
+      "title": "Integrality of twisted L-values of elliptic curves",
+      "version": "arXiv:2004.05492v3",
+      "url": "https://arxiv.org/pdf/2004.05492#page=3",
+      "passage": "(1) and Thm 2(b) pp.2–3 (PDF same)",
+      "pdf_page": 3,
+      "question": "Which period and which coprime twists give an integer?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/INTEGRAL.pdf",
+          "url": "https://arxiv.org/pdf/2004.05492",
+          "sha256": "54ab8ac7da9a161c01d55f50ab4030dfac7d7ef8b799758b0a2ea6ce10d5ed57",
+          "role": "text",
+          "pages": 22
+        }
+      ]
+    },
+    "AGM": {
+      "author": "John E. Cremona and Thotsaphon Thongjunthug",
+      "title": "The complex AGM, periods of elliptic curves over C and complex elliptic logarithms",
+      "version": "arXiv:1011.0914v3",
+      "url": "https://arxiv.org/pdf/1011.0914#page=18",
+      "passage": "(12) p.18 (PDF 18)",
+      "pdf_page": 18,
+      "question": "How do real roots determine the least real period?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/AGM.pdf",
+          "url": "https://arxiv.org/pdf/1011.0914",
+          "sha256": "d291aa26800cb89a236caf3fe5d02a3d48e0089468483b12a821c98b0856ef24",
+          "role": "text",
+          "pages": 32
+        }
+      ]
+    },
+    "IWASAWA": {
+      "author": "William Stein and Christian Wuthrich",
+      "title": "Algorithms for the arithmetic of elliptic curves using Iwasawa theory",
+      "version": "Math. Comp. 82 (2013), 1757–1792, author offprint",
+      "url": "https://wstein.org/papers/mcom2649-iwasawa-alg.pdf#page=24",
+      "passage": "§8.1, (8.1) pp.1779–1780 (PDF 23–24)",
+      "pdf_page": 24,
+      "question": "Which direction of the 5-part inequality can we use in analytic rank zero?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/IWASAWA.pdf",
+          "url": "https://wstein.org/papers/mcom2649-iwasawa-alg.pdf",
+          "sha256": "f6aa144e3c3e30e6d02ed2dc50d540959d1d0bb27cbba16372bb5c9cfad7f10b",
+          "role": "text",
+          "pages": 36
+        }
+      ]
+    },
+    "ECDB": {
+      "author": "John Cremona",
+      "title": "The elliptic curve database for conductors to 130000",
+      "version": "author PDF, 19 pp.",
+      "url": "https://johncremona.github.io/papers/ecdb_ants.pdf#page=18",
+      "passage": "§3.8 Thm 1(a) p.18 (PDF 18)",
+      "pdf_page": 18,
+      "question": "Where is Manin constant one verified for optimal curves?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/ECDB.pdf",
+          "url": "https://johncremona.github.io/papers/ecdb_ants.pdf",
+          "sha256": "13954cb4a557f33e75e1d10672ce4ab040aee7fa5a8bf3b15b249bd9b8a4189e",
+          "role": "text",
+          "pages": 19
+        }
+      ]
+    },
+    "OPTIMAL": {
+      "author": "John Cremona",
+      "title": "Elliptic curve data",
+      "version": "HTML retrieved 18 Dec 2026",
+      "url": "https://johncremona.github.io/ecdata/",
+      "passage": "allcurves, source lines 294–302, unpaginated",
+      "pdf_page": null,
+      "question": "What does the number 1 assert at conductor 676?",
+      "status": "web",
+      "files": [
+        {
+          "path": "sources/local/OPTIMAL.html",
+          "url": "https://johncremona.github.io/ecdata/",
+          "sha256": "047c291912a50bf6e3a4cf546afe87c8499bc2b8001fb929cb7acd2d984eefbe",
+          "role": "text"
+        }
+      ]
+    },
+    "TWISTS": {
+      "author": "Maksym Radziwiłł and K. Soundararajan",
+      "title": "Moments and distribution of central L-values of quadratic twists of elliptic curves",
+      "version": "author PDF, 28 pp.",
+      "url": "https://www.math.mcgill.ca/radziwill/QuadraticTwists.pdf#page=2",
+      "passage": "§1 p.2 (PDF 2), center shifted to 1/2",
+      "pdf_page": 2,
+      "question": "What is the conductor of a coprime fundamental twist?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/TWISTS.pdf",
+          "url": "https://www.math.mcgill.ca/radziwill/QuadraticTwists.pdf",
+          "sha256": "45a24a062322c5ec6368102b74570df28860a2ce1a3dbf16ea9802d4f6add1a9",
+          "role": "text",
+          "pages": 28
+        }
+      ]
+    },
+    "SMITH1": {
+      "author": "Alexander Smith",
+      "title": "The distribution of ℓ∞-Selmer groups in degree ℓ twist families I",
+      "version": "arXiv:2207.05674v2",
+      "url": "https://arxiv.org/pdf/2207.05674#page=4",
+      "passage": "§1.1 pp.2–4, Thm 1.5 (PDF same)",
+      "pdf_page": 4,
+      "question": "How is each successive rank measured?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/SMITH1.pdf",
+          "url": "https://arxiv.org/pdf/2207.05674",
+          "sha256": "4ea83c0d43447023a098a8210511ce2dee18c610fcf94b39a1aa6b57e9fce12c",
+          "role": "text",
+          "pages": 73
+        }
+      ]
+    },
+    "SMITH2": {
+      "author": "Alexander Smith",
+      "title": "The distribution of ℓ∞-Selmer groups in degree ℓ twist families II",
+      "version": "arXiv:2207.05143v2",
+      "url": "https://arxiv.org/pdf/2207.05143#page=10",
+      "passage": "§2 pp.5–10, Case 2.13, Thm 2.14, §3.1 Ex 3.3 p.12 (PDF same)",
+      "pdf_page": 10,
+      "question": "Which local conditions and exact profiles can be prescribed simultaneously?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/SMITH2.pdf",
+          "url": "https://arxiv.org/pdf/2207.05143",
+          "sha256": "d8f2b5f5d033d7163d292da86d794f4a3e2b780755c5eebb6f3ce093a68abcee",
+          "role": "text",
+          "pages": 65
         }
       ]
     }
