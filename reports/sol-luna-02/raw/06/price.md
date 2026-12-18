@@ -1,0 +1,3 @@
+Let J have P(J=k)=2^{-k} for k>=1 (toss until first head at position J). Ask once at depth J; on reply 0 say rival, and on reply 2 use a fresh fair coin. The reference wins with probability 1/2 and E[J]=sum_{h>=0}P(J>h)=sum 2^{-h}=2 pennies. On rival h, P(J>h)=2^{-h}, so success is 1/2+2^{-h-1}.
+
+Lower bound: couple each rival h with the reference using identical private coins. On any run where the rule never asks above h, transcripts agree. Let A_h be the reference runs on which it asks some depth >h. The rival's excess success over 1/2 is at most P_ref(A_h)/2, hence the required excess implies P_ref(A_h)>=2^{-h}. On every reference run, total bill is at least its maximum queried depth; its expectation is at least sum_{h>=0}P_ref(A_h)>=2. Thus least expected bill is 2.

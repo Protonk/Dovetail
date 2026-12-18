@@ -1,0 +1,1 @@
+Yes. Toss a fair coin. On heads say rival. On tails take an independent positive geometric depth J, with P(J=j)=2^{-j}, ask at J, and say rival on 0 and reference on 2. This stops almost surely. Reference correctness is 1/2, and rival h correctness is 1/2+2^{-h-1}.

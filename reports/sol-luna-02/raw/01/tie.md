@@ -1,0 +1,1 @@
+Guess: no. The same coupling argument shows probability of deciding reference on rival h tends to p_ref. Reference right at least 1/2 means p_ref >= 1/2. Rival correctness tends to 1-p_ref <=1/2, so cannot be strictly above half for every h.

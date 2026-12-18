@@ -1,0 +1,1 @@
+Guess: yes. Ask depths j=1,2,3,... sequentially. If I ever see 0, answer rival; if I see only 2 forever, I would answer reference, but I do not stop. So this isn't a valid almost-sure stopping rule; uncertainty remains.

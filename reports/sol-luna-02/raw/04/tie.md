@@ -1,0 +1,1 @@
+Yes. On a fair coin's heads declare rival immediately. On tails choose a positive integer J by counting fair tosses up to and including the first heads, ask at J, and declare reference if the reply is 2 and rival otherwise. The reference success is exactly 1/2, and the rival h success is 1/2 + (1/2)2^{-h}. The procedure stops almost surely on each input.

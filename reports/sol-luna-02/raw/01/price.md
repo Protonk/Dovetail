@@ -1,0 +1,1 @@
+Guess: least expected reference bill is 2 pennies. Query depth 1, then 2, then 3,... stopping at first 0 (say rival), or continue forever would violate stopping; instead first choose geometric J with P(J=j)=2^-j, ask at J, and if 0 say rival, if 2 toss fair guess. Reference success 1/2, rival gain 2^-h-1. Reference expected bill E[J]=2.

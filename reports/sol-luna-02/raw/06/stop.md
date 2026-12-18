@@ -1,0 +1,3 @@
+A: No. The all-tails coin path is required to terminate. Along that path, any finite stopping time and finite set of queried depths produce identical transcripts on reference and a sufficiently large rival; but strict advantage on every rival plus reference tie is excluded by the finite-prefix argument on reference runs (some bounded-depth reference-reference outputs exceed half, and rival n matches them).
+
+B: Yes. Set J=K, ask at depth J; reply 0 means rival, reply 2 means choose reference. On reference accuracy is 1/2; on rival h, P(K>h)=2^{-h}, so accuracy is 1/2+2^{-h-1}. This uses no further random choice and answers on every K.

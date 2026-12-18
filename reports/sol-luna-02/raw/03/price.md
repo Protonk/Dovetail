@@ -1,0 +1,1 @@
+I do not know the optimum. The geometric probe J has reference expected bill E[J]=2 and gives rival success 1/2+2^{-h-1}. Could zero-cost random guessing achieve something via probing only rarely? I cannot establish a lower bound for adaptive strategies.

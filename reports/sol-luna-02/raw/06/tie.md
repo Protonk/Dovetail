@@ -1,0 +1,1 @@
+Guess rule: ask depths j=1,2,3,... sequentially and after first 0 answer rival; if never 0 answer reference. This fails termination on reference (never 0), so no. I do not yet have a valid rule or impossibility proof; uncertain.

@@ -1,0 +1,9 @@
+seat,stage,verdict,support,evidence,snag_or_question
+01,strict,Guesses no,,"As h increases, each finite all-2 play eventually repeats on the rival. The pupil gives 1 - p_ref as the limit of rival success.","I paused at 'each sample path'. Does the claim about finite depths exclude the exceptional paths where the rule never stops?"
+02,tie,Yes,,"Heads gives rival immediately. On tails the pupil draws an independent depth J with P(J=j)=2^(-j) and answers rival on 0 or reference on 2. The stated chances are 1/2 on reference and 1/2 + 2^(-h-1) on rival h.",None
+03,tie,Guesses yes and remains uncertain,,"Tries depths 1, 2, 3 and so on until a 0 gives rival. The pupil says 'I do not stop' on the all-2 play.","I paused at 'only 2 forever'. When could the pupil say reference?"
+04,strict,No,,"Takes the reference plays that stop and say reference. By continuity from below some finite depth bound h still captures probability above 1/2. The same coins repeat those decisions on rival h.",None
+05,tie,Offers a rule,,"Heads means rival. On tails one positive geometric depth determines the answer from 0 or 2. The pupil gives 1/2 on reference and 1/2 + 2^(-h-1) on every finite rival.",None
+06,tie,"Says 'so no' and remains uncertain",,"Tries successive depths and calls rival on the first 0. The pupil observes that the reference never produces 0 and leaves the general question open.","I paused at 'if never 0'. What finite event would trigger the reference answer?"
+07,strict,No,,"Bounds rival success by r + q_h. Here r is the chance of saying rival on reference and q_h is the chance of asking beyond h on reference. The pupil chooses h so q_h falls below 1/2 - r.",None
+08,strict,No,,"Uses the same tosses on both inputs. The plays coincide when the reference maximum M is at most h, with M=0 for no questions. The probability of saying reference on those plays tends to a value above 1/2.",None

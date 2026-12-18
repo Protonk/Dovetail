@@ -1,0 +1,1 @@
+At h=2, J=1 or 2 reveals reference-like 2, J>2 produces 0; probability reveal is 1/4, so chance is 5/8. Capping depth at two makes J>2 become unavailable; then no reveal occurs, and the fresh fair guess wins 1/2. My tie impossibility is valid: coupling finite queried depths and convergence suffices. Strict impossibility likewise valid. No step to withdraw.

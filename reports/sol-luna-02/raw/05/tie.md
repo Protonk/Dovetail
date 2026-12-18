@@ -1,0 +1,1 @@
+Flip a coin. On heads say rival immediately. On tails sample a positive geometric integer J (Pr[J=j]=2^{-j}), ask depth J, say rival for 0 and reference for 2. This stops almost surely. Reference success is 1/2; rival h success is 1/2 + 2^{-h-1}, strictly greater than 1/2 for every finite h.

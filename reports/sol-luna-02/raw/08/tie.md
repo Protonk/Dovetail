@@ -1,0 +1,1 @@
+Yes. Toss a fair coin. On heads answer rival; on tails sample J>=1 with P(J=j)=2^{-j} by counting tosses through the first heads. Ask depth J and answer rival if 0, reference if 2. Reference success is 1/2; rival h success is 1/2+2^{-h-1}. Sampling terminates almost surely.
