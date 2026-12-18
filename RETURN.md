@@ -10,6 +10,8 @@ Try [the twelve integers](reports/fable-01/board.md). The two altered tables tel
 
 After [Opus and Sol](reports/opus-sol-01/README.md), try [the day Bob wrote four again](notes/recognition.md). Charles can leave every possible history of Bob's number intact and still change what Bob can certify. Among curves giving [one message at 5](notes/recognition.md#try-one-message-at-5), can nonzero second derivatives come arbitrarily close to zero? Erase the message and ask again.
 
+[What kind of problem is this?](notes/zero.md) Try to tell two from four using Stein's four quotients. Then look at [the three zeros Gross used](notes/gross.md). On a single equation we could also look for one exact relation that forces vanishing. Charles has already checked the factors needed to [bring a zero back from either tower](notes/zero.md#what-charles-could-contribute-to-such-an-argument).
+
 * For the original curve, the interval for $\widetilde\Lambda''(1)/4$ is still $[-221871,221871]10^{-6}$ with tails included. A proof of vanishing would close the file at four. A certified nonzero value would force a crossing. Compare the two [synthetic germs](notes/four.md#try-to-spend-it-again).
 * If an idea uses nonvanishing of central twists, explain how it gets information at the trivial character in the complex variable. The [two towers](notes/charles.md#what-returns-to-bob) already supply infinitely many nonzero twisted values.
 * In a universal argument, identify which inequality it establishes and on what family. Test the proposed inference on [389a1](notes/389.md) and the [false zero exclusion](notes/small.md#can-either-side-finish).

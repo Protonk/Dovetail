@@ -114,7 +114,7 @@
       "title": "The Birch and Swinnerton-Dyer Conjecture, a Computational Approach",
       "version": "online book draft",
       "url": "https://wstein.org/books/bsd/bsd.pdf",
-      "passage": "Thm 1.2, Props 1.3, 1.5 pp.3–5, §§1.3–4 pp.6–10 (PDF 12–16), (1.4.1) p.10, §2.2 pp.24–26",
+      "passage": "Thm 1.2, Props 1.3, 1.5 pp.3–5, §§1.3–4 pp.6–11 (PDF 12–17), Prop 1.11 and (1.4.1) pp.9–11, §2.2 pp.24–26",
       "pdf_page": 9,
       "question": "When does equality enter, and what does knowing rank buy?",
       "status": "pdf",
@@ -550,7 +550,7 @@
       "title": "Heegner points and derivatives of L-series",
       "version": "Invent. Math. 84, 1986, 225–320",
       "url": "https://math.bu.edu/people/svh/GZ1.pdf",
-      "passage": "I Thm 6.3 p.230",
+      "passage": "I Thms 6.3, 7.3 and Prop 7.4 pp.230–231 (PDF 6–7)",
       "pdf_page": 6,
       "question": "When does a derivative yield a height?",
       "status": "pdf",
@@ -561,6 +561,102 @@
           "sha256": "8afee839cdc0e2056c6dcbe348e39c0a6aa27344125d8c3b80dd735f2e6d9521",
           "role": "text",
           "pages": 96
+        }
+      ]
+    },
+    "PAULY": {
+      "author": "Arno Pauly",
+      "title": "On the topological aspects of the theory of represented spaces",
+      "version": "arXiv:1204.3763v3",
+      "url": "https://arxiv.org/pdf/1204.3763#page=5",
+      "passage": "§4, Props 5–6 p.5 (PDF 5)",
+      "pdf_page": 5,
+      "question": "What does it mean to recognize membership from an input presented over time?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/PAULY.pdf",
+          "url": "https://arxiv.org/pdf/1204.3763",
+          "sha256": "a4e3d35931fe05a8e7c93cd2f747e17b55cb32d86fe68c0196a8da9193d24444",
+          "role": "text",
+          "pages": 26
+        }
+      ]
+    },
+    "PSTEIN": {
+      "author": "Arno Pauly and Florian Steinberg",
+      "title": "Comparing representations for function spaces in computable analysis",
+      "version": "arXiv:1512.03024v2",
+      "url": "https://arxiv.org/pdf/1512.03024#page=7",
+      "passage": "§1.3 Lemma 5 and discussion pp.6–7, §3.1 Lemma 18, Prop 19 p.13 (PDF same)",
+      "pdf_page": 7,
+      "question": "What is the cost of testing equality to zero or finding the degree from approximate coefficients?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/PSTEIN.pdf",
+          "url": "https://arxiv.org/pdf/1512.03024",
+          "sha256": "6f4b9c41feaa4bf3a05af3ed825f3fc47a5402825c1117722537c417596a4315",
+          "role": "text",
+          "pages": 24
+        }
+      ]
+    },
+    "ZAGIER": {
+      "author": "D. Zagier",
+      "title": "L-Series of Elliptic Curves, the Birch–Swinnerton-Dyer Conjecture, and the Class Number Problem of Gauss",
+      "version": "Notices Amer. Math. Soc. 31 (1984), 739–743, author scan",
+      "url": "https://people.mpim-bonn.mpg.de/zagier/files/scanned/LseriesBSDandClassNumberGauss/fulltext.pdf#page=5",
+      "passage": "§3 (10) p.741 (PDF 3), §4 final argument p.743 (PDF 5)",
+      "pdf_page": 5,
+      "question": "Which three points add to zero, and how is the twelfth root fixed?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/ZAGIER.pdf",
+          "url": "https://people.mpim-bonn.mpg.de/zagier/files/scanned/LseriesBSDandClassNumberGauss/fulltext.pdf",
+          "sha256": "ae8ff0366d45263b9b3d99b18450db39f0458786ba5f94216e932c050063a593",
+          "role": "text",
+          "pages": 5,
+          "ocr": true
+        }
+      ]
+    },
+    "BRUON": {
+      "author": "Jan Bruinier and Ken Ono",
+      "title": "Heegner divisors, L-functions and harmonic weak Maass forms",
+      "version": "Annals of Mathematics 172 (2010), 2135–2181",
+      "url": "https://annals.math.princeton.edu/wp-content/uploads/annals-v172-n3-p15-p.pdf#page=43",
+      "passage": "§8, example before (8.13) p.2176 (PDF 43)",
+      "pdf_page": 43,
+      "question": "Which forms represent the discriminant −139 points and which function has their divisor?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/BRUON.pdf",
+          "url": "https://annals.math.princeton.edu/wp-content/uploads/annals-v172-n3-p15-p.pdf",
+          "sha256": "4e525de101a42344020c8df901e5900fcd68f8d66f1312721b824995609bf4d6",
+          "role": "text",
+          "pages": 50
+        }
+      ]
+    },
+    "YUNZHANG": {
+      "author": "Zhiwei Yun and Wei Zhang",
+      "title": "Shtukas and the Taylor expansion of L-functions",
+      "version": "Annals of Mathematics 186 (2017), 767–911, author-hosted published PDF",
+      "url": "https://math.mit.edu/~zyun/Taylor_Expansion_published.pdf#page=6",
+      "passage": "§§1.1–1.2, (1.2) pp.769–770 (PDF 3–4), (1.6), Thms 1.2 and 1.7 pp.772, 774 (PDF 6, 8)",
+      "pdf_page": 6,
+      "question": "Which second derivative becomes a self-intersection, and over what field?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/YUNZHANG.pdf",
+          "url": "https://math.mit.edu/~zyun/Taylor_Expansion_published.pdf",
+          "sha256": "b02ed5cbe5e6443a59360551cd41048ebb1e589d3c4cbe89f7fcbbbec50fc111",
+          "role": "text",
+          "pages": 145
         }
       ]
     },
