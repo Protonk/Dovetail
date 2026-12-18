@@ -25,6 +25,13 @@ External theorems and deduction | On this equation, for each of 5 and 7 the good
 Mathematical deduction | For every nontrivial finite character of either cyclotomic tower the complex central twist is nonzero. At every finite layer rank and complex order each stay at their base values, using interpolation, Kummer, restriction, characteristic divisibility and abelian factorization. | [IWASAWA@9] [IWASAWA@19] [IWASAWA@22], [argument and cyclotomic controls](notes/charles.md#what-returns-to-bob), `./scripts/check.sh` checks the finite inputs only
 Synthetic controls | Two modifications of the level-25 row preserve the stated symmetry and lift sums. One contradicts the point lower bound under the rank inequality. The other loses the unit. Reversing the sign in the real computation already fails integer isolation. | [Fable's board](reports/fable-01/board.md), [tests](experiments/test_charles.py), `./scripts/check.sh`
 
+## Opus and Sol · 18 December 2026
+
+Status | Quantifiers and assumptions | Evidence and replay
+---|---|---
+Two readings | One fresh context per reader, same invitation and tracked revision `9ce5e99`, different harnesses. No comparison of model populations. | [Protocol and preserved accounts](reports/opus-sol-01/README.md), [prompt](reports/opus-sol-01/invitation.txt)
+Synthetic controls and conditional implication | Two formal restrictions fit the recorded precisions with different complex orders. A dated floor of two can certify a fall to two. To certify four by a comparison, the reader also needs the first four and the comparison's hypotheses. No such comparison proved. | [Follow-up](reports/opus-sol-01/README.md#follow-up-by-codex), [IWASAWA@9], `python3 -B -m unittest discover -s experiments -p test_passage.py -v`
+
 ## Evidence used in the searches
 
 Status | Quantifiers and assumptions | Evidence and replay
