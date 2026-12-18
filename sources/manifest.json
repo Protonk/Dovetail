@@ -1,0 +1,1076 @@
+{
+  "retrieved": "2026-12-18",
+  "sources": {
+    "MANIN": {
+      "author": "Ju. I. Manin",
+      "title": "Cyclotomic fields and modular curves",
+      "version": "Russian Math. Surveys 26(6), 1971, 7–78",
+      "url": "https://www.mathnet.ru/php/getFT.phtml?jrnid=rm&paperid=5277&what=fullteng#page=62",
+      "passage": "§11.1–5 pp.67–70",
+      "pdf_page": 62,
+      "question": "What does Shafarevich target and how is height bounded?",
+      "status": "metadata",
+      "files": [
+        {
+          "path": "sources/local/MANIN.json",
+          "url": "https://api.crossref.org/works/10.1070/RM1971v026n06ABEH001272",
+          "sha256": "95590778613ea931036431186324003bc6569c85634a2d582ece4b99fc228372",
+          "role": "metadata"
+        },
+        {
+          "path": "sources/local/MANIN.html",
+          "url": "https://iopscience.iop.org/article/10.1070/RM1971v026n06ABEH001272/pdf",
+          "sha256": "0a885ddeba8b7405b54d546275ea21bc8b6e4c74503fb76e9d5ee498a3fbe0fb",
+          "role": "landing"
+        }
+      ],
+      "gap": "Read MathNet PDF 61–64 online, including Note 11.2(b) on PDF 62. Extraction lost formula (56), compare ZIMMER PDF 4. Local MathNet landing and scan HTTP 403. IOP PDF route returned a landing page.",
+      "links": [
+        "https://www.mathnet.ru/eng/rm5277",
+        "https://www.mathnet.ru/php/getFT.phtml?jrnid=rm&paperid=5277&what=fullteng#page=62"
+      ]
+    },
+    "ZIMMER": {
+      "author": "H. G. Zimmer",
+      "title": "On Manin’s conditional algorithm",
+      "version": "Mém. SMF 49–50, 1977, 211–224",
+      "url": "https://www.numdam.org/article/MSMF_1977__49-50__211_0.pdf#page=13",
+      "passage": "p.213 and §6 pp.221–222",
+      "pdf_page": 13,
+      "question": "Which determinant estimate costs BSD and which family is suggested?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/ZIMMER.pdf",
+          "url": "https://www.numdam.org/article/MSMF_1977__49-50__211_0.pdf",
+          "sha256": "daca92003e170b65ee901b7eefa7ace539dece154164cc58826232289327a924",
+          "role": "text",
+          "pages": 15
+        }
+      ]
+    },
+    "STEPHENS": {
+      "author": "N. M. Stephens",
+      "title": "The diophantine equation X³ + Y³ = DZ³ and the conjectures of Birch and Swinnerton-Dyer",
+      "version": "J. reine angew. Math. 231, 1968",
+      "url": "https://doi.org/10.1515/crll.1968.231.121",
+      "passage": "pp.121–162",
+      "pdf_page": null,
+      "question": "Does an affine solution give positive rank?",
+      "status": "metadata",
+      "files": [
+        {
+          "path": "sources/local/STEPHENS.json",
+          "url": "https://api.crossref.org/works/10.1515/crll.1968.231.121",
+          "sha256": "ff7aa1ecd984bf89c5b770ddf2b99c43b9f4e758663e43e62e821b653af1bc19",
+          "role": "metadata"
+        }
+      ],
+      "gap": "DOI gave empty HTTP 202, EuDML 150864 timed out, GDZ resolver 404."
+    },
+    "WILES": {
+      "author": "Andrew Wiles",
+      "title": "The Birch and Swinnerton-Dyer Conjecture",
+      "version": "Clay problem description",
+      "url": "https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf",
+      "passage": "pp.2–4",
+      "pdf_page": 2,
+      "question": "What is asked over Q and when does low analytic rank suffice?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/WILES.pdf",
+          "url": "https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf",
+          "sha256": "c25dc966dd0051a60ac04593aef344d8aa89a51abedccbedadc5dc42099ddc6a",
+          "role": "text",
+          "pages": 5
+        }
+      ],
+      "links": [
+        "https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf",
+        "https://www.claymath.org/millennium/birch-and-swinnerton-dyer-conjecture/"
+      ]
+    },
+    "CLAY": {
+      "author": "Clay Mathematics Institute",
+      "title": "Birch and Swinnerton-Dyer Conjecture",
+      "version": "problem page",
+      "url": "https://www.claymath.org/millennium/birch-and-swinnerton-dyer-conjecture/",
+      "passage": "official description link",
+      "pdf_page": null,
+      "question": "Which formulation defines the prize?",
+      "status": "web",
+      "files": [
+        {
+          "path": "sources/local/WILES1.html",
+          "url": "https://www.claymath.org/millennium/birch-and-swinnerton-dyer-conjecture/",
+          "sha256": "a9db4b187068bc31272e00c7484aeccdb01119b8e13fc7e3b25c0e83c04435fa",
+          "role": "text"
+        }
+      ]
+    },
+    "STEIN": {
+      "author": "William A. Stein",
+      "title": "The Birch and Swinnerton-Dyer Conjecture, a Computational Approach",
+      "version": "online book draft",
+      "url": "https://wstein.org/books/bsd/bsd.pdf",
+      "passage": "Thm 1.2, Props 1.3, 1.5 pp.3–5, §§1.3–4 pp.6–9, §2.2 pp.24–26",
+      "pdf_page": 9,
+      "question": "When does equality enter, and what does knowing rank buy?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/STEIN.pdf",
+          "url": "https://wstein.org/books/bsd/bsd.pdf",
+          "sha256": "83fd3b1b8ad1aed66ef693ddada493a22319f6e02ef23112132dc12e2d43c242",
+          "role": "text",
+          "pages": 70
+        },
+        {
+          "path": "sources/local/STEIN1.html",
+          "url": "https://www.wstein.org/books/bsd/bsd/node5.html",
+          "sha256": "33263114d3215dd7762ec10b88e1a1b3c5a2e2a4b2a08bb03cd7792018875fdc",
+          "role": "alternate"
+        },
+        {
+          "path": "sources/local/STEIN2.html",
+          "url": "https://wstein.org/books/bsd/bsd/node8.html",
+          "sha256": "818e812f71da99f948a8ecef38397ccc9f8a16d4e605979969941ba2990a828c",
+          "role": "alternate"
+        }
+      ],
+      "links": [
+        "https://wstein.org/books/bsd/bsd.pdf",
+        "https://www.wstein.org/books/bsd/bsd/node5.html",
+        "https://wstein.org/books/bsd/bsd/node8.html"
+      ]
+    },
+    "POONEN": {
+      "author": "Bjorn Poonen",
+      "title": "Computing Rational Points on Curves",
+      "version": "Number Theory for the Millennium III, 2002, 149–172",
+      "url": "https://math.mit.edu/~poonen/papers/millennial.pdf#page=9",
+      "passage": "§2 and §4.2, draft pp.8–9",
+      "pdf_page": 9,
+      "question": "Which search needs one primary part and which concerns a torsor?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/POONEN.pdf",
+          "url": "https://math.mit.edu/~poonen/papers/millennial.pdf",
+          "sha256": "9336a2137bfc202a67c1b7711c200ecf2798a6393f8c302cad63b3e736e4d610",
+          "role": "text",
+          "pages": 21
+        }
+      ]
+    },
+    "BSD1": {
+      "author": "B. J. Birch and H. P. F. Swinnerton-Dyer",
+      "title": "Notes on elliptic curves. I",
+      "version": "J. reine angew. Math. 212, 1963",
+      "url": "https://doi.org/10.1515/crll.1963.212.7",
+      "passage": "pp.7–25",
+      "pdf_page": null,
+      "question": "How were points found?",
+      "status": "metadata",
+      "files": [
+        {
+          "path": "sources/local/BSD1.json",
+          "url": "https://api.crossref.org/works/10.1515/crll.1963.212.7",
+          "sha256": "da9a34173e2dac7e7921a323e50015dc621a774e905b69656759edd3014a6510",
+          "role": "metadata"
+        }
+      ],
+      "gap": "DOI gave empty HTTP 202."
+    },
+    "BSD2": {
+      "author": "B. J. Birch and H. P. F. Swinnerton-Dyer",
+      "title": "Notes on elliptic curves. II",
+      "version": "J. reine angew. Math. 218, 1965, 79–108",
+      "url": "https://math.stanford.edu/~conrad/BSDseminar/refs/BSDorigin.pdf",
+      "passage": "§1 p.79, §§3,5,7, Table 1 p.101",
+      "pdf_page": 24,
+      "question": "Which quantities were computed separately?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/BSD2.pdf",
+          "url": "https://math.stanford.edu/~conrad/BSDseminar/refs/BSDorigin.pdf",
+          "sha256": "31f37761cc3c436537c8e3099ba299859d6d3c298a935b1aa3e627c09738208c",
+          "role": "text",
+          "pages": 31,
+          "ocr": true
+        }
+      ],
+      "gap": "DOI returned empty HTTP 202. Stanford scan works.",
+      "links": [
+        "https://doi.org/10.1515/crll.1965.218.79",
+        "https://math.stanford.edu/~conrad/BSDseminar/refs/BSDorigin.pdf",
+        "https://math.mit.edu/classes/18.783/2025/LectureSlides1.pdf#page=27"
+      ]
+    },
+    "EDSAC": {
+      "author": "A. V. Sutherland",
+      "title": "MIT 18.783 Lecture 1",
+      "version": "4 Sep 2025",
+      "url": "https://math.mit.edu/classes/18.783/2025/LectureSlides1.pdf#page=27",
+      "passage": "slide 27",
+      "pdf_page": 27,
+      "question": "What was computed on EDSAC 2?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/BSD22.pdf",
+          "url": "https://math.mit.edu/classes/18.783/2025/LectureSlides1.pdf",
+          "sha256": "c79cdedfc23f02a7d16ec1303bd120f82fa82a43b7161291524970799d369f70",
+          "role": "text",
+          "pages": 38
+        }
+      ]
+    },
+    "TATE": {
+      "author": "John Tate",
+      "title": "On the conjectures of Birch and Swinnerton-Dyer and a geometric analog",
+      "version": "Bourbaki 306, 1964–66",
+      "url": "https://math.stanford.edu/~conrad/BSDseminar/refs/TateBourbaki.pdf",
+      "passage": "pp.415–440",
+      "pdf_page": 2,
+      "question": "What changes with the ground field?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/TATE.pdf",
+          "url": "https://math.stanford.edu/~conrad/BSDseminar/refs/TateBourbaki.pdf",
+          "sha256": "be03da42bfee31514717a9dea050fa1e61910ad6d511e8db366f85a9f930b30c",
+          "role": "text",
+          "pages": 27
+        },
+        {
+          "path": "sources/local/TATE1.html",
+          "url": "https://math.stanford.edu/~conrad/BSDseminar/",
+          "sha256": "7cee5710c0f572df33d0ed8952835f80191252a497c8c6740ce6651524c26f39",
+          "role": "bibliography"
+        }
+      ],
+      "links": [
+        "https://math.stanford.edu/~conrad/BSDseminar/refs/TateBourbaki.pdf",
+        "https://math.stanford.edu/~conrad/BSDseminar/"
+      ]
+    },
+    "KM": {
+      "author": "W. Kuo and M. R. Murty",
+      "title": "On a Conjecture of Birch and Swinnerton-Dyer",
+      "version": "Canadian J. Math. 57, 2005, 328–337",
+      "url": "https://doi.org/10.4153/CJM-2005-014-0",
+      "passage": "§§1–3, Thms 2–3 pp.333–335",
+      "pdf_page": 1,
+      "question": "Which prime powers enter the convergence criterion?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/KM.pdf",
+          "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/4850E213441EB81915C2D2C5587C74D4/S0008414X00018733a.pdf/on_a_conjecture_of_birch_and_swinnertondyer.pdf",
+          "sha256": "a325c70daa94f98bce980d43dbf9531760b905eea46309633755ed8dfaba9fa3",
+          "role": "text",
+          "pages": 10
+        }
+      ]
+    },
+    "MESTRE": {
+      "author": "J.-F. Mestre",
+      "title": "Formules explicites et minorations de conducteurs de variétés algébriques",
+      "version": "Compositio Math. 58, 1986, 209–232",
+      "url": "https://www.numdam.org/article/CM_1986__58_2_209_0.pdf",
+      "passage": "pp.210,213,216–218, II.1.1–2",
+      "pdf_page": 10,
+      "question": "Where is positivity obtained?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/MESTRE.pdf",
+          "url": "https://www.numdam.org/article/CM_1986__58_2_209_0.pdf",
+          "sha256": "98150bde6477d77e4fc4983b4176562b62e7df69755446229c45cb7649bea024",
+          "role": "text",
+          "pages": 25
+        }
+      ],
+      "links": [
+        "https://www.numdam.org/article/CM_1986__58_2_209_0.pdf",
+        "https://www.numdam.org/article/CM_1986__58_2_209_0.pdf#page=6",
+        "https://www.numdam.org/article/CM_1986__58_2_209_0.pdf#page=9"
+      ]
+    },
+    "FERMIGIER": {
+      "author": "S. Fermigier",
+      "title": "Étude expérimentale du rang de familles de courbes elliptiques sur ℚ",
+      "version": "Experimental Math. 5(2), 1996, 119–130",
+      "url": "https://emis.de/ft/51960",
+      "passage": "§§2,3,5",
+      "pdf_page": 2,
+      "question": "Which specializations were selected and are the points exhaustive?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/FERMIGIER.pdf",
+          "url": "https://emis.de/ft/51960",
+          "sha256": "16cc7e8e4f7e491e8cc743e24ae2fccdc2016811dbd710ebaf297b8f00b329fe",
+          "role": "text",
+          "pages": 12
+        }
+      ],
+      "gap": "DOI HTTP 403. EMIS PDF works.",
+      "links": [
+        "https://emis.de/ft/51960",
+        "https://doi.org/10.1080/10586458.1996.10504583"
+      ]
+    },
+    "BOBER": {
+      "author": "Jonathan W. Bober",
+      "title": "Conditionally bounding analytic ranks of elliptic curves",
+      "version": "Open Book Series 1, 2013",
+      "url": "https://msp.org/obs/2013/1-1/obs-v1-n1-p07-s.pdf",
+      "passage": "Remark 1.2 p.137, Table 1 p.140",
+      "pdf_page": 4,
+      "question": "Why did 30 fall to 28?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/BOBER.pdf",
+          "url": "https://msp.org/obs/2013/1-1/obs-v1-n1-p07-s.pdf",
+          "sha256": "23551b43f9e3944cfb48a1cd270687525d6690f7a7d250db4bf4e013c91e5cfa",
+          "role": "text",
+          "pages": 13
+        }
+      ],
+      "links": [
+        "https://msp.org/obs/2013/1-1/obs-v1-n1-p07-s.pdf",
+        "https://mathweb.ucsd.edu/~kedlaya/ants10/bober/paper.pdf"
+      ]
+    },
+    "BOBER-EARLY": {
+      "author": "Jonathan W. Bober",
+      "title": "Conditionally bounding analytic ranks of elliptic curves",
+      "version": "ANTS X conference copy",
+      "url": "https://mathweb.ucsd.edu/~kedlaya/ants10/bober/paper.pdf",
+      "passage": "Remark 1.2, Table 1",
+      "pdf_page": 5,
+      "question": "Does this copy already mention the improved test?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/BOBER1.pdf",
+          "url": "https://mathweb.ucsd.edu/~kedlaya/ants10/bober/paper.pdf",
+          "sha256": "f55527780594ab1fd33d1abfadcc87d1b5052c99ea6b13cad0006849643f3fc7",
+          "role": "text",
+          "pages": 8
+        }
+      ]
+    },
+    "KSW": {
+      "author": "Z. Klagsbrun, T. Sherman and J. Weigandt",
+      "title": "The Elkies Curve Has Rank 28 Subject Only to GRH",
+      "version": "arXiv:1606.07178v1, 2016",
+      "url": "https://arxiv.org/pdf/1606.07178",
+      "passage": "Thms 1–2, Rem 1.1, Prop 3.1, §4.2",
+      "pdf_page": 2,
+      "question": "Which GRH goes into each bound?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/KSW.pdf",
+          "url": "https://arxiv.org/pdf/1606.07178",
+          "sha256": "d135c6932be92cc8dcfb1677440a095d994ea9f4b5b102ca53d600df8b54362c",
+          "role": "text",
+          "pages": 14
+        }
+      ]
+    },
+    "ERH": {
+      "author": "A. V. Sutherland",
+      "title": "The Riemann hypothesis is true",
+      "version": "MIT extended slides, Dec 2026",
+      "url": "https://math.mit.edu/~drew/RHextended.pdf#page=18",
+      "passage": "slide 18",
+      "pdf_page": 18,
+      "question": "Does the stated scope include elliptic curve L-functions?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/ERH.pdf",
+          "url": "https://math.mit.edu/~drew/RHextended.pdf",
+          "sha256": "b83c5554dea10ab5eea22144afa19898ceca3b0d4bea3a23e267b2086111ffbb",
+          "role": "text",
+          "pages": 20
+        }
+      ],
+      "links": [
+        "https://math.mit.edu/~drew/RHextended.pdf#page=18",
+        "https://math.mit.edu/~drew/erh/"
+      ]
+    },
+    "ERH-LOG": {
+      "author": "A. V. Sutherland",
+      "title": "The extended Riemann hypothesis, verification status",
+      "version": "14 Dec 2026, 0a7d702ba75d",
+      "url": "https://math.mit.edu/~drew/erh/",
+      "passage": "ExtendedRiemannHypothesis",
+      "pdf_page": null,
+      "question": "Which theorem statement is reported checked?",
+      "status": "web",
+      "files": [
+        {
+          "path": "sources/local/ERH1.html",
+          "url": "https://math.mit.edu/~drew/erh/",
+          "sha256": "200790956dad55c8680f57da1fb5146799fb5cfdaa1d3581a26835d4c343171b",
+          "role": "text"
+        }
+      ]
+    },
+    "HEIGHT": {
+      "author": "Álvaro Lozano-Robledo",
+      "title": "Number Theory and Geometry",
+      "version": "AMS text 35",
+      "url": "https://alozano.clas.uconn.edu/wp-content/uploads/sites/490/2022/12/amstext35.pdf",
+      "passage": "Thm 16.4.5 p.448",
+      "pdf_page": 462,
+      "question": "Which multiple excludes torsion?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/HEIGHT.pdf",
+          "url": "https://alozano.clas.uconn.edu/wp-content/uploads/sites/490/2022/12/amstext35.pdf",
+          "sha256": "d369d063b04756d1330aa0e1c8d99d9549d683d6d9546168d8cf987a2c892b7f",
+          "role": "text",
+          "pages": 501
+        }
+      ],
+      "links": [
+        "https://alozano.clas.uconn.edu/wp-content/uploads/sites/490/2022/12/amstext35.pdf",
+        "https://jmilne.org/math/Books/EC2.pdf"
+      ]
+    },
+    "MILNE": {
+      "author": "J. S. Milne",
+      "title": "Elliptic Curves",
+      "version": "2nd ed., World Scientific",
+      "url": "https://jmilne.org/math/Books/EC2.pdf",
+      "passage": "Thm 6.3, Conj 10.5 and Aside 10.7 pp.166–167",
+      "pdf_page": 171,
+      "question": "How are the regulator and prime product related to rank?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/HEIGHT1.pdf",
+          "url": "https://jmilne.org/math/Books/EC2.pdf",
+          "sha256": "646c0c4f193cdaa35f32c7d60fbd46a75e2f5187db4301810e8613726e3ebbee",
+          "role": "text",
+          "pages": 241
+        }
+      ]
+    },
+    "ISOGENY": {
+      "author": "A. V. Sutherland",
+      "title": "MIT 18.783 Lecture 24",
+      "version": "17 May 2021",
+      "url": "https://math.mit.edu/classes/18.783/2021/LectureSlides24.pdf#page=22",
+      "passage": "slide 22",
+      "pdf_page": 22,
+      "question": "Can a single pair agree at almost all primes?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/ISOGENY.pdf",
+          "url": "https://math.mit.edu/classes/18.783/2021/LectureSlides24.pdf",
+          "sha256": "7f2fe14f19bdaa221f47182ca72f1855e0216e8d2ab332ba963564af9fd3c519",
+          "role": "text",
+          "pages": 23
+        }
+      ]
+    },
+    "TUNNELL": {
+      "author": "J. B. Tunnell",
+      "title": "A Classical Diophantine Problem and Modular Forms of Weight 3/2",
+      "version": "Invent. Math. 72, 1983, 323–334",
+      "url": "https://sites.math.rutgers.edu/~zeilberg/EM22/JT1983.pdf#page=2",
+      "passage": "theorem p.323",
+      "pdf_page": 2,
+      "question": "Which direction is unconditional at n=1?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/TUNNELL.pdf",
+          "url": "https://sites.math.rutgers.edu/~zeilberg/EM22/JT1983.pdf",
+          "sha256": "739a6f24b5f5642332a0643ca54235ce15a7ec4c018077c5eff2db5be5bf2738",
+          "role": "text",
+          "pages": 13,
+          "ocr": true
+        }
+      ]
+    },
+    "PARITY": {
+      "author": "L. Cowland Kellock and V. Dokchitser",
+      "title": "Root numbers and parity phenomena",
+      "version": "arXiv:2303.07883v1, 2023",
+      "url": "https://arxiv.org/pdf/2303.07883",
+      "passage": "§2.2 Thm 2.3",
+      "pdf_page": 5,
+      "question": "What determines the sign?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/PARITY.pdf",
+          "url": "https://arxiv.org/pdf/2303.07883",
+          "sha256": "c4f7eb89d9a34f64e5d0de07e7c3778c969017b1184fa2e7cb8b4def69933318",
+          "role": "text",
+          "pages": 29
+        }
+      ]
+    },
+    "DD": {
+      "author": "T. and V. Dokchitser",
+      "title": "On the Birch-Swinnerton-Dyer quotients modulo squares",
+      "version": "Annals of Math. 172, 2010, 567–596",
+      "url": "https://annals.math.princeton.edu/wp-content/uploads/annals-v172-n1-p11-p.pdf",
+      "passage": "Thms 1.4 and 4.19, p.593",
+      "pdf_page": 28,
+      "question": "Which Selmer corank has known parity?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/DD.pdf",
+          "url": "https://annals.math.princeton.edu/wp-content/uploads/annals-v172-n1-p11-p.pdf",
+          "sha256": "f13acec152f980adbe52b033f6bb20972a0e07ef995affb76c1f0bcbaaaa5306",
+          "role": "text",
+          "pages": 33
+        }
+      ]
+    },
+    "GZ": {
+      "author": "B. H. Gross and D. B. Zagier",
+      "title": "Heegner points and derivatives of L-series",
+      "version": "Invent. Math. 84, 1986, 225–320",
+      "url": "https://math.bu.edu/people/svh/GZ1.pdf",
+      "passage": "I Thm 6.3 p.230",
+      "pdf_page": 6,
+      "question": "When does a derivative yield a height?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/GZ.pdf",
+          "url": "https://math.bu.edu/people/svh/GZ1.pdf",
+          "sha256": "8afee839cdc0e2056c6dcbe348e39c0a6aa27344125d8c3b80dd735f2e6d9521",
+          "role": "text",
+          "pages": 96
+        }
+      ]
+    },
+    "KOL": {
+      "author": "V. A. Kolyvagin",
+      "title": "Finiteness of E(Q) and Ш(E,Q) for a subclass of Weil curves",
+      "version": "Math. USSR-Izv. 32, 1989",
+      "url": "https://www.mathnet.ru/eng/im1191",
+      "passage": "pp.523–541",
+      "pdf_page": null,
+      "question": "What extra inputs give the combined low-rank result?",
+      "status": "metadata",
+      "files": [
+        {
+          "path": "sources/local/KOL.json",
+          "url": "https://api.crossref.org/works/10.1070/IM1989v032n03ABEH000779",
+          "sha256": "c39ac70e6bf20cc6aafef83c433abc4adada82c9baea003d1cc21d0c8ea572c7",
+          "role": "metadata"
+        }
+      ],
+      "gap": "MathNet HTTP 403 locally."
+    },
+    "CUBES": {
+      "author": "L. Alpöge, M. Bhargava and A. Shnidman",
+      "title": "Integers expressible as the sum of two rational cubes",
+      "version": "arXiv:2210.10730v3, 2024",
+      "url": "https://arxiv.org/pdf/2210.10730",
+      "passage": "Thms 1.1–2",
+      "pdf_page": 3,
+      "question": "Does a proportion settle an individual input?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/CUBES.pdf",
+          "url": "https://arxiv.org/pdf/2210.10730",
+          "sha256": "8444284cbe05886083563abe1a4883cce7efa78862c15870e2224045540fd512",
+          "role": "text",
+          "pages": 54
+        }
+      ]
+    },
+    "TABLES": {
+      "author": "LMFDB collaboration",
+      "title": "Elliptic curves over Q",
+      "version": "database, 18 Dec 2026",
+      "url": "https://www.lmfdb.org/EllipticCurve/Q/",
+      "passage": "Cremona labels 11a3, 37a1, 389a1",
+      "pdf_page": null,
+      "question": "Do stored equations and rank fields agree after freezing the run?",
+      "status": "web",
+      "files": [
+        {
+          "path": "sources/local/11a3.html",
+          "url": "https://www.lmfdb.org/EllipticCurve/Q/11a3/",
+          "sha256": "bef2821f545a23ba905b314a6558ef8ecf5473ab11499eb367c48e8000039650",
+          "role": "text"
+        },
+        {
+          "path": "sources/local/37a1.html",
+          "url": "https://www.lmfdb.org/EllipticCurve/Q/37a1/",
+          "sha256": "72b24cce9684d452a7a3f1beb8fd3fe6ee1341bb424a52b91fd21e219c9e8a31",
+          "role": "text"
+        },
+        {
+          "path": "sources/local/389a1.html",
+          "url": "https://www.lmfdb.org/EllipticCurve/Q/389a1/",
+          "sha256": "6b5386369c97a1b26718001b19e0fcbcbb5a8ff5e13234f8561c1522ca3d3ef0",
+          "role": "text"
+        }
+      ]
+    },
+    "GOLSHANI": {
+      "author": "Mohammad Golshani",
+      "title": "A true Π⁰₁ sentence independence of PA",
+      "version": "arXiv:2611.07321v3, 23 Nov 2026",
+      "url": "https://arxiv.org/abs/2611.07321v3",
+      "passage": "Def 2.4, Lemmas 2.5–6, Thms 2.3 and 2.7 pp.3–7",
+      "pdf_page": 4,
+      "question": "How are branches and codes supplied?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/GOLSHANI.pdf",
+          "url": "https://arxiv.org/pdf/2611.07321v3",
+          "sha256": "7803eb1bccfcdf7545a9576a15057e812417d04c341b75b03f965b25966fa821",
+          "role": "text",
+          "pages": 8
+        },
+        {
+          "path": "sources/local/GOLVERSION.html",
+          "url": "https://arxiv.org/abs/2611.07321",
+          "sha256": "626651d5eca00fb15c370c8cff12311d0f4df625857e9044586b9ba7f279d4e3",
+          "role": "versions"
+        }
+      ],
+      "origin": "Supplied PDF identical to arXiv v3."
+    },
+    "GT": {
+      "author": "R. Greenfeld and T. Tao",
+      "title": "Undecidable Translational Tilings with Only Two Tiles, or One Nonabelian Tile",
+      "version": "Discrete Comput. Geom. 70, 2023, arXiv:2108.07902v3, 2024",
+      "url": "https://arxiv.org/pdf/2108.07902",
+      "passage": "Thm 1.8, Rem 1.12 p.8, §§3–8, Lemma 9.3 pp.27–28",
+      "pdf_page": 8,
+      "question": "Which translations and which quantifiers?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/GT.pdf",
+          "url": "https://arxiv.org/pdf/2108.07902",
+          "sha256": "17a9a1ef844ad7ce1cb49e7f4e1b827edb62950d154121cee6b0f15a285d683a",
+          "role": "text",
+          "pages": 48
+        }
+      ],
+      "links": [
+        "https://arxiv.org/pdf/2108.07902",
+        "https://doi.org/10.1007/s00454-022-00426-4"
+      ]
+    },
+    "BERGER": {
+      "author": "Robert Berger",
+      "title": "The Undecidability of the Domino Problem",
+      "version": "Memoirs AMS 66, 1966",
+      "url": "https://doi.org/10.1090/memo/0066",
+      "passage": "domino problem",
+      "pdf_page": null,
+      "question": "Where do Wang tiles enter?",
+      "status": "metadata",
+      "files": [
+        {
+          "path": "sources/local/BERGER.json",
+          "url": "https://api.crossref.org/works/10.1090/memo/0066",
+          "sha256": "0c06f8039e134765f30168a56aee7f527725df43b4fb2d9e4ca95585d347e3f1",
+          "role": "metadata"
+        }
+      ],
+      "gap": "AMS HTTP 403."
+    },
+    "MARGINALS": {
+      "author": "J.-R. Chazottes, J.-M. Gambaudo, M. Hochman and E. Ugalde",
+      "title": "On the finite-dimensional marginals of shift-invariant measures",
+      "version": "ETDS 32, 2012, arXiv:1011.2442v2",
+      "url": "https://arxiv.org/pdf/1011.2442#page=4",
+      "passage": "Thms 2–3 and Prop 4 pp.3–4",
+      "pdf_page": 4,
+      "question": "Which box laws extend?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/MARGINALS.pdf",
+          "url": "https://arxiv.org/pdf/1011.2442",
+          "sha256": "2eab703270c3fbf1906f293d032169308791350ff1aef4f723ab3b5a737f1c19",
+          "role": "text",
+          "pages": 20
+        }
+      ]
+    },
+    "BOWEN": {
+      "author": "L. P. Bowen",
+      "title": "Density in Hyperbolic Spaces",
+      "version": "UT Austin dissertation, 2002",
+      "url": "https://adampunk.com/documents/landfall.pdf#page=9",
+      "passage": "§§1.2.2, 2.1 (2.5), 2.3.1 via Landfall p.9",
+      "pdf_page": null,
+      "question": "Which action underlies the density?",
+      "status": "citation",
+      "files": [],
+      "gap": "Citation via Landfall only. See RADIN for the argument.",
+      "links": [
+        "https://adampunk.com/documents/landfall.pdf#page=9",
+        "https://arxiv.org/pdf/math/0211417#page=14"
+      ]
+    },
+    "RADIN": {
+      "author": "L. Bowen and C. Radin",
+      "title": "Optimally dense packings of hyperbolic space",
+      "version": "Geom. Dedicata 104, 2004, arXiv:math/0211417v1",
+      "url": "https://arxiv.org/pdf/math/0211417#page=14",
+      "passage": "Example 6, printed pp.13–14",
+      "pdf_page": 14,
+      "question": "How is an invariant measure excluded?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/RADIN.pdf",
+          "url": "https://arxiv.org/pdf/math/0211417",
+          "sha256": "80a0c67a7f5993339e66408fdb364d655bff0a87081d8a1f8c480b643083ec88",
+          "role": "text",
+          "pages": 28
+        }
+      ]
+    },
+    "TILES": {
+      "author": "L. Bowen, C. Holton, C. Radin and L. Sadun",
+      "title": "Uniqueness and symmetry in problems of optimally dense packings",
+      "version": "Math. Phys. Electron. J. 11 paper 1, 2005",
+      "url": "https://www.maia.ub.es/mpej/Vol/11/1.pdf",
+      "passage": "§IV",
+      "pdf_page": 12,
+      "question": "What symmetry is required?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/TILES.pdf",
+          "url": "https://www.maia.ub.es/mpej/Vol/11/1.pdf",
+          "sha256": "e8bd5047c02f716d1df8eb5f67d3a2a5162b74f0cceed49ab3c52137e9e3340c",
+          "role": "text",
+          "pages": 34
+        }
+      ],
+      "links": [
+        "https://www.maia.ub.es/mpej/Vol/11/1.pdf",
+        "https://arxiv.org/abs/0705.0291"
+      ]
+    },
+    "DOL": {
+      "author": "N. Dolbilin and D. Frettlöh",
+      "title": "Properties of Böröczky tilings in high-dimensional hyperbolic spaces",
+      "version": "Eur. J. Combin. 31, 2010, arXiv:0705.0291v2",
+      "url": "https://arxiv.org/abs/0705.0291",
+      "passage": "§3, preprint Thm 3.4",
+      "pdf_page": 8,
+      "question": "Does the published Definition 3.4 have the same numbering?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/DOL.pdf",
+          "url": "https://arxiv.org/pdf/0705.0291",
+          "sha256": "b9cd6a91ab5e5e4a157ee94499098e89655617c7036b3ada219eca31c79aff1d",
+          "role": "text",
+          "pages": 17
+        }
+      ],
+      "gap": "The cited Definition 3.4 is not numbered that way in v2. Published version unchecked."
+    },
+    "LANDFALL": {
+      "author": "Adam Hyland",
+      "title": "Landfall",
+      "version": "nine-page version",
+      "url": "https://adampunk.com/documents/landfall.pdf",
+      "passage": "§3 p.7",
+      "pdf_page": 7,
+      "question": "Which operation requires the arrangement?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/LANDFALL.pdf",
+          "url": "https://adampunk.com/documents/landfall.pdf",
+          "sha256": "529d77adc0a0bf88a4257c06e763bc9544ee07f6dea5382514ea99693500b6e8",
+          "role": "text",
+          "pages": 9
+        }
+      ],
+      "links": [
+        "https://adampunk.com/documents/landfall.pdf",
+        "https://adampunk.com/documents/landfall.pdf#page=7"
+      ]
+    },
+    "UNDERHAND": {
+      "author": "Adam Hyland",
+      "title": "One Bit Is All You Need, And You Ain’t Got It",
+      "version": "c69eaa2eb7c180082600a93f8e328518caab34f1",
+      "url": "https://github.com/Protonk/underhand/tree/main/paper",
+      "passage": "paper lines 861 and 957, Observation.conflict",
+      "pdf_page": null,
+      "question": "What survives forgetting the history?",
+      "status": "sibling",
+      "files": [
+        {
+          "path": "../underhand/Underhand/Finite/Observation.lean",
+          "sha256": "52d433d4da03a80376786d3c347460e37b93521caa0b55f96b4d5ddcd7fff39b",
+          "role": "sibling",
+          "url": "https://github.com/Protonk/underhand/blob/c69eaa2eb7c180082600a93f8e328518caab34f1/Underhand/Finite/Observation.lean"
+        },
+        {
+          "path": "../underhand/paper/one-bit-is-all-you-need-and-you-aint-got-it.md",
+          "sha256": "e750b94a2b7da734fb08952af321266c52865d4187afac7a5595800112a4cd03",
+          "role": "sibling",
+          "url": "https://github.com/Protonk/underhand/blob/c69eaa2eb7c180082600a93f8e328518caab34f1/paper/one-bit-is-all-you-need-and-you-aint-got-it.md"
+        }
+      ],
+      "links": [
+        "https://github.com/Protonk/underhand/tree/main/paper",
+        "https://github.com/Protonk/underhand/blob/main/Underhand/Finite/Observation.lean"
+      ]
+    },
+    "TOROMI": {
+      "author": "Adam Hyland",
+      "title": "A two-sided certificate for a Navier–Stokes lifetime observable",
+      "version": "d057c9b6ae80e2086d0f9bee5a69ebe109687915",
+      "url": "https://github.com/Protonk/toromi/tree/main/paper",
+      "passage": "LifetimeSearchComplete.short_trial and Name.enclose_spec",
+      "pdf_page": null,
+      "question": "Who pays for the tail?",
+      "status": "sibling",
+      "files": [
+        {
+          "path": "../toromi/formal/Toromi/LifetimeSearchComplete.lean",
+          "sha256": "eac14eb34fbd6070cc2ed4ad0ae9849727ee197213b2b1fd6fd4b7b6edae71b5",
+          "role": "sibling",
+          "url": "https://github.com/Protonk/toromi/blob/d057c9b6ae80e2086d0f9bee5a69ebe109687915/formal/Toromi/LifetimeSearchComplete.lean"
+        },
+        {
+          "path": "../toromi/clients/lifetime/lean/ObliqueShear.lean",
+          "sha256": "ff51f04efd1bdb66ad4405e52f79254476d24ddb9a90826d761e03c3a68f033b",
+          "role": "sibling",
+          "url": "https://github.com/Protonk/toromi/blob/d057c9b6ae80e2086d0f9bee5a69ebe109687915/clients/lifetime/lean/ObliqueShear.lean"
+        },
+        {
+          "path": "../toromi/clients/lifetime/release/MeasuredShear.lean",
+          "sha256": "743fe1d3c8bff757cc96708cb6a6d1c56d03c7749f442fbe44cdfef3f2ebaf5b",
+          "role": "sibling",
+          "url": "https://github.com/Protonk/toromi/blob/d057c9b6ae80e2086d0f9bee5a69ebe109687915/clients/lifetime/release/MeasuredShear.lean"
+        }
+      ],
+      "links": [
+        "https://github.com/Protonk/toromi/tree/main/paper",
+        "https://github.com/Protonk/toromi/blob/main/LIBRARY.md"
+      ]
+    },
+    "YM": {
+      "author": "A. Jaffe and E. Witten",
+      "title": "Quantum Yang–Mills Theory",
+      "version": "Clay problem description",
+      "url": "https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf",
+      "passage": "p.12",
+      "pdf_page": 12,
+      "question": "Uniform in which variable?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/YM.pdf",
+          "url": "https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf",
+          "sha256": "3558403ca14c11e382f73a09e548222708540bfdf478cf96aa11c52d43e23e09",
+          "role": "text",
+          "pages": 14
+        }
+      ]
+    },
+    "FERMAT": {
+      "author": "N. Billerey, I. Chen, L. Dieulefait and N. Freitas",
+      "title": "On Darmon’s program for the generalized Fermat equation I",
+      "version": "arXiv:2205.15861v5, 2025",
+      "url": "https://arxiv.org/pdf/2205.15861",
+      "passage": "introduction",
+      "pdf_page": 1,
+      "question": "What is carried by a Frey construction?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/FERMAT.pdf",
+          "url": "https://arxiv.org/pdf/2205.15861",
+          "sha256": "50076644a1a513f24afb736320f8a69bad8a467af9c3fb3aaf867ae88ad63a78",
+          "role": "text",
+          "pages": 63
+        }
+      ],
+      "links": [
+        "https://arxiv.org/pdf/2205.15861",
+        "https://arxiv.org/pdf/2308.07062",
+        "https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/README.md"
+      ]
+    },
+    "FERMAT-II": {
+      "author": "N. Billerey, I. Chen, L. Dieulefait and N. Freitas",
+      "title": "On Darmon’s program for the generalized Fermat equation II",
+      "version": "arXiv:2308.07062v2, 2024",
+      "url": "https://arxiv.org/pdf/2308.07062",
+      "passage": "abstract and introduction",
+      "pdf_page": 1,
+      "question": "Which implication uses several curves?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/FERMAT1.pdf",
+          "url": "https://arxiv.org/pdf/2308.07062",
+          "sha256": "a8cbf89161b4b5e0be4e34da4c8666bff92ff4d8a4a4c3ff7035dcd2018ee455",
+          "role": "text",
+          "pages": 23
+        }
+      ]
+    },
+    "BEAL": {
+      "author": "OpenAI",
+      "title": "Beal’s conjecture and primes of order three",
+      "version": "14 Dec 2026 preprint guide",
+      "url": "https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/README.md",
+      "passage": "Thm 1.1 overview",
+      "pdf_page": null,
+      "question": "What is claimed for equal exponents?",
+      "status": "web",
+      "files": [
+        {
+          "path": "sources/local/FERMAT2.md",
+          "url": "https://raw.githubusercontent.com/openai/math/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/README.md",
+          "sha256": "df4f8f45bae4fc8872628cb5e6582714e19fb4ec16eb87fa966e1fd2ba8807bb",
+          "role": "text"
+        }
+      ]
+    },
+    "QUANTIFIERS": {
+      "author": "Claude operated by Juan Ospina",
+      "title": "The arithmetical complexity of the Birch–Swinnerton-Dyer conjecture: exact placements, finite certificates, and a Π₁ reduction of the refined formula modulo finiteness of Ш[p^∞]",
+      "version": "rStation paper 3 v1, 5 Dec 2026, AI-generated",
+      "url": "https://rstation.ai/problems/birch_swinnerton_dyer/papers/3",
+      "passage": "§2.2(g), §§3–4,7–10 and report",
+      "pdf_page": null,
+      "question": "What goes wrong at derivative zero?",
+      "status": "web",
+      "files": [
+        {
+          "path": "sources/local/QUANTIFIERS.html",
+          "url": "https://rstation.ai/problems/birch_swinnerton_dyer/papers/3",
+          "sha256": "56eed68b67306b9c296836a5b5d45995eb5f7cdaf55de823ca98a44120df3149",
+          "role": "text"
+        }
+      ]
+    },
+    "FRONTIER": {
+      "author": "David Ganz",
+      "title": "The decidability frontier of Diophantine problems: few unknowns, fields, function rings, incidence geometry, varieties, manifolds and semirings",
+      "version": "Hexagon 2612.00860v1, 9 Dec 2026, primarily AI-generated",
+      "url": "https://hexagonmath.org/pdf/2612.00860v1#page=17",
+      "passage": "Thms 3.3,3.5 pp.17–18, proofs pp.29–32",
+      "pdf_page": 17,
+      "question": "Which oracle stops the search?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/FRONTIER.pdf",
+          "url": "https://hexagonmath.org/pdf/2612.00860v1",
+          "sha256": "a4ef266a80c905a22d24b15a77a51eeb6d255c449dcd9e8817ffb44b7deefef6",
+          "role": "text",
+          "pages": 194
+        },
+        {
+          "path": "sources/local/FRONTIER2.html",
+          "url": "https://hexagonmath.org/abs/2612.00860",
+          "sha256": "3d36d697cf1a3c9c4725a938c8d0ddd53529a4058436fff3c31d87d341f4c832",
+          "role": "versions"
+        }
+      ]
+    },
+    "H10": {
+      "author": "OpenAI",
+      "title": "Hilbert’s tenth problem over the rational numbers",
+      "version": "6 Oct 2026 preprint",
+      "url": "https://github.com/openai/math/blob/main/preprints/Hilberts-tenth-problem-over-the-rational-numbers-October-6-2026/main.pdf",
+      "passage": "Thm 1.1",
+      "pdf_page": 3,
+      "question": "What restriction on the input is missing?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/H10.pdf",
+          "url": "https://raw.githubusercontent.com/openai/math/main/preprints/Hilberts-tenth-problem-over-the-rational-numbers-October-6-2026/main.pdf",
+          "sha256": "f79236c22b981fe66aaf3ba494a466bf26db212117db47d95a31bf0315af2b30",
+          "role": "text",
+          "pages": 62
+        },
+        {
+          "path": "sources/local/changes.md",
+          "url": "https://raw.githubusercontent.com/openai/math/main/CONTENTS.md",
+          "sha256": "5199e83374beb115be652c482c23fd79f71c8666c3559a127fca580e577703c9",
+          "role": "versions"
+        }
+      ]
+    },
+    "SELMER": {
+      "author": "OpenAI",
+      "title": "The two-primary Birch–Swinnerton-Dyer formula in Selmer corank at most one",
+      "version": "6 Oct 2026 preprint",
+      "url": "https://github.com/openai/math/blob/main/preprints/The-two-primary-Birch-Swinnerton-Dyer-formula-in-Selmer-corank-at-most-one-October-6-2026/paper.pdf",
+      "passage": "Thm 1.1",
+      "pdf_page": 4,
+      "question": "Which prime and which corank?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/SELMER.pdf",
+          "url": "https://raw.githubusercontent.com/openai/math/main/preprints/The-two-primary-Birch-Swinnerton-Dyer-formula-in-Selmer-corank-at-most-one-October-6-2026/paper.pdf",
+          "sha256": "734e4050dc8416c0f9ea7c9e15a29c6a8627feb53073e40b456d118f68d4dc5a",
+          "role": "text",
+          "pages": 164
+        }
+      ],
+      "links": [
+        "https://github.com/openai/math/blob/main/preprints/The-two-primary-Birch-Swinnerton-Dyer-formula-in-Selmer-corank-at-most-one-October-6-2026/paper.pdf",
+        "https://github.com/openai/math/blob/main/preprints/Exact-Birch-Swinnerton-Dyer-Formula-from-Low-Selmer-Corank-October-7-2026/exact-bsd-low-selmer-corank.pdf"
+      ]
+    },
+    "SELMER-EXACT": {
+      "author": "OpenAI",
+      "title": "Exact Birch–Swinnerton-Dyer Formula from Low Selmer Corank",
+      "version": "7 Oct 2026 preprint",
+      "url": "https://github.com/openai/math/blob/main/preprints/Exact-Birch-Swinnerton-Dyer-Formula-from-Low-Selmer-Corank-October-7-2026/exact-bsd-low-selmer-corank.pdf",
+      "passage": "Thm 1.1",
+      "pdf_page": 3,
+      "question": "Can low rank alone supply the hypothesis?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/SELMER1.pdf",
+          "url": "https://raw.githubusercontent.com/openai/math/main/preprints/Exact-Birch-Swinnerton-Dyer-Formula-from-Low-Selmer-Corank-October-7-2026/exact-bsd-low-selmer-corank.pdf",
+          "sha256": "64b46603e174462e5bb32d242852eb7f0afe6e519f26534e42fd3f178a16b885",
+          "role": "text",
+          "pages": 94
+        }
+      ]
+    }
+  }
+}

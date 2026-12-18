@@ -1,0 +1,39 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+export PYTHONDONTWRITEBYTECODE=1
+unset PYTHONOPTIMIZE
+python3 - <<'PY'
+import pathlib, re, sys
+print("Python", sys.version.split()[0], "reference", pathlib.Path(".python-version").read_text().strip())
+if sys.version_info < (3, 9) or not __debug__:
+    sys.exit("requires Python 3.9+ with assertions")
+for folder in ("Dovetail", "clients"):
+    for p in pathlib.Path(folder).rglob("*.lean"):
+        if re.search(r'\b(sorry|sorryAx|admit|axioms?|native_decide|native_compute|implemented_by|unsafe)\b', p.read_text()):
+            sys.exit("unchecked Lean declaration or placeholder in "+str(p))
+PY
+lake build Client
+lake env leanchecker Dovetail.Chase
+lake env leanchecker Client
+audit=$(mktemp -d)
+trap 'rm -f "$audit/Audit.lean" "$audit/out" "$audit/small"; rmdir "$audit"' EXIT
+{
+    echo "import Client"
+    for n in above chain; do echo "#print axioms Dovetail.$n"; done
+    for n in noCross fromContact meeting crossing synchronize fromSafe toContact chase approximate; do
+        echo "#print axioms Dovetail.Reports.$n"
+    done
+    echo '#print axioms atStop'
+    echo '#print axioms hidden'
+    echo '#print axioms bothShort'
+} > "$audit/Audit.lean"
+lake env lean "$audit/Audit.lean" > "$audit/out" || { cat "$audit/out"; exit 1; }
+cat "$audit/out"
+if grep -q 'sorryAx' "$audit/out"; then exit 1; fi
+python3 -m unittest discover -s experiments -v
+for name in walk curves reader controls; do python3 "experiments/$name.py"; done
+python3 experiments/small.py > "$audit/small"
+cat "$audit/small"
+diff -u notes/first-run.txt "$audit/small"
+./scripts/read --check

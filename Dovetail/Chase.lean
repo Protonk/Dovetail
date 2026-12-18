@@ -95,5 +95,26 @@ theorem chase (h : s.Sound a b) (m : s.Accumulates) (r : s.Attains a b) :
   let j := s.synchronize h m r
   ⟨⟨s.noCross h, s.fromSafe j⟩, ⟨s.toContact j, s.fromContact h⟩⟩
 
+-- An error budget can replace exact hits and monotonicity.
+-- At a tie it must vanish. Otherwise stay strictly inside the true gap.
+def Close (a b : Nat) := ∃ t k x y : Nat,
+  s.B t = finite k ∧ a ≤ s.A t + x ∧ k ≤ b + y ∧
+  (x + y = 0 ∨ x + y < a - b ∨ x + y < b - a)
+
+theorem approximate (h : s.Sound a b) (r : s.Close a b) :
+    (a ≤ b ↔ s.Safe) ∧ (b ≤ a ↔ s.Contact) := by
+  obtain ⟨t, k, x, y, ht, l, u, gap⟩ := r
+  refine ⟨⟨s.noCross h, ?_⟩, ⟨?_, s.fromContact h⟩⟩
+  · intro safe
+    have p := safe t
+    rw [ht] at p
+    change s.A t ≤ k at p
+    omega
+  · intro le
+    refine ⟨t, ?_⟩
+    rw [ht]
+    change k ≤ s.A t
+    omega
+
 end Reports
 end Dovetail

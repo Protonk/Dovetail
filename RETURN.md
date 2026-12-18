@@ -1,0 +1,9 @@
+# Return here · 18 December 2026
+
+From this checkout run `./scripts/check.sh`. Lean 4.33.1 built the library and client and replayed both modules. The main chase uses propext. The variant with slack also uses Quot.sound. Python 3.9.6 ran 14 tests. The catalogue has 49 entries, including 36 PDFs. Six full texts are absent locally. Manin p.68 was read online. See [gaps](sources/README.md).
+
+**Attempted claim** — a first meeting determines both ranks. With true (a,b) = (1,0), take (0,0) then (1,0) forever. Stopping at the first report proves only b = 0 and a ≥ 0. Continuing proves a ≥ 1 > b. Supply a ≤ b and the early reader can conclude both zero, while the long reader rejects the premise. This is synthetic. Run `python3 experiments/walk.py --budget 4 --guard` for the larger example and remove `--guard` to compare.
+
+The D = 9 third multiple was (73,−595), proving a ≥ 1. The adaptive reader stopped after 3,5,7,11 on both curves, despite different answers. For 389a1 the center enclosure still straddled zero. Charging the wrong tail at 65 terms yielded a false positive. [Derivations](notes/small.md)
+
+**Next day** — can Bob certify the central zero of 389a1 without Alice? Build a replayable exact modular-symbol calculation from the equation, including the identification of the newform. Keep the current interval and the 65-term negative control alongside it. This would replace the point-dependent lower-order argument on one example.
