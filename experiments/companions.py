@@ -81,14 +81,17 @@ def witnesses():
     assert (3+2)%5 == 0 and (3-1)%5 != 0
 
 
-def fourier(e, size=M, additive=R, multiplicative=None):
+def fourier(e, size=M, additive=R, multiplicative=None, *, traces=None):
     multiplicative = multiplicative or {}
     c = [0]*(size+1)
     c[1] = 1
     for p in range(2, size+1):
         if gcd(p, additive)>1 or any(p%j == 0 for j in range(2, isqrt(p)+1)):
             continue
-        ap = multiplicative[p] if p in multiplicative else p+1-count(e, p)
+        if p in multiplicative:
+            ap = multiplicative[p]
+        else:
+            ap = p+1-count(e, p) if traces is None else traces[p]
         assert ap*ap <= 4*p
         for j in range(1, size//p+1):
             c[p*j] = ap*c[j]-(p*c[j//p] if p not in multiplicative and j%p == 0 else 0)
