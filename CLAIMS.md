@@ -46,6 +46,15 @@ External theorem and finite checks | For the specified conductor 37 base and twi
 External analogy | At r = 2 under the stated everywhere unramified function-field hypotheses, vanishing of the normalized base-change derivative is equivalent to vanishing of the projected class in the specified quotient. No number-field transfer. | [YUNZHANG@3] [YUNZHANG@4] [YUNZHANG@6] [YUNZHANG@8], [statement](notes/zero.md#when-somebody-succeeds), `./scripts/read YUNZHANG 6`
 Conditional calculation | For Stein's equation and each finite layer of either tower, the second derivative of the ordinary product vanishes iff the base second derivative vanishes. Uses the double zero and nonvanishing of all companion factors. Neither vanishing established. | [Product rule](notes/zero.md#what-charles-could-contribute-to-such-an-argument), [tower inputs](notes/charles.md#why-the-difference-persists-in-the-towers), [controls](experiments/test_zero.py)
 
+## Astra's visit · 18 December 2026
+
+Status | Quantifiers and assumptions | Evidence and replay
+---|---|---
+Two readings by one visitor | Fresh Astra at high effort, restricted first packet and the same context for the second. The recognition framing was supplied. The second invitation explicitly mentioned the towers. | [Protocol and host's comparison](reports/astra-01/README.md), [first](reports/astra-01/first.md), [second](reports/astra-01/return.md)
+Conditional implication | Every triple of the four named points on Stein's equation passes the mod-two independence check. If analytic order two forced rank at most two here, any triple would eliminate two. That extra theorem is missing. | [Evidence](notes/four.md#try-to-spend-it-again), [duplicate control and triples](experiments/test_astra.py), `python3 -B -m unittest discover -s experiments -p test_astra.py -v`
+Mathematical argument and exact controls | For Stein's equation with the stated lower vanishings, the five-column determinant is $32000\sum_j D_j$ and $\sum_j D_j=40L''(E,1)/\Omega^+$. The displayed distribution relation cancels the multiplier. Centered reflection preserves the sum and allows either outcome. | [Derivation and tests](notes/paths.md), [NUMSYM@9], [integers](reports/fable-01/first-run.txt), `./scripts/check.sh`
+Computation with external inputs | On 389a1 at denominator 25, the unweighted translates span the sum-zero space and the weighted sum is positive. The same type of reflection and distribution identities hold. No independent vanishing relation for Stein's equation obtained. | [Bounds and hypotheses](notes/paths.md#try-to-prove-a-false-zero), [NUMSYM@4] [NUMSYM@9], [record](reports/astra-01/control.txt), `python3 -B experiments/astra.py`
+
 ## Evidence used in the searches
 
 Status | Quantifiers and assumptions | Evidence and replay

@@ -86,7 +86,7 @@ def validate():
             Path("HISTORY.md"), INDEX]
     for folder in ("notes", "onboarding", "reports/flight", "reports/flight/cards", "reports/sol-luna-01",
                    "reports/tie", "reports/sol-luna-02", "reports/transition", "reports/fable-01",
-                   "reports/opus-sol-01"):
+                   "reports/opus-sol-01", "reports/astra-01"):
         docs.extend(Path(folder).glob("*.md"))
     docs.append(Path("reports/sol-luna-01/visits/README.md"))
     docs.append(Path("reports/sol-luna-02/return/README.md"))
@@ -95,7 +95,9 @@ def validate():
         for key, page in re.findall(r'\[([A-Z][A-Z0-9-]*)(?:@(\d+))?\]', content):
             if key not in DB or (page and not 1 <= int(page) <= DB[key]["files"][0].get("pages", 0)):
                 sys.exit(f"unknown reference {key} {page} in {doc}")
-        for link in re.findall(r'\]\(([^)#]+)', content):
+        # A displayed group-law expression such as [k]([m]P) is not a link.
+        prose = re.sub(r'(?ms)^\\\[[ \t]*\n.*?^\\\][ \t]*$', '', content)
+        for link in re.findall(r'\]\(([^)#]+)', prose):
             if not link.startswith("https://") and not (doc.parent/link).exists():
                 sys.exit(f"broken link {link} in {doc}")
     print(f"{len(DB)} source keys, {count}/{len(seen)} optional files matched SHA-256")

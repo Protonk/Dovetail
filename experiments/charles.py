@@ -47,10 +47,10 @@ def product(a, b):
     return min(values), max(values)
 
 
-def symbol_boxes(coeffs, m, omega, sign=1):
+def symbol_boxes(coeffs, m, omega, sign=1, *, conductor=N):
     """Return signed intervals before using the lattice. Sign −1 is a control."""
-    assert sign in (-1, 1) and gcd(m, N) == 1
-    rl, rh = sqrt_box(N, N)
+    assert sign in (-1, 1) and gcd(m, conductor) == 1
+    rl, rh = sqrt_box(conductor, conductor)
     ql = exp_poly(2*pi_hi/(m*rl), 9)//1
     qh = ceil(exp_poly(2*pi_lo/(m*rh), 8))
     assert 0 < ql <= qh < S
@@ -71,7 +71,7 @@ def symbol_boxes(coeffs, m, omega, sign=1):
     result = {}
     print("m", m, "q times 10^16", ql, qh, "each tail ≤", ceil(tail*10**9), "/ 10^9")
     for a in units:
-        u = pow(N*a, -1, m)
+        u = pow(conductor*a, -1, m)
         # The Fricke eigenvalue is the negative of the global sign.
         left, right = sorted(sign*v for v in pieces[u])
         lo = pieces[a][0] + left - 2*tail
