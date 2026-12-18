@@ -4,6 +4,8 @@
 
 The following is an argument in ordinary mathematics using [SMITH2@10]. Only the finite transcript step is formalized. Its conclusion depends strongly on what an observation means.
 
+**Later audit.** See [the count behind the matching premise](counts.md), [the obstruction without a measure](appointments.md#what-a-group-of-readers-can-certify) and [what unrestricted waiting permits](appointments.md#what-can-be-learned-for-free). The private randomness and price calculations below belong to the earlier contract.
+
 ## Contract
 
 The secret is a displayed integral Weierstrass model over $\mathbb Q$ of a quadratic twist of $E:y^2+y=x^3+x^2-2x$ (389a1), including the trivial twist. Promise finite $\mathrm{Sha}[2^\infty]$. Queries, in any order and with repetitions, return

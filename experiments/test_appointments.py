@@ -28,6 +28,12 @@ def alternating_nullities(n):
     return counts
 
 
+def quotient_count(n, v, w):
+    """Forms killing two specified vectors in F_2^n descend to the quotient."""
+    dimension = n-len({v,w}-{0})  # distinct nonzero vectors are independent in a pair
+    return 2**(dimension*(dimension-1)//2)
+
+
 def play(tree, h):
     """Integer leaves are declarations. A triple stores depth, 2-child, 0-child."""
     record = []
@@ -158,6 +164,12 @@ class Appointments(unittest.TestCase):
             invertible *= (2**(n-1)-1)*2**(n-2)
             self.assertEqual(counts[0],invertible)
             self.assertGreater(3*invertible,sum(counts))
+            by_kernel = sum(total*2**(2*k) for k,total in enumerate(counts))
+            by_pair = sum(quotient_count(n,v,w)
+                          for v,w in product(range(2**n),repeat=2))
+            self.assertEqual(by_pair,by_kernel)
+            self.assertEqual(quotient_count(n,1,1),quotient_count(n,1,0))
+            self.assertGreater(quotient_count(n,0,0),quotient_count(n,1,1))
         # Counting bases as distinct kernels overcounts every plane six times.
         self.assertEqual(alternating_nullities(2),[1,0,1])
         self.assertNotEqual((4-1)*(4-2),1)

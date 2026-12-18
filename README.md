@@ -10,6 +10,8 @@ A meeting at k proves **$b\le k\le a$**. A strict crossing proves $a>b$. To conc
 
 [First sitting with Sol and Luna](reports/sol-luna-01/README.md) · [Try the tie question](onboarding/tie.md) · [Second sitting](reports/sol-luna-02/README.md) · [Return note](RETURN.md) · [Claim ledger](CLAIMS.md) · [Find a source](sources/README.md) · [First reading](notes/first.md)
 
+**Remove the fair coin.** [Who decided to stop?](notes/without.md) traces the assumptions in the old game and the objections to it. [Two changes of mind](notes/appointments.md) suffice for an answer that must eventually settle on every legal report stream. A final certificate is a separate demand. [Counting the twists](notes/counts.md) locates the remaining arithmetic dependency.
+
 ## Try two readers
 
 With Lean 4.33.1 installed through Elan and Python 3 (reference 3.9.6), run these commands from this directory. No Mathlib, Sage, PARI, network or private scans are required for the checks.

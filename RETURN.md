@@ -1,5 +1,9 @@
 # Return here · 18 December 2026
 
+## After withdrawing the coin
+
+Read the [solo audit](notes/without.md) first. Try the three successive continuations in [What changes on Thursday?](notes/appointments.md). The number of forced revisions and the possibility of recognizing the last revision are different questions. The [arithmetic check](notes/counts.md) separates the finite matrix calculation from the comparison with actual twists. No new readers have seen this work. Earlier cards and replies retain the rules under which they were written.
+
 ## After the second class
 
 Start with [two runs](reports/tie/next.md) or the [findings](reports/sol-luna-02/README.md). Three readers asked about changing the order of the demands. The [return visit](reports/sol-luna-02/return/README.md) exposed a counting error that can give the right total. The [price proof](reports/tie/price.md) also needs an arithmetic case absent from the first exercise, the [empty bag](notes/delay.md#the-empty-bag--after-the-second-sitting). The two-run card has yet to be tried with a fresh class.
