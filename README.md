@@ -8,7 +8,7 @@ Given an integral Weierstrass equation of nonzero discriminant, Alice certifies 
 
 A meeting at k proves **$b\le k\le a$**. A strict crossing proves $a>b$. To conclude equality at a meeting, supply $a\le b$ independently. That distinction is the starting point of this local reading room.
 
-[Return note](RETURN.md) · [Claim ledger](CLAIMS.md) · [Find a source](sources/README.md) · [First reading](notes/first.md)
+[First sitting with Sol and Luna](reports/sol-luna-01/README.md) · [Return note](RETURN.md) · [Claim ledger](CLAIMS.md) · [Find a source](sources/README.md) · [First reading](notes/first.md)
 
 ## Try two readers
 

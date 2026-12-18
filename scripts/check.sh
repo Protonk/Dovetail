@@ -26,7 +26,9 @@ trap 'rm -f "$audit/Audit.lean" "$audit/out" "$audit/small"; rmdir "$audit"' EXI
         echo "#print axioms Dovetail.Reports.$n"
     done
     echo '#print axioms Dovetail.Reader.finiteUse'
+    echo '#print axioms Dovetail.Reader.jointUse'
     echo '#print axioms Dovetail.Reader.noYes'
+    echo '#print axioms Mixed.oneFoil'
     echo '#print axioms Mixed.obstruction'
     echo '#print axioms atStop'
     echo '#print axioms hidden'

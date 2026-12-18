@@ -46,6 +46,8 @@ Follow a halting run on $E$. Take $M$ the lcm of the queried moduli and $m$ the 
 
 **Private randomness.** Even success probability strictly above $1/2$ on every input is impossible. Couple runs by the same private tape. If yes on $E$ has probability greater than $1/2$, restrict to yes runs using only the first $n$ queries in a fixed enumeration of the query *alphabet*. These events increase to the yes event since each halt uses finitely many queries. For some $n$ the restricted mass still exceeds $1/2$. A single foil matching that finite alphabet answers yes on **all those tapes**. No conditioning on a lucky stopping time is needed. Divergence counts as failure.
 
+On a [return visit](../reports/sol-luna-01/visits/README.md) a reader gave a rule attaining a tie on the reference while winning strictly on each rank-zero input. The proof above is sharp at half. [Reader.jointUse](../Dovetail/Reader.lean) and [Mixed.oneFoil](../clients/Client.lean) check the finite replay in the alternative proof using finitely many accepting coin prefixes.
+
 ## Controls and a next question
 
 * Move one level further on a **fixed** foil. The answer drops. With a given exponent bound $2^h$, $r_{h+1}=a$ on the entire promised class. Without a bound, a zero reply still certifies rank zero. Any pair with finite primary parts and all levels equal has equal rank by eventual stabilization.

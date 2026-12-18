@@ -83,8 +83,9 @@ def validate():
                 sys.exit("not PDF "+str(path))
             count += 1
     docs = [Path("AGENTS.md"), Path("README.md"), Path("CLAIMS.md"), Path("RETURN.md"), INDEX]
-    for folder in ("notes", "onboarding", "reports/flight"):
+    for folder in ("notes", "onboarding", "reports/flight", "reports/sol-luna-01"):
         docs.extend(Path(folder).glob("*.md"))
+    docs.append(Path("reports/sol-luna-01/visits/README.md"))
     for doc in docs:
         content = doc.read_text()
         for key, page in re.findall(r'\[([A-Z][A-Z0-9-]*)(?:@(\d+))?\]', content):

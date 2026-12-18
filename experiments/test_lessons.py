@@ -4,10 +4,10 @@ from itertools import product
 import unittest
 
 
-def sizes(n):
-    group = list(product(range(n), repeat=2))
-    killed = {(x,y) for x,y in group if (5*x)%n == (5*y)%n == 0}
-    image = {(5*x%n,5*y%n) for x,y in group if (25*x)%n == (25*y)%n == 0}
+def sizes(n, m):
+    group = list(product(range(n),range(m)))
+    killed = {(x,y) for x,y in group if (5*x)%n == (5*y)%m == 0}
+    image = {(5*x%n,5*y%m) for x,y in group if (25*x)%n == (25*y)%m == 0}
     return len(group), len(killed), len(image)
 
 
@@ -28,8 +28,10 @@ class Lessons(unittest.TestCase):
                 self.assertTrue(lo <= polynomial[j]*500000 <= hi)
 
     def test_same_first_level(self):
-        self.assertEqual(sizes(5),(25,25,1))
-        self.assertEqual(sizes(25),(625,25,25))
+        self.assertEqual(sizes(5,5),(25,25,1))
+        self.assertEqual(sizes(25,1),(25,5,5))  # cannot have s = 2
+        self.assertEqual(sizes(25,5),(125,25,5))
+        self.assertEqual(sizes(25,25),(625,25,25))
 
 
 if __name__ == "__main__":

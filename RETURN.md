@@ -1,6 +1,10 @@
 # Return here · 18 December 2026
 
-## Ready for a first class
+## After the first class
+
+The [first sitting](reports/sol-luna-01/README.md) is complete. Start with [08's return](reports/sol-luna-01/visits/README.md). The opening for the next sitting can stay as it was. The exit now names Tuesday's two reports explicitly. [Two pupil proposals](reports/sol-luna-01/next.md) are ready for another reader, one about a lift and one about an additional twist.
+
+## Earlier entry, before the first class
 
 Start with the [desk](reports/flight/README.md) or the [pencil exercise](onboarding/README.md). Keep the early accounts even if a pupil later changes their mind. At preparation time no pupils have been seated.
 

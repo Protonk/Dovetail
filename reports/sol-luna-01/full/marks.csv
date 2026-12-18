@@ -1,0 +1,195 @@
+seat,stage,verdict,support,evidence,snag_or_question
+01,offer,?,S,[Prediction] Reserves equality for an added theorem. No unconditional guess.,
+01,offer,"A at least two, B undetermined",S,[Inference] A has witnesses. Equal ambient dimensions permit different unmarked subspaces. Explicitly limits the example to vector spaces.,
+01,offer,Common bound unstated,O,[Inference] Gives the lower bound on A only.,Does “does not let me infer rank(B)” mean its exact value? What does the ambient dimension bound?
+01,offer,Certified basis on B,S,[Observation] Requests B’s point-class basis or dimension under the promised rank interpretation.,
+01,meeting,N,S,[Sign] Gives a ≥ 4 and b ≤ 4 from one-sided certificates that can still improve.,
+01,meeting,Seek points or earlier nonvanishing,S,[Thursday] Also names the reverse bounds a ≤ 4 and b ≥ 4 that would settle equality.,
+01,meeting,"Abstract (5,4)",S,[Continuation] Adds one point and retains Bob’s report. Makes no claim of a curve.,
+01,tool,s at least two,S,[Lower bound] Uses A’s two independent witnesses.,
+01,tool,s could exceed two,X,"[Upper bound] Denies that the given data determine s, leaving A’s upper bound open.","At “s could exceed 2”, how could 5³ elements of H[5] fit in a group of order at most 25?"
+01,tool,Elementary group if s = 2,S,[Conditional classification] Counts 25 elements killed by 5 and excludes cyclic order 25 because only five are killed.,
+01,tool,Y,S,"[Conditional identification] Under s = 2, uses 5H[25] = 0 on B and lifting witnesses on A to identify yes with A.",
+01,tool,N,X,[Final identification] Ultimately says identification needs another directory fact or measurement.,“classification and identification need more directory facts” carries the earlier size error into the final verdict.
+01,tool,Untwisted entry only,S,[Directory use] Explicitly sets the remaining entries aside.,
+01,transfer,N,S,[Identification] B answers no for C₅² and yes for C₂₅ × C₅ or C₂₅². A answers yes.,
+01,transfer,A has rank two,S,[Surviving facts] Bounds A between its witnesses and measured s. Keeps B at zero.,
+01,transfer,Same member and twist,S,[Disproof] Requires a permitted D and a verified nonzero lift with rank zero on that curve.,
+01,transfer,Check small permitted D,S,[Test] Enumerates squarefree D coprime to 130 and asks for lifts and independent rank evidence.,
+01,transfer,Preserve computations and bounds,I,"[Failure log] Specifies exact D, models, certificates and bounds for a failed check.",“Small” leaves the selection cutoff open. Will refusal and timeout records survive alongside completed runs?
+01,wait,N,S,"[Rule] After a finite all-two run, two entries J+1 with a = 0 replay every answer and the decision.","If it makes no queries, any positive length suffices."
+01,wait,Known bound N,S,[New promise] Gives the reader N before asking N+1 and distinguishes an undisclosed bound.,
+01,twists,N,S,[Interleaving] One twist for the lcm and largest depth matches every requested residue and reply.,Use 1 for any empty request list.
+01,twists,N,S,"[Single pair] The rank-zero bag gives zero beyond m, while the reference stays at two.",
+01,twists,?,S,"[Coins, partial] Spots the problem with a different matching rival for each finite transcript. Leaves the probability claim open.",“May yield success” is tentative. Can one bound both request types on a set of accepting runs of mass above half?
+01,return,Keep the one-sided bounds,S,[Thursday] Cites monotonicity and convergence. Drops the conjecture and distinguishes later evidence.,
+01,return,N,S,[Warrant] The given matching premise says nothing about descent after twisting both by 5.,
+01,return,Compare a candidate pair,S,[Test] Computes both transformed first replies and limits a mismatch to that pair.,"What would rule out every candidate for one fixed M,m?"
+02,offer,Order zero or two,S,[Inference] Evenness and the positive lower bound on u₂ leave u₀ decisive.,
+02,offer,Exact zero or exclusion,S,[Observation] Asks for a theorem proving u₀ = 0 or an interval excluding zero and names both outcomes.,
+02,offer,?,S,[Prediction] Withholds a forecast from the readings alone.,
+02,meeting,N,S,[Sign] Gives 4 ≤ a and b ≤ 4. Makes exact equality conditional on the conjecture for this curve.,
+02,meeting,Fifth point or earlier nonzero,S,[Thursday] Either gives strict inequality. The opposite bounds would settle equality.,
+02,meeting,"Abstract (5,4) forever",S,[Continuation] Both streams stabilize at their proposed truths with no claim of a curve.,
+02,tool,Order two,S,"[Saved interval] Compares the nonzero threshold above 1/144 with |2u₀| ≤ 10⁻⁵, forcing the central zero.",
+02,tool,N,S,"[Weak bounds] Gives Ω = 1/6 and ratio 1/24, attaining 1/144 in a formal example.",
+02,transfer,Order two or four,S,[Stein] Uses 2 × 10⁻⁶ < 1/2400 to exclude nonzero u₀. Leaves u₂ open.,
+02,transfer,Two polynomials,S,"[Examples] Uses 2(0.1z² + 4.5z⁴) and 9z⁴, with both coefficients in range.",
+02,transfer,Order two against rank at least four,S,[Later evidence] Explicitly says certified nonzero u₂ would refute equality on this curve.,
+02,transfer,Decide zero and order,S,[Gap to decision] An interval narrower than g that contains zero forces u₂ = 0.,
+02,transfer,Y,S,[Decision to gap] Returns 1 for order four. For order two refines to exclusion and takes a rational positive lower bound.,
+02,transfer,May wait forever on zero,S,[Termination] Identifies the risk in refining to exclusion without the decision.,
+02,wait,N,S,"[Rule] Simulates the finite yes path on the empty bag. Fixes two entries at a covering M before the second run, allowing no requests.",
+02,wait,Known maximum B,S,[New promise] The reader can use B+1 to see a directly.,
+02,twists,N,S,"[Interleaving] Covers the transcript by one lcm and a depth bound, both defaulting to 1. One twist replays all replies.",
+02,twists,N,S,"[Single pair] Any fixed rank-zero bag runs out, while the reference stays at two.",
+02,twists,N,S,"[Coins] The bounded-request yes events increase to finite acceptance. One N captures more than half and one twist for lcm(1,…,N), N repeats those same paths.",
+02,return,Keep the entry,S,"[Thursday] Keeps opposing bounds, drops Wednesday and identifies the added period argument as a possible source of stronger evidence.",
+02,return,N,S,[Warrant] Original congruence and bag guarantees give no transformed descent dimension.,
+02,return,"Fix M,m and test several matches",S,"[Test] Compares both 5-twists and separates one instance from a proof or obstruction for a fixed M,m.",
+03,meeting,N,S,[Sign] Gives a ≥ 4 ≥ b and makes both equal to four conditional on equality.,
+03,meeting,Fifth point or earlier nonzero,S,[Thursday] Either would disprove equality. Notes that closing the opposite bounds would certify the values.,
+03,meeting,"Abstract move to (5,4)",S,[Continuation] Describes a change in Alice’s report without claiming a curve.,
+03,offer,Tentative B at least two,I,[Prediction] Labels the guess tentative and expressly recognizes the absence of direct support.,
+03,offer,Common upper bound d ≥ 2,S,"[Inference] Uses the witness on A and offers dimensions two and zero inside d, explicitly as linear algebra.",
+03,offer,Identification preserving point classes,S,[Observation] Suggests carrying A’s witnessed classes to B by an identification.,
+03,tool,A and s both two,S,[Bound] |H[5]| ≤ 25 gives the upper bound and A’s witnesses force the other direction.,
+03,tool,H is C₅²,S,[Group] The two-dimensional subgroup killed by 5 exhausts the order budget.,
+03,tool,Y,S,[Identification] The image on B vanishes while A’s point classes provide nonzero lifts.,
+03,tool,Untwisted rational entry only,S,[Directory use] Separates the common entry from the supplied arithmetic facts.,
+03,transfer,N,S,"[Identification] Offers C₅² for no and C₂₅ × C₅ for yes, each with s = 2 and allowed order.",The query needs only some nonzero lift. What changes if it asks whether every class lifts?
+03,transfer,A remains rank two and answers yes,S,[Surviving facts] Keeps A’s witnesses and measured dimension in both group examples.,
+03,transfer,Both certificates on one member,S,"[Disproof] Specifies an allowed D, a member, rank zero and a nonzero lift.",
+03,transfer,Freeze D from 1 to 1000,S,[Test] Filters squarefree D coprime to 130 and checks both members where possible.,
+03,transfer,Keep every input and unresolved case,S,"[Failure log] Explicitly retains certificates, results and unfinished cases.",
+03,wait,N,S,"[Rule] Simulates the all-two run, fixes two entries at a covering M ≥ 1 before replay, and invokes determinism for the transcript.",
+03,wait,Known uniform upper bound U,S,[New promise] Gives U before any queries and tests positivity at U+1.,
+03,twists,N,S,"[Interleaving] One simultaneous match for the lcm and depth bound, defaulting to 1, blocks a sound finite yes.",
+03,twists,N,S,[Single pair] Eventual answers equal the two distinct ranks.,
+03,twists,N,S,[Coins] Finite accepting prefixes capture mass above half. One twist covers all selected queries and repeats the error even allowing nontermination elsewhere.,
+03,return,Keep the entry,S,"[Thursday] Names eventual attainment, drops Monday, and limits the new arithmetic premise to the restricted reader on curves.",
+03,return,N,S,[Warrant] The given premise supplies no control of the added twist’s first reply.,
+03,return,"Freeze a finite range for M,m",S,[Test] Checks certified matches against the further-twisted reference. A match proves one instance and a finite failure leaves existence open.,
+04,meeting,N,S,[Sign] Withholds finality and describes the two certificates actually seen. Alice could still add a point.,
+04,meeting,Both are lower bounds,X,[Bounds] Groups the two reports together despite describing Bob’s index-four certificate.,"At “certified lower bounds”, which way does a nonzero coefficient at four constrain the first nonzero index?"
+04,meeting,Inspect new certificates,S,[Thursday] Asks for underlying certificates and would accept a certificate establishing both exact values.,
+04,meeting,Both can rise,X,[Continuation] Labels the example abstract but allows Bob’s best index to increase.,“They may both increase” loses Bob’s existing certificate at four. Could an earlier nonzero replace it?
+04,offer,Excludes order zero,X,"[Opening claim] Bases the exclusion on positivity of u₂, then reverses it in the same reply.",“The readings exclude order zero” conflicts with the later “order zero remains possible”.
+04,offer,Order zero or two,S,[Later conclusion] Uses positivity of u₂ and uncertainty in u₀ to leave both orders open.,
+04,offer,Exact central vanishing,S,[Observation] Asks for proof of u₀ = 0 alongside the positive u₂ certificate.,
+04,offer,Order two plausible,I,"[Prediction] Treats “near-zero” as a reason to guess, expressly withholding certification.",
+04,tool,Order two,S,[Saved interval] Uses |2u₀| ≤ 10⁻⁵ and the strict lower threshold above 1/144 for nonzero values. Applies u₂ > 0.,
+04,tool,N,S,[Weak bounds] Ω = 1/6 and ratio 1/24 realize equality at 1/144.,
+04,transfer,Central zero after reconsideration,I,[Stein] Retracts “do not force vanishing” and obtains the right threshold for |2u₀| but compares with the bound on |u₀|.,"At “larger than 10⁻⁶”, double the enclosure as well. Does 2 × 10⁻⁶ clear the same threshold?"
+04,transfer,Two or four,S,"[Orders] After the central zero, u₂ remains unsettled and u₄ is positive.",
+04,transfer,Quadratic example with u₂ = 1,X,[Example] Uses the right expansion but a coefficient outside the allowed range.,“u₂=1” exceeds 0.221871. Which smaller nonzero value works?
+04,transfer,Quartic example,S,[Example] The family 2u₄z⁴ fits for any allowed u₄.,
+04,transfer,Order two conflicts with prediction,I,[Later evidence] Gets analytic order two but speaks of a “rank-four prediction”.,"What do the four witnesses already prove, even if a fifth point exists?"
+04,transfer,Decide whether u₂ = 0,I,[Gap to decision] Refinement detects nonzero values. The zero branch presumes the fact being tested.,"At “if u₂=0 ... the latter is impossible”, what finite observation excludes |u₂| ≥ g?"
+04,transfer,Y,S,[Decision to gap] Returns 1 on zero and otherwise refines until a positive lower bound is certified.,
+04,transfer,May wait trying to prove a false zero,I,"[Termination] Discusses “when u₂≠0 if asked to prove zero”, a different search from refining to exclude zero.",Which input makes the proposed exclusion search run forever without the decision?
+04,wait,N,S,"[Rule] From the reference yes path sets J = 0 if empty, uses two copies of J+1 before replay, and gets identical queried counts.",
+04,wait,Known length bound B,S,"[New promise] The chooser respects B and the reader asks B+1, revealing a.",
+04,twists,N,S,[Interleaving] One twist for a common multiple and m above all queried depths repeats the entire positive decision path.,
+04,twists,N,S,[Single pair] A fixed rank-zero twist drops to zero beyond m.,
+04,twists,?,S,"[Coins, partial] Identifies unbounded stopping and the failure of one transcript to cover every random path. Explicitly leaves the claim open.","Must one twist mimic all paths, or just a set of yes paths of mass above half?"
+04,return,Keep the refusal to close,S,[Thursday] Cites convergence without a signal and drops Monday’s values.,
+04,return,Both still lower bounds,X,[Thursday qualification] Repeats the earlier classification under the same premises.,“Evidence of lower bounds” still reverses Bob’s inequality.
+04,return,N,S,[Warrant] The matching premise lacks any rule for descent after another twist.,
+04,return,Test closure under the shared twist,I,"[Test] Proposes checking family stability and matching a new modulus, with no particular instance or obstruction to the required first reply.",Why demand a new coefficient congruence? Can one test the two first replies on an existing match?
+05,meeting,N,S,[Sign] Gives a ≥ 4 ≥ b and makes exact values conditional on equality. Records two agreements.,The second agreement belongs to Wednesday. The inequalities already hold on Tuesday.
+05,meeting,Fifth point or earlier nonzero,S,[Thursday] Both tests could force strict inequality under the certification rules.,
+05,meeting,"Abstract (5,4)",S,[Continuation] Marks the changed report as an abstract trajectory.,
+05,offer,Order zero or two,S,[Inference] Uses evenness and positive u₂. Explicitly leaves the choice unresolved.,
+05,offer,Prove zero or exclude it,S,[Observation] Requests exact central vanishing or an interval excluding zero.,
+05,offer,?,S,[Prediction] Says the evidence cannot decide and volunteers no forecast.,
+05,tool,Order two,S,"[Saved interval] Compares |2u₀| ≤ 10⁻⁵ against the strict nonzero threshold above 1/144, forcing central vanishing.",
+05,tool,N,S,[Weak bounds] Gives Ω = 1/6 and ratio 1/24 and explicitly calls these numerical inputs.,
+05,transfer,Two or four,S,"[Stein] Uses 2 × 10⁻⁶ < 1/2400 for the central zero, leaving both higher orders open.",
+05,transfer,Two polynomials,S,[Examples] Uses u₄ = 4.5 throughout with u₂ = 0 or 0.1 in the normalized expansion.,
+05,transfer,Contradiction to rank equality,S,[Later evidence] Uses a ≥ 4 and the order-two outcome if u₂ proves nonzero.,
+05,transfer,Decide zero and order,S,[Gap to decision] Width below g makes containment of zero decisive.,
+05,transfer,Y,S,[Decision to gap] Uses 1 for order four and a positive lower bound obtained after exclusion for order two.,
+05,transfer,May wait forever on zero,S,[Termination] Specifies the danger of an unconditional exclusion search.,
+05,wait,N,S,"[Rule] Uses the all-two transcript to fix two covering lengths, allowing an empty query list. The same decision fails on a = 0.",
+05,wait,Known bound B,S,[New promise] Supplies B in advance and reads a at B+1.,
+05,twists,N,S,[Interleaving] The product of the moduli covers each divisor. One simultaneous match at a covering depth reproduces the finite acceptance.,
+05,twists,N,S,[Single pair] A fixed alternative eventually replies zero while the reference stays at two.,
+05,twists,N,S,"[Coins] Chooses disjoint terminal coin prefixes of mass above half and pools their queries into one M,m. The same twist receives every selected erroneous yes.",
+05,return,Keep the entry,S,"[Thursday] Uses opposing bounds, drops Wednesday and explains why the later denominator premise only controls the central value.",
+05,return,N,S,[Warrant] The premise specifies only original residues and descent replies.,
+05,return,Tabulate transformed first replies,S,"[Test] Fixes M,m, checks rank-zero matches against the transformed reference, and distinguishes finite success from a universal result.",
+06,meeting,N,S,[Sign] Refuses finality because the best reports can still improve and convergence is unannounced.,
+06,meeting,Agreement by Tuesday,I,[Bounds] Records the two reported fours but leaves the inequalities implicit.,At “lower/upper-style” which is which? Can a certificate at index four rule out earlier nonvanishing?
+06,meeting,Look for advances or fresh certificates,S,[Thursday] A later increase could be Alice adding a point. Repeated agreement would leave the file open.,What would improvement look like for Bob?
+06,offer,Tentative equality,I,[Prediction] Offers matching arithmetic as a possible interpretation and withholds a proof.,
+06,offer,"A at least two, B undetermined",S,[Inference] Uses A’s witness and distinguishes different subspaces of equal-dimensional spaces from examples of curves.,
+06,offer,No stated relation to B’s rank,I,[Bounds] Never extracts the shared upper bound. The context permits a reading about exact determination alone.,"At “no stated theorem relating its dimensions to rank(B)”, what inequality follows from the promised subspace?"
+06,offer,Identify B’s point classes,S,[Observation] A certified basis would determine the dimension under the given promise.,
+06,tool,s = 2,S,"[Bound] After “no further constraint”, uses the size cap on H and A’s witnesses to obtain s ≤ 2 and s ≥ 2. States s bounds A.",The size calculation resolves the initial reservation. What rank does this force on A?
+06,tool,Cyclic or elementary,X,[Group] Keeps cyclic order 25 after concluding |H[5]| = 25.,"At “cyclic of order 25”, how many of those 25 elements are killed by 5?"
+06,tool,Order 25 elements govern B’s lifts,S,"[Lift calculation] For the two abstract groups considered, a nonzero multiple in 5H[25] requires an element of order 25.",
+06,tool,Y,X,[Identification] Assigns a positive answer to B in the cyclic case and treats the query as identifying the group type.,“A positive lift query identifies B” overlooks A’s guaranteed lifting points and the exclusion of cyclic H.
+06,tool,Untwisted entry only,S,[Directory use] Names the untwisted s and separates the extra lift query.,
+06,transfer,N,S,[Identification] B answers yes for C₂₅² and no for C₅². Both have s = 2 within the enlarged budget.,
+06,transfer,A still has rank two,S,[Surviving facts] Uses the measured upper bound and A’s two witnesses. Retains B’s rank zero.,Which answer remains guaranteed on A?
+06,transfer,"Same member, two certificates",S,"[Disproof] Requires an allowed D, a certified rank zero and a certified nonzero lift for one curve.",
+06,transfer,Check both curves at one small D,S,[Test] Chooses one permitted small squarefree D and looks for independent rank evidence and lift computations.,
+06,transfer,Keep identifiers and computations,I,"[Failure log] Lists exact D, models, rank evidence and computations but leaves selection and unresolved runs implicit.",How is “a small permitted squarefree D” chosen? Where would a refusal or timeout appear?
+06,wait,N,S,[Rule] Rejects the one-entry attempt within the reply because it gives one. Uses two long entries to repeat every two and force the same yes.,"For an immediate decision, any two positive entries work."
+06,wait,Known bound B,S,[New promise] Supplies B before the reader asks B+1 to learn a.,
+06,twists,N,S,[Interleaving] One M divisible by each modulus and a covering m yield one twist with all matching replies.,The empty request types can use 1.
+06,twists,N,S,"[Single pair] Any finite bag expires, exposing the different rank.",
+06,twists,?,S,"[Coins, partial] Proposes coupling all runs below one finite cutoff and identifies the remaining probability issue. Explicitly leaves it open.","Does the cutoff need uniform tail control on every input, or only enough accepting probability on the reference?"
+06,return,Keep the agreement with a caveat,S,"[Thursday] Uses unannounced convergence, drops Monday, and keeps later arithmetic separate. Makes no new directional claim.",
+06,return,N,S,[Warrant] Original descent replies and equation congruences leave the effect of twisting by 5 open.,
+06,return,Compare both further twists,S,[Test] Proposes preserving equations and certificates and checking stability of the congruence-and-bag construction.,"A failure for one candidate leaves other matches for the same M,m open."
+07,offer,Guess B at least two,I,"[Prediction] Explicitly offers a guess, separately from the bounds it can defend.",
+07,offer,Common upper bound d,S,[Inference] Writes 0 ≤ rank(B) ≤ d and 2 ≤ rank(A) ≤ d. Limits the different-subspaces example to linear algebra.,
+07,offer,Witness on B,S,[Observation] Requests independent rational point classes on B to establish its lower bound.,The phrase “independent witness of two” needs independence of the classes themselves.
+07,meeting,N,S,[Sign] Gives a ≥ 4 ≥ b and identifies the additional inequality a ≤ b as sufficient.,
+07,meeting,Another point or earlier nonzero,S,[Thursday] Either change forces a > b.,
+07,meeting,"Abstract (5,3)",S,[Continuation] Moves both reports in their allowed directions and explicitly declines to identify a curve.,No parity premise was supplied on this card.
+07,tool,A and s both two,S,[Bound] The order cap bounds the dimension of H[5] by two. A’s witnesses attain it.,
+07,tool,H is C₅²,S,[Group] All 25 elements are killed by 5.,
+07,tool,Y,S,[Identification] Zero lift image on B and nonzero lifting point classes on A give opposite answers.,
+07,tool,Untwisted rational entry only,S,[Directory use] Distinguishes the entry from the separate pair-specific facts.,
+07,transfer,N,S,[Identification] Uses C₅² for no and C₂₅ × C₅ for yes. Both have dimension two at level 5 and fit the budget.,
+07,transfer,A stays at two and answers yes,S,[Surviving facts] Keeps both ranks and the witnesses’ lift behavior.,
+07,transfer,Rank zero and a nonzero lift together,S,[Disproof] Requires certificates on one actual member for a permitted D.,
+07,transfer,Check allowed D through 100,S,"[Test] Filters squarefree D coprime to 130, checks the rank theorem’s hypotheses and requests exact 25-to-5 lift computations.",
+07,transfer,Keep failed and unresolved cases,S,"[Failure log] Preserves inputs and certificates for successes, failures and inconclusive cases.",
+07,wait,N,S,"[Rule] Uses a finite reference run to choose two lengths M, default 1. Fixes the alternative before replay and invokes determinism through the answer.",
+07,wait,Known bound K,S,[New promise] Reads the true value at depth K+1.,
+07,twists,N,S,"[Interleaving] Takes the lcm and a covering depth, using 1 for empty lists. One twist repeats the complete transcript.",
+07,twists,N,S,[Single pair] Both finite bags eventually expose the different ranks.,
+07,twists,N,S,[Coins] A finite collection of accepting prefixes covers mass above half. Combines their moduli and depths before choosing one twist. Specifies finite output on successful runs.,
+07,return,Keep the bounds,S,"[Thursday] Uses the directions, drops Wednesday and names a ≤ b as an extra premise sufficient for equality.",
+07,return,N,S,[Warrant] No given relation connects the two filtrations before and after twisting by 5.,
+07,return,Test m = 1 and small fixed M,S,[Test] Compares the additional first reply on certified matches with the reference and leaves failed finite searches inconclusive.,
+08,offer,Zero or two,S,[Inference] Splits on u₀ = 0 because the u₂ interval is strictly positive and the u₀ interval straddles zero.,
+08,offer,Exact central zero or exclusion,S,[Observation] Requests a theorem giving F(0) = 0 or a certified interval excluding zero.,
+08,offer,Order two plausible,I,[Prediction] Points to the colleague’s entry while explicitly distinguishing that guess from the readings.,
+08,meeting,N,S,[Sign] Gives rank at least four and analytic order at most four. Withholds both exact values.,
+08,meeting,Close both bounds,S,[Thursday] Requests a rank upper bound and vanishing below four. Also names discoveries that would defeat equality.,
+08,meeting,Further fours,S,[Continuation] Treats repeated reports as illustrative and denies that seeing more of them proves exactness.,I read “further reports” as a finite stretch. What if the whole infinite history were supplied?
+08,tool,Order two,S,[Saved interval] Compares |2u₀| ≤ 10⁻⁵ with Ω/24 > 1/144 and applies the positive u₂ certificate after proving u₀ = 0.,
+08,tool,N,S,"[Weak bounds] Gives Ω = 1/6 and L(1) = 1/144, attaining the allowed ratio 1/24.",
+08,transfer,Two or four,S,[Stein] Correctly compares 2 × 10⁻⁶ to 1/2400 and keeps u₂ unresolved with positive u₄.,
+08,transfer,Two polynomial families,S,[Examples] Gives 2(u₂z² + u₄z⁴) with u₂ nonzero and 2u₄z⁴. Reads the coefficients within the given intervals.,Which concrete in-range coefficients would instantiate each family?
+08,transfer,Order two defeats order four,S,[Later analytic evidence] States the consequence of certified nonzero u₂ for the proposed analytic entry.,
+08,transfer,Rank consequence absent,O,[Later arithmetic evidence] Stops at refuting the order-four entry.,How would b = 2 compare with the four independent points already certified?
+08,transfer,Decide zero versus nonzero,S,[Gap to decision] Refines to a certified magnitude below g or to exclusion of zero.,
+08,transfer,Zero test decides order,S,"[Scope] With central zero and u₄ nonzero, the zero decision separates the two orders.",
+08,transfer,?,O,[Decision to gap] Discusses a reduction from rank or undecidability instead. Gives no construction of g from the decider.,"At “a reduction from rank”, the direction changes. What can a zero decision let you return immediately?"
+08,transfer,Zero search may wait forever,S,[Termination] Recognizes that effective enclosures alone semidecide nonzero and exact zero may remain unresolved.,
+08,wait,N,S,[Rule] Takes J from a finite all-two reference run. Two lengths at least J on a fixed second input repeat the decisions even adaptively.,For zero requests any positive lengths work. The choice follows simulation of the first run.
+08,wait,Known bound B,S,[New promise] States who supplies B before the reader asks B+1 and observes a.,
+08,twists,N,S,[Interleaving] One common multiple and covering depth suffice to replay the reference path on a rank-zero twist.,Take 1 for any unused query type.
+08,twists,Y,S,"[Match for each depth] Reads “a matching pair at every depth” as allowing a different witness for each depth, as the next clause explains.",The opening could suggest a single fixed pair. Which parameter is chosen first?
+08,twists,N,S,"[Single pair, implicit] For any fixed m the twist “later ... drops to zero” while the reference stays at two.",The calculation resolves the ambiguous opening only when the two quantifier orders are separated.
+08,twists,?,S,"[Coins, partial] Proposes one twist for a set bounded in both query types. Leaves open how much probability can be captured.",Try bounding finite yes runs on the reference alone. Which increasing events exhaust that probability?
+08,return,Replace the analytic entry,S,[New evidence] Uses the period and denominator theorem and u₂ positivity to upgrade the first offer to order two on 389a1.,“I replace my first entry” refers to the earlier offer. This is a stronger result with new evidence.
+08,return,Thursday entry unaddressed,O,[Thursday] Calls the report discussion dispensable for this curve without revisiting the original meeting or choosing a detail dispensable there.,Was the meeting curve identified with 389a1? Which Thursday claim would stand under the original assumptions?
+08,return,N,S,[Warrant] The given statement only matches the original inputs.,
+08,return,Study the transformation of r₁,S,[Test] Proposes computing how both first replies transform under the common twist.,"“A small explicit counterexample” would need to rule out all matches for some M,m. A failed pair alone would not suffice."

@@ -41,16 +41,25 @@ private theorem ceiling (qs : List Query) : ∃ n, ∀ q ∈ qs, q.2 ≤ n := by
     · exact Nat.le_max_left _ _
     · exact Nat.le_trans (bound _ hm) (Nat.le_max_right _ _)
 
+theorem oneFoil {X : Type} (rank : X → Nat)
+    (see : X → Query → List Nat) (target : X)
+    (foils : ∀ n, ∃ x, rank x = 0 ∧ ∀ q : Query, q.2 ≤ n → see x q = see target q)
+    (rules : List (Rule Query (List Nat)))
+    (runs : ∀ next ∈ rules, Ends next (see target) [] true) :
+    ∃ x, rank x = 0 ∧ ∀ next ∈ rules, Ends next (see x) [] true := by
+  obtain ⟨qs, replay⟩ := jointUse rules runs
+  obtain ⟨n, bound⟩ := ceiling qs
+  obtain ⟨x, zero, agree⟩ := foils n
+  exact ⟨x, zero, replay _ (fun q h => agree q (bound q h))⟩
+
 theorem obstruction {X : Type} (rank : X → Nat)
     (see : X → Query → List Nat) (target : X)
     (foils : ∀ n, ∃ x, rank x = 0 ∧ ∀ q : Query, q.2 ≤ n → see x q = see target q)
     (next : Rule Query (List Nat))
     (sound : ∀ x, Ends next (see x) [] true → rank x > 0) :
     ¬ Ends next (see target) [] true := by
-  refine noYes see (fun x => rank x > 0) target ?_ next sound
-  intro qs
-  obtain ⟨n, bound⟩ := ceiling qs
-  obtain ⟨x, zero, agree⟩ := foils n
-  exact ⟨x, by simp [zero], fun q h => agree q (bound q h)⟩
+  intro run
+  obtain ⟨x, zero, accept⟩ := oneFoil rank see target foils [next] (by simpa using run)
+  exact Nat.ne_of_gt (sound x (accept next List.mem_cons_self)) zero
 
 end Mixed
