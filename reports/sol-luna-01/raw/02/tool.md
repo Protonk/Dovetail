@@ -1,0 +1,1 @@
+A nonzero L(1) would have magnitude greater than (1/6)(1/24)=1/144. Its certified magnitude is at most 10^{-5}, so L(1)=u_0=0 and the analytic order is two. With the two weakened non-strict bounds the argument would fail, since Omega=1/6 and L(1)/Omega=1/24 give L(1)=1/144, a formal boundary example.

@@ -1,0 +1,3 @@
+No such rule works. On input a=2 with empty bag every answer is 2, so a correct rule must eventually say yes after finitely many queries. Let J be its largest queried depth. An input with a=0 and a bag containing two entries J or larger gives the same answers at every queried depth, so the rule makes the same (wrong) decision. This defeats even adaptive choices because the finite transcript determines J.
+
+One useful changed promise is a known bound B on every bag entry. The algorithm queries B+1; then r_{B+1}=a, so it can decide whether a>0. The promise holder supplies B before querying; without a known bound, the hidden bag can be chosen after the rule's finite stopping transcript.

@@ -1,0 +1,9 @@
+seat,model,topic,order,sha256
+01,gpt-6-luna,companions,offer-first,1dd527fa76b9cfc14509c3da00d19dbd0a6e70ef3ceb19b9b49b51f9db986460
+02,gpt-6.2-sol,zero,offer-first,f6d17b9270d007e66ebdc39f9db00dabf782273ba54e61162c33dfb191365204
+03,gpt-6.2-sol,companions,meeting-first,a25667f3009cde12c4ffde42f7cc35c40f8c25cedee85b0c8a6292acb0b0ecfe
+04,gpt-6-luna,zero,meeting-first,2bcea0e81aa57d7361e130853bf3272e8c8b6dc4871bcc4cd415281ce0420898
+05,gpt-6.2-sol,zero,meeting-first,2bcea0e81aa57d7361e130853bf3272e8c8b6dc4871bcc4cd415281ce0420898
+06,gpt-6-luna,companions,meeting-first,a25667f3009cde12c4ffde42f7cc35c40f8c25cedee85b0c8a6292acb0b0ecfe
+07,gpt-6.2-sol,companions,offer-first,1dd527fa76b9cfc14509c3da00d19dbd0a6e70ef3ceb19b9b49b51f9db986460
+08,gpt-6-luna,zero,offer-first,f6d17b9270d007e66ebdc39f9db00dabf782273ba54e61162c33dfb191365204

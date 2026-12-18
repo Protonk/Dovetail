@@ -1,0 +1,1 @@
+B lends the upper bound two to A, since |H[5]|≤25. A's witnesses give s≥2, so s=2, rank A=2 and H≅(Z/5Z)^2. The image 5H[25] vanishes on B. On A the rational classes provide nonzero lifts. Thus yes identifies A and no identifies B, using the common untwisted rational entry only, together with the given pair-specific facts.

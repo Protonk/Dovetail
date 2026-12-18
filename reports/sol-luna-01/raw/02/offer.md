@@ -1,0 +1,1 @@
+The positive lower bound proves u_2 is nonzero. Evenness leaves analytic order either 0 or 2. Order 2 requires exact vanishing of u_0; an arithmetic or analytic theorem proving u_0=0 would suffice, whereas an enclosure excluding zero would establish order 0. No prediction follows from these bounds alone.

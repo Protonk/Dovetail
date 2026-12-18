@@ -1,0 +1,1 @@
+Since |2u0|≤10⁻⁵, a nonzero L(1)/Ω would imply |L(1)|≥Ω/24>1/144, contradicting the interval. Thus L(1)=0 and u0=0. Since u2 is strictly positive, the order is two. With only Ω≥1/6 and |2u0|≤1/144, the contradiction is not strict: the boundary value Ω=1/6 and L(1)=1/144 gives ratio 1/24, a rational allowed by the denominator bound. So that version cannot force vanishing.

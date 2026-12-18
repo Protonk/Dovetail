@@ -1,0 +1,1 @@
+If L(1) were nonzero its magnitude would exceed 1/144, contrary to |2u_0| <= 10^-5. Thus u_0=0 and order is exactly two. The weak boundary inequalities alone allow Omega=1/6 and L(1)/Omega=1/24, yielding L(1)=1/144; this is an example of numerical inputs satisfying those inequalities, not an asserted curve.

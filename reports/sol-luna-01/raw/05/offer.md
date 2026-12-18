@@ -1,0 +1,1 @@
+Evenness and the certified positive second coefficient force order either zero or two. To distinguish them, obtain an exact vanishing theorem for u_0 or a certified interval excluding zero. My current evidence cannot decide between these.

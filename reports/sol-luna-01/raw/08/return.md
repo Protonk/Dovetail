@@ -1,0 +1,3 @@
+I replace my first entry: after the added period and denominator theorem, u0=0 follows, and strict positivity of u2 then proves order two. The key new fact was the rational denominator bound combined with Ω>1/6; my earlier report-based discussion could have been omitted for this curve.
+
+There is no warrant yet that matching modulo M and choosing a bag matches r1 after a common twist by 5. The twist changes the arithmetic data, and the supplied existence statement only promises matching for the original reference. A useful test is to compute or prove how r1 transforms under twisting by 5 for both curves, or find a small explicit counterexample. The conjecture needs a stability theorem under that operation.
