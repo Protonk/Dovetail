@@ -39,8 +39,14 @@ def packet(topic, order):
 
 
 def roster(seed):
-    seats = list(product(MODELS, TOPICS, ORDERS))
-    random.Random(seed).shuffle(seats)
+    # Each half contains every pair of factor levels, even if we pause at four.
+    rng = random.Random(seed)
+    seats = []
+    for half in rng.sample([0, 1], 2):
+        block = [(MODELS[i], TOPICS[j], ORDERS[(i+j+half)%2])
+                 for i,j in product(range(2), repeat=2)]
+        rng.shuffle(block)
+        seats.extend(block)
     return [(f"{i:02}", *row) for i, row in enumerate(seats, 1)]
 
 

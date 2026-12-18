@@ -24,6 +24,10 @@ class Desk(unittest.TestCase):
         rows = list(flight.sessions(self.desk))
         self.assertEqual(len(rows),8)
         self.assertEqual(len({r["sha256"] for r, *_ in rows}),4)
+        for half in (rows[:4],rows[4:]):
+            for x,y in (("model","topic"), ("model","order"), ("topic","order")):
+                self.assertEqual(len({(r[x],r[y]) for r,*_ in half}),4)
+        self.assertEqual(len({(r["model"],r["topic"],r["order"]) for r,*_ in rows}),8)
         for row, cards, replies, missing in rows:
             self.assertEqual(list(cards)[0],row["order"].split("-")[0])
             self.assertEqual(set(list(cards)[:2]),{"meeting","offer"})

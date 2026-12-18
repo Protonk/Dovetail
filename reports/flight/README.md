@@ -12,7 +12,7 @@ The design owes two things to *One Bit Is All You Need, And You Ain't Got It* (`
 
 ## What changes across seats
 
-Eight initial seats cross two models, two topics and two orders exactly once. Each model gets both orders on each topic. The order swaps just the first two cards. Both openings precede the tool. A reader seeing the meeting first may carry its vocabulary into the offer. A reader seeing the offer first may instead invent a new way to buy information for Thursday. Look for the words and the construction in their accounts. This is a pilot with one observation per cell. It cannot estimate model effects.
+Eight initial seats cross two models, two topics and two orders exactly once. Each model gets both orders on each topic. Each half of the roster balances all pairs of these factors. The first dry shuffle put every offer-first reader before every meeting-first reader, so we changed the allocation before inviting anyone. The order swaps just the first two cards. Both openings precede the tool. A reader seeing the meeting first may carry its vocabulary into the offer. A reader seeing the offer first may instead invent a new way to buy information for Thursday. Look for the words and the construction in their accounts. This is a pilot with one observation per cell. It cannot estimate model effects.
 
 Card | Purpose
 ---|---
