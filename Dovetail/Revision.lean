@@ -1,4 +1,4 @@
-import Dovetail.Chase
+import Dovetail.Finality
 
 /-!
 A display gives a provisional yes or no at every date. A yes means equality
@@ -17,29 +17,21 @@ def Learns (p : Display) : Prop :=
   ∀ (s : Reports) a b, s.Sound a b → s.Accumulates → s.Attains a b →
     ∃ n, ∀ t, n ≤ t → (p s t ↔ a = b)
 
-def equalNow : Display := fun s t => s.B t = finite (s.A t)
+def equalNow : Display := Reports.Agrees
 
 theorem online : Online equalNow := by
   intro s r t same
   obtain ⟨l, u⟩ := same t (Nat.le_refl _)
-  unfold equalNow
+  unfold equalNow Reports.Agrees
   rw [l, u]
 
 theorem learns : Learns equalNow := by
   intro s a b sound acc hit
   obtain ⟨n, l, u⟩ := s.synchronize sound acc hit
   refine ⟨n, fun t h => ?_⟩
-  obtain ⟨up, down⟩ := acc n t h
-  rw [l] at up
-  rw [u] at down
-  have la : s.A t = a := Nat.le_antisymm (sound t).1 up
-  have ub : s.B t = finite b := by
-    have lb := (sound t).2
-    cases e : s.B t <;> rw [e] at lb down
-    · exact congrArg finite (Nat.le_antisymm down lb)
-    · exact False.elim down
-  unfold equalNow
-  rw [la, ub]
+  obtain ⟨la, ub⟩ := (s.fixed_iff sound acc hit n).mpr ⟨l, u⟩ t h
+  unfold equalNow Reports.Agrees
+  rw [la, ub, l, u]
   exact ⟨fun e => (Bound.finite.inj e).symm, fun e => congrArg finite e.symm⟩
 
 -- A single interval of yes answers allows at most two changes, even with missing reports.
@@ -48,7 +40,7 @@ theorem interval (s : Reports) (acc : s.Accumulates) {i j k : Nat}
     equalNow s j := by
   obtain ⟨a, b⟩ := acc i j ij
   obtain ⟨c, d⟩ := acc j k jk
-  unfold equalNow at *
+  unfold equalNow Reports.Agrees at *
   rw [left] at b
   rw [right] at d
   cases e : s.B j <;> rw [e] at b d

@@ -11,6 +11,21 @@ theorem atStop (s : Reports) (a b t : Nat) (h : s.Sound a b)
 
 -- A single early equality can hide a strict gap in the true values.
 def late : Reports := ⟨fun t => if t = 0 then 0 else 1, fun _ => finite 0⟩
+
+theorem lateChange : late.Agrees 0 ∧ ¬ late.FixedFrom 0 := by
+  refine ⟨rfl, fun done => ?_⟩
+  have bad : (1 : Nat) = 0 := (done 1 (Nat.zero_le _)).1
+  contradiction
+
+-- The equation and the two arithmetic constructions are supplied by the caller.
+theorem allInputs {E : Type} (logs : E → Reports) (rank order : E → Nat)
+    (sound : ∀ e, (logs e).Sound (rank e) (order e))
+    (keep : ∀ e, (logs e).Accumulates)
+    (attain : ∀ e, (logs e).Attains (rank e) (order e)) :
+    (∀ e, rank e = order e) ↔
+    ∀ e, ∃ t, (logs e).Agrees t ∧ (logs e).FixedFrom t := by
+  exact forall_congr' fun e => (logs e).equal_iff (sound e) (keep e) (attain e)
+
 theorem hidden : late.B 0 = finite (late.A 0) ∧ late.A 1 > 0 ∧ late.Sound 1 0 := by
   refine ⟨rfl, by decide, fun t => ⟨?_, Nat.le_refl 0⟩⟩
   change (if t = 0 then 0 else 1) ≤ 1

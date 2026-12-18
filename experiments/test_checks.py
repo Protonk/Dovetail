@@ -1,7 +1,7 @@
 from fractions import Fraction as F
 from unittest import TestCase
 from curves import Curve, cubes, relation
-from walk import Evidence, accumulate, histories, run, validate
+from walk import Evidence, accumulate, dates, histories, reports, run, validate
 from reader import Reply, foil, query, reader, run as observe
 from controls import bad_tail, weights, coverage
 from small import MODELS, coefficients, enclosure
@@ -12,6 +12,19 @@ def trace(name, budget=5, stop=False, delay=0, guard=False):
 
 
 class Streams(TestCase):
+    def test_two_dates(self):
+        history = [(2,6)] + [(4,4)]*5
+        for extra in ({}, {2:(4,None)}, {3:(None,4)}, {4:(5,3)}):
+            self.assertTrue(all(row[-1] is None for row in dates(reports(history),extra)))
+        old = list(dates(reports(history),{3:(4,None),4:(None,4)}))
+        self.assertEqual([r[-1] for r in old], [None]*4+[(1,4)]*2)
+        self.assertEqual(old[:3],list(dates(reports(history[:3]),{})))
+        self.assertEqual(list(dates(reports([(0,None),(0,0)]),{0:(0,None)}))[-1][-1],(1,1))
+        self.assertEqual(list(dates(reports([(0,1),(0,1)]),{1:(0,1)}))[-1][-1],(0,1))
+        for later in ((5,4),(4,2)):
+            with self.assertRaisesRegex(ValueError,"date 6"):
+                list(dates(reports(history+[later]),{3:(4,4)}))
+
     def test_hidden(self):
         self.assertEqual(trace("meeting", stop=True), trace("later", stop=True))
         self.assertEqual(trace("meeting")[2:4], (2, None))

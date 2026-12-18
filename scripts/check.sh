@@ -15,6 +15,7 @@ for folder in ("Dovetail", "clients"):
 PY
 lake build Client
 lake env leanchecker Dovetail.Chase
+lake env leanchecker Dovetail.Finality
 lake env leanchecker Dovetail.Reader
 lake env leanchecker Dovetail.Revision
 lake env leanchecker Client
@@ -23,7 +24,7 @@ trap 'rm -f "$audit/Audit.lean" "$audit/out" "$audit/small"; rmdir "$audit"' EXI
 {
     echo "import Client"
     for n in above chain; do echo "#print axioms Dovetail.$n"; done
-    for n in noCross fromContact meeting crossing synchronize fromSafe toContact chase approximate; do
+    for n in noCross fromContact meeting crossing synchronize fromSafe toContact chase approximate fixed_iff protect equal_iff; do
         echo "#print axioms Dovetail.Reports.$n"
     done
     echo '#print axioms Dovetail.Reader.finiteUse'
@@ -35,6 +36,8 @@ trap 'rm -f "$audit/Audit.lean" "$audit/out" "$audit/small"; rmdir "$audit"' EXI
     echo '#print axioms Mixed.obstruction'
     for n in named common noStage settles; do echo "#print axioms Appointments.$n"; done
     echo '#print axioms atStop'
+    echo '#print axioms allInputs'
+    echo '#print axioms lateChange'
     echo '#print axioms hidden'
     echo '#print axioms bothShort'
 } > "$audit/Audit.lean"

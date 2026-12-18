@@ -64,6 +64,49 @@ def histories(delay, budget):
     }
 
 
+def dates(events, certificates):
+    """Consume dated evidence once. Certificates[t] supplies stipulated a ≤ U, b ≥ L.
+
+    None means no new bound on that side. The second date is when both values
+    were first certified, which may be later than the change it certifies.
+    """
+    upper, lower = None, 0
+    previous, since, known = None, None, None
+    for t, pair in enumerate(accumulate(events)):
+        a, b = pair
+        if previous != pair:
+            previous, since = pair, t
+        u, l = certificates.get(t, (None,None))
+        if any(type(x) is not int or x < 0 for x in (u,l) if x is not None):
+            raise ValueError("bounds must be natural numbers")
+        if u is not None:
+            upper = u if upper is None else min(u,upper)
+        if l is not None:
+            lower = max(l,lower)
+        if (upper is not None and a > upper) or (b is not None and b < lower):
+            raise ValueError(f"contradictory evidence at date {t}")
+        if known is None and a == upper and b == lower:
+            known = t
+        yield t, pair, (upper,lower), None if known is None else (since,known)
+
+
+def thursday():
+    """Keep the evidence prefix fixed and vary the later observations."""
+    common = [(2,6),(4,4),(4,4)]
+    print("Synthetic. Dates begin Monday at 0. Extra bounds are stipulated.")
+    for label, history, extra in (
+        ("wait", common+[(4,4)]*2, {}),
+        ("Alice moves", common+[(5,4),(5,4)], {}),
+        ("Bob moves", common+[(4,2),(4,2)], {}),
+        ("cap only", common+[(4,4)]*2, {3:(4,None)}),
+        ("both bounds", common+[(4,4)]*2, {3:(4,None),4:(None,4)}),
+    ):
+        print(label)
+        for t, (a,b), (cap,floor), proven in dates(reports(history),extra):
+            status = "open" if proven is None else f"fixed since {proven[0]}, certified at {proven[1]}"
+            print(f"  {t}  reports ({a},{b})  rank cap {cap}  order floor {floor}  {status}")
+
+
 def run(history, budget, stop, guard=False):
     record, evidence = [], []
     first = cross = None
@@ -97,7 +140,13 @@ if __name__ == "__main__":
     parser.add_argument("--delay", type=int, default=0)
     parser.add_argument("--guard", action="store_true", help="add a ≤ b")
     parser.add_argument("--log", action="store_true")
+    parser.add_argument("--thursday", action="store_true", help="show the five fixed classroom records")
     args = parser.parse_args()
+    if args.thursday:
+        if args.guard or args.log or args.delay or args.budget != 5:
+            parser.error("--thursday uses fixed records and bounds")
+        thursday()
+        raise SystemExit
     if min(args.budget, args.delay) < 0:
         parser.error("negative ticks")
     for stop in (True, False):

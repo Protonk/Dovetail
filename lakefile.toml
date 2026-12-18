@@ -3,7 +3,7 @@ defaultTargets = ["Dovetail", "Client"]
 
 [[lean_lib]]
 name = "Dovetail"
-roots = ["Dovetail.Chase", "Dovetail.Reader", "Dovetail.Revision"]
+roots = ["Dovetail.Chase", "Dovetail.Finality", "Dovetail.Revision", "Dovetail.Reader"]
 
 [[lean_lib]]
 name = "Client"

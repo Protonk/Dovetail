@@ -3,7 +3,7 @@ import Std
 /-!
 External obligations for the intended interpretation (notes/arithmetic.md):
 MW and Height give sound, attainable tuple bounds. Modularity, LocalData
-and Tail give sound, attainable derivative bounds. Fair supplies the dates.
+and Tail give sound, attainable derivative bounds. The timetable covers each job.
 None is asserted here. The streams need no hypothesis relating a to b.
 -/
 namespace Dovetail
