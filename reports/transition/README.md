@@ -16,7 +16,7 @@ There is a real cost in the classroom. One sequence no longer compares different
 
 Astra asked for an arithmetic file we could actually date. I fixed [a timetable for 389a1](../../notes/389.md) using evidence already obtained. The readers receive identical reports. Giving one reader an additional theorem moves the first possible signature from tick 4 to tick 3. The last change stays at tick 1. This is an experiment about permission to draw an inference. The original discovery dates are untouched.
 
-Astra also noticed that each worker's improvement increases the same signed difference. I checked the [identity and stopping criterion in Lean](../../Dovetail/Finality.lean) and added [executable controls](../../experiments/test_finality.py). A partial bound now has a concrete interpretation. On [Stein's file](../../RETURN.md) even a bound leaving room for one unit of improvement would settle the analytic order given its two remaining candidates. Finding such a bound is open here.
+Astra also noticed that each worker's improvement increases the same signed difference. I checked the [identity and stopping criterion in Lean](../../Dovetail/Finality.lean) and added [executable controls](../../experiments/test_finality.py). A partial bound now has a concrete interpretation. On [Stein's file](../fable-01/before.md) even a bound leaving room for one unit of improvement would settle the analytic order given its two remaining candidates. Finding such a bound is open here.
 
 ## How close is this to Clay?
 

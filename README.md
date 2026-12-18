@@ -23,7 +23,9 @@ One way to see what is missing is to subtract Bob's number from Alice's. Each im
 | File | What protects Alice's entry? | What protects Bob's? |
 |---|---|---|
 | [389a1 at two](notes/389.md) | A descent cap matches two independent points. | [A denominator bound](notes/four.md#a-successful-purchase) settles the constant term. The sign and a nonzero second derivative finish the check. |
-| [Stein's example at four](notes/four.md#try-to-spend-it-again) | Four independent points give the lower bound. A rank cap is still missing from this file. | The second derivative remains unresolved. The same constant-term argument does not settle it. |
+| [Stein's example at four](notes/four.md#try-to-spend-it-again) | Four points and [rank caps at 5 and 7](notes/charles.md) certify rank four. | The complex second derivative remains unresolved. The rank cap leaves both orders 2 and 4 in play. |
+
+[Fable's pencil exercise](reports/fable-01/board.md) asks how much of a calculation survives if we pass on only the rank cap.
 
 [The proof and its limits](notes/finality.md) · [Claim ledger](CLAIMS.md) · [Where to resume](RETURN.md)
 
@@ -37,6 +39,6 @@ python3 -B experiments/dated389.py
 ./scripts/check.sh
 ~~~
 
-The first command tries six synthetic continuations. The second releases known evidence on 389a1 in a specified order. The final command checks the [Lean theorems](Dovetail/Finality.lean), [examples](clients/Client.lean), controls, original numerical runs and archived readings offline. It needs no Git history, private sources or outside checkout. The computations on curves also rely on external mathematics recorded in the ledger.
+The first command tries six synthetic continuations. The second releases known evidence on 389a1 in a specified order. The final command checks the [Lean theorems](Dovetail/Finality.lean), [examples](clients/Client.lean), controls, numerical runs and archived readings offline. It needs no Git history, private sources or outside checkout. The larger point count uses `cc` when available. The Python fallback is much slower. The computations on curves also rely on external mathematics recorded in the ledger.
 
 [Source catalogue](sources/README.md) · [Earlier questions and the records they left](HISTORY.md) · [Astra's review and what changed](reports/transition/README.md)

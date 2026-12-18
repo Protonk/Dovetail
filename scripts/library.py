@@ -85,7 +85,7 @@ def validate():
     docs = [Path("AGENTS.md"), Path("README.md"), Path("CLAIMS.md"), Path("RETURN.md"),
             Path("HISTORY.md"), INDEX]
     for folder in ("notes", "onboarding", "reports/flight", "reports/flight/cards", "reports/sol-luna-01",
-                   "reports/tie", "reports/sol-luna-02", "reports/transition"):
+                   "reports/tie", "reports/sol-luna-02", "reports/transition", "reports/fable-01"):
         docs.extend(Path(folder).glob("*.md"))
     docs.append(Path("reports/sol-luna-01/visits/README.md"))
     docs.append(Path("reports/sol-luna-02/return/README.md"))

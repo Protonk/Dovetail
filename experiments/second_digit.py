@@ -2,15 +2,20 @@
 from math import comb
 import sys
 
-from charles import C, N, count, curve, fourier, period, symbols
+from charles import C, N, curve, fourier, period, symbols
+from companions import count
 
 M = 380_000
 
 
 def checked_coefficients(lines):
-    traces = dict(tuple(map(int, line.split())) for line in lines)
     # Include the multiplicative prime inside the new cutoff.
     q = N//2
+    if lines is None:
+        from reader import prime
+        traces = {t: t+1-count(C, t) for t in range(3, M+1, 2) if prime(t)}
+    else:
+        traces = dict(tuple(map(int, line.split())) for line in lines)
     for t in (3, 5, 7, 71, 197, q, max(traces)):
         assert t+1-count(C, t) == traces[t]
     assert traces[q] == 1
@@ -44,6 +49,7 @@ def calculate(c):
     print("grouped mod 49", sums)
     print("coefficients mod 49", [sum(w*comb(j, k) for j,w in enumerate(weights)) % 49
                                   for k in range(7)])
+    return small, large, weights
 
 
 if __name__ == "__main__":

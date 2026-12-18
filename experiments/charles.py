@@ -5,9 +5,9 @@ See reports/fable-01 for normalization, external theorems and negative controls.
 from fractions import Fraction as F
 from math import comb, factorial, gcd
 
-from companions import (S, ceil, count, exp_poly, fourier, pi_hi, pi_lo, plus,
+from companions import (S, ceil, exp_poly, fourier, pi_hi, pi_lo,
                         rhs, sqrt_box)
-from four import BASIS, C, N, curve
+from four import C, N, curve
 
 M = 50_000
 
@@ -47,8 +47,9 @@ def product(a, b):
     return min(values), max(values)
 
 
-def symbols(coeffs, m, omega):
-    """Enclose 2 Re λ(a/m)/Ω+ and return the unique integers, when isolated."""
+def symbol_boxes(coeffs, m, omega, sign=1):
+    """Return signed intervals before using the lattice. Sign −1 is a control."""
+    assert sign in (-1, 1) and gcd(m, N) == 1
     rl, rh = sqrt_box(N, N)
     ql = exp_poly(2*pi_hi/(m*rl), 9)//1
     qh = ceil(exp_poly(2*pi_lo/(m*rh), 8))
@@ -71,15 +72,24 @@ def symbols(coeffs, m, omega):
     print("m", m, "q times 10^16", ql, qh, "each tail ≤", ceil(tail*10**9), "/ 10^9")
     for a in units:
         u = pow(N*a, -1, m)
-        # Fricke eigenvalue −1 for global sign +1.
-        lo = pieces[a][0] + pieces[u][0] - 2*tail
-        hi = pieces[a][1] + pieces[u][1] + 2*tail
-        l, h = product((lo, hi), (2/omega[1], 2/omega[0]))
-        assert ceil(l) == h//1, (a, m, l, h)
+        # The Fricke eigenvalue is the negative of the global sign.
+        left, right = sorted(sign*v for v in pieces[u])
+        lo = pieces[a][0] + left - 2*tail
+        hi = pieces[a][1] + right + 2*tail
+        result[a] = product((lo, hi), (2/omega[1], 2/omega[0]))
+    return result
+
+
+def symbols(coeffs, m, omega):
+    """Isolate the unique integer in each enclosure of 2 Re λ(a/m)/Ω+."""
+    result = {}
+    for a, (l, h) in symbol_boxes(coeffs, m, omega).items():
+        if ceil(l) != h//1:
+            raise ValueError("unresolved symbol", a, m, l, h)
         result[a] = ceil(l)
         if a < m-a:
             print(" ", a, "in", l*10**6//1, ceil(h*10**6), "millionths ->", result[a])
-    assert all(result[a] == result[m-a] for a in units)
+    assert all(result[a] == result[m-a] for a in result)
     return result
 
 
@@ -98,13 +108,15 @@ def polynomial(p, ap, small, large):
 
 def calculate(c):
     omega = period()
+    tables = {}
     print("least period in millionths", omega[0]*10**6//1, ceil(omega[1]*10**6))
     for p in (5, 7):
         print("prime", p, "trace", c[p])
-        small = symbols(c, p, omega)
-        large = symbols(c, p*p, omega)
+        small = tables[p] = symbols(c, p, omega)
+        large = tables[p*p] = symbols(c, p*p, omega)
         weights, coeffs = polynomial(p, c[p], small, large)
         print("weights", weights, "coefficients mod", p, coeffs)
+    return tables
 
 
 if __name__ == "__main__":

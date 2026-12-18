@@ -55,6 +55,8 @@ An independent upper bound $D\le U$ leaves at most $U-d_t$ further unit improvem
 
 On [Stein's file](four.md#try-to-spend-it-again) $d_t=0$. Suppose one could prove **only** $D\le1$. The four points would imply $b\ge3$. The two remaining candidates for $b$ are 2 and 4, so Bob's four would be safe. The inequalities would still allow Alice to reach five. The [client `oneShort`](../clients/Client.lean) verifies the implication. We have no such upper bound in this file. The pair $(5,4)$ tests the stated premises alone.
 
+**After Fable's visit.** On adding [Charles's cap](charles.md), $a=4$ and $D\in\{0,2\}$. The one-unit target and equality now coincide. Keep the original premises for the exercise above.
+
 ## Return to Clay
 
 Use the full [signed equation and the two effective searches](arithmetic.md), with nonzero discriminant. Each elliptic curve over the rationals admits an integral presentation. [Wiles, printed and PDF p. 2](https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf#page=2) [WILES@2] specifies a nonzero leading coefficient at the exponent equal to the rational rank. He omits the primes dividing $2\Delta$. Restoring the standard local factors preserves order at 1. At a good prime the local denominator there is $\#E(\mathbb F_p)/p>0$, at a multiplicative prime it is $1\pm1/p$, and at an additive prime it is 1. The completion in our computations also multiplies by a unit near 1. It preserves the first nonzero index even though later coefficients may change. The refined leading constant is a separate question.
@@ -78,7 +80,7 @@ Together these imply that first contact is equality and every subsequent pair ag
 
 ## What a certificate would have to supply
 
-A quantified claim about all future days is itself a problem to prove. A candidate finite certificate needs a stated input, a check that terminates, and a proof that passing excludes both kinds of revision. On a particular curve use a rank upper bound and proofs that all lower coefficients vanish. On [389a1](389.md) both are available. In the [new timetable](389-run.txt) the same last revision at tick 1 can be certified at tick 3 or 4 depending on the allowed theorems. On [Stein's example](four.md) the independent points, exact central zero, even sign and nonzero fourth coefficient leave $a\ge4$ and $b\in\{2,4\}$. The saved enclosure of $\widetilde\Lambda''(1)/4$ is $[-221871,221871]10^{-6}$ including tails. A nonzero second derivative would force a crossing. Proving it zero would still leave the rank cap to supply.
+A quantified claim about all future days is itself a problem to prove. A candidate finite certificate needs a stated input, a check that terminates, and a proof that passing excludes both kinds of revision. On a particular curve use a rank upper bound and proofs that all lower coefficients vanish. On [389a1](389.md) both are available. In the [new timetable](389-run.txt) the same last revision at tick 1 can be certified at tick 3 or 4 depending on the allowed theorems. On [Stein's example](four.md) the independent points, exact central zero, even sign and nonzero fourth coefficient leave $a\ge4$ and $b\in\{2,4\}$. The saved enclosure of $\widetilde\Lambda''(1)/4$ is $[-221871,221871]10^{-6}$ including tails. A nonzero second derivative would force a crossing. On the original evidence a proof of vanishing still needed a rank cap. The [later calculation](charles.md) now supplies it.
 
 Fix the effective searches and their timetable. On all valid equations, three **uniform computational tasks** are equivalent.
 

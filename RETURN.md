@@ -1,16 +1,15 @@
 # Return to the last revision
 
-18 December 2026 · [Question](README.md) · [What is proved](notes/finality.md) · [Earlier return notes](HISTORY.md)
+18 December 2026 · [Question](README.md) · [Fable's board](reports/fable-01/board.md) · [Earlier return notes](HISTORY.md)
 
-**Can we bound what remains to change on [Stein's example](notes/four.md)?** The file already has four independent points and a certified nonzero fourth coefficient. The reported pair is $(4,4)$. The central value vanishes and the sign leaves $b\in\{2,4\}$.
+**What could do for Bob's second coefficient what the rank inequality did for Charles's?**
 
-Try for an independent upper bound of **one** on $a-b$. By [the signed calculation](notes/finality.md#how-much-change-is-left) even this would protect Bob's four. The stated inequalities would leave $a=5$ possible. An upper bound of zero would protect both. We have neither. Identify any use of rank parity, finiteness of a part of Sha or rank BSD in a proposed proof. State what it would still give without that input.
+On [Stein's equation](notes/four.md#try-to-spend-it-again) the four independent points and [either of two ordinary primes](notes/charles.md) now certify $a=4$. The complex file still has $b\in\{2,4\}$. The reported pair is $(4,4)$. Our earlier proposal to try for $a-b\le1$ is now equivalent to showing $b=4$. Fable pointed out how much that proposal already cost even before the cap.
 
-For an argument about just one worker, ask which change it rules out.
+Try [the twelve integers](reports/fable-01/board.md). The two altered tables tell us exactly which inputs some checks ignore. Keep the distinction between a fake table that passes a list of tests and an actual elliptic curve. A new argument may need other observations. Name them.
 
-* To protect Alice's four, exhibit and justify an upper bound of four on rational rank. Check which input gives the upper bound. An additional proof of independence alone leaves the question open.
-* To protect Bob's four directly, prove the second coefficient vanishes. The saved interval still contains zero. A certified nonzero value would disprove equality on this input given the four independent points. The constant-term denominator theorem has already done its work.
+* For the original curve, the interval for $\widetilde\Lambda''(1)/4$ is still $[-221871,221871]10^{-6}$ with tails included. A proof of vanishing would close the file at four. A certified nonzero value would force a crossing. Compare the two [synthetic germs](notes/four.md#try-to-spend-it-again).
+* If an idea uses nonvanishing of central twists, explain how it gets information at the trivial character in the complex variable. The [two towers](notes/charles.md#what-returns-to-bob) already supply infinitely many nonzero twisted values.
+* In a universal argument, identify which inequality it establishes and on what family. Test the proposed inference on [389a1](notes/389.md) and the [false zero exclusion](notes/small.md#can-either-side-finish).
 
-Test the proposed inference on [389a1](notes/four.md#a-successful-purchase) and the [false zero exclusion](notes/small.md#can-either-side-finish). Keep the signed equation, inputs, normalization and the original enclosures. In a claim about all curves, say which inequality it establishes and on what family. Keep the other inequality visible.
-
-Run `python3 -B experiments/walk.py --thursday` to separate when the numbers settled from when the evidence arrived. Compare the [two routes on 389a1](notes/389.md) with `python3 -B experiments/dated389.py`. Run `./scripts/check.sh` for the complete offline checks. The [new cards](onboarding/README.md) are separate from the two recorded classes.
+Run `./scripts/check.sh` for the offline checks. The [five cards](onboarding/README.md) retain the earlier information given to a reader. The new cap can be handed over afterwards.

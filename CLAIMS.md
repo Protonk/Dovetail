@@ -15,6 +15,16 @@ Computation with external theorems | On the specified 389a1 schedule the final p
 Synthetic controls | For six continuations with stipulated bounds and retained reports, the equality verdict, last change and first proof date can differ. Includes a certified unequal pair. | [Thursday](experiments/walk.py), `python3 -B experiments/walk.py --thursday`
 Protocol and controls | One fixed sequence with saved entries. Earlier decks replay from their archived packets. No new pupil observations claimed. | [Desk](reports/flight/README.md), [archive](HISTORY.md), `./scripts/check.sh`
 
+## Charles on Stein (1.4.1) · 18 December 2026
+
+Status | Quantifiers and assumptions | Evidence and replay
+---|---|---
+Visit | One fresh Fable conversation on `5565661` and three continuations with the same reader. First account preserved in Berman before any facilitator follow-up. | [Scope, order and corrections](reports/fable-01/README.md), [earlier return note](reports/fable-01/before.md)
+Finite computation with external arithmetic | For the fixed semistable equation at 5 and 7, the least real period and the signed cusp enclosures isolate all required integers. For the ordinary trivial component the fourth coefficients are 1 mod 5 and 21 mod 49. At 7 the first digit alone leaves the fourth coefficient unresolved. | [Inputs and bounds](notes/charles.md), [NUMSYM@4] [NUMSYM@9] [AGM@18] [IWASAWA@6] [IWASAWA@7], [first](reports/fable-01/first-run.txt) and [second](reports/fable-01/second-run.txt) runs, `python3 -B -m unittest discover -s experiments -p test_charles.py -v`
+External theorems and deduction | On this equation, for each of 5 and 7 the good ordinary reduction and surjectivity checks give rank ≤ characteristic order ≤ ordinary analytic order. The four points and nonzero coefficient give equality at 4, nondegeneracy and finite primary Sha. No size claimed. Complex order 2 or 4 remains open in this file. | [IWASAWA@20] [IWASAWA@22], [local checks](notes/charles.md#why-a-nonzero-coefficient-caps-rank), `./scripts/check.sh`
+Mathematical deduction | For every nontrivial finite character of either cyclotomic tower the complex central twist is nonzero. At every finite layer rank and complex order each stay at their base values, using interpolation, Kummer, restriction, characteristic divisibility and abelian factorization. | [IWASAWA@9] [IWASAWA@19] [IWASAWA@22], [argument and cyclotomic controls](notes/charles.md#what-returns-to-bob), `./scripts/check.sh` checks the finite inputs only
+Synthetic controls | Two modifications of the level-25 row preserve the stated symmetry and lift sums. One contradicts the point lower bound under the rank inequality. The other loses the unit. Reversing the sign in the real computation already fails integer isolation. | [Fable's board](reports/fable-01/board.md), [tests](experiments/test_charles.py), `./scripts/check.sh`
+
 ## Evidence used in the searches
 
 Status | Quantifiers and assumptions | Evidence and replay
