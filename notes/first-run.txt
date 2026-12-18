@@ -1,0 +1,17 @@
+N=11, [0,-1,1,0,0], points []
+Δ=-11, f(t)=t³+(-2)t²+(0)t+2, Minkowski ≤ 1, odd roots {}
+  sign 1 descent + Selmer parity cap 0
+  Λ̃^(0)(1)/(2·0!) in [126920,126922] / 10^6
+N=37, [0,0,1,-1,0], points [(0, 0)]
+Δ=37, f(t)=t³+(0)t²+(-4)t+2, Minkowski ≤ 2, odd roots {}
+  (0, 0) outside 2E(F_5)
+  sign -1 descent + Selmer parity cap 1
+  Λ̃^(1)(1)/(2·1!) in [149485,156548] / 10^6
+N=389, [0,1,1,-2,0], points [(0, 0), (1, 0)]
+Δ=389, f(t)=t³+(2)t²+(-8)t+2, Minkowski ≤ 8, odd roots {3: [1], 5: [], 7: []}
+  (0, 0) outside 2E(F_11)
+  (1, 0) outside 2E(F_3)
+  (-2, -1) outside 2E(F_3)
+  sign 1 descent + Selmer parity cap 2
+  Λ̃^(0)(1)/(2·0!) in [-4,5] / 10^6
+  Λ̃^(2)(1)/(2·2!) in [371891,387582] / 10^6

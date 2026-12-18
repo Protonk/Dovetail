@@ -1,0 +1,10 @@
+name = "dovetail"
+defaultTargets = ["Dovetail", "Client"]
+
+[[lean_lib]]
+name = "Dovetail"
+roots = ["Dovetail.Chase"]
+
+[[lean_lib]]
+name = "Client"
+srcDir = "clients"
