@@ -1,0 +1,1 @@
+Yes, using the certified integrality of the symbols at denominator 25 stated earlier. The quantity in the interval is |z25(a)|-8, an integer, and the sole integer in the given interval is zero. The sign of C' remains undetermined, but its magnitude is exactly 16K.

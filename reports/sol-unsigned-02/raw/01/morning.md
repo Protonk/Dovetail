@@ -1,0 +1,1 @@
+On Stein, z25(12)=8 gives C=-16K. Thus A=16K-d, so A≥16K certifies d≤0, hence x≤0. Equivalently B≤16K. The evidence excludes x>0 but leaves x=0 and x<0 compatible with the stated bounds. It does not settle whether Bob's final index is four or two, whether it equals Alice's known rank four, or whether his last change has occurred, unless an additional premise forces x≥0.

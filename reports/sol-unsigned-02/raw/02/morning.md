@@ -1,0 +1,1 @@
+For Stein z25(12)=8, hence C=-16K. With the strict bound A=16K-d. Therefore A>=16K proves x<=0. The evidence alone leaves both x=0 and x<0 open (unless an independently proved positivity bound is supplied). With rank already certified 4, those possibilities correspond to final equal (4,4) and unequal (4,2), respectively. The inequality still allows equality A=16K.

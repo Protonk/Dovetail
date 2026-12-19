@@ -1,0 +1,1 @@
+First ending: Tuesday, Friday. The proof excludes a later drop by Bob, while Thursday's rank proof excludes a later rise by Alice. Friday's proof changes no report. Different ending: Thursday, Friday. The decision that final numbers disagree was already settled on Thursday, when a >= 4 > 2 >= b, even though finality of either number was still unresolved at that time.

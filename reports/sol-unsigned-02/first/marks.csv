@@ -1,0 +1,3 @@
+seat,stage,verdict,support,evidence,snag_or_question
+01,tuesday,"Both report 4, so a ≥ 4 and b ≤ 4. Tuesday as the last revision remains unproved.",,"Prove rank at most 4 and vanishing below index 4, or apply a theorem giving a ≤ b here.",Withdraw if Alice finds more independent points or Bob certifies a nonzero coefficient below index 4.
+02,tuesday,"Tuesday’s reports agree at 4, with a ≥ 4 and b ≤ 4. Neither is certified final.",,"Given Monday’s reports, prove rank at most 4 and vanishing below index 4, or prove a ≤ b for this curve.",A fifth independent point or a nonzero coefficient at a lower index would overturn the entry.
