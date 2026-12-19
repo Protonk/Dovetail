@@ -2,6 +2,15 @@
 
 Use [source keys](sources/README.md). @ denotes the one-based PDF page. Replay of an external result opens a passage or exercises a consequence. It does not verify its proof. All curve claims below concern nonsingular integral models over Q.
 
+## When does one of the four see only doubles? · 19 December 2026
+
+Status | Quantifiers and assumptions | Evidence and replay
+---|---|---
+Arithmetic proof using external duality | On Stein and every positive squarefree twist congruent to 1 modulo 8 prime to 234446 supported at inert primes, the given quartic sign computes the first Cassels–Tate entry on $U,V$. A negative product excludes every nonzero rational class in the kernel at 17. A zero residue in a comparison requires removing an even valuation. | [Divisor norm, local factors and example at 37](reports/one/quartic.md), [QPAIR@1,6,8 and HILBERT@4–7](sources/README.md), `python3 -B experiments/one_pair.py`
+Deduction using external duality | In this family, assuming the rational image fills 17, the first strict decrease in the images of successive $2^n$-Selmer groups in $W$ drops the dimension from four to two. It occurs exactly when the pairing on $U,V$ first becomes nonzero. Its row against $V$ identifies which of 5, 47, 113, 227 sees only doubles. Existence of a decrease is equivalent to rank two with finite 2-primary Tate–Shafarevich group. | [Proof and limits](reports/one/README.md#what-happens-if-we-keep-lifting), [PAIRING@1–3,5](sources/README.md), [64 alternating forms](experiments/test_one_pair.py), `python3 -B -m unittest discover -s experiments -p test_one_pair.py -v`
+Exact witnesses and analytic enclosures | On 118081 and 132697 rational classes fill 17 and complex order is two, yet every class of $W$ lifts through 4. On 23689 and 341929 all sixteen are rational. The quadratic interval on 23689 includes zero. No order claim on 341929. Sign positive, full series at 1, mesh 1/8 through height 21, 1024-bit exponentials, 64-bit exponential fractions, 18-bit Horner with a 128-bit refinement on 23689, Fourier and grid tails included. | [Selection](reports/one/plan.md), [certificates](reports/one/pair.txt), [proof of the bounds](reports/one/bounds.md), [intervals](reports/one/intervals.txt), [HSW2@1,3–4,7, TWISTS@2 and WILES@4](sources/README.md), `python3 -B experiments/one_grid.py` (separate full run with C and GMP)
+Open | No proof that a nonzero complex coefficient forces any finite decrease or even one prime seeing only rational doubles. On 118081 and 132697 only 5 and 113 respectively are possible. The rational ranks are bounded between two and four. | [The two cases and the weaker target](reports/one/README.md#the-strength-of-the-missing-implication)
+
 ## Which of four primes sees only doubles? · 19 December 2026
 
 Status | Quantifiers and assumptions | Evidence and replay

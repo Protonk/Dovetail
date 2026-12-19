@@ -90,6 +90,8 @@ The [eleven checked twists](descent.md#points-and-cosets) all have rational rank
 
 **What remains to explain.** On these twists, can nonvanishing of the complex coefficient, together with two rational lifts at 17, force *one* of 5, 47, 113 and 227 to see only doubles? Each choice occurs. The arithmetic exclusions use no analytic information. We have yet to find a reason the coefficient should require even one of them.
 
+The [next investigation](../one/README.md) identifies a single pairing that suffices and finds two examples of order two on which all sixteen classes survive the first lift.
+
 ## Replay
 
 ~~~sh

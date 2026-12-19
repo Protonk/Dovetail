@@ -1,0 +1,54 @@
+basis masks 1 2 4 8, entries ordered ((1, 2), (1, 4), (1, 8), (2, 4), (2, 8), (4, 8))
+d 1 local square signs 1 1 1 1 1 prime/unique root []
+  matrix 000000 V row 0 4-Selmer image (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15)
+  exhibited (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15) width at 17 4 still possible []
+d 201 local square signs -1 1 -1 1 -1 prime/unique root [(3, 2), (67, 41)]
+  matrix 001010 V row 8 4-Selmer image (0, 3, 4, 7)
+  exhibited (0, 3, 4, 7) width at 17 4 still possible [227]
+d 249 local square signs -1 1 1 -1 -1 prime/unique root [(3, 2), (83, 12)]
+  matrix 101111 V row 7 4-Selmer image (0, 5, 11, 14)
+  exhibited (0, 5, 11, 14) width at 17 2 still possible []
+d 409 local square signs 1 1 -1 -1 1 prime/unique root [(409, 276)]
+  matrix 111011 V row 0 4-Selmer image (0, 6, 11, 13)
+  exhibited (0, 6, 11, 13) width at 17 1 still possible []
+d 849 local square signs 1 1 1 -1 -1 prime/unique root [(3, 2), (283, 134)]
+  matrix 000101 V row 14 4-Selmer image (0, 1, 10, 11)
+  exhibited (0, 1, 10, 11) width at 17 2 still possible []
+d 1281 local square signs -1 1 1 -1 -1 prime/unique root [(3, 2), (7, 4), (61, 49)]
+  matrix 000111 V row 6 4-Selmer image (0, 1, 14, 15)
+  exhibited (0, 1, 14, 15) width at 17 4 still possible [5]
+d 1561 local square signs -1 1 -1 -1 -1 prime/unique root [(7, 4), (223, 145)]
+  matrix 011110 V row 15 4-Selmer image (0, 3, 12, 15)
+  exhibited (0, 3, 12, 15) width at 17 4 still possible [113]
+d 3049 local square signs -1 1 -1 1 -1 prime/unique root [(3049, 192)]
+  matrix 101000 V row 1 4-Selmer image (0, 4, 10, 14)
+  exhibited (0, 4, 10, 14) width at 17 4 still possible [47]
+d 4201 local square signs 1 1 1 -1 -1 prime/unique root [(4201, 580)]
+  matrix 001010 V row 8 4-Selmer image (0, 3, 4, 7)
+  exhibited (0, 3, 4, 7) width at 17 4 still possible [227]
+  d mask slope X Y e 23689 2 (3, -4, 1) 464924 35104540 1
+  d mask slope X Y e 23689 11 (-5, 3, 1) 250816 281561192 1
+  d mask slope X Y e 23689 13 (-18, 1, 2) -312468 655796524 1
+  d mask slope X Y e 23689 14 (-5, -4, 1) 474560 11531672 1
+d 23689 local square signs 1 1 1 1 1 prime/unique root [(23689, 23671)]
+  matrix 000000 V row 0 4-Selmer image (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15)
+  exhibited (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15) width at 17 4 still possible []
+  d mask slope X Y e 118081 8 (-265, -24, 247) 3073803620 81934764268439308 247
+  d mask slope X Y e 118081 9 (821, -145, 481) 726084106992 178143960147476552 481
+d 118081 local square signs 1 1 1 1 -1 prime/unique root [(118081, 24925)]
+  matrix 000000 V row 0 4-Selmer image (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15)
+  exhibited (0, 1, 8, 9) width at 17 4 still possible [5]
+  d mask slope X Y e 132697 3 (2128, -1233, 57161) 9964845293419392 8584111427544779311960 57161
+  d mask slope X Y e 132697 9 (-12347, 2318, 67175) 20386550156661664 1567786874962773835174712 67175
+  d mask slope X Y e 132697 10 (2857, -701, 4606) 28983990990068 104287913295010447220 2303
+d 132697 local square signs -1 -1 1 -1 1 prime/unique root [(132697, 49637)]
+  matrix 000000 V row 0 4-Selmer image (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15)
+  exhibited (0, 3, 9, 10) width at 17 4 still possible [113]
+  d mask slope X Y e 341929 8 (28, 15, 2) 6672143 2180683534 1
+  d mask slope X Y e 341929 9 (-100, 241, 1127) 21642319067800 76695618130657804496 1127
+  d mask slope X Y e 341929 11 (290, 97, 49) -10664641704 4222185563505328 49
+  d mask slope X Y e 341929 6 (167, -22, 1) 11470680 20458814032 1
+d 341929 local square signs 1 1 1 1 -1 prime/unique root [(7, 4), (48847, 39798)]
+  matrix 000000 V row 0 4-Selmer image (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15)
+  exhibited (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15) width at 17 4 still possible []
+reverse line at 37, order lifted_root unit 2 30111 -22

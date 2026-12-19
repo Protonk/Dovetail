@@ -1,0 +1,6 @@
+E twists, sign +1, g(z)=c^(-z) Gamma(1+z) L(1+z), c=2*pi/(d*sqrt(234446))
+v=k/8 through 21, trace limit 12582912 q bits 64, Horner bits 18
+d terms finite_interval Fourier_tail full_interval, units 1e-6 for g''(0)/2
+23689 499139756 (-1241638, 1228257) 1479 (-1243117, 1229735)
+118081 824513610 (170724875, 171327826) 24965686 (145759190, 196293512)
+132697 836236100 (213122330, 213675856) 40105772 (173016558, 253781628)

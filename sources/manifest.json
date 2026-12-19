@@ -2016,6 +2016,44 @@
           "role": "text"
         }
       ]
+    },
+    "QPAIR": {
+      "author": "Tom Fisher",
+      "title": "On binary quartics and the Cassels–Tate pairing",
+      "version": "ANTS XV PDF dated 1 August 2022",
+      "url": "https://antsmath.org/ANTSXV/papers/ANTS-XV_fisher.pdf#page=8",
+      "passage": "Introduction p.1, §4 (9)–(10) p.6, §5 Lemma 5.1 p.8 (PDF same)",
+      "pdf_page": 8,
+      "question": "How does a divisor norm on a genus-one curve compute a Cassels–Tate pairing?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/QPAIR.pdf",
+          "url": "https://antsmath.org/ANTSXV/papers/ANTS-XV_fisher.pdf",
+          "sha256": "c1cc7f14eff42828765d7e5e0621b3d445198be48f9a589592d0bd9683f76a69",
+          "role": "text",
+          "pages": 15
+        }
+      ]
+    },
+    "HSW2": {
+      "author": "David Harvey and Andrew V. Sutherland",
+      "title": "Computing Hasse–Witt matrices of hyperelliptic curves in average polynomial time, II",
+      "version": "arXiv:1410.5222v1, 20 October 2014",
+      "url": "https://arxiv.org/pdf/1410.5222#page=4",
+      "passage": "Trace p.1, §2 (2)–(9) pp.3–4, remainder forest and §4 algorithm p.7 (PDF same)",
+      "pdf_page": 4,
+      "question": "How can one polynomial recurrence give the traces at many primes?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/HSW2.pdf",
+          "url": "https://arxiv.org/pdf/1410.5222",
+          "sha256": "21bc150785cc4cd35979bf42c4064d5aa8fe29246c5054c07904f2ad9cabcd8d",
+          "role": "text",
+          "pages": 19
+        }
+      ]
     }
   }
 }
