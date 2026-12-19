@@ -1,0 +1,16 @@
+bad coefficients -1 1 omission multiplier at 1 175833/117223
+p, affine count, trace, group, doubles, classes
+17 23 -6 24 6 4
+5 9 -4 10 5 2
+11 17 -6 18 9 2
+13 19 -6 20 10 2
+coefficients, classes at 17 5 11 13
+(1, 0, 0, 0) A 0 0 0
+(0, 1, 0, 0) B 1 0 0
+(0, 0, 1, 0) B 1 1 1
+(0, 0, 0, 1) A+B 0 1 0
+(-1, -1, 0, 1) 0 1 1 0
+(0, -1, 1, 0) 0 0 1 1
+distinct prefixes from the four points 4 8 16 16
+selected sign words 8 records above these classes 43200
+y^2 = x^3-x at 3, classes 4 torsion dimensions 2 representation counts at 1 2 2

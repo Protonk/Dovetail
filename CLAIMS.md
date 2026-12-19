@@ -2,6 +2,15 @@
 
 Use [source keys](sources/README.md). @ denotes the one-based PDF page. Replay of an external result opens a passage or exercises a consequence. It does not verify its proof. All curve claims below concern nonsingular integral models over Q.
 
+## Reading Which Ten? with Wiles · 19 December 2026
+
+Status | Quantifiers and assumptions | Evidence and replay
+---|---|---
+Consequence of external results | For every rational elliptic curve, the maximum dimension of the simultaneous images of rational points modulo doubles over finite sets of good odd primes is rank plus rational 2-torsion dimension. Uses finite generation and Chebotarev on the four geometric halves. Excluding finitely many primes is allowed. Neither inequality comparing this maximum with complex order plus torsion dimension is proved in general. | [Proposition and both directions](paper/which-ten.md#can-a-finite-set-of-primes-see-the-whole-rank), [WILES@1] [WILES@2] [BINFILTER@2] [BINFILTER@4], [controls](experiments/test_directions.py)
+Effective construction | Given an integral equation as in the original searches, the increasing point and prime lists give an attaining rank lower bound. With effective complex enclosures, universal rank BSD is equivalent to permanent agreement on each input. No stopping rule for the maximum alone. | [Construction](notes/arithmetic.md), [dates](notes/finality.md), [WILES@2], [conditional Lean proof](Dovetail/Finality.lean)
+Exact computation with external implications | On Stein's model the four points generate 4, 8, 16, 16 classes on adjoining 17, 5, 11, 13 successively. The first three products are full. The last upper bound for all points uses Theorem 1. The count at 3 with the first two classes at 17 forces complex order at least two. Omission of the multiplicative factors multiplies the full series by a unit with value 175833/117223 at 1. | [Paper pp.2–3](paper/which-ten.md#how-many-directions-are-there), [WILES@4] [STEIN@16], [output](notes/directions-run.txt), `python3 -B experiments/directions.py`
+External formula and control | For positive odd squarefree n the weighted representation difference in §9 gives the full central value after squaring and scaling by the stated period factor. At n = 1 the counts are 2 and 2, rank and order zero, with four torsion classes at 3. Four classes alone need not force a zero. | [Paper §9](paper/which-ten.md#9-when-does-a-count-force-a-zero), [WILES@3] [WILES@4] [TUNNELL@3] [TUNNELL@7] [TUNNELL@8], `python3 -B -m unittest discover -s experiments -p test_directions.py -v`
+
 ## Dating the last change · 18 December 2026
 
 Status | Quantifiers and assumptions | Evidence and replay

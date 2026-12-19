@@ -2,20 +2,30 @@
 
 [Read the paper](which-ten.md) · [Typeset copy](which-ten.pdf) · [First reading and corrections](../reports/which-ten/README.md) · [Earlier work on this equation](../notes/which-ten-sources.md)
 
-**Can one rational point supply all four replies?** The first page gives two starting points. Try adding the same move to each. Sections 1–4 explain why the two lists neither overlap nor leave a gap. Sections 5–7 explain why an arbitrarily long finite list of local replies can leave room for a different answer on another curve. Sections 8–9 return to the rank question.
+**Can one rational point supply all four replies?** Try the two starting points on the first page. Then read [Wiles's statement, pp.1–4](https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf). The equation and order conventions on pp.2–3 of our paper let you go directly from his $N_p$ to the two classes at 17 and their consequences for the Taylor series.
+
+| Pages | Question |
+|---|---|
+| 1–3 | What do the four points imply about rank and vanishing? |
+| 4–7 | Why do exactly ten replies work? What do we lose by keeping only signs? |
+| 8–10 | Can the same finite set of local replies admit a different answer on another curve? |
+| 11–12 | Why does some finite set see the whole rank? Which functionals can be prescribed? |
+| 13–14 | How does Tunnell turn counts into a central value? Which of the two rank inequalities have we proved on this curve? |
+| 15 | What can be replayed independently? |
 
 ## What to replay
 
-Run these commands from the repository root. The first assumes the archived forty-row transcript. The second rebuilds the twist points and checks the finite group calculations independently of the visitor's code.
+Run these commands from the repository root. The first computes [the classes and normalizations](../notes/directions-run.txt) directly. The second assumes the archived forty-row transcript. The third rebuilds the twist points and checks the finite group calculations independently of the visitor's code.
 
 ~~~sh
+python3 -B experiments/directions.py
 python3 -B experiments/dovetail_check.py notes/euler-more-run.txt
 python3 -B experiments/which_ten.py
 python3 -B experiments/strip.py
 ./scripts/check.sh
 ~~~
 
-Compare the [visitor's output](../reports/which-ten/visitor-run.txt), [independent calculation](../notes/which-ten-run.txt) and [complex endpoints](../notes/strip-run.txt). See [the error proof](../notes/strip.md), [the old rank argument](../notes/last-prime.md), [the conductor test](../notes/euler.md) and [two records on one twist](../notes/two-tuples.md). The two additional Python test files exercise both the true and altered inputs. The [ledger](../CLAIMS.md) gives the hypotheses.
+Compare the [visitor's output](../reports/which-ten/visitor-run.txt), [independent calculation](../notes/which-ten-run.txt) and [complex endpoints](../notes/strip-run.txt). See [the error proof](../notes/strip.md), [the old rank argument](../notes/last-prime.md), [the conductor test](../notes/euler.md) and [two records on one twist](../notes/two-tuples.md). Try the [halves with rational abscissas](../experiments/test_directions.py) and the [changed sign at 17](../experiments/test_which_ten.py). The [ledger](../CLAIMS.md) gives the hypotheses.
 
 ## Which parts are in Lean?
 

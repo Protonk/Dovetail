@@ -43,22 +43,91 @@ Between them these two columns contain every point at 13. Why can no other ratio
 
 <!-- page -->
 
+## How many directions are there?
+
+We already have a rational point, $O$. [Wiles opens the Clay problem](https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf#page=1) by distinguishing this question of existence from the question of how many more points there are. By Mordell's theorem, for any elliptic curve $C/\mathbb Q$,
+$$
+C(\mathbb Q)\simeq\mathbb Z^r\oplus T,\qquad T\text{ finite}.
+$$
+There are infinitely many points precisely when $r>0$. Can we read $r$ from experiments like the one on the first page?
+
+At a good odd prime $p$, call two replies equivalent if their difference is twice a point of $C(\mathbb F_p)$. For a finite set $S$ of such primes keep the classes produced by **one and the same rational point** as it varies. Write
+$$
+R_S(C)=\operatorname{im}\left(C(\mathbb Q)/2C(\mathbb Q)
+\longrightarrow\prod_{p\in S}C(\mathbb F_p)/2C(\mathbb F_p)\right).
+$$
+With $t_C=\dim_{\mathbb F_2} C(\mathbb Q)[2]$, the source has size $2^{r+t_C}$ since $|T/2T|=|T[2]|$. Each doubling of the image size therefore witnesses one more independent direction modulo two. We prove after §7 that some finite $S$ sees them all.
+
+**Try 17 first.** On our curve $E$, the group at 3 has order seven. Rational 2-torsion injects there, so $t_E=0$. At 17 the doubles are
+$$
+O,\ (1,2),\ (1,14),\ (2,16),\ (4,3),\ (4,10).
+$$
+The two opening replies represent distinct nonzero classes $A,B$ among four. Here are four points and their classes. At 5, 11 and 13 write 0 for a double and 1 for the other class.
+
+| Rational point | 17 | 5 | 11 | 13 |
+|---|:---:|:---:|:---:|:---:|
+| $P_1$ | $A$ | 0 | 0 | 0 |
+| $P_2$ | $B$ | 1 | 0 | 0 |
+| $P_4-P_1-P_2$ | 0 | 1 | 1 | 0 |
+| $P_3-P_2$ | 0 | 0 | 1 | 1 |
+
+Read from the left. At 17 the first two rows give four answers. The third holds 17 fixed and changes 5. The fourth holds both fixed and changes 11. Thus 17, then 5, then 11 give exactly $4,8,16$ classes, filling each product. In particular $r\ge4$.
+
+Adding 13 gives no further direction among these sums. Could another rational point give us one? This is the question behind the two lists of ten.
+
+<!-- page -->
+
+## What does the $L$-series count?
+
+[Wiles, pp.1–2](https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf#page=2) counts the affine solutions $N_p$ on a short equation. Our groups include $O$, so at a good prime of that equation
+$$
+a_p=p-N_p=p+1-\#C(\mathbb F_p).
+$$
+At 17, for example, $a_{17}=17-23=-6$. This count enters the Euler factor $(1-a_p p^{-s}+p^{1-2s})^{-1}$. Which classes at 17 occur together with a given class at 13 does not enter either factor separately.
+
+**The conjecture.** Form the product over $p\nmid 2\Delta_{\mathrm{cub}}$, where $\Delta_{\mathrm{cub}}$ is the discriminant of the short cubic. Continue it analytically from $\operatorname{Re}s>3/2$ and call the result $L_{\mathrm W}$. Put $\rho=\operatorname{ord}_{s=1}L_{\mathrm W}(C,s)$. The prize question asks whether for every elliptic curve over $\mathbb Q$
+$$
+L_{\mathrm W}(C,s)=c(s-1)^r+\cdots,\qquad c\ne0,
+\qquad\text{or equivalently}\qquad \rho=r .
+$$
+The formula for $c$ after restoring the omitted factors is a further conjecture.
+
+**Which function do we differentiate?** For [Stein's example (1.4.1)](https://wstein.org/books/bsd/bsd.pdf#page=16) on the first page, $U=4x-1,\ Y=8y+4x$ give
+$$
+Y^2=U^3-1267U+17230,\qquad \Delta_{\mathrm{cub}}=2^{10}\cdot117223 .
+$$
+Both omitted primes are multiplicative (§2). Counting on the minimal model gives $a_2=-1$, $a_{117223}=1$. Write $L$ for the series with all finite factors. Then
+$$
+L_{\mathrm W}(E,s)=(1+2^{-s})(1-117223^{-s})L(E,s).
+$$
+The multiplier at 1 is $175833/117223$. With conductor $N=234446$ we also use
+$$
+g(z)=(2\pi/\sqrt N)^{-z}\Gamma(1+z)L(E,1+z).
+$$
+These changes preserve the order of vanishing. Later coefficients can change. In general every omitted local denominator at 1 is nonzero, being $\#C(\mathbb F_p)/p$ at good reduction, $1\pm1/p$ at multiplicative reduction or 1 at additive reduction.
+
+**What follows from 17?** [The theorem on Wiles's p.4](https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf#page=4) gives $r=\rho$ if $\rho=0$ or 1. The two classes $A,B$ and the count at 3 give $r\ge2$, excluding both cases. Hence $L(E,1)=L'(E,1)=0$. The next two rows increase the rank bound. The theorem stops here.
+
+Return now to 13. We can prove exactly which ten points occur, even if we know nothing about derivatives or upper bounds for the rank.
+
+<!-- page -->
+
 ## 1. One sign at each prime
 
 Use $X=4x$, $Y=8y+4x$. Then
 $$
 Y^2=h(X),\qquad h(X)=X^3-3X^2-1264X+18496.
 $$
-At each prime in $I=\{5,11,13,17\}$ select the indicated root $r$ of $h$ modulo $p$. Write $\chi_p$ for the quadratic character. Define
+At each prime in $I=\{5,11,13,17\}$ select the indicated root $\theta_p$ of $h$ modulo $p$. Write $\chi_p$ for the quadratic character. Define
 $$
 s_p(O)=1,\qquad
 s_p(x,y)=\begin{cases}
-\chi_p(X-r)&\quad X\ne r,\\
-\chi_p(h'(r))&\quad X=r.
+\chi_p(X-\theta_p)&\quad X\ne\theta_p,\\
+\chi_p(h'(\theta_p))&\quad X=\theta_p.
 \end{cases}
 $$
 
-| $p$ | Group order | $r$ | Signs on $P_1,P_2,P_3,P_4$ | Kernel size |
+| $p$ | Order | $\theta_p$ | $s_p(P_1),\ldots,s_p(P_4)$ | Kernel size |
 |---:|---:|---:|:---:|---:|
 | 5 | 10 | 1 | $+--+$ | 5 |
 | 11 | 18 | 10 | $++--$ | 9 |
@@ -67,7 +136,7 @@ $$
 
 These characters are homomorphisms. See [Cremona, §§2.1–2.2](https://johncremona.github.io/papers/filter.pdf#page=3), or check all pairs using the addition law. At the first three primes the kernel is the subgroup of doubles. At 17 there are four classes modulo doubles. Call the classes of $P_1,P_2$ respectively $A,B$. The character reads the coefficient of $B$. Indeed $4\cdot7-12=16$ is a square modulo 17 while $4\cdot8-12=3\bmod17$ is a nonsquare. Both points are non-doubles.
 
-At 13 the opening request has $X=7$ and $X-r=5$, a nonsquare. With $O$ twice we therefore need a minus sign at 17. The following theorem makes that necessary and sufficient.
+At 13 the opening request has $X=7$ and $X-\theta_{13}=5$, a nonsquare. With $O$ twice we therefore need a minus sign at 17. The following theorem makes that necessary and sufficient.
 
 **Theorem 1.** A record $(Q_p)_{p\in I}$ in the product of the four reduced groups is attained by one rational point of $E$ if and only if
 $$
@@ -135,7 +204,7 @@ Apply the product formula $\prod_v(\alpha,\beta)_v=1$ for quadratic Hilbert symb
 * **Above 2.** The integral polynomial $z^2-z+(1-\beta)/4$ has unit discriminant $\beta$. It splits at $t=0$ modulo 2 and is irreducible at $t=1$. The quadratic algebra is split or unramified. In the latter case every unit is a norm, and a uniformizer squared is a norm. Even valuation suffices.
 * **Odd places.** After removing squares from $\alpha$ we have a unit. Its symbol is trivial against a unit and is its residue character against an element of odd valuation. This follows by adjoining its square root, which gives a split or unramified algebra. The four places in the table remain.
 
-At each of those four places the field is locally $\mathbb Q_p$. At an ordinary affine reduction the factor is $\chi_p(X-r)$. At the root write $h(X)=(X-b)h_1(X)$. The other factor is a unit reducing to $h'(r)$. The square $Y^2$ gives the asserted unit character. At a pole $h(X)/X^3$ and $(X-b)/X$ both reduce to 1, so the unit part of $X-b$ is a square. The rational identity gives four plus signs directly. This proves exclusion.
+At each of those four places the field is locally $\mathbb Q_p$. At an ordinary affine reduction the factor is $\chi_p(X-\theta_p)$. At the root write $h(X)=(X-b)h_1(X)$. The other factor is a unit reducing to $h'(\theta_p)$. The square $Y^2$ gives the asserted unit character. At a pole $h(X)/X^3$ and $(X-b)/X$ both reduce to 1, so the unit part of $X-b$ is a square. The rational identity gives four plus signs directly. This proves exclusion.
 
 **Attainment.** The sign table generates all eight even words. The following sums of the $P_i$ are $O$ everywhere except the indicated prime. Each generates its entire local kernel there.
 
@@ -146,7 +215,7 @@ At each of those four places the field is locally $\mathbb Q_p$. At an ordinary 
 | 13 | $(0,-6,2,0)$ | $(6,8)$ | 10 |
 | 17 | $(5,0,10,0)$ | $(7,3)$ | 12 |
 
-Choose the signs first, then correct the entries separately by these moves. This gives $8\cdot5\cdot9\cdot10\cdot12=43200$ records and proves Theorem 1.
+Choose the signs first, then correct the entries separately by these moves. This proves Theorem 1. The **8 sign patterns** give **16 classes** in $R_I(E)$ since the sign at 17 leaves two classes. Each class gives $5\cdot9\cdot10\cdot6$ actual replies, for **43,200 records**.
 
 <!-- page -->
 
@@ -255,7 +324,36 @@ Let $d$ be the positive squarefree part of $D$. For a forbidden tuple $d>1$ by �
 
 A deterministic reader restricted to those replies cannot certify the exclusion on $E$ at any finite stop. Include all its queries up to that date in $S$. The twist then reproduces even an adaptive conversation. The argument does not cover a reader given the rational coefficients, a conductor or intervals for $L''$.
 
-**Give back the conductor.** With $N$ fixed, agreement of $a_p$ through 14653 and at 117223 suffices. Modularity gives integral weight-two newforms. Fixing both bad coefficients, [Sturm's bound, Theorem 9.21](https://wstein.org/books/modform/stein-modform.pdf#page=188) is $2\cdot3\cdot117224/(12\cdot4)=14653$. Apply it modulo every prime for equality. [Faltings–Tate](https://math.mit.edu/classes/18.783/2021/LectureSlides24.pdf#page=22) gives isogeny. There is no stable line in $E[\ell]$ by [Mazur, Theorem 4](https://www.math.columbia.edu/~goldfeld/Mazur-Goldfeld1978.pdf#page=3) for $\ell\ge11$, and by the rootless Frobenius polynomials $T^2+3T+3$ modulo 2, 5 and $T^2+4T+5$ modulo 3, 7. A least-degree isogeny to the candidate therefore has degree one, since otherwise it factors through multiplication by a prime dividing its degree. The identification is unique up to sign. Knowing both multiplicative local types and at most two bad primes already fixes $N$. Two coefficients of magnitude one alone supply no such promise.
+**Give back the conductor.** With $N$ fixed, agreement of $a_p$ through 14653 and at 117223 suffices. This test uses both bad coefficients omitted from $L_{\mathrm W}$. Modularity gives integral weight-two newforms. With those coefficients fixed, [Sturm's bound, Theorem 9.21](https://wstein.org/books/modform/stein-modform.pdf#page=188) is $2\cdot3\cdot117224/(12\cdot4)=14653$. Apply it modulo every prime for equality. [Faltings–Tate](https://math.mit.edu/classes/18.783/2021/LectureSlides24.pdf#page=22) gives isogeny. There is no stable line in $E[\ell]$ by [Mazur, Theorem 4](https://www.math.columbia.edu/~goldfeld/Mazur-Goldfeld1978.pdf#page=3) for $\ell\ge11$, and by the rootless Frobenius polynomials $T^2+3T+3$ modulo 2, 5 and $T^2+4T+5$ modulo 3, 7. A least-degree isogeny to the candidate therefore has degree one, since otherwise it factors through multiplication by a prime dividing its degree. The identification is unique up to sign. Both multiplicative types and at most two bad primes already fix $N$. Two coefficients of magnitude one alone supply no such promise.
+
+<!-- page -->
+
+## Can a finite set of primes see the whole rank?
+
+Fix the curve $C/\mathbb Q$ throughout. Now let $S$ vary over finite sets of good odd primes, including the empty set. Keep the full classes modulo doubles.
+
+**Proposition** ([Cremona, Lemma 2.1 and §2](https://johncremona.github.io/papers/filter.pdf#page=4)). For every such curve
+$$
+r=\max_S \log_2 |R_S(C)|-t_C .
+$$
+
+**Proof.** The upper bound on every image follows from Mordell's theorem. Take a nonzero class represented by $P$. We need one prime where $P$ remains a non-double. Consider the four geometric points $Q$ satisfying $2Q=P$. The Galois group of their splitting field permutes them without a common fixed point.
+
+* If the action is transitive, count pairs $(\sigma,Q)$ with $\sigma Q=Q$. Each stabilizer has size one quarter of the group order, so there are as many pairs as group elements. The identity occurs four times. Some element must therefore occur zero times.
+* Otherwise the orbits have sizes two and two. The two kernels of the actions on the pairs are proper subgroups. Their union misses an element. Indeed if neither contains the other, multiply an element exclusive to each. An element outside both interchanges the members of both pairs.
+
+By Chebotarev choose a good odd unramified prime with Frobenius in this fixed-point-free conjugacy class. The four halves reduce bijectively to the geometric halves there, compatibly with Frobenius, since multiplication by two is finite étale on the good model. None is rational over $\mathbb F_p$. Choose one such prime for each of the finitely many nonzero classes. Their union gives an injective map, as required.
+
+We used actual halves. On $y^2=x^3+x$ the halves of $(0,0)$ have $x=\pm1$ but $y^2=\pm2$. Looking only for rational abscissas would miss the obstruction.
+
+**Two obligations.** The [prize statement](https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf#page=2) is therefore equivalent to the following pair of assertions for every $C/\mathbb Q$.
+
+| Required image size | Meaning |
+|---|---|
+| For every $S$, $\lvert R_S(C)\rvert\le 2^{\rho+t_C}$ | $r\le\rho$ |
+| For some $S$, $\lvert R_S(C)\rvert\ge 2^{\rho+t_C}$ | $\rho\le r$ |
+
+The proof allows $S$ to depend on $C$. It supplies no test for when the largest image has been seen. Given $P$ known to be a non-double, testing successive primes terminates. For a double the same search runs forever. The next result asks how much freedom we have to specify individual observations.
 
 <!-- page -->
 
@@ -283,35 +381,63 @@ Full image excludes rational 2-torsion, so $\dim V$ equals the rank. In dimensio
 
 <!-- page -->
 
-## 9. The day the number stopped changing
+## 9. When does a count force a zero?
 
-Alice records the largest number of independent rational points she has certified. Bob records the least index at which he has certified a nonzero Taylor coefficient of the completed $L$-function at its centre. They can keep examining evidence after their two numbers first agree. When may they date the last revision?
-
-Write $a$ for rational rank and $\rho$ for complex order. [The Clay rank conjecture](https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf#page=2) asks for $a=\rho$ on every rational elliptic curve. Assuming sound, accumulating searches which attain both true values, this is equivalent to agreement on every input from some date onward. At a meeting at four the evidence gives only $\rho\le4\le a$.
-
-On our example four points and the [ordinary rank inequality at 5 or 7](https://github.com/Protonk/Dovetail/blob/main/notes/charles.md) settle $a=4$. The sign is positive, the central value is zero and the fourth derivative of the completion is nonzero. Thus $\rho=2$ or 4. Our [interval calculation](https://github.com/Protonk/Dovetail/blob/main/notes/strip.md) gives
+[Wiles, p.3](https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf#page=3) gives a case where two lists of solutions really do decide a central value. For a positive odd squarefree integer $n$, let
 $$
-|L''(E,1)/4|<1.51\cdot10^{-268}.
+C_n\colon y^2=x^3-n^2x,\qquad
+M_k(n)=\#\{(x,y,z)\in\mathbb Z^3:2x^2+y^2+kz^2=n\}.
 $$
-It still contains zero.
+Here is the step that makes the counts relevant. The difference $M_{32}(n)-M_8(n)/2$ is a Fourier coefficient of a form of weight $3/2$. Using Waldspurger, [Tunnell, pp.328–329, Theorem 3](https://sites.math.rutgers.edu/~zeilberg/EM22/JT1983.pdf#page=7) obtains
+$$
+L(C_n,1)=\frac{\Omega}{4\sqrt n}\left(M_{32}(n)-\frac{M_8(n)}2\right)^2,
+\qquad \Omega=\int_1^\infty\frac{du}{\sqrt{u^3-u}} .
+$$
+Thus a nonzero difference forces rank zero by the low-order theorem. The converse inference from equal weighted counts to positive rank would require more.
 
-**Remove the rank cap.** Both theorems of this paper survive. The earlier proof from counting the sixteen rational classes modulo doubles loses its upper bound. Alice can no longer rule out a fifth independent point. The analytic alternatives remain. Even without a cap, the four points and the bound $\rho\le4$ would suffice to force equality under the conjectural inequality $\rho\ge a$.
+**Four classes again.** Take $n=1$. Both raw counts are two, so the difference is one and $r=\rho=0$. Yet $R_{\{3\}}(C_1)$ has four elements, just as $R_{\{17\}}(E)$ does. At 3 the whole group consists of $O$ and the reductions of $(0,0),(\pm1,0)$. All four are killed by two. Here $t_{C_1}=2$. This is why subtracting $t_C$ matters.
 
-**Remove the complex estimates.** The joint image, the twist construction and the independent rational rank cap survive. Retaining the low-order theorem and the points still gives $\rho\ge2$. The certified fourth coefficient, the small disc and the quantitative bound on the second derivative disappear. The $p$-adic coefficient alone gives Bob no complex upper bound of four.
+Our two columns of ten have equal length because each is a coset of the same subgroup. We have no formula relating that equality to a Taylor coefficient. Nor have we proved either comparison with $\max_S |R_S(C)|$ for all curves.
 
-[Kezuka and Zagier, Conjecture 1](https://people.mpim-bonn.mpg.de/zagier/files/preprints/BSD_Dichotomy.pdf#page=4) propose a nonnegative defect $\rho-a$, the negative of our signed difference. Their [discussion on p.10](https://people.mpim-bonn.mpg.de/zagier/files/preprints/BSD_Dichotomy.pdf#page=10) distinguishes information at individual primes from finiteness of the whole group. We have no proof of their inequality.
+**Finding the rank.** [Wiles's Remark 4](https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf#page=2) discusses finding generators under a stronger hypothesis. For the rank alone one can run [two searches](https://github.com/Protonk/Dovetail/blob/main/notes/arithmetic.md) on the input equation.
 
-On this equation, “$L''(E,1)>0$ forces a missing triple at 5, 11 and 13” is logically equivalent to $L''(E,1)\le0$, since all eight triples occur. The reciprocity argument has no derivative among its inputs. It gives no such implication. Even the negative sign would still mean order two.
+* Enumerate rational points and good odd primes. Keep the largest dimension of simultaneous classes generated so far, less $t_C$, with a floor of zero. Compute $t_C$ by rational root testing. The proposition and finite generation ensure eventual attainment of $r$.
+* Enclose all Taylor coefficients of the completion in turn, revisiting each at increasing precision. Keep the least index certified nonzero, initially infinity. Modularity and effective tails ensure eventual attainment of $\rho$.
 
-We can now certify a genuine exclusion without knowing the rank. What evidence could do the same for a central zero and entitle Bob to date his last revision?
+Run both searches together. At a meeting at $k$ we only know $\rho\le k\le r$. Under the rank conjecture we may stop at first equality. Otherwise one search can still change, and if $\rho>r$ they never meet. Under these search hypotheses the conjecture is equivalent to [permanent agreement from some date on each input](https://github.com/Protonk/Dovetail/blob/main/notes/finality.md).
+
+<!-- page -->
+
+## The next two coefficients
+
+On Stein's curve we can separate what the two searches have settled.
+
+**Points.** At $S=\{5,11,17\}$ we have sixteen classes. Theorem 1 proves that adding 13 leaves exactly sixteen, even if we use every rational point. To say that *no further prime* can increase this number we use the [ordinary $p$-adic rank bound at 5 or 7](https://github.com/Protonk/Dovetail/blob/main/notes/charles.md). At either prime the order of the ordinary $p$-adic series bounds $r$ from above and its fourth coefficient is nonzero. Thus $r=4$.
+
+**Coefficients.** We saw on the first pages that $\rho\ge2$. The functional equation has sign $+1$, so $g$ is even. Our [fourth coefficient bound](https://github.com/Protonk/Dovetail/blob/main/notes/four.md) and [second derivative enclosure](https://github.com/Protonk/Dovetail/blob/main/notes/strip.md) give
+$$
+\frac{g^{(4)}(0)}{4!}>8,\qquad
+\left|\frac{g''(0)}4\right|=\left|\frac{L''(E,1)}4\right|<1.51\cdot10^{-268}.
+$$
+The equality uses both lower vanishings. The second bound includes the tails and rounding errors of a sum with mesh $1/80$ through log height 12 at 1024 binary fractional places. Its interval includes zero. We count four zeros with multiplicity within $10^{-134}$ of the centre. Either two or four lie at the centre itself.
+
+**Which inequality remains?** We have $\rho\le4\le r$. Thus some finite $S$ already supplies at least $2^\rho$ classes. The other direction would require $r\le\rho$. [Wiles, Remark 3](https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf#page=2) points to Artin and Tate's proof of this direction over function fields. Over $\mathbb Q$ compare [Kezuka and Zagier, Conjecture 1](https://people.mpim-bonn.mpg.de/zagier/files/preprints/BSD_Dichotomy.pdf#page=4) and their [discussion of finiteness](https://people.mpim-bonn.mpg.de/zagier/files/preprints/BSD_Dichotomy.pdf#page=10).
+
+* Without the rank bound the two theorems and $\rho\in\{2,4\}$ survive. A fifth independent rational point is no longer ruled out by our argument.
+* Without the complex estimates the rank stays four. The low-order theorem still gives $\rho\ge2$. The $p$-adic calculation supplies no complex upper bound of four.
+
+It would suffice to exclude order two. Suppose we proved that $L''(E,1)>0$ forbids one triple at 5, 11 and 13. Since all eight triples occur, we could conclude $L''(E,1)\le0$. Either nonzero sign would still give order two.
+
+At 17, once we have checked the torsion at 3, two independent classes force the first two coefficients to vanish. The point $P_4-P_1-P_2$ is a double at 17 and a non-double at 5. **What could make this third direction force the quadratic coefficient to vanish?** Evenness would take care of the cubic term of $g$.
 
 <!-- page -->
 
 ## Verification and provenance
 
-**Draft of 19 December 2026.** The [Dovetail working files](https://github.com/Protonk/Dovetail) include the outputs, inputs and corrections. From a plain copy with Python 3.9+ these commands replay the two finite checks and the separate interval calculation.
+**Draft of 19 December 2026.** The [Dovetail working files](https://github.com/Protonk/Dovetail) include inputs and corrections. With Python 3.9+ replay the classes modulo doubles, two checks of the theorems and the separate interval calculation.
 
 ~~~sh
+python3 -B experiments/directions.py
 python3 -B experiments/dovetail_check.py notes/euler-more-run.txt
 python3 -B experiments/which_ten.py
 python3 -B experiments/strip.py
