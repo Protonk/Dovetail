@@ -1,0 +1,8 @@
+sign +1, central zero, radius 7/5 M 3200 mesh 1/10 through 8
+N 234446 uniform error in billionths <= 267
+degree-two dominance after error, lower bound 246770 / 1000
+inner radius 1/30000 degree-four dominance divided by r^4 > 2033 / 1000
+N 53771 uniform error in billionths <= 237
+degree-two dominance after error, lower bound 43024 / 1000
+t 123/100 Q in millionths 13728 13729
+t 31/25 Q in millionths -24237 -24235

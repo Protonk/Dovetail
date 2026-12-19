@@ -16,6 +16,10 @@ After [Opus and Sol](reports/opus-sol-01/README.md), try [the day Bob wrote four
 
 [What is lost at a cut?](notes/join.md) The join with twenty base paths cancels the second moment on both Stein and a [control of conductor 997](notes/contrast.md). At the fourth moment the boundary term disappears while the interior still measures Bob's derivative. Two of Stein's groups with identical unweighted sums separate sharply under the logarithmic weight. What arithmetic information could control just the sum?
 
+[What survives the cut?](notes/component.md) A curve of conductor 53771 gives [the very same five integers](notes/row.md) and has order two. On both curves [a common complex disc](notes/disc.md) contains exactly four zeros with multiplicity. Remove two central zeros. On 53771 the remaining pair separates. On Stein it lies within $1/30000$ of the center. At 5 the [fifth digit](notes/segments.md) detects the split on 53771. On Stein the four rational points account for the entire [dual Selmer group in the tower](notes/tower.md).
+
+**If the remaining complex pair separates, must some finite layer contain a nonzero Tate–Shafarevich class killed by 5?** On Stein we can already exclude any such class. The implication remains open.
+
 * For the original curve, the [first interval](notes/four-run.txt) for $\widetilde\Lambda''(1)/4$ was $[-221871,221871]10^{-6}$. The [weighted sum](notes/contrast.md#what-can-be-signed) narrows it to within $[-3.4,3.4]10^{-9}$ with tails included. A proof of vanishing would close the file at four. A certified nonzero value would force a crossing. Compare the two [synthetic germs](notes/four.md#try-to-spend-it-again).
 * If an idea uses nonvanishing of central twists, explain how it gets information at the trivial character in the complex variable. The [two towers](notes/charles.md#what-returns-to-bob) already supply infinitely many nonzero twisted values.
 * In a universal argument, identify which inequality it establishes and on what family. Test the proposed inference on [389a1](notes/389.md) and the [false zero exclusion](notes/small.md#can-either-side-finish).

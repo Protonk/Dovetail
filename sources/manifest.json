@@ -1173,7 +1173,7 @@
       "title": "Numerical modular symbols for elliptic curves",
       "version": "arXiv:1608.06423v2",
       "url": "https://arxiv.org/pdf/1608.06423#page=4",
-      "passage": "pp.1, 3–4, §2 after Prop. 1, §4 eqs. (6)–(9) p.9 (PDF same)",
+      "passage": "pp.1, 3–4, §2 after Prop. 1, §4 eqs. (6)–(9) p.9, §§6.1–6.2 including (12) pp.13–14 (PDF same)",
       "pdf_page": 4,
       "question": "Which lattice contains a semistable modular symbol, and how can we enclose it at a unitary cusp?",
       "status": "pdf",
@@ -1268,7 +1268,7 @@
       "title": "Algorithms for the arithmetic of elliptic curves using Iwasawa theory",
       "version": "Math. Comp. 82 (2013), 1757–1792, author offprint",
       "url": "https://wstein.org/papers/mcom2649-iwasawa-alg.pdf#page=24",
-      "passage": "§3 pp.1762–1763, 1765–1766 (PDF 6–7, 9–10), §6 and Thm 6.1 pp.1775–1776 (PDF 19–20), Prop. 7.2 and Thms 7.3–5 p.1778 (PDF 22), `7.1–8.1 pp.1779–1780 (PDF 23–24)",
+      "passage": "§1.1 p.1759 (PDF 3), §3 pp.1762–1763, 1765–1766 (PDF 6–7, 9–10), §6 and Thm 6.1 pp.1775–1776 (PDF 19–20), Prop. 7.2 and Thms 7.3–5 p.1778 (PDF 22), §§7.1–8.1 pp.1779–1780 (PDF 23–24)",
       "pdf_page": 24,
       "question": "How do ordinary coefficients bound rank, and which direction of the 5-part inequality can we use in analytic rank zero?",
       "status": "pdf",
@@ -1279,6 +1279,25 @@
           "sha256": "f6aa144e3c3e30e6d02ed2dc50d540959d1d0bb27cbba16372bb5c9cfad7f10b",
           "role": "text",
           "pages": 36
+        }
+      ]
+    },
+    "GREENBERG": {
+      "author": "Ralph Greenberg",
+      "title": "Iwasawa Theory for Elliptic Curves",
+      "version": "arXiv:math/9809206v1, 18 September 1998",
+      "url": "https://arxiv.org/pdf/math/9809206#page=52",
+      "passage": "§1 p.4 and pp.7–8 including Thm 1.10, §2 p.13, Prop. 4.14 p.52 (PDF same)",
+      "pdf_page": 52,
+      "question": "Can the dual Selmer group have a finite submodule, and which part of its rank controls growth of the Tate–Shafarevich groups?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/GREENBERG.pdf",
+          "url": "https://arxiv.org/pdf/math/9809206",
+          "sha256": "d39ff7b21372d60fca0684ea9a74fea4e94b45840b4c79343ad9ec8b31640b8b",
+          "role": "text",
+          "pages": 94
         }
       ]
     },

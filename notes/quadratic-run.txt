@@ -1,0 +1,145 @@
+traces 17983 a_117223 1
+model (1, -1, 0, -79, 289) Δ 468892 N 234446 a2 -1
+N 234446 M 200000 sign +1
+m 5 q times 10^16 9974080596129943 9974080596129944 each tail ≤ 1 / 10^9
+  1 in 15999999 16000001 millionths -> 16
+  2 in -16000001 -15999999 millionths -> -16
+m 25 q times 10^16 9994810736328550 9994810736328551 each tail ≤ 1 / 10^9
+  1 in -10000001 -9999999 millionths -> -10
+  2 in 15999999 16000001 millionths -> 16
+  3 in 15999999 16000001 millionths -> 16
+  4 in -14000001 -13999999 millionths -> -14
+  6 in -10000001 -9999999 millionths -> -10
+  7 in 11999999 12000001 millionths -> 12
+  8 in 11999999 12000001 millionths -> 12
+  9 in -16000001 -15999999 millionths -> -16
+  11 in -14000001 -13999999 millionths -> -14
+  12 in 7999999 8000001 millionths -> 8
+m 125 q times 10^16 9998961931770951 9998961931770952 each tail ≤ 18534 / 10^9
+  1 in -50 50 millionths -> 0
+  2 in -10000050 -9999950 millionths -> -10
+  3 in -2000050 -1999950 millionths -> -2
+  4 in 11999950 12000050 millionths -> 12
+  6 in 5999950 6000050 millionths -> 6
+  7 in -2000050 -1999950 millionths -> -2
+  8 in -6000050 -5999950 millionths -> -6
+  9 in 3999950 4000050 millionths -> 4
+  11 in 11999950 12000050 millionths -> 12
+  12 in -8000050 -7999950 millionths -> -8
+  13 in -4000050 -3999950 millionths -> -4
+  14 in 1999950 2000050 millionths -> 2
+  16 in 13999950 14000050 millionths -> 14
+  17 in -10000050 -9999950 millionths -> -10
+  18 in -6000050 -5999950 millionths -> -6
+  19 in 5999950 6000050 millionths -> 6
+  21 in 1999950 2000050 millionths -> 2
+  22 in -10000050 -9999950 millionths -> -10
+  23 in -14000050 -13999950 millionths -> -14
+  24 in 5999950 6000050 millionths -> 6
+  26 in 7999950 8000050 millionths -> 8
+  27 in -2000050 -1999950 millionths -> -2
+  28 in -8000050 -7999950 millionths -> -8
+  29 in 15999950 16000050 millionths -> 16
+  31 in 3999950 4000050 millionths -> 4
+  32 in -10000050 -9999950 millionths -> -10
+  33 in -8000050 -7999950 millionths -> -8
+  34 in 13999950 14000050 millionths -> 14
+  36 in 15999950 16000050 millionths -> 16
+  37 in 1999950 2000050 millionths -> 2
+  38 in -8000050 -7999950 millionths -> -8
+  39 in 5999950 6000050 millionths -> 6
+  41 in 7999950 8000050 millionths -> 8
+  42 in -2000050 -1999950 millionths -> -2
+  43 in -8000050 -7999950 millionths -> -8
+  44 in -50 50 millionths -> 0
+  46 in 5999950 6000050 millionths -> 6
+  47 in -14000050 -13999950 millionths -> -14
+  48 in -14000050 -13999950 millionths -> -14
+  49 in 5999950 6000050 millionths -> 6
+  51 in 3999950 4000050 millionths -> 4
+  52 in -8000050 -7999950 millionths -> -8
+  53 in -14000050 -13999950 millionths -> -14
+  54 in 3999950 4000050 millionths -> 4
+  56 in 7999950 8000050 millionths -> 8
+  57 in -6000050 -5999950 millionths -> -6
+  58 in -6000050 -5999950 millionths -> -6
+  59 in 7999950 8000050 millionths -> 8
+  61 in 3999950 4000050 millionths -> 4
+  62 in 1999950 2000050 millionths -> 2
+unit root mod 25 16
+weights mod 25 [16, 3, 8, 12, 21, 15, 16, 4, 14, 4, 16, 15, 21, 12, 8, 3, 16, 23, 14, 15, 21, 21, 15, 14, 23]
+grouped mod 25 [21, 21, 21, 16, 21]
+coefficients mod 25 [0, 0, 0, 0, 11]
+model (1, 0, 0, -30, 41) delta 914107 c4 1441 N 53771
+p 5 point is double (False, True)
+p 7 point is double (True, False)
+N 53771 M 100000 sign +1
+m 5 q times 10^16 9945954495804151 9945954495804152 each tail ≤ 1 / 10^9
+  1 in -1 1 millionths -> 0
+  2 in -1 1 millionths -> 0
+m 25 q times 10^16 9989167455766835 9989167455766836 each tail ≤ 1 / 10^9
+  1 in 1999999 2000001 millionths -> 2
+  2 in 3999999 4000001 millionths -> 4
+  3 in 3999999 4000001 millionths -> 4
+  4 in -2000001 -1999999 millionths -> -2
+  6 in 1999999 2000001 millionths -> 2
+  7 in -1 1 millionths -> 0
+  8 in -1 1 millionths -> 0
+  9 in -1 1 millionths -> 0
+  11 in -2000001 -1999999 millionths -> -2
+  12 in -8000001 -7999999 millionths -> -8
+m 125 q times 10^16 9997832551790643 9997832551790644 each tail ≤ 3558 / 10^9
+  1 in 3999989 4000011 millionths -> 4
+  2 in -11 11 millionths -> 0
+  3 in -11 11 millionths -> 0
+  4 in -2000011 -1999989 millionths -> -2
+  6 in 3999989 4000011 millionths -> 4
+  7 in -11 11 millionths -> 0
+  8 in 1999989 2000011 millionths -> 2
+  9 in -2000011 -1999989 millionths -> -2
+  11 in -11 11 millionths -> 0
+  12 in 5999989 6000011 millionths -> 6
+  13 in 7999989 8000011 millionths -> 8
+  14 in 1999989 2000011 millionths -> 2
+  16 in 3999989 4000011 millionths -> 4
+  17 in -11 11 millionths -> 0
+  18 in 3999989 4000011 millionths -> 4
+  19 in -2000011 -1999989 millionths -> -2
+  21 in 3999989 4000011 millionths -> 4
+  22 in -11 11 millionths -> 0
+  23 in -11 11 millionths -> 0
+  24 in -2000011 -1999989 millionths -> -2
+  26 in -2000011 -1999989 millionths -> -2
+  27 in -6000011 -5999989 millionths -> -6
+  28 in -6000011 -5999989 millionths -> -6
+  29 in 3999989 4000011 millionths -> 4
+  31 in -2000011 -1999989 millionths -> -2
+  32 in 1999989 2000011 millionths -> 2
+  33 in -11 11 millionths -> 0
+  34 in -11 11 millionths -> 0
+  36 in 3999989 4000011 millionths -> 4
+  37 in 3999989 4000011 millionths -> 4
+  38 in 7999989 8000011 millionths -> 8
+  39 in 3999989 4000011 millionths -> 4
+  41 in -2000011 -1999989 millionths -> -2
+  42 in 3999989 4000011 millionths -> 4
+  43 in -6000011 -5999989 millionths -> -6
+  44 in -4000011 -3999989 millionths -> -4
+  46 in -11 11 millionths -> 0
+  47 in -4000011 -3999989 millionths -> -4
+  48 in -4000011 -3999989 millionths -> -4
+  49 in -4000011 -3999989 millionths -> -4
+  51 in -4000011 -3999989 millionths -> -4
+  52 in -6000011 -5999989 millionths -> -6
+  53 in -6000011 -5999989 millionths -> -6
+  54 in 1999989 2000011 millionths -> 2
+  56 in -4000011 -3999989 millionths -> -4
+  57 in -11 11 millionths -> 0
+  58 in -6000011 -5999989 millionths -> -6
+  59 in -11 11 millionths -> 0
+  61 in -2000011 -1999989 millionths -> -2
+  62 in 5999989 6000011 millionths -> 6
+unit root mod 25 16
+weights mod 25 [21, 21, 3, 7, 9, 15, 3, 3, 7, 3, 3, 4, 3, 13, 3, 4, 3, 3, 7, 3, 3, 15, 9, 7, 3]
+grouped mod 25 [21, 21, 21, 16, 21]
+coefficients mod 25 [0, 0, 0, 0, 1]

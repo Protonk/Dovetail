@@ -1,10 +1,17 @@
-/* Optional accelerator for Stein (1.4.1). Print the traces at odd primes.
- * Count the cubic v² = u³ − 3u² − 1264u + 18496 by finite differences.
+/* Optional accelerator. Print the traces at odd primes for one of two cubics.
+ * Count v² = u³ + A u² + B u + C by finite differences.
  * Compare with companions.count, which evaluates the polynomial directly. */
 #include <stdint.h>
 #include <stdio.h>
 
-enum { LIMIT = 380000 };
+#ifndef LIMIT
+#define LIMIT 380000
+#endif
+#ifdef CURVE_53771
+enum { A = 1, B = -480, C = 2624 };
+#else
+enum { A = -3, B = -1264, C = 18496 };  /* Stein (1.4.1) */
+#endif
 static int8_t symbol[LIMIT + 1];
 static unsigned char composite[LIMIT + 1];
 
@@ -29,7 +36,7 @@ int main(void) {
             odd += 2;
             symbol[sq] = 1;
         }
-        int y = 18496 % p, d = reduce(-1266, p), e = 0, step = 6 % p;
+        int y = C % p, d = reduce(1 + A + B, p), e = reduce(6 + 2*A, p), step = 6 % p;
         int trace = 0;
         for (int x = 0; x < p; ++x) {
             trace -= symbol[y];

@@ -4,12 +4,29 @@ See reports/fable-01 for normalization, external theorems and negative controls.
 """
 from fractions import Fraction as F
 from math import comb, factorial, gcd
+from pathlib import Path
+from shutil import which
+import subprocess
+from tempfile import TemporaryDirectory
 
 from companions import (S, ceil, exp_poly, fourier, pi_hi, pi_lo,
                         rhs, sqrt_box)
 from four import C, N, curve
 
 M = 50_000
+
+
+def trace_lines(limit, *, conductor=N):
+    """Optional finite-difference counts. Callers check against direct substitution."""
+    assert conductor in (N, 53771) and 3 <= limit <= 380000
+    if not which("cc"):
+        return None
+    flags = ["-DCURVE_53771"] if conductor == 53771 else []
+    with TemporaryDirectory() as d:
+        exe = Path(d) / "traces"
+        subprocess.run(["cc", "-O3", "-std=c99", f"-DLIMIT={limit}", *flags,
+                        str(Path(__file__).with_name("traces.c")), "-o", str(exe)], check=True)
+        return subprocess.check_output([str(exe)], text=True).splitlines()
 
 
 def period(cubic=C, starts=(-41, 20, 22)):
@@ -80,10 +97,10 @@ def symbol_boxes(coeffs, m, omega, sign=1, *, conductor=N):
     return result
 
 
-def symbols(coeffs, m, omega):
+def symbols(coeffs, m, omega, *, conductor=N):
     """Isolate the unique integer in each enclosure of 2 Re λ(a/m)/Ω+."""
     result = {}
-    for a, (l, h) in symbol_boxes(coeffs, m, omega).items():
+    for a, (l, h) in symbol_boxes(coeffs, m, omega, conductor=conductor).items():
         if ceil(l) != h//1:
             raise ValueError("unresolved symbol", a, m, l, h)
         result[a] = ceil(l)

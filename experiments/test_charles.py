@@ -4,9 +4,6 @@ from fractions import Fraction as F
 from io import StringIO
 from math import comb
 from pathlib import Path
-from shutil import which
-import subprocess
-from tempfile import TemporaryDirectory
 from unittest import TestCase
 
 import charles
@@ -19,16 +16,6 @@ import second_digit
 
 HERE = Path(__file__).resolve().parent
 RECORDS = HERE.parent / "reports/fable-01"
-
-
-def traces():
-    if not which("cc"):
-        return None  # Same counts by direct polynomial evaluation, much slower.
-    with TemporaryDirectory() as d:
-        exe = Path(d) / "traces"
-        subprocess.run(["cc", "-O3", "-std=c99", str(HERE / "traces.c"), "-o", str(exe)],
-                       check=True)
-        return subprocess.check_output([str(exe)], text=True).splitlines()
 
 
 def grouped(p, z):
@@ -50,7 +37,7 @@ class Charles(TestCase):
     @classmethod
     def setUpClass(cls):
         with redirect_stdout(StringIO()) as second:
-            c = second_digit.checked_coefficients(traces())
+            c = second_digit.checked_coefficients(charles.trace_lines(second_digit.M))
             again, last, cls.weights = second_digit.calculate(c)
         cls.second = second.getvalue()
         cls.c = c[:charles.M+1]

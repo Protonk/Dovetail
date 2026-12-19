@@ -1,0 +1,123 @@
+model (1, 0, 0, -30, 41) delta 914107 c4 1441 N 53771
+p 5 point is double (False, True)
+p 7 point is double (True, False)
+N 53771 sign +1, a2 -1 seed denominators through 115
+m 2 max distance in millionths <= 344 z(a) for units 1 <= a <= m/2 0
+m 3 max distance in millionths <= 518 z(a) for units 1 <= a <= m/2 0
+m 4 max distance in millionths <= 691 z(a) for units 1 <= a <= m/2 0
+m 5 max distance in millionths <= 864 z(a) for units 1 <= a <= m/2 0 0
+m 6 max distance in millionths <= 1037 z(a) for units 1 <= a <= m/2 0
+m 7 max distance in millionths <= 1210 z(a) for units 1 <= a <= m/2 2 2 -4
+m 8 max distance in millionths <= 1383 z(a) for units 1 <= a <= m/2 0 0
+m 9 max distance in millionths <= 1556 z(a) for units 1 <= a <= m/2 0 0 0
+m 10 max distance in millionths <= 1729 z(a) for units 1 <= a <= m/2 0 0
+m 11 max distance in millionths <= 1902 z(a) for units 1 <= a <= m/2 4 -4 -2 4 -2
+m 12 max distance in millionths <= 2075 z(a) for units 1 <= a <= m/2 4 -4
+m 13 max distance in millionths <= 2248 z(a) for units 1 <= a <= m/2 2 0 4 2 -4 -4
+m 14 max distance in millionths <= 2422 z(a) for units 1 <= a <= m/2 0 0 0
+m 15 max distance in millionths <= 2595 z(a) for units 1 <= a <= m/2 0 4 0 -4
+m 16 max distance in millionths <= 2768 z(a) for units 1 <= a <= m/2 0 0 0 0
+m 18 max distance in millionths <= 3114 z(a) for units 1 <= a <= m/2 0 0 0
+m 19 max distance in millionths <= 3287 z(a) for units 1 <= a <= m/2 0 2 4 0 0 4 -6 -6 2
+m 20 max distance in millionths <= 3460 z(a) for units 1 <= a <= m/2 0 0 0 0
+m 21 max distance in millionths <= 3633 z(a) for units 1 <= a <= m/2 6 6 -4 -2 -2 -4
+m 22 max distance in millionths <= 3806 z(a) for units 1 <= a <= m/2 2 0 0 2 -4
+m 23 max distance in millionths <= 3979 z(a) for units 1 <= a <= m/2 0 4 0 4 0 0 0 0 0 -8 0
+m 24 max distance in millionths <= 4152 z(a) for units 1 <= a <= m/2 -2 2 2 -2
+m 25 max distance in millionths <= 4326 z(a) for units 1 <= a <= m/2 2 4 4 -2 2 0 0 0 -2 -8
+m 26 max distance in millionths <= 4499 z(a) for units 1 <= a <= m/2 2 4 -2 -2 2 -4
+m 27 max distance in millionths <= 4672 z(a) for units 1 <= a <= m/2 4 4 0 0 2 2 -6 -6 0
+m 28 max distance in millionths <= 4845 z(a) for units 1 <= a <= m/2 2 2 2 -4 2 -4
+m 29 max distance in millionths <= 5018 z(a) for units 1 <= a <= m/2 0 4 4 -6 4 0 4 8 8 -6 -6 -4 -6 -4
+m 30 max distance in millionths <= 5191 z(a) for units 1 <= a <= m/2 0 4 0 -4
+m 31 max distance in millionths <= 5364 z(a) for units 1 <= a <= m/2 0 -2 0 6 6 -4 -4 -4 2 -2 0 4 -4 0 2
+m 32 max distance in millionths <= 5537 z(a) for units 1 <= a <= m/2 2 2 0 0 0 0 -2 -2
+m 33 max distance in millionths <= 5710 z(a) for units 1 <= a <= m/2 0 0 2 0 0 0 2 0 -2 -2
+m 35 max distance in millionths <= 6056 z(a) for units 1 <= a <= m/2 -4 -2 2 8 0 -2 0 0 0 0 -4 2
+m 36 max distance in millionths <= 6229 z(a) for units 1 <= a <= m/2 2 0 -2 2 0 -2
+m 37 max distance in millionths <= 6403 z(a) for units 1 <= a <= m/2 0 -2 -2 6 -2 0 2 0 2 4 0 6 -2 -8 0 -2 -2 0
+m 38 max distance in millionths <= 6576 z(a) for units 1 <= a <= m/2 -4 -2 4 2 -2 2 -2 4 -2
+m 39 max distance in millionths <= 6749 z(a) for units 1 <= a <= m/2 0 4 0 2 2 -2 0 4 -4 0 -4 -2
+m 40 max distance in millionths <= 6922 z(a) for units 1 <= a <= m/2 4 0 0 -4 4 0 0 -4
+m 41 max distance in millionths <= 7095 z(a) for units 1 <= a <= m/2 0 0 0 0 2 -2 6 4 -6 4 8 6 0 -2 -6 2 -4 -6 -6 0
+m 42 max distance in millionths <= 7268 z(a) for units 1 <= a <= m/2 -8 8 0 8 0 -8
+m 43 max distance in millionths <= 7441 z(a) for units 1 <= a <= m/2 -2 -2 -2 4 0 0 2 2 0 4 2 2 0 0 -2 -4 4 -6 -6 0 4
+m 44 max distance in millionths <= 7614 z(a) for units 1 <= a <= m/2 -4 6 6 -2 4 4 -4 -4 -4 -2
+m 45 max distance in millionths <= 7787 z(a) for units 1 <= a <= m/2 0 2 2 0 0 0 0 2 -2 2 -2 -4
+m 46 max distance in millionths <= 7960 z(a) for units 1 <= a <= m/2 -4 8 8 0 0 0 8 -4 0 -8 -8
+m 47 max distance in millionths <= 8134 z(a) for units 1 <= a <= m/2 -2 4 -4 4 2 8 -2 4 -2 0 0 -2 8 2 -2 -2 -2 -6 2 -6 -4 2 -2
+m 48 max distance in millionths <= 8307 z(a) for units 1 <= a <= m/2 2 4 4 -4 2 -2 -2 -4
+m 49 max distance in millionths <= 8480 z(a) for units 1 <= a <= m/2 2 2 0 0 2 2 0 0 0 -2 -2 0 2 0 0 -4 2 0 -2 0 -2
+m 50 max distance in millionths <= 8653 z(a) for units 1 <= a <= m/2 2 -4 2 0 -2 4 2 2 -2 -4
+m 52 max distance in millionths <= 8999 z(a) for units 1 <= a <= m/2 -2 -4 8 8 -2 -4 8 -2 -2 -2 -4 -2
+m 53 max distance in millionths <= 9172 z(a) for units 1 <= a <= m/2 -6 6 2 2 6 8 8 -4 8 -2 -6 -8 8 2 -2 2 -2 -4 6 -4 6 -4 -8 -2 -8 -4
+m 54 max distance in millionths <= 9345 z(a) for units 1 <= a <= m/2 -8 12 4 4 -6 4 4 -6 -8
+m 55 max distance in millionths <= 9518 z(a) for units 1 <= a <= m/2 -2 6 -4 -4 4 0 2 0 0 6 4 4 2 -4 4 -4 -4 -4 -2 -4
+m 56 max distance in millionths <= 9691 z(a) for units 1 <= a <= m/2 2 2 2 2 -4 2 2 2 2 -4 -4 -4
+m 57 max distance in millionths <= 9864 z(a) for units 1 <= a <= m/2 -4 2 4 4 -2 -6 2 -2 2 2 2 2 -4 0 2 0 -6 2
+m 58 max distance in millionths <= 10037 z(a) for units 1 <= a <= m/2 0 2 6 6 4 -6 -6 0 0 -6 4 0 -6 2
+m 59 max distance in millionths <= 10211 z(a) for units 1 <= a <= m/2 2 0 4 0 2 2 8 2 0 0 0 0 -4 0 -6 2 4 8 0 -2 2 2 -4 -2 -6 -4 -6 -6 2
+m 60 max distance in millionths <= 10384 z(a) for units 1 <= a <= m/2 0 4 0 -4 4 0 -4 0
+m 61 max distance in millionths <= 10557 z(a) for units 1 <= a <= m/2 2 2 0 -2 2 0 4 6 4 0 -2 0 -4 -4 6 0 2 -2 -2 0 0 -2 0 2 2 -4 -2 -4 -2 -2
+m 62 max distance in millionths <= 10730 z(a) for units 1 <= a <= m/2 0 4 0 0 2 0 -4 2 4 4 -4 -4 0 0 -4
+m 63 max distance in millionths <= 10903 z(a) for units 1 <= a <= m/2 2 2 -2 2 2 0 2 2 2 2 2 2 0 0 0 -8 -8 -2
+m 64 max distance in millionths <= 11076 z(a) for units 1 <= a <= m/2 -4 2 6 6 2 2 0 2 0 2 -2 -2 -6 -6 -4 2
+m 65 max distance in millionths <= 11249 z(a) for units 1 <= a <= m/2 2 -4 -4 2 2 8 0 -2 0 2 -2 0 -2 8 2 2 2 -4 0 -2 -4 -8 2 0
+m 66 max distance in millionths <= 11422 z(a) for units 1 <= a <= m/2 2 0 2 -2 2 2 -2 0 -2 -2
+m 67 max distance in millionths <= 11595 z(a) for units 1 <= a <= m/2 0 0 2 2 2 2 -2 2 2 0 -4 2 0 -2 -2 2 2 2 0 2 2 2 0 2 -6 -2 -4 0 0 -4 -6 2 2
+m 69 max distance in millionths <= 11942 z(a) for units 1 <= a <= m/2 -2 4 0 2 0 2 -4 4 -4 2 4 2 4 2 2 0 -2 -2 -6 -2 -6 0
+m 70 max distance in millionths <= 12115 z(a) for units 1 <= a <= m/2 4 2 -2 0 0 2 4 0 -2 -2 -4 -2
+m 71 max distance in millionths <= 12288 z(a) for units 1 <= a <= m/2 4 -4 4 0 -2 -2 2 2 2 4 -4 2 -4 -2 -2 2 0 2 2 0 4 2 -2 2 0 2 2 0 -2 2 -2 -4 -4 -4 -2
+m 72 max distance in millionths <= 12461 z(a) for units 1 <= a <= m/2 4 0 6 4 0 -4 6 0 -6 -4 0 -6
+m 73 max distance in millionths <= 12634 z(a) for units 1 <= a <= m/2 6 -4 2 -4 0 2 12 12 6 6 -2 -2 -6 -4 2 -10 6 0 0 2 2 4 -2 4 -2 0 2 -4 -2 2 -2 2 -10 -6 -6 -6
+m 74 max distance in millionths <= 12807 z(a) for units 1 <= a <= m/2 2 4 0 6 6 2 -4 -2 0 -2 4 4 -4 0 -4 -4 -4 -4
+m 75 max distance in millionths <= 12980 z(a) for units 1 <= a <= m/2 4 -4 2 6 6 4 4 2 -4 -6 4 6 6 -6 -4 4 -6 -6 -4 -8
+m 76 max distance in millionths <= 13153 z(a) for units 1 <= a <= m/2 2 6 2 10 12 -6 6 -6 -12 12 2 -8 10 -12 -6 -6 -8 2
+m 77 max distance in millionths <= 13326 z(a) for units 1 <= a <= m/2 2 -4 2 4 4 -2 4 4 4 0 4 4 -6 -4 -2 -2 -4 4 4 -4 -2 2 0 2 -8 -2 -2 -6 2 2
+m 78 max distance in millionths <= 13499 z(a) for units 1 <= a <= m/2 -2 2 2 4 -2 2 0 -2 0 2 -2 -4
+m 79 max distance in millionths <= 13672 z(a) for units 1 <= a <= m/2 2 2 4 0 0 4 0 4 6 4 4 0 -2 -2 -2 4 -6 -2 -2 0 6 0 4 2 -4 -2 0 -2 -2 -4 2 -4 4 0 -2 -4 -2 -4 -6
+m 80 max distance in millionths <= 13845 z(a) for units 1 <= a <= m/2 2 2 4 4 -6 -4 2 0 4 -2 4 2 0 -4 -2 -6
+m 81 max distance in millionths <= 14019 z(a) for units 1 <= a <= m/2 6 -2 2 -4 8 8 4 -2 6 2 -8 -2 0 0 2 6 6 0 -2 0 -8 2 -6 -6 -8 4 -8
+m 82 max distance in millionths <= 14192 z(a) for units 1 <= a <= m/2 0 8 0 0 10 4 8 -2 -8 -2 -4 10 0 -4 0 -6 -6 -4 -4 0
+m 83 max distance in millionths <= 14365 z(a) for units 1 <= a <= m/2 2 -8 8 8 0 -2 0 8 8 6 0 0 2 2 -4 -8 8 0 -2 -4 -4 8 0 2 0 2 -4 2 2 6 0 2 -2 -6 -4 -8 -4 -4 -4 -6 -2
+m 84 max distance in millionths <= 14538 z(a) for units 1 <= a <= m/2 6 -2 6 -4 -2 -4 6 6 -2 -2 -4 -4
+m 86 max distance in millionths <= 14884 z(a) for units 1 <= a <= m/2 0 2 2 4 2 -2 -2 2 -4 4 -4 -2 4 0 0 4 -4 -2 0 -4 0
+m 87 max distance in millionths <= 15057 z(a) for units 1 <= a <= m/2 0 -2 0 0 0 0 0 0 0 -2 4 0 0 4 0 2 4 -2 2 -2 -2 0 0 0 -4 0 -2 0
+m 88 max distance in millionths <= 15230 z(a) for units 1 <= a <= m/2 2 -4 -2 2 2 2 0 -2 -2 2 -2 6 6 2 -2 -2 -2 -4 -2 0
+m 89 max distance in millionths <= 15403 z(a) for units 1 <= a <= m/2 0 -2 -2 4 0 0 0 -2 2 4 -2 2 2 2 2 -4 -6 0 0 -2 2 0 -2 0 2 4 -2 2 2 0 0 2 -4 4 4 2 -6 -6 0 0 -2 -6 4 2
+m 90 max distance in millionths <= 15576 z(a) for units 1 <= a <= m/2 2 0 2 4 -4 2 4 2 -4 0 -4 -4
+m 91 max distance in millionths <= 15749 z(a) for units 1 <= a <= m/2 4 -6 4 4 -4 -2 4 4 12 6 6 -2 -2 -2 -2 -6 -4 6 2 6 4 2 -2 2 -4 -4 4 -6 2 -2 -2 -6 -6 -6 -2 -2
+m 92 max distance in millionths <= 15923 z(a) for units 1 <= a <= m/2 2 -2 -2 4 0 4 0 2 0 2 2 2 2 0 2 0 -4 0 -4 -6 -6 2
+m 93 max distance in millionths <= 16095 z(a) for units 1 <= a <= m/2 6 -6 2 -2 4 6 8 6 6 0 -2 -2 4 -4 -2 -2 4 2 -2 8 -4 0 -2 -2 -2 -2 -6 -12 -2 -2
+m 94 max distance in millionths <= 16269 z(a) for units 1 <= a <= m/2 0 -6 2 6 6 4 -2 6 -4 -2 -6 6 2 8 8 0 -2 -4 4 -6 -2 -12 -6
+m 95 max distance in millionths <= 16442 z(a) for units 1 <= a <= m/2 0 -2 2 4 -2 6 4 4 8 4 0 0 -2 -2 0 4 0 0 4 8 6 -2 -4 0 2 0 0 -4 0 0 -10 -8 -8 -10 0 -2
+m 96 max distance in millionths <= 16615 z(a) for units 1 <= a <= m/2 0 0 0 4 0 0 0 4 2 0 0 0 2 -6 -6 0
+m 97 max distance in millionths <= 16788 z(a) for units 1 <= a <= m/2 -2 -2 -2 2 4 0 -2 4 6 4 4 8 6 -2 2 6 -6 4 4 0 -2 -4 -4 0 -2 6 4 4 2 4 4 -8 -4 4 -2 2 -6 -2 -2 -4 -2 -6 -2 -8 -6 0 -2 -2
+m 98 max distance in millionths <= 16961 z(a) for units 1 <= a <= m/2 -2 -2 0 4 2 4 -4 -2 -2 0 2 2 0 4 0 2 -2 0 0 -2 -4
+m 99 max distance in millionths <= 17134 z(a) for units 1 <= a <= m/2 0 0 0 -2 0 0 6 6 0 2 -2 2 -2 0 4 0 4 6 6 -4 0 -2 -8 0 -4 -2 -8 0 -2 0
+m 100 max distance in millionths <= 17307 z(a) for units 1 <= a <= m/2 2 0 -2 0 2 4 0 -6 2 0 0 2 2 -2 0 2 0 0 0 -6
+m 101 max distance in millionths <= 17480 z(a) for units 1 <= a <= m/2 -2 -2 0 8 6 -2 0 0 2 0 8 6 2 0 2 4 0 -2 0 -2 -6 -2 -4 2 -2 -2 -2 4 6 6 6 0 -4 6 -4 0 0 -4 0 2 -2 -4 -6 -2 0 -6 -2 -6 -4 2
+m 103 max distance in millionths <= 17827 z(a) for units 1 <= a <= m/2 -2 -2 0 2 0 0 0 -2 8 2 0 4 4 2 0 8 2 -2 4 -2 4 -2 -6 0 2 -4 4 2 4 0 -2 -2 0 -2 2 2 -4 -6 2 2 -2 -4 -6 -2 -6 0 -2 0 -4 0 4
+m 104 max distance in millionths <= 18000 z(a) for units 1 <= a <= m/2 -2 0 0 0 2 4 -2 2 0 4 0 -2 2 0 0 4 -2 -2 4 -2 -6 -6 0 2
+m 105 max distance in millionths <= 18173 z(a) for units 1 <= a <= m/2 -6 -2 4 0 2 2 0 4 -6 -6 -6 4 4 4 4 0 0 2 -4 -2 -4 2 2 2
+m 106 max distance in millionths <= 18346 z(a) for units 1 <= a <= m/2 4 -2 -2 -2 0 4 0 4 0 -2 -2 2 4 2 4 2 -2 -2 -4 -2 2 0 0 -2 -4 -2
+m 107 max distance in millionths <= 18519 z(a) for units 1 <= a <= m/2 -2 -6 2 2 2 -6 -4 2 0 4 -4 4 -2 2 -2 0 2 2 0 2 0 2 2 2 2 2 -2 4 4 4 2 0 0 0 2 0 0 0 -4 -2 0 2 0 0 0 -6 -2 -4 -4 -4 -6 4 4
+m 108 max distance in millionths <= 18692 z(a) for units 1 <= a <= m/2 0 0 -4 0 4 2 -4 4 0 4 2 -2 0 2 2 -2 -12 4
+m 109 max distance in millionths <= 18865 z(a) for units 1 <= a <= m/2 0 -2 4 8 2 -4 -2 -2 4 6 -2 4 4 6 -2 0 4 4 -4 -6 -6 4 4 -2 2 4 -4 -2 4 6 4 4 4 4 4 -6 -2 4 -4 -2 -4 6 -4 -2 -4 -4 -4 -6 -2 -8 -2 -8 -4 4
+m 110 max distance in millionths <= 19038 z(a) for units 1 <= a <= m/2 0 2 0 8 0 -2 -2 -4 0 2 0 4 0 -2 0 0 -2 0 -4 0
+m 111 max distance in millionths <= 19211 z(a) for units 1 <= a <= m/2 -2 4 2 4 2 2 0 -2 4 4 -2 4 2 2 2 -8 -2 -2 2 0 2 2 -2 -4 -2 -2 -2 0 -2 -2 0 2 -4 0 -2 0
+m 112 max distance in millionths <= 19384 z(a) for units 1 <= a <= m/2 -6 -4 2 0 -2 2 4 -4 4 2 -2 2 0 4 0 -2 0 -2 0 4 2 -6 0 2
+m 113 max distance in millionths <= 19557 z(a) for units 1 <= a <= m/2 0 2 0 4 4 0 -2 -2 -4 2 2 2 4 0 0 -2 -2 2 -2 0 2 0 -2 2 -6 0 -2 4 2 0 0 2 4 0 0 2 0 2 0 -2 0 0 2 2 4 -6 0 -4 0 -2 -4 -2 2 -2 -4 -2
+m 114 max distance in millionths <= 19730 z(a) for units 1 <= a <= m/2 0 0 0 0 4 0 -2 0 0 0 0 0 4 -2 -2 0 0 -2
+m 115 max distance in millionths <= 19904 z(a) for units 1 <= a <= m/2 0 -2 0 0 2 -2 0 2 4 -2 12 2 4 0 0 -4 -4 0 0 -4 -2 2 2 0 -4 8 0 2 0 0 0 -2 -2 2 0 0 -2 -2 -4 -4 -2 0 2 -2
+oriented ratios after each pass [14622, 23150, 26974, 49458, 50592, 50592]
+direct check 5 4 symbols match
+direct check 25 20 symbols match
+direct check 125 100 symbols match
+direct check 625 500 symbols match
+unit root mod 625 441
+weights mod 625 [348, 74, 466, 422, 148, 496, 359, 285, 496, 477, 255, 409, 140, 145, 30, 332, 570, 140, 274, 614, 477, 211, 614, 137, 340, 499, 282, 266, 348, 77, 422, 225, 551, 134, 219, 214, 11, 192, 285, 554, 63, 436, 403, 22, 488, 299, 222, 8, 126, 222, 548, 548, 222, 126, 8, 222, 299, 488, 22, 403, 436, 63, 554, 285, 192, 11, 214, 219, 134, 551, 225, 422, 77, 348, 266, 282, 499, 340, 137, 614, 211, 477, 614, 274, 140, 570, 332, 30, 145, 140, 409, 255, 477, 496, 285, 359, 496, 148, 422, 466, 74, 348, 499, 211, 63, 74, 71, 554, 137, 554, 137, 217, 474, 126, 219, 143, 540, 151, 63, 3, 400, 403, 137, 137, 203, 274, 74, 211, 348, 551, 274, 540, 359, 570, 329, 551, 80, 288, 293, 63, 480, 570, 140, 200, 359, 0, 137, 137, 211, 85, 277, 463, 488, 422, 258, 200, 332, 551, 282, 474, 617, 44, 11, 285, 554, 137, 617, 148, 129, 340, 3, 74, 337, 126, 148, 219, 219, 551, 348, 263, 74, 332, 488, 425, 74, 140, 63, 151, 540, 340, 488, 66, 400, 60, 0, 480, 126, 151, 422, 192, 430, 351, 488, 63, 285, 614, 477, 137, 200, 288, 200, 554, 614, 622, 288, 6, 74, 551, 126, 63, 63, 200, 148, 52, 359, 551, 274, 22, 211, 507, 74, 71, 332, 433, 406, 63, 217, 474, 570, 219, 620, 285, 77, 137, 299, 326, 74, 63, 466, 203, 496, 148, 63, 570, 551, 274, 359, 540, 200, 74, 222, 409, 617, 474, 211, 77, 274, 66, 496, 614, 0, 211, 137, 359, 562, 425, 134, 159, 570, 225, 348, 151, 222, 208, 474, 140, 562, 562, 63, 554, 63, 617, 0, 203, 414, 554, 403, 337, 348, 329, 326, 622, 551, 167, 82, 551, 77, 562, 425, 551, 214, 63, 77, 507, 562, 266, 362, 145, 208, 477, 77, 496, 3, 603, 562, 134, 203, 192, 211, 211, 285, 222, 211, 570, 140, 455, 151, 392, 548, 66, 154, 74, 370, 348, 63, 614, 348, 477, 348, 211, 551, 274, 606, 581, 614, 74, 219, 77, 211, 77, 285, 620, 326, 422, 326, 620, 285, 77, 211, 77, 219, 74, 614, 581, 606, 274, 551, 211, 348, 477, 348, 614, 63, 348, 370, 74, 154, 66, 548, 392, 151, 455, 140, 570, 211, 222, 285, 211, 211, 192, 203, 134, 562, 603, 3, 496, 77, 477, 208, 145, 362, 266, 562, 507, 77, 63, 214, 551, 425, 562, 77, 551, 82, 167, 551, 622, 326, 329, 348, 337, 403, 554, 414, 203, 0, 617, 63, 554, 63, 562, 562, 140, 474, 208, 222, 151, 348, 225, 570, 159, 134, 425, 562, 359, 137, 211, 0, 614, 496, 66, 274, 77, 211, 474, 617, 409, 222, 74, 200, 540, 359, 274, 551, 570, 63, 148, 496, 203, 466, 63, 74, 326, 299, 137, 77, 285, 620, 219, 570, 474, 217, 63, 406, 433, 332, 71, 74, 507, 211, 22, 274, 551, 359, 52, 148, 200, 63, 63, 126, 551, 74, 6, 288, 622, 614, 554, 200, 288, 200, 137, 477, 614, 285, 63, 488, 351, 430, 192, 422, 151, 126, 480, 0, 60, 400, 66, 488, 340, 540, 151, 63, 140, 74, 425, 488, 332, 74, 263, 348, 551, 219, 219, 148, 126, 337, 74, 3, 340, 129, 148, 617, 137, 554, 285, 11, 44, 617, 474, 282, 551, 332, 200, 258, 422, 488, 463, 277, 85, 211, 137, 137, 0, 359, 200, 140, 570, 480, 63, 293, 288, 80, 551, 329, 570, 359, 540, 274, 551, 348, 211, 74, 274, 203, 137, 137, 403, 400, 3, 63, 151, 540, 143, 219, 126, 474, 217, 137, 554, 137, 554, 71, 74, 63, 211, 499]
+coefficients mod 625 [0, 0, 0, 0, 526]
+m 15625 recovered by lift sum [699, 919, 1398, 7353, 8272, 14227, 14706, 14926]
+unit root mod 3125 1066
+coefficients mod 3125 [0, 0, 625, 1250, 2401]

@@ -1,0 +1,30 @@
+model (1, 0, 0, -30, 41) delta 914107 c4 1441 N 53771
+p 5 point is double (False, True)
+p 7 point is double (True, False)
+a2, a5, a7, a17, a3163 -1 -4 2 1 -1
+least period in millionths 1296386 1296387
+M 1200 q times 10000000000000000 9732677651916574 9732677651916575
+Fricke fixed value in millionths -9923031 -9923030 included tail radius <= 1
+sign +1
+L(1)/2 in millionths -1 1 included tail radius <= 1
+cells 448
+completed order 2 / (2·2!) in millionths 2875946 3126679 included tail radius <= 1
+cells 448
+completed order 4 / (2·4!) in millionths 4604746 5100447 included tail radius <= 1
+M 25000 reflection [1, 0, 4, 3, 2]
+m 5 q times 10^16 9945954495804151 9945954495804152 each tail ≤ 1 / 10^9
+  1 in -1 1 millionths -> 0
+  2 in -1 1 millionths -> 0
+m 25 q times 10^16 9989167455766835 9989167455766836 each tail ≤ 4 / 10^9
+  1 in 1999999 2000001 millionths -> 2
+  2 in 3999999 4000001 millionths -> 4
+  3 in 3999999 4000001 millionths -> 4
+  4 in -2000001 -1999999 millionths -> -2
+  6 in 1999999 2000001 millionths -> 2
+  7 in -1 1 millionths -> 0
+  8 in -1 1 millionths -> 0
+  9 in -1 1 millionths -> 0
+  11 in -2000001 -1999999 millionths -> -2
+  12 in -8000001 -7999999 millionths -> -8
+five sums [4, 4, 4, -16, 4]
+weights [1, 1, 1, 1, 1] coefficients mod 5 [0, 0, 0, 0, 1]
