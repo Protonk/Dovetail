@@ -1723,6 +1723,26 @@
         }
       ]
     },
+    "RAYPAIR": {
+      "author": "Franz Lemmermeyer",
+      "title": "Selmer Groups and Quadratic Reciprocity",
+      "version": "arXiv:1108.5674v1, 29 Aug 2011",
+      "retrieved": "2026-12-19",
+      "url": "https://arxiv.org/pdf/1108.5674#page=10",
+      "passage": "Definitions and Lemma 2.1 p.2, Artin symbols pp.9–10, Theorem 6.3 pairing (2) p.10 (PDF same)",
+      "pdf_page": 10,
+      "question": "When is an odd ideal a square in the ray class group modulo 4 and all real places?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/RAYPAIR.pdf",
+          "url": "https://arxiv.org/pdf/1108.5674",
+          "sha256": "e3c9a61095ec75917513e2710a05ebe18a99d1983b1a74d6f6d7b93e6c8b8657",
+          "role": "text",
+          "pages": 13
+        }
+      ]
+    },
     "BSPT": {
       "author": "Daniel Barrera Salazar, Ariel Pacetti and Gonzalo Tornaría",
       "title": "On 2-Selmer groups and quadratic twists of elliptic curves",

@@ -1,6 +1,6 @@
 # Which Ten?
 
-[Read the paper](which-ten.md) · [Typeset copy](which-ten.pdf) · [First reading and corrections](../reports/which-ten/README.md) · [Earlier work on this equation](../notes/which-ten-sources.md)
+[Read the paper](which-ten.md) · [Typeset copy](which-ten.pdf) · [First reading and corrections](../reports/which-ten/README.md) · [Fable's two readings](../reports/fable-02/README.md) · [Earlier work on this equation](../notes/which-ten-sources.md)
 
 **Can one rational point supply all four replies?** Try the two starting points on the first page. Then read [Wiles's statement, pp.1–4](https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf). The equation and order conventions on pp.2–3 of our paper let you go directly from his $N_p$ to the two classes at 17 and their consequences for the Taylor series.
 
@@ -8,20 +8,23 @@
 |---|---|
 | 1–3 | What do the four points imply about rank and vanishing? |
 | 4–7 | Why do exactly ten replies work? How can we set the first three replies successively? |
-| 8 | Why does the same cubic suffice to finish the 2-descent? |
-| 9 | What can differ between two groups of order 492? |
-| 10–12 | Can the same finite list of local replies admit a different answer on another curve? |
-| 13–14 | Why does some finite set see the whole rank? Which functionals can be prescribed? |
-| 15–16 | How does Tunnell turn counts into a central value? Which of the two rank inequalities have we proved on this curve? |
-| 17 | What can be replayed independently? |
+| 8–9 | How do the four points determine the 2-Selmer group and the class group of the cubic field? |
+| 10–11 | Which fourteen replies at 19 are possible? Must every sign relation have a multiplier? |
+| 12 | What can differ between two groups of order 492? |
+| 13–15 | Can the same finite list of local replies admit a different answer on another curve? |
+| 16–17 | Why does some finite set see the whole rank? Which functionals can be prescribed? |
+| 18–19 | What would a nonzero second derivative have to produce? |
+| 20 | What can be replayed independently? |
 
 ## What to replay
 
-Run these commands from the repository root. The first computes [the classes and normalizations](../notes/directions-run.txt) directly. The next two check the [class group witnesses and 43,200 records](../reports/fable-02/descent-run.txt) and construct a [twist for each of 86,400 requests](../reports/fable-02/prescribe-run.txt). The two earlier checks follow. One assumes the archived forty-row transcript. The other rebuilds the twist points and checks the finite group calculations independently of the visitor's code.
+Run these commands from the repository root. The first computes [the classes and normalizations](../notes/directions-run.txt) directly. The next three check the [class group witnesses and 43,200 records](../reports/fable-02/descent-run.txt), the [root inventory and ideal classes](../reports/fable-02/audit-run.txt) and the [fourteen replies](../reports/fable-02/ray-proof.txt). Then construct a [twist for each of 86,400 requests](../reports/fable-02/prescribe-run.txt). The two earlier checks follow. One assumes the archived forty-row transcript. The other rebuilds the twist points and checks the finite group calculations independently of the visitor's code.
 
 ~~~sh
 python3 -B experiments/directions.py
 python3 -B experiments/which_descent.py
+python3 -B experiments/descent_audit.py
+python3 -B experiments/fourteen.py
 python3 -B experiments/prescribe.py
 python3 -B experiments/dovetail_check.py notes/euler-more-run.txt
 python3 -B experiments/which_ten.py

@@ -2,7 +2,9 @@
 
 19 December 2026 · [Question](README.md) · [Fable's board](reports/fable-01/board.md) · [Earlier return notes](HISTORY.md)
 
-**What could do for Bob's second coefficient what the rank inequality did for Charles's?**
+**If the complex second derivative is nonzero, what could we construct from it that bounds the rational rank by two?**
+
+[Fable's return](reports/fable-02/second.md) prompted the [new ending](paper/which-ten.md#the-next-two-coefficients). Already $P_1,P_2,U$ would contradict such a bound. In the [descent](paper/which-ten.md#what-did-the-four-points-measure), $U=3P_1+P_2+P_4$ is the first direction outside the two unit classes. Its class modulo doubles is the same as that of the point below.
 
 [What does the third direction rule out?](notes/third.md) At 17 take both classes on the first page, then add $P_4-P_1-P_2$. It vanishes modulo doubles at 17 and survives at 5. This forces both a diagonal generalized Kato class and the quadratic coefficient of a 7-adic anticyclotomic theta element to vanish. With the [same auxiliary choices](notes/third-checks.md) the class survives on 53771. Would a nonzero **complex** quadratic coefficient force this class to survive for even one choice?
 

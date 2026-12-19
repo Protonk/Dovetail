@@ -1,0 +1,21 @@
+N(t-3), N(t-5), N(4t-27) 4 50 1
+a,b,c,n -27 4 0 1 sum mod 2 1
+a,b,c,n -49 3 1 1 sum mod 2 1
+a,b,c,n -23 5 1 1 sum mod 2 1
+a,b,c,n 59 -29 3 -1 sum mod 2 1
+a,b,c,n 59 -29 3 -1 sum mod 2 1
+a,b,c,n -643 21 11 -1 sum mod 2 1
+a,b,c,n -643 21 11 -1 sum mod 2 1
+a,b,c,n 729 -216 16 1 sum mod 2 1
+a,b,c,n -403 92 16 1 sum mod 2 1
+a,b,c,n -403 92 16 1 sum mod 2 1
+a,b,c,n -1211 16 18 -1 sum mod 2 1
+a,b,c,n 513 -252 26 -1 sum mod 2 1
+a,b,c,n -1341 304 54 1 sum mod 2 1
+a,b,c,n -9881 323 169 1 sum mod 2 1
+a,b,c,n 3633 -1787 185 1 sum mod 2 1
+a,b,c,n 3633 -1787 185 1 sum mod 2 1
+a,b,c,n 4521 -2203 223 -1 sum mod 2 1
+a,b,c,n -6773 1547 269 1 sum mod 2 1
+a,b,c,n -20457 668 350 1 sum mod 2 1
+a,b,c,n -20457 668 350 1 sum mod 2 1

@@ -1,0 +1,14 @@
+t,b,column 4 6 0 1 0 0
+candidates with provisional signs 5
+85 125 85 -52 16
+153 53 153 -56 8
+268 3415 85 268 88
+289 1219 289 -76 52
+292 1319 -119 292 52
+norm 55515625 quadratic discriminant -2736
+p, t, root of h 5 0 1
+p, t, root of h 11 9 10
+p, t, root of h 17 0 12
+p, t, root of h 19 4 6
+step at 5 11 13 17 19 None None None None (8, 4)
+completions 14 records 604800

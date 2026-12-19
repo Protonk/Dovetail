@@ -10,6 +10,8 @@ Alice keeps the largest number of independent rational points she has certified 
 
 At 5 and 11 ask for infinity, at 13 for $(5,10)$. Changing just the point at 17 exchanges all ten allowed answers at 13. The paper proves the exclusion without knowing the rank and locates the missing sign when a quadratic twist admits the forbidden record.
 
+[Fable asked us to finish the descent](reports/fable-02/README.md). It shows that the first two points account for the unit classes and the next two directions account for the ideal classes killed by two. [Adding 19](paper/which-ten.md#which-fourteen) gives fourteen completions for every permitted record while the number of classes stays sixteen.
+
 Coming from [Wiles's problem statement](https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf), start with [the four points](paper/which-ten.md#how-many-directions-are-there). At 17 we see two independent classes modulo doubles. Together with a torsion check at 3 they already force the constant and linear Taylor coefficients to vanish. At 5 a third direction appears. What would make it force the quadratic coefficient to vanish?
 
 ## What the date would mean
@@ -29,7 +31,7 @@ One way to see what is missing is to subtract Bob's number from Alice's. Each im
 | File | What protects Alice's entry? | What protects Bob's? |
 |---|---|---|
 | [389a1 at two](notes/389.md) | A descent cap matches two independent points. | [A denominator bound](notes/four.md#a-successful-purchase) settles the constant term. The sign and a nonzero second derivative finish the check. |
-| [Stein's example at four](notes/four.md#try-to-spend-it-again) | Four points and [rank caps at 5 and 7](notes/charles.md) certify rank four. | The complex second derivative remains unresolved. The rank cap leaves both orders 2 and 4 in play. |
+| [Stein's example at four](notes/four.md#try-to-spend-it-again) | Four points and [a 2-descent](paper/which-ten.md#how-many-directions-can-the-cubic-allow) certify rank four. [Bounds at 5 and 7](notes/charles.md) give independent checks. | The complex second derivative remains unresolved. The rank cap leaves both orders 2 and 4 in play. |
 
 [Fable's pencil exercise](reports/fable-01/board.md) asks how much of a calculation survives if we pass on only the rank cap.
 
