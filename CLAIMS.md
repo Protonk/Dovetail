@@ -2,6 +2,15 @@
 
 Use [source keys](sources/README.md). @ denotes the one-based PDF page. Replay of an external result opens a passage or exercises a consequence. It does not verify its proof. All curve claims below concern nonsingular integral models over Q.
 
+## What a third direction excludes · 19 December 2026
+
+Status | Quantifiers and assumptions | Evidence and replay
+---|---|---
+External comparison | For elliptic curves over a global function field with finite constants the common correction to the divisor rank and the pole order gives rational rank at most analytic order. The upper bound needs no surjectivity of the divisor class map. No transfer to number fields. | [Calculation](notes/third.md#a-success-with-no-rank-cutoff), [WILES@2] [TATE@15] [TATE@16] [TATE@23] [TATE@24] [ULMER@33] [ULMER@34] [ULMER@46] [ULMER@47] [ULMER@48], `./scripts/read ULMER 48`
+Computation and external theorem | For the two fixed positive-sign curves and twists by −31, 5 and −155, four intervals for the full central value divided by two are positive. The two straddling zero are exact zeros by the displayed points, torsion tests and low-order theorem. The first quadratic choice fails both times. 300000 terms, outward at 10^−16, all geometric tails included. | [Frozen inputs](notes/third-input.md), [start](notes/third-interrupted.txt), [first six bounds](notes/third-run.txt), [witnesses](notes/third-checks.md#two-exact-zeros), [TWISTS@2] [WILES@4], `python3 -B experiments/third.py`
+Deduction from external theorems | For both curves over the auxiliary field of discriminant −31 all sufficiently high order finite characters of its anticyclotomic 5-extension satisfy the nonvanishing and distinct-root hypotheses at 7 simultaneously. Uses Theorem D at residual prime 7, full residual images and ring class reciprocity. No threshold or specific working character computed. | [Character and modulus 25](notes/third-checks.md#keep-the-field-and-change-the-character), [CHIDA@1] [CHIDA@3] [CHIDA@4] [KATOCLASS@9] [IWASAWA@22], `python3 -B -m unittest discover -s experiments -p test_third.py -v`
+Deduction and open comparison | For each such character with its specified square root, Castella–Hsieh Theorem A forces the selected diagonal generalized Kato class to vanish on 234446 and to be nonzero on 53771. The third rational direction suffices on the former. The latter uses rank two, nonzero localization and finite 7-primary Sha. No implication from a complex second derivative proved. | [Two curves and missing implication](notes/third.md), [KATOCLASS@2] [KATOCLASS@3] [KATOCLASS@4] [KATOCLASS@5] [KATOCLASS@22] [KATOCLASS@24] [KATOCLASS@25], [the dimensions](notes/layers.md#four-inputs), [tests](experiments/test_third.py)
+
 ## Reading Which Ten? with Wiles · 19 December 2026
 
 Status | Quantifiers and assumptions | Evidence and replay

@@ -1,0 +1,20 @@
+p 7, K discriminant -31, character from 5, M 300000
+N 234446 inert 117223 valuation 1 a7 -5 irreducible at 5 trace -4
+traces 25996 a_117223 1
+model (1, -1, 0, -79, 289) Δ 468892 N 234446 a2 -1
+D -31 N_twist 225302606 sign +1, q times 10000000000000000 9995814899739321 9995814899739322
+twisted L(1)/2 in millionths 2300743 2300744 included tail radius <= 1
+D 5 N_twist 5861150 sign +1, q times 10000000000000000 9974080596129943 9974080596129944
+twisted L(1)/2 in millionths 10635354 10635355 included tail radius <= 1
+D -155 N_twist 5632565150 sign +1, q times 10000000000000000 9999162839792155 9999162839792156
+twisted L(1)/2 in millionths -1 1 included tail radius <= 1
+N 53771 inert 17 valuation 2 a7 2 irreducible at 3 trace 1
+model (1, 0, 0, -30, 41) delta 914107 c4 1441 N 53771
+p 5 point is double (False, True)
+p 7 point is double (True, False)
+D -31 N_twist 51673931 sign +1, q times 10000000000000000 9991263161040242 9991263161040243
+twisted L(1)/2 in millionths 375028 375029 included tail radius <= 1
+D 5 N_twist 1344275 sign +1, q times 10000000000000000 9945954495804151 9945954495804152
+twisted L(1)/2 in millionths -1 1 included tail radius <= 1
+D -155 N_twist 1291848275 sign +1, q times 10000000000000000 9998252021228898 9998252021228899
+twisted L(1)/2 in millionths 335435 335436 included tail radius <= 1

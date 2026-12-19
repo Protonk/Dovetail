@@ -1,0 +1,1 @@
+p 7, K discriminant -31, character from 5, M 300000

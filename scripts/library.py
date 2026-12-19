@@ -21,7 +21,7 @@ INDEX = Path("sources/README.md")
 def index():
     lines = ["""# Reading room
 
-Each key links to the assigned edition or its landing page. PDF numbers count from one, including covers. The [manifest](manifest.json) gives the exact files, alternate links, checksums, versions and gaps as of 18 December 2026. A PDF status records acquisition and identity review only. For the passages actually used, start with [the six readings](../notes/readings.md) and [the audit](../notes/audit.md).
+Each key links to the assigned edition or its landing page. PDF numbers count from one, including covers. The [manifest](manifest.json) gives the exact files, dates, alternate links, checksums, versions and gaps. A PDF status records acquisition and identity review only. For the passages actually used, start with [the six readings](../notes/readings.md) and [the audit](../notes/audit.md).
 
 Run from the repository root.
 

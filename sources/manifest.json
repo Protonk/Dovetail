@@ -1,5 +1,6 @@
 {
   "retrieved": "2026-12-18",
+  "updated": "2026-12-19",
   "sources": {
     "MANIN": {
       "author": "Ju. I. Manin",
@@ -233,7 +234,7 @@
       "title": "On the conjectures of Birch and Swinnerton-Dyer and a geometric analog",
       "version": "Bourbaki 306, 1964–66",
       "url": "https://math.stanford.edu/~conrad/BSDseminar/refs/TateBourbaki.pdf",
-      "passage": "pp.415–440",
+      "passage": "pp.415–440, §4 (4.3)–(4.5) pp.427–429 (PDF 14–16), Thm 5.2 (5.10)–(5.12) pp.436–437 (PDF 23–24)",
       "pdf_page": 2,
       "question": "What changes with the ground field?",
       "status": "pdf",
@@ -255,6 +256,69 @@
       "links": [
         "https://math.stanford.edu/~conrad/BSDseminar/refs/TateBourbaki.pdf",
         "https://math.stanford.edu/~conrad/BSDseminar/"
+      ]
+    },
+    "ULMER": {
+      "author": "Douglas Ulmer",
+      "title": "Elliptic curves over function fields",
+      "version": "arXiv:1101.1939v1, 10 Jan 2011",
+      "retrieved": "2026-12-19",
+      "url": "https://arxiv.org/pdf/1101.1939#page=48",
+      "passage": "Lecture 2 (9.3) pp.31–32 (PDF 33–34), Lecture 3 (5.2), (6.4), Thm 8.1 pp.43–46 (PDF 45–48)",
+      "pdf_page": 48,
+      "question": "Which terms are subtracted twice before the rank bound appears?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/ULMER.pdf",
+          "url": "https://arxiv.org/pdf/1101.1939",
+          "sha256": "665551fcc888fd0fff93a297891b422411c2ba67982335e6847f9b0856fffe8c",
+          "role": "text",
+          "pages": 72
+        }
+      ]
+    },
+    "KATOCLASS": {
+      "author": "Francesc Castella and Ming-Lun Hsieh",
+      "title": "On the non-vanishing of generalized Kato classes for elliptic curves of rank two",
+      "version": "29-page author PDF dated 27 Dec 2021 in metadata, compared with Forum Math. Sigma 10 (2022), e12",
+      "retrieved": "2026-12-19",
+      "url": "https://web.math.ucsb.edu/~castella/Kato.pdf#page=4",
+      "passage": "§1, Thms A–B and Rem 1.3 pp.2–5, §2.4 p.9, §5 pp.22–25, §6 and Table 1 pp.26–27 (PDF same)",
+      "pdf_page": 4,
+      "question": "Which nonvanishing would exclude a third rational direction, and which variable does Theorem B use?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/KATOCLASS.pdf",
+          "url": "https://web.math.ucsb.edu/~castella/Kato.pdf",
+          "sha256": "c227f5e1469c7f5f3dd87add38087f7be14c4d1112b53eb8919d78a764273e17",
+          "role": "text",
+          "pages": 29
+        }
+      ],
+      "links": [
+        "https://www.cambridge.org/core/journals/forum-of-mathematics-sigma/article/on-the-nonvanishing-of-generalised-kato-classes-for-elliptic-curves-of-rank-2/72ED842AB428A7ED619B1B84287A6864"
+      ]
+    },
+    "CHIDA": {
+      "author": "Masataka Chida and Ming-Lun Hsieh",
+      "title": "Special values of anticyclotomic L-functions for modular forms",
+      "version": "arXiv:1204.2427v3, 27 Jul 2015",
+      "retrieved": "2026-12-19",
+      "url": "https://arxiv.org/pdf/1204.2427#page=3",
+      "passage": "Standing hypotheses pp.1–2, Thm D p.3, ring class tower pp.3–4 (PDF same)",
+      "pdf_page": 3,
+      "question": "How many finite order characters in the anticyclotomic tower can fail the auxiliary nonvanishing test?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/CHIDA.pdf",
+          "url": "https://arxiv.org/pdf/1204.2427",
+          "sha256": "b4d5b790b031d3ef841f5cbe48251cfe532e81b4415de4695fc72429f87bc108",
+          "role": "text",
+          "pages": 34
+        }
       ]
     },
     "KM": {
