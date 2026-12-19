@@ -1,0 +1,9 @@
+p,b,r,omega sign,P1*P3,count,first (width,u,v,N,i) 167 34 42 -1 -1 0 None
+p,b,r,omega sign,P1*P3,count,first (width,u,v,N,i) 467 441 455 1 1 4 (36, 9, -36, 3736, 3)
+p,b,r,omega sign,P1*P3,count,first (width,u,v,N,i) 487 427 30 1 1 6 (16, 3, -16, 1948, 2)
+40 discrepancies []
+38 = (38, 0, 0)
+omega = (4498, -322, -51)
+s=t+ -5 A= (945, -464, 48) (1, 0, 0) 625
+s=t+ -1 A= (473, -232, 24) (1, 0, 0) 2809
+s=t+ 3 A= (177, -80, 8) (1, 0, 0) 26569
