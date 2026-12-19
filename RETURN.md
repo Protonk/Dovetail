@@ -20,6 +20,8 @@ After [Opus and Sol](reports/opus-sol-01/README.md), try [the day Bob wrote four
 
 **If the remaining complex pair separates, must some finite layer contain a nonzero Tate–Shafarevich class killed by 5?** On Stein we can already exclude any such class. The implication remains open.
 
+[Which classes come from points?](notes/first-layer.md) Compare the first layers at 5 and 7. Stein has two new Tate–Shafarevich directions at 7 and none at 5. On 53771 the roles reverse, so the step with the prime left free fails. At 5 the two curves give the same four nontrivial first-layer series values and the same 5-Selmer dimension. [Restriction at 125](notes/layers.md#parity-and-the-finite-test) has index one on Stein and 25 on 53771. Can complex separation force a class outside its image?
+
 * For the original curve, the [first interval](notes/four-run.txt) for $\widetilde\Lambda''(1)/4$ was $[-221871,221871]10^{-6}$. The [weighted sum](notes/contrast.md#what-can-be-signed) narrows it to within $[-3.4,3.4]10^{-9}$ with tails included. A proof of vanishing would close the file at four. A certified nonzero value would force a crossing. Compare the two [synthetic germs](notes/four.md#try-to-spend-it-again).
 * If an idea uses nonvanishing of central twists, explain how it gets information at the trivial character in the complex variable. The [two towers](notes/charles.md#what-returns-to-bob) already supply infinitely many nonzero twisted values.
 * In a universal argument, identify which inequality it establishes and on what family. Test the proposed inference on [389a1](notes/389.md) and the [false zero exclusion](notes/small.md#can-either-side-finish).

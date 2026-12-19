@@ -1,0 +1,13 @@
+446d1, first layer at 5, conjugate points 5
+x, y, equation error in powers 0..19 of zeta_25
+1 0 -1 1 0 0 0 0 1 0 0 -1 0 1 -1 0 0 0 1 0
+1 -1 -1 1 1 0 0 -1 1 1 0 -1 0 1 0 0 0 0 0 1
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+split prime 7 point count 12
+split prime 151 point count 163
+53771, mod 5, point and double in cubic coordinates (0, 3) (4, 2)
+possible (e, d, m) on Stein at 7 [(0, 0, 0)]
+possible (e, d, m) on 53771 at 5 [(0, 0, 0), (1, 1, 0), (2, 0, 1), (3, 1, 1), (4, 0, 2)]
+53771 at 5, m 0 log indices for 5, 25, 125 [2, 2, 2]
+53771 at 5, m 1 log indices for 5, 25, 125 [0, 2, 2]
+53771 at 5, m 2 log indices for 5, 25, 125 [0, 0, 2]

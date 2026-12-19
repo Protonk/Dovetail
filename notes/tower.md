@@ -13,7 +13,7 @@ Curve | Rank at **every** $n$ | $A_n$ | $\varinjlim A_n$ under restriction
 Stein | 4 | zero for every $n$ | zero
 53771 | 2 | finite for every $n$, order $5^{2n+\nu}$ for all sufficiently large $n$ | $(\mathbb Q_5/\mathbb Z_5)^2$ as a group
 
-The integer $\nu$ and the starting layer for the formula are undetermined. These assertions concern the 5-primary parts only. We do not assume finiteness of the full Tate–Shafarevich groups or complex BSD.
+At this stage the integer $\nu$ and the starting layer for the formula were undetermined. [The subsequent local calculation](layers.md) gives the formula from $n=0$ and restricts $\nu$ to $0,2,4$. These assertions concern the 5-primary parts only. We do not assume finiteness of the full Tate–Shafarevich groups or complex BSD.
 
 ## From the series to a module
 

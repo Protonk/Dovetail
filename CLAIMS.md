@@ -75,6 +75,15 @@ Ordinary series and Galois action | For both inputs the degree at 5 is four. At 
 Deduction using external theorems | For every degree $5^n$ layer of the cyclotomic tower over the rationals, ranks stay four and two respectively. Stein's 5-primary Tate–Shafarevich group vanishes on each. On 53771 each is finite and the orders are $5^{2n+\nu}$ for all sufficiently large $n$, with unknown constant and threshold. | [Proof and hypotheses](notes/tower.md), [IWASAWA@3] [IWASAWA@20] [IWASAWA@22] [GREENBERG@4] [GREENBERG@7] [GREENBERG@8] [GREENBERG@13] [GREENBERG@52], `./scripts/read GREENBERG 52`, `./scripts/read GREENBERG 8`
 Open comparison | Would a split of Stein's two remaining complex zeros imply a nonzero Tate–Shafarevich class killed by 5 in some finite layer? No implication from the matching row or the twist valuations alone. | [Question and substitution control](notes/component.md#what-it-would-have-to-measure)
 
+## Whose classes? · 18 December 2026
+
+Status | Quantifiers and assumptions | Evidence and replay
+---|---|---
+Published result and explicit witness | For 446d1 at 5 the rational rank is two and the first-layer rank is six. One exhibited point has five conjugates and infinite order. The characteristic series and upper bound are external. | [Point and orbit](notes/first-layer.md#one-success-where-the-points-grow), [IWASAWA@10] [IWASAWA@23], [record](notes/layer-run.txt), `python3 -B experiments/layer.py`
+Finite computation with external arithmetic | On 53771 at 7 the second ordinary coefficient is 5 mod 7, the series has order and degree two and the full residual image is verified. Combined with [the complex pair](notes/disc.md) this defeats the implication with a free good ordinary prime. | [Fixed input](notes/switch-input.md), [record](notes/switch-run.txt), [intervals](notes/layers.md#four-inputs), [NUMSYM@9] [IWASAWA@7] [IWASAWA@22], `python3 -B experiments/switch.py`
+Deduction using external theorems | In the degree $p^n$ cyclotomic layers, all $n\ge0$, rank stays fixed on both curves at 5 and 7. The $p$-primary Tate–Shafarevich groups vanish on Stein at 5 and 53771 at 7. They are two equal cyclic factors of order $7^n$ on Stein at 7 and $5^{m+n}$ on 53771 at 5 with fixed unknown $0\le m\le2$. Sharpens the earlier eventual formula. | [Lattices and local restrictions](notes/layers.md), [IWASAWA@19] [IWASAWA@22] [GREENBERG@22] [GREENBERG@23] [GREENBERG@24] [GREENBERG@52] [PAIRING@2] [PAIRING@10] [PAIRING@12] [PAIRING@40], [controls](experiments/test_layer.py), `./scripts/check.sh`
+Finite consequence and open comparison | At 5 on the two specified curves, all positive layers give 5-Selmer dimension four. Restriction on 125-Selmer groups to the first layer has index 1 on Stein and 25 on 53771. This index is deduced without a direct descent. No implication proved from complex separation to a proper image at 5. | [First-layer test](notes/first-layer.md#a-finite-question-to-take-back), [PAIRING@1] [IWASAWA@9], `python3 -B -m unittest discover -s experiments -p test_layer.py -v`
+
 ## Evidence used in the searches
 
 Status | Quantifiers and assumptions | Evidence and replay
