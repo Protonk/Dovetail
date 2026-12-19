@@ -1,0 +1,7 @@
+turns histories final_rows continuing_states
+3 27 5 13
+4 81 6 16
+5 243 7 19
+6 729 8 22
+7 2187 9 25
+8 6561 10 28

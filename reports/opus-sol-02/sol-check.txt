@@ -1,0 +1,38 @@
+For \(g\), the values at \(1,8,45\) are \(-53,31,2103\). Exactly one is divisible by 53.
+
+However, the root 1 lifts to \(1+53\cdot32\) modulo \(53^2\), since
+
+\[
+f(1+53k)\equiv53(2-63k)\pmod{53^2}.
+\]
+
+At this lifted root,
+
+\[
+g(1+53\cdot32)\equiv53(-1+5\cdot32)
+=3\cdot53^2\pmod{53^2}.
+\]
+
+Consequently \(53^2\mid N(g)\). Checking the number of distinct zero positions alone does not check the valuation of the norm.
+
+In DEE, D is the only occurrence of position 8. Deleting turn 1 leaves two occurrences of position 45, so that deletion is unsafe.
+
+**Exact state count with future continuations**
+
+At common length \(n\ge3\), there are precisely \(3n+4\) equivalence classes.
+
+- **Monochromatic histories.** Three classes, one for each position. Appending that position preserves the answer no, while appending another changes it to yes.
+- **Histories with two positions, one occurring once.** There are \(3n\) classes, determined by the majority position \(a\) and the singleton turn \(i\). Deleting \(i\) gives no. Appending \(a\) preserves this vulnerability, while appending either other position eliminates it permanently. The identity of the singleton position is unnecessary.
+- **All other histories.** One class. Every deletion query answers yes, and this remains true after every continuation.
+
+Distinct singleton indices are distinguished by an immediate deletion query. Distinct majority positions with the same singleton index are distinguished by appending one of those majority positions and then querying deletion of the singleton turn.
+
+These rules also give sufficient transitions. A monochromatic history becomes vulnerable when a different position first arrives. A vulnerable history becomes permanently safe when a position other than its majority arrives.
+
+Without an external clock, the receiver must maintain enough information to assign the correct turn number to a new singleton. The count \(3n+4\) concerns distinguishability **within a common length**, as stipulated.
+
+**If play ends now**
+
+There are exactly \(n+2\) classes. Monochromatic histories merge into one class, vulnerable histories merge according to their singleton index, and permanently safe histories form the remaining class.
+
+The finer count corrects the earlier upper-bound representation. Storing singleton information for each position suffices but retains more information than future verdicts require.
