@@ -1,8 +1,12 @@
 # Return to the last revision
 
-18 December 2026 · [Question](README.md) · [Fable's board](reports/fable-01/board.md) · [Earlier return notes](HISTORY.md)
+19 December 2026 · [Question](README.md) · [Fable's board](reports/fable-01/board.md) · [Earlier return notes](HISTORY.md)
 
 **What could do for Bob's second coefficient what the rank inequality did for Charles's?**
+
+Read [Which Ten?](paper/which-ten.md) and [the independent audit](reports/which-ten/README.md). The rational-point restriction now follows from reciprocity alone. In the seven-prime example a new bad prime, 137, contributes the missing minus sign. This proof permits every triple at 5, 11 and 13. If the three primes can be chosen freely in the full mod-2 family, banning every surjective triple would already imply rank at most two.
+
+The [new interval](notes/strip.md) gives $\lvert L''(E,1)/4\rvert<1.51\cdot10^{-268}$ and four zeros counted with multiplicity within $10^{-134}$ of the centre. The interval still straddles zero. What argument would let an analytic hypothesis constrain a **specified** rational-point character? Compare the [two characters at 17](notes/which-ten-sources.md) and the separate [two-point question](notes/two-tuples.md).
 
 On [Stein's equation](notes/four.md#try-to-spend-it-again) the four independent points and [either of two ordinary primes](notes/charles.md) now certify $a=4$. The complex file still has $b\in\{2,4\}$. The reported pair is $(4,4)$. Our earlier proposal to try for $a-b\le1$ is now equivalent to showing $b=4$. Fable pointed out how much that proposal already cost even before the cap.
 

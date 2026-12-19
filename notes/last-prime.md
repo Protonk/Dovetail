@@ -2,6 +2,8 @@
 
 18 December 2026 · [The doubling tests](joint-points.md) · [First run](last-prime-run.txt) · [Computation](../experiments/last_prime.py) · [Controls](../experiments/test_last_prime.py)
 
+**19 December.** [Which Ten?, §§2–3](../paper/which-ten.md) gives a second proof of exclusion by Hilbert reciprocity without a rank bound. The original argument below uses Charles's cap.
+
 Keep the **whole reduced point** at each of $5,11,13,17$, including the point at infinity $O$. All four entries must come from the **same** rational point on [Stein's curve](four.md#try-to-spend-it-again).
 
 **Any three entries may be prescribed arbitrarily. They leave exactly half the points at the remaining prime available.**

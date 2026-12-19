@@ -6,6 +6,10 @@ Alice keeps the largest number of independent rational points she has certified 
 
 [Take the file before reading the answer](onboarding/README.md) · [Deal one card at a time](reports/flight/README.md)
 
+[Which Ten?](paper/which-ten.md) · [Paper as PDF](paper/which-ten.pdf) · [Verification and sources](paper/README.md)
+
+At 5 and 11 ask for infinity, at 13 for $(5,10)$. Changing just the point at 17 exchanges all ten allowed answers at 13. The paper proves the exclusion without knowing the rank and locates the missing sign when a quadratic twist admits the forbidden record.
+
 ## What the date would mean
 
 By *last revision* we mean the first date from which **both numbers** remain fixed. The evidence file stays open. A proof received on Friday can establish that Tuesday was the last change. A final pair can be unequal. A verdict of inequality can even arrive while both numbers are still open.

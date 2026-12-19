@@ -1,0 +1,35 @@
+# Which Ten?
+
+[Read the paper](which-ten.md) · [Typeset copy](which-ten.pdf) · [First reading and corrections](../reports/which-ten/README.md) · [Earlier work on this equation](../notes/which-ten-sources.md)
+
+**Can one rational point supply all four replies?** The first page gives two starting points. Try adding the same move to each. Sections 1–4 explain why the two lists neither overlap nor leave a gap. Sections 5–7 explain why an arbitrarily long finite list of local replies can leave room for a different answer on another curve. Sections 8–9 return to the rank question.
+
+## What to replay
+
+Run these commands from the repository root. The first assumes the archived forty-row transcript. The second rebuilds the twist points and checks the finite group calculations independently of the visitor's code.
+
+~~~sh
+python3 -B experiments/dovetail_check.py notes/euler-more-run.txt
+python3 -B experiments/which_ten.py
+python3 -B experiments/strip.py
+./scripts/check.sh
+~~~
+
+Compare the [visitor's output](../reports/which-ten/visitor-run.txt), [independent calculation](../notes/which-ten-run.txt) and [complex endpoints](../notes/strip-run.txt). See [the error proof](../notes/strip.md), [the old rank argument](../notes/last-prime.md), [the conductor test](../notes/euler.md) and [two records on one twist](../notes/two-tuples.md). The two additional Python test files exercise both the true and altered inputs. The [ledger](../CLAIMS.md) gives the hypotheses.
+
+## Which parts are in Lean?
+
+For §9 the key statements are `Reports.fixed_iff`, `Reports.equal_iff` and the family application `allInputs`. Under soundness, monotonic accumulation and eventual attainment, the reports are fixed from a date exactly when both true values have been reached there. Universal equality is equivalent to eventual permanent agreement on each input. For §7, `Reader.finiteUse` gives transcript preservation from agreement on the finitely used queries, and `Reader.noYes` gives the obstruction **assuming** matching rivals. The arithmetic constructions supply the premises on paper.
+
+| Lean source | What is checked |
+|---|---|
+| [Chase](../Dovetail/Chase.lean), [Finality](../Dovetail/Finality.lean), [client](../clients/Client.lean) | Contact, crossing, joint attainment, permanence, the signed remaining difference and conditional examples |
+| [Reader](../Dovetail/Reader.lean), [Recognition](../Dovetail/Recognition.lean) | Finite use and transfer, exclusion from a nested observation prefix, reuse of an exclusion |
+| [Revision](../Dovetail/Revision.lean) | Online equality display, interval of agreement, necessity of two changes on some legal history |
+| [Signs](../Dovetail/Signs.lean), [Unsigned](../Dovetail/Unsigned.lean) | Finite sign choices and their transfer, the squared identity for the integer recurrence and ambiguity of shorter observations |
+
+The [offline script](../scripts/check.sh) builds the client, checks modules and audits named declarations for `sorryAx`. None of these files proves the curve-specific arithmetic, Hilbert reciprocity, the two theorems, the Chebotarev argument or any numerical enclosure. The cited external Lean submissions have their own dependencies and hypotheses.
+
+## Rebuilding the typeset paper
+
+The Markdown is the source. The PDF build is optional and separate from the offline checks. With Pandoc 3.12.1 on the path and Python 3.12 with `typst==0.15.2`, `reportlab==4.4.9` and `pypdf==6.10.0` installed, run `python3 paper/typeset.py`. Typst lays out Pandoc's equations and tables. ReportLab draws the running heads and folios. The PDF metadata can include the build time.

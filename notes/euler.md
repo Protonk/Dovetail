@@ -2,6 +2,8 @@
 
 18 December 2026 · [Which ten?](last-prime.md) · [First plan](euler-input.md) · [First run](euler-run.txt) · [Extension](euler-more-input.md) · [Forty trials](euler-more-run.txt)
 
+**19 December.** [Which Ten?, §§5–7](../paper/which-ten.md) locates the missing sign at new bad primes. The paper writes $d_0$ for the integer $b$ below and reserves $b$ for the cubic root.
+
 On [Stein's equation](four.md#try-to-spend-it-again)
 $$
 E\colon y^2+xy=x^3-x^2-79x+289

@@ -1,4 +1,4 @@
-# How the question changed · 18 December 2026
+# How the question changed · 18–19 December 2026
 
 For current work use [the question](README.md) and [the open file](RETURN.md). The entries below are dated records of earlier intentions. They may give instructions or counts superseded by later work. This map and the linked material travel with a plain copy.
 
@@ -14,6 +14,7 @@ Earlier question | What it contributed to the last revision | What to keep separ
 [What did Charles keep?](reports/fable-01/README.md) | Fable proposed a third worker. [Two ordinary primes](notes/charles.md) provide the cap the earlier [return note](reports/fable-01/before.md) lacked. | The complex order remains unresolved. The new cap makes the one-unit target equivalent to order four on this input.
 [What can Bob inherit?](reports/opus-sol-01/README.md) | Sol fixed the character axis and varied the complex order. Opus fixed the slip and varied the history. | A floor of two protects a future two. It leaves four exposed.
 [Which ten?](notes/last-prime.md) | The four reductions of a single rational point obey one parity rule. [Giving Bob the conductor](notes/euler.md) changes what a finite list of prime coefficients can recover. | Recovering the rule by identifying the curve leaves the [signed area](notes/area.md) unresolved.
+[Where did the missing sign go?](paper/which-ten.md) | On 19 December the [returning reader's proposal](reports/which-ten/README.md) yielded an exclusion without the rank cap and an explanation of its failure on twists. | [The smaller complex interval](notes/strip.md) still contains zero. The four-prime restriction leaves every triple possible.
 
 ### Controls from the former introduction
 
