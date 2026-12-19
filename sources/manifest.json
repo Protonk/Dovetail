@@ -2036,6 +2036,44 @@
         }
       ]
     },
+    "NCOVER": {
+      "author": "J. E. Cremona, T. A. Fisher, C. O’Neil, D. Simon and M. Stoll",
+      "title": "Explicit n-Descent on Elliptic Curves I. Algebra",
+      "version": "arXiv:math/0606580v1, 23 June 2006",
+      "url": "https://arxiv.org/pdf/math/0606580#page=8",
+      "passage": "§1.2, Prop. 1.14 and Remark 1.15 pp.8–9 (PDF same)",
+      "pdf_page": 8,
+      "question": "Which local point classes are represented by the map of a soluble covering?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/NCOVER.pdf",
+          "url": "https://arxiv.org/pdf/math/0606580",
+          "sha256": "86f5b9a156c9afffdb3434670012b48bbfdb058ca22f4b2fefac493d5d7d1e01",
+          "role": "text",
+          "pages": 37
+        }
+      ]
+    },
+    "TWOCOVER": {
+      "author": "Nils Bruin and Michael Stoll",
+      "title": "Two-Cover Descent on Hyperelliptic Curves",
+      "version": "arXiv:0803.2052v2, 21 October 2008",
+      "url": "https://arxiv.org/pdf/0803.2052#page=5",
+      "passage": "§2 p.3, §3 Def. 3.1 and Thms 3.2, 3.4 pp.4–6, §4 Lemma 4.3 pp.6–8 (PDF same)",
+      "pdf_page": 5,
+      "question": "What single global square class accounts for the local slopes on the same two-cover?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/TWOCOVER.pdf",
+          "url": "https://arxiv.org/pdf/0803.2052",
+          "sha256": "7dd785486dd70aa12f38b526af99f7df526720bf3ea1cef148991233cbb89a9b",
+          "role": "text",
+          "pages": 19
+        }
+      ]
+    },
     "HSW2": {
       "author": "David Harvey and Andrew V. Sutherland",
       "title": "Computing Hasse–Witt matrices of hyperelliptic curves in average polynomial time, II",

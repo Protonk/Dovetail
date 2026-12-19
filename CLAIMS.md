@@ -2,6 +2,17 @@
 
 Use [source keys](sources/README.md). @ denotes the one-based PDF page. Replay of an external result opens a passage or exercises a consequence. It does not verify its proof. All curve claims below concern nonsingular integral models over Q.
 
+## What fixes the meaning of cancellation at 233? · 19 December 2026
+
+Fix the twist by 118081, its common 2-Selmer labels and the slope-six quartic for label 13. These exact calculations use external arithmetic. Replay with `python3 -B -m unittest discover -s experiments -p test_cancellation.py -v` and `./scripts/check.sh`.
+
+Status | Quantifiers and assumptions | Evidence and replay
+---|---|---
+Explicit descent using external theorems | The sixteen 4-Selmer lifts of 13 up to negation give exactly eight everywhere locally soluble quartic classes modulo rational scalars and squares. The readings at 233, 31, 19 distinguish all eight. On every lift the generator test at 2 allowing global units succeeds exactly on cancellation at 233. | [Representatives, local existence and sign table](reports/cancellation/eight.md), [NCOVER@8,9 and TWOCOVER@3–8](sources/README.md), [residue tests](experiments/test_cancellation.py)
+Arithmetic proof and finite controls | For each cancelling 4-Selmer sum and the prescribed labels 11 and 6, eight ordered decompositions give each order of halves. Moving twice the known point between the inputs exchanges the orders and preserves the sum, including on any existing higher or rational pair. With that point fixed, each end can be read separately at 2. | [Reader and reference change](reports/cancellation/README.md), [three Hilbert products](reports/cancellation/proof.md), [HILBERT@4–7 and TWOCOVER@5](sources/README.md), same replay
+Equivalence and open cases | A rational point of class 13 exists iff at least one of the two systems has a rational projective point. Neither system has been settled. For each n ≥ 2 all eight classes survive unrestricted lifting through the 2^n-Selmer group together or all fail. No new rank bound. | [Translations, both directions and lifting](reports/cancellation/eight.md#two-rational-questions), [PAIRING@2,5](sources/README.md), same replay
+Arithmetic proof with local certificates | On the two normalized classes the same signed lift gives equal signs at 47 and 113 for the generator and opposite signs for its unit multiple. Matching the two pairs while keeping 47 (respectively 113) fixed is realizable by rational Kummer translation iff U (respectively V) is rational. | [Both matchings and four nonsingular reductions](reports/cancellation/relative.md), [exact square for the unit](reports/cancellation/eight.md#where-the-unit-was-hiding), [TWOCOVER@4](sources/README.md), same replay
+
 ## What did taking the ideal forget? · 19 December 2026
 
 Status | Quantifiers and assumptions | Evidence and replay
