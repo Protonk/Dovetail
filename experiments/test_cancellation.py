@@ -339,6 +339,47 @@ class Cancellation(TestCase):
             image = pairs.span((8,9)+extra)
             self.assertEqual(len({bits(i) for i in image}) if 13 in image else 0,count)
 
+    def cover_residue(self, p, e, v, minor):
+        """Check a smooth point of D_e and return a, b, N(v) modulo p."""
+        def basis(v):
+            return q.integral(tuple(16*x for x in v))
+        def power(x):
+            return q.divide(q.power_numerator(x),16)
+        delta = q.generators()[D]
+        if e:
+            delta = q.mul(delta,q.EPS)
+        m = q.mul(delta,basis(v))
+        a,neg_b,c,h = (k%p for k in power(q.mul(m,basis(v))))
+        self.assertEqual((c,h),(0,0))
+        derivative = [tuple(2*k for k in power(q.mul(m,basis(unit)))[2:])
+                      for unit in ((0,1,0,0),(0,0,1,0))]
+        self.assertEqual(w.det(derivative)%p,minor)
+        self.assertNotEqual(minor,0)
+        return a,(-neg_b)%p,w.resultant(pairs.quartic(13),v[::-1])%p
+
+    def test_two_covers_at_the_three_primes(self):
+        # p, e, v, minor in v1,v2, t and abscissa on the twist (§11).
+        certificates = (
+            (233,0,(1,2,189,72),143,225,49),
+            (233,1,(1,0,178,157),223,141,112),
+            (31,0,(1,2,20,8),9,27,0),
+            (31,1,(1,0,25,17),18,4,17),
+            (19,0,(1,2,4,7),14,10,4),
+            (19,1,(1,3,9,1),11,16,6),
+        )
+        for p,e,v,minor,t,x in certificates:
+            a,b,n = self.cover_residue(p,e,v,minor)
+            self.assertEqual(a*pow(b,-1,p)%p,t)
+            f = w.poly(pairs.quartic(13),t)
+            self.assertEqual(f%p,D*n*n*pow(b,-4,p)%p)
+            s = t*t+t-2
+            self.assertEqual(D*(((2*t+1)*s-58)**2*pow(f,-1,p)-5-4*s)%p,x)
+            ys = [y for y in range(p) if (y*y-cubic(x,D))%p==0]
+            self.assertEqual(len(ys),2)
+            mult = {233:61,31:9,19:3}[p]
+            readings = {times_mod(p,mult,(x,y)) for y in ys}
+            self.assertEqual(readings,{(14,0)} if (p,e)==(19,1) else {None})
+
     def test_relative_sign_on_the_two_covers(self):
         # v in the power basis, minor for v1,v2, a,b, Nv, t,z, D, sign.
         certificates = (
@@ -347,10 +388,6 @@ class Cancellation(TestCase):
             (47,1,(1,0,0,11),20,44,39,19,18,26,(30,27),-1),
             (113,1,(1,0,88,107),72,21,41,67,108,84,(33,85),1),
         )
-        def basis(v):
-            return q.integral(tuple(16*x for x in v))
-        def power(x):
-            return q.divide(q.power_numerator(x),16)
         signs = {}
         for p,e,v,minor,a,b,n,t,z,point,sign in certificates:
             order,h,x,row = {47:(56,39,42,1),113:(120,70,44,15)}[p]
@@ -360,17 +397,7 @@ class Cancellation(TestCase):
             self.assertEqual(pairs.rows(p),((h*pow(D,-1,p)%p,row),))
             self.assertEqual({R for R in group if times_mod(p,2,R)==(h,0)},
                              {(x,15),(x,p-15)})
-            delta = q.generators()[D]
-            if e:
-                delta = q.mul(delta,q.EPS)
-            m = q.mul(delta,basis(v))
-            self.assertEqual(tuple(k%p for k in power(q.mul(m,basis(v)))),
-                             (a,p-b,0,0))
-            derivative = [tuple(2*k for k in power(q.mul(m,basis(unit)))[2:])
-                          for unit in ((0,1,0,0),(0,0,1,0))]
-            self.assertEqual(w.det(derivative)%p,minor)
-            self.assertNotEqual(minor,0)
-            self.assertEqual(w.resultant(pairs.quartic(13),v[::-1])%p,n)
+            self.assertEqual(self.cover_residue(p,e,v,minor),(a,b,n))
             self.assertEqual((a*pow(b,-1,p)%p,n*pow(b,-2,p)%p),(t,z))
             self.assertEqual((w.poly(pairs.quartic(13),t)-D*z*z)%p,0)
             for root in (r for r in range(p) if (r*r-D)%p==0):

@@ -19,7 +19,12 @@
 | 23–24 | [Which prime sees only doubles?](which-ten.md#10-which-prime-sees-only-doubles) How would losing a single class identify it? |
 | 25–26 | [Why slope six?](which-ten.md#a-line-of-slope-six) Can the quadratic coefficient force a failure at the first lift? |
 | 27 | [What can we keep fixed](which-ten.md#keep-all-five-local-curves) while admitting a point that defeats every proposed exclusion? |
-| 28 | What can be replayed independently? |
+| 28–29 | [Can we keep 47 fixed?](which-ten.md#11-can-we-keep-47-fixed) Which four translations look the same at 47 and 113? |
+| 30–31 | [Two generators of the same ideal](which-ten.md#two-generators-of-the-same-ideal) give different covers. Which signs can we reverse together? |
+| 32–33 | How do [two tangent planes](which-ten.md#two-tangent-planes) detect the first failure at 8? Where does the sign go if we rescale a plane? |
+| 34–35 | [What does 19 decide?](which-ten.md#what-does-19-decide) What can two rational points do at every finite precision at 47 and 113? |
+| 36–37 | [Which class did the slope select?](which-ten.md#which-class-did-the-slope-select) How can a difference lift after both endpoints fail? |
+| 38 | What can be replayed independently? |
 
 ## What to replay
 
@@ -47,7 +52,7 @@ Compare the [visitor's output](../reports/which-ten/visitor-run.txt), [independe
 
 ## Checking the six twists
 
-Start with the two points on the twist by 201 on p.26. Try selecting a prime from the table on p.23 before testing the two residues on p.26. For the last two rows keep the same distinction between **the only possible prime** and **a prime proved to see only doubles**.
+Start with the two points on the twist by 201 on p.26. Try selecting a prime from the table on p.23 before testing the two residues on p.26. The first pairing leaves the last two rows undecided. The second pairing settles 118081 on pp.32–34. The rank on 132697 remains open here.
 
 ~~~sh
 python3 -B experiments/twist_graphs.py
@@ -60,6 +65,17 @@ The first two commands check the [smaller twists](../reports/three/classes.txt),
 
 The last two commands reproduce the intervals for the [first four twists](../reports/three/bounds.md) and the [last two](../reports/one/bounds.md). The long calculation requires GMP and a C compiler supporting signed 128-bit integers. It also retains [both intervals for 23689](../reports/one/intervals.txt). The standard offline suite checks the archived results and smaller controls. Run the long calculation separately to rebuild its prime counts and bounds.
 
+## Checking the two covers
+
+On pp.28–29 try the rational translation before choosing the destination. The notes use integer labels. $K,T,L$ correspond to 8, 9, 13. Adding the doubles of the first two points can change the first two bits of the triple independently. The [third bit](../reports/keep47/pairing.md#what-the-unit-changes) detects the difference between the two covers even though they have the same ideal.
+
+~~~sh
+python3 -B -m unittest discover -s experiments -p test_cancellation.py -v
+python3 -B -m unittest discover -s experiments -p test_keep47.py -v
+~~~
+
+The first command checks [the triples](../reports/cancellation/eight.md), [the two signed maps](../reports/cancellation/relative.md) and the ten local points on p.31. The second checks [the tangent calculation](../reports/keep47/pairing.md), [changes of choice](../reports/keep47/controls.md), [the simultaneous reductions](../reports/keep47/permission.md) and the residual points on the three lines on p.36. For the argument identifying the two families of lines see p.36 and [Vogt's exercise](https://swc-math.github.io/aws/2020/2020VogtProblems.pdf#page=29). The finite checks test the predictions of that argument.
+
 ## Which parts are in Lean?
 
 For §9 the key statements are `Reports.fixed_iff`, `Reports.equal_iff` and the family application `allInputs`. Under soundness, monotonic accumulation and eventual attainment, the reports are fixed from a date exactly when both true values have been reached there. Universal equality is equivalent to eventual permanent agreement on each input. For §7, `Reader.finiteUse` gives transcript preservation from agreement on the finitely used queries, and `Reader.noYes` gives the obstruction **assuming** matching rivals. The arithmetic constructions supply the premises on paper.
@@ -71,7 +87,7 @@ For §9 the key statements are `Reports.fixed_iff`, `Reports.equal_iff` and the 
 | [Revision](../Dovetail/Revision.lean) | Online equality display, interval of agreement, necessity of two changes on some legal history |
 | [Signs](../Dovetail/Signs.lean), [Unsigned](../Dovetail/Unsigned.lean) | Finite sign choices and their transfer, the squared identity for the integer recurrence and ambiguity of shorter observations |
 
-The [offline script](../scripts/check.sh) builds the client, checks modules and audits named declarations for `sorryAx`. None of these files proves the curve-specific arithmetic, Hilbert reciprocity, the two theorems, the Chebotarev argument, the pairing argument in §10 or any numerical enclosure. The cited external Lean submissions have their own dependencies and hypotheses.
+The [offline script](../scripts/check.sh) builds the client, checks modules and audits named declarations for `sorryAx`. None of these files proves the curve-specific arithmetic, Hilbert reciprocity, the two theorems, the Chebotarev argument, the pairings in §§10–11 or any numerical enclosure. The cited external Lean submissions have their own dependencies and hypotheses.
 
 ## Rebuilding the typeset paper
 

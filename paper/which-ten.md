@@ -75,7 +75,7 @@ At 17, $P_1$ reduces to $(7,7)$ and $P_2$ to $(8,2)$. Their classes $A,B$ are no
 
 Read from the left. At 17 the first two rows give four classes. Adding $U$ holds 17 fixed and changes 5. Adding $V$ holds both fixed and changes 11. Thus 17, then 5, then 11 give exactly $4,8,16$ classes, filling each product. In particular $r\ge4$.
 
-We chose these sums so that “fixed” holds even for the points themselves. At 17 both sums give $O$. At 5, $V$ also gives $O$. We use this again in §3.
+We chose these sums so that “fixed” holds even for the points themselves. At 17 both sums give $O$. At 5, $V$ also gives $O$. In §11 we shall ask what survives between these two demands when we work modulo quadruples.
 
 Adding 13 gives no further direction among these sums. Could another rational point give us one? This is the question behind the two lists of ten.
 
@@ -858,7 +858,7 @@ b_2(d)=\int_0^\infty v^2 t\sum_{m\ge1}a_m\chi_d(m)e^{-mt}\,dv .
 $$
 Use mesh $1/8$ in $v$ and 1024 fractional bits for the exponentials. The [first four bounds](https://github.com/Protonk/Dovetail/blob/main/reports/three/bounds.md) use 128-bit fractions through height 16 or 18. The [last two](https://github.com/Protonk/Dovetail/blob/main/reports/one/bounds.md) go through 21 with 64 fractional bits for $e^{-t}$ and 18 for Horner evaluation. Up to $6\cdot12582912$ we bound omitted terms with a prime factor above 12582912 separately from those with known factors. The intervals include grid and rounding errors and both tails.
 
-All six complex orders are two. A nonzero coefficient cannot force even one class to fail at the first lift. On the last two curves the rational question remains open.
+All six complex orders are two. A nonzero coefficient cannot force even one class to fail at the first lift. On 118081 we shall see the first failure at the next lift.
 
 <!-- page -->
 
@@ -870,22 +870,22 @@ $$
 $$
 Their ratio is a square at each place. The local isomorphisms respect our root labels. The same sixteen classes pass the 2-Selmer conditions everywhere. All sixteen lift through 4 on both curves.
 
-We can even keep the same two rational classes. Here are abscissas $X'$ on the two twists. Recover either ordinate by taking a square root of $d^3h(X'/d)$. Check the classes as on the second page. Every point listed gives 1 at 11.
+We can even keep the same two rational classes. Here are abscissas $X'$ on the two twists. Either square root of $d^3h(X'/d)$ gives the same class modulo doubles. For a class modulo quadruples the choice can matter. Every point listed gives 1 at 11.
 
 | Class in $W$ | 17 | 5 | $118081$ | $341929$ |
 |---|:---:|:---:|---:|---:|
 | $P_4$ | $A+B$ | 0 | $3073803620/247^2$ | $6672143$ |
 | $P_1+P_4$ | $B$ | 0 | $726084106992/481^2$ | $21642319067800/1127^2$ |
-| $U$ | 0 | 1 | unknown | $-10664641704/49^2$ |
-| $V$ | 0 | 0 | unknown | $11470680$ |
+| $U$ | 0 | 1 | absent (§11) | $-10664641704/49^2$ |
+| $V$ | 0 | 0 | absent (§11) | $11470680$ |
 
 The first two rows leave only 5 as a possibility. On 341929 the third row alone defeats it. Taking the ordinate $4222185563505328/49^3$ gives **one rational point** which is a double at 17 and a non-double at 5, 47, 113 and 227. We use 11 to see the fourth direction. All sixteen classes are rational. We make no claim about the complex order on 341929.
 
-On 118081 we know the complex order. We have yet to exclude either $U$ or $U+V$. On 132697 try the [two abscissas](https://github.com/Protonk/Dovetail/blob/main/reports/one/pair.txt)
+On 118081 the first two rows span the entire rational image, as we prove in §11. On 132697 try the [two abscissas](https://github.com/Protonk/Dovetail/blob/main/reports/one/pair.txt)
 $$
 28983990990068/2303^2,\qquad20386550156661664/67175^2 .
 $$
-They give $A,B$ at 17 and $1,0$ at 5, so only 113 remains possible there. Both ranks are between two and four. Failure to find a point in the [search](https://github.com/Protonk/Dovetail/blob/main/reports/one/plan.md) supplies no exclusion.
+They give $A,B$ at 17 and $1,0$ at 5, so only 113 remains possible there. The rank on 132697 remains between two and four. Failure to find a point in the [search](https://github.com/Protonk/Dovetail/blob/main/reports/one/plan.md) supplies no exclusion.
 
 There is also a case where all sixteen are rational and we did run the complex calculation. On 23689 the [refined interval](https://github.com/Protonk/Dovetail/blob/main/reports/one/intervals.txt) for $b_2$ is $[-0.001884,0.001878]$. It contains zero.
 
@@ -898,6 +898,347 @@ Once $W_n=R_d$, the rank is two and $\mathcal X$ has no element of order $2^n$ o
 Our question allows $V$ as a third rational direction. It also allows classes in $\mathcal X[2]$ divisible by arbitrarily high powers of two. We have no implication from $b_2(d)\ne0$ to a later failure, or even to the exclusion of $U$ and $U+V$. On Stein's curve $U$ already defeats all four primes. A positive answer would give $b_2(1)=0$ and hence complex order four.
 
 **When rational points fill 17, what could a nonzero complex quadratic coefficient do that would require at least one of 5, 47, 113 and 227 to see only doubles?**
+
+<!-- page -->
+
+## 11. Can we keep 47 fixed?
+
+At 47 keep $(42,15)$. At 113 change $(44,15)$ to $(44,-15)$. This time we are on $E^d$ with $d=118081$. At 47 the reply is **14 times** the reduction of a point. At 113 it is **30 times** the reduction. We have a rational point whose addition does exactly this. Will it take us from the first of two specified covers to the second?
+
+Call the first two points on 118081 in the preceding table $K,T$, taking positive ordinates. Here are their reductions, in primed coordinates. Write $4n_p$ for the group order and $H_p$ for the unique nonzero point killed by two.
+
+| $p$ | $n_p$ | $H_p$ | $K$ | $T$ | Relation |
+|---:|---:|---|---|---|---|
+| 47 | 14 | $(39,0)$ | $(16,11)$ | $(35,43)$ | $K=34T$ |
+| 113 | 30 | $(70,0)$ | $(93,20)$ | $(83,34)$ | $T=34K$ |
+
+Add $2(K-34T)$. At 47 we add $O$ even before multiplying by 14. At 113 we add $(44,15)$, which becomes $H_{113}$ on multiplying by 30. This negates either half of $H_{113}$. The same move works if we start with both ordinates reversed.
+
+**Whose replies?** Use the same letters for points and their Kummer images. In $W$ put
+$$
+K=P_4,\qquad T=P_1+P_4,\qquad L=U+V=P_1+P_3+P_4.
+$$
+Fix a lift $Z\in S_2$ of $L$. At each place it gives a class of local points modulo quadruples. Multiplication by $n_p$ kills quadruples after reduction. Call the resulting reply $m_p(Z)$. We can ask for it before we have a rational point of class $L$.
+
+Write $\pi:S_2\to W$ for projection and $j:W\to S_2$ for inclusion on torsion. The latter is injective with image $\ker\pi$ by the torsion sequence and absence of rational 2-torsion. The local conditions agree on this image since both require zero in local $H^1$ of the elliptic curve. We have $j\pi=[2]$ and $\pi$ is onto by §10.
+
+Every move above $L$ is addition of some $j(w)$. Locally this is addition of twice a representative of $w$. Thus
+$$
+m_p(Z+j(w))=m_p(Z)+\lambda_p(w)H_p,
+$$
+where $\lambda_p$ is the row testing for a non-double. Indeed the 2-primary part is cyclic and multiplication by $2n_p$ detects that test. Both rows read 1 on $L$, so $2m_p(Z)=H_p$. Their halves are precisely the two choices of ordinate at each place above.
+
+To keep 47 and reverse 113 we need $\lambda_{47}(w)=0$ and $\lambda_{113}(w)=1$. In the basis $P_1,\ldots,P_4$ this says $w_1=0$ and $w_2+w_3+w_4=1$ by §10. **Four classes fit**. The point we added uses $w=K=P_4$.
+
+<!-- page -->
+
+## Which of the four moves?
+
+Take three more readings in the same way. As in §10 the last column tests $P_1,\ldots,P_4$ in order. We can compute it on the original curve since the local conditions modulo doubles agree. At 19 the old row $0100$ from “Which fourteen?” reappears, although the group order has changed from 28 to 12.
+
+| $p$ | $n_p$ | $H_p$ | $\lambda_p$ |
+|---:|---:|---|:---:|
+| 233 | 61 | $(48,0)$ | 1010 |
+| 31 | 9 | $(3,0)$ | 0011 |
+| 19 | 3 | $(14,0)$ | 0100 |
+
+All three rows read 1 on $U,V$ and 0 on $L$. For a lift $Z$ of $L$ write $m_p(Z)=c_p(Z)H_p$. Record the three bits in table order. Each triple gives **one pair of opposite lifts**. Indeed there are sixteen lifts. The joint kernel of the rows in $W$ is $\{0,L\}$, and
+$$
+2Z=j(L),\qquad Z+j(L)=-Z .
+$$
+Adding $j(w)$ changes the triple by the three rows evaluated at $w$. Here are all the changes that keep 47 and reverse 113.
+
+| $w$ | Change at 233, 31, 19 |
+|---|:---:|
+| $P_2$ | 001 |
+| $P_3$ | 110 |
+| $P_4$ | 010 |
+| $P_2+P_3+P_4$ | 101 |
+
+**Now specify the two covers.** Start at either lift of $000$ and ask to reach $001$. Keeping 47 selects $j(P_2)$. The rational point on the preceding page takes us to $010$. It changes 31 where we needed to change 19. Keeping 113 instead selects the other lift of $001$, by adding $j(P_2+L)$. It reverses 47.
+
+Can a rational point make either translation? If its 4-Kummer class is $j(w)$ it projects to zero modulo doubles. The point is $2N$ for a rational $N$ of class $w$. Conversely any such $N$ works. Since $T$ is rational and
+$$
+P_2=U+T,\qquad P_2+L=V+T\quad\text{in }W,
+$$
+we can keep 47 by a rational translation exactly when $U$ is rational. We can keep 113 exactly when $V$ is rational. We are asking about the point we add. Neither endpoint has been assumed rational.
+
+Why these two triples? Adding $2(T-K)$ changes only 233. Adding $2K$ changes only 31. With the rational points already in hand we can therefore bring any lift to one of these two pairs. We shall prove that no rational point can take us between them.
+
+<!-- page -->
+
+## Two generators of the same ideal
+
+We construct the two covers. Take $P=(1,14)$, $F(t)$ and $C\colon dz^2=F(t)$ from the slope-six calculation. Over $k=\mathbb Q(\sqrt d)$ recover the residual point $R$ on $E$. The map $C\to E^d$ is given in these coordinates by $2R-P$. Subtract a half of $P$ from $R$ to see doubling and the Kummer cocycle of $P$. Thus this is a 2-cover of class $L$.
+
+Put $F(\tau)=0$ and work in $M=\mathbb Q[\tau]$. The quartic has no root modulo 5 and its discriminant is nonsquare there, ruling out two quadratic factors too. Take
+$$
+\begin{aligned}
+\xi &=36\tau^3+174\tau^2+384\tau-3241,\\
+\epsilon &=732022\tau^3+3468336\tau^2+7273680\tau-68130577.
+\end{aligned}
+$$
+Their norms are $d,1$. For $e=0,1$ put $\delta=\xi\epsilon^e$. In projective coordinates $v=(v_0:v_1:v_2:v_3)$ write $v=\sum v_i\tau^i$. Require
+$$
+D_e\colon\quad \delta v^2=a-b\tau,\qquad
+t=a/b,\quad z=\mathrm N(v)/b^2 .
+$$
+The two high coefficients must vanish. Taking norms gives the indicated map to $C$. By [Bruin and Stoll, §3](https://arxiv.org/pdf/0803.2052#page=4) this is a smooth 2-cover of $C$. Use $y=dz$ in their equation $y^2=dF(t)$. Composing the two doublings gives a [4-cover](https://arxiv.org/pdf/math/0606580#page=8) above $L$. Indeed multiplication by four factors geometrically through the quotient by the 2-torsion, with twice the translating cocycle on the intermediate cover. Negating $z$ exchanges $R$ with $P-R$ and negates the lift.
+
+**Why is each cover locally soluble?** We need $\delta$ to occur as $t-\tau$ up to a common scalar and squares, with value 1 at a rational pole. Indeed this supplies $v$ in the displayed equations. The [same global class](https://arxiv.org/pdf/0803.2052#page=5) must work at every place. At infinity $M$ has only complex factors. For $t\le2$ use $F(t)=(t^2+t-2)^2+252-116t$. For $t\ge2$ put $y=t-3$ and use $F(t)=y^2((t+4)^2+20)+24y+4>0$.
+
+At odd $p\ne d$ both representatives are units, the leading coefficient of $dF$ is a unit and its discriminant valuation is at most one. The unramified test in [Lemma 4.3](https://arxiv.org/pdf/0803.2052#page=6) applies since $\sqrt p+1/\sqrt p>2$.
+
+At $d$ take $t\equiv24925\bmod d$ with $F(t)/d\equiv1\bmod d$ using the simple root. Both $t-\tau$ and $\delta$ have valuation one on the linear factor and zero on the unramified cubic. Their quotient is a unit of square norm. Its two residue characters agree, so a common scalar makes both squares since both degrees are odd.
+
+At 2 use the [integral basis](https://github.com/Protonk/Dovetail/blob/beee1e8/reports/fable-04/local.md#all-places-over-2) $1,\tau,(\tau^2+\tau)/2,(\tau^3-2\tau^2+\tau)/8$. In these coordinates
+$$
+7\xi\equiv(7,7,7,6)^2\bmod8,\qquad
+\epsilon(-17-5\tau)=(82329,-790,-10883,-6646)^2.
+$$
+The first unit square lifts by Hensel. Since $d$ is a square here, use the pole for $D_0$ and the slope $-17/5$ for $D_1$. The latter is the line from $-P$ to $P_2$ on the original curve, with $5^4F(-17/5)=654^2$.
+
+<!-- page -->
+
+## Which choices of sign travel together?
+
+Here are local points on the two covers. The table gives $v$ in the **power basis**, the minor of the two high coefficients in $v_1,v_2$ and the abscissa on $E^d$. All minors are nonzero, so the points lift. The last column gives the reply after multiplication by $n_p$.
+
+| $p$ | $e$ | $v$ | Minor | $t$ | $X'$ | Reply |
+|---:|---:|---|---:|---:|---:|---|
+| 233 | 0 | $(1,2,189,72)$ | 143 | 225 | 49 | $O$ |
+| 233 | 1 | $(1,0,178,157)$ | 223 | 141 | 112 | $O$ |
+| 31 | 0 | $(1,2,20,8)$ | 9 | 27 | 0 | $O$ |
+| 31 | 1 | $(1,0,25,17)$ | 18 | 4 | 17 | $O$ |
+| 19 | 0 | $(1,2,4,7)$ | 14 | 10 | 4 | $O$ |
+| 19 | 1 | $(1,3,9,1)$ | 11 | 16 | 6 | $(14,0)$ |
+| 47 | 0 | $(1,0,38,11)$ | 6 | 45 | 25 | $(42,15)$ |
+| 47 | 1 | $(1,0,0,11)$ | 20 | 18 | 30 | $(42,-15)$ |
+| 113 | 0 | $(1,1,46,108)$ | 107 | 23 | 67 | $(44,15)$ |
+| 113 | 1 | $(1,0,88,107)$ | 72 | 108 | 33 | $(44,15)$ |
+
+For the first six entries either ordinate gives the answer. With $s=t^2+t-2$ the chord from $R$ to the negative of the other residual point gives
+$$
+X'=d\left(\frac{((2t+1)s-58)^2}{F(t)}-5-4s\right).
+$$
+For the last four take $u=(s+z\sqrt d)/2$, $R=(1+u,tu-15)$. If $2R-P=(x,y)$, use $(X',Y')=(4dx,d\sqrt d\,(8y+4x))$. Either square root of $d$ works. Changing it negates $2R-P$ and reverses the sign in the coordinate change too.
+
+We have found $000$ and $001$. Passing to the ideal generated by $\delta$ would have identified them. Changing the sign of the map to $C$ on either cover reverses **both** its last two replies. Changing just one would mean we had stopped reading the same lift.
+
+Call ordinate 15 positive in each field and write $r=0$ for equal signs, $1$ for opposite signs. On all eight pairs
+$$
+r=c_{31}+c_{19}.
+$$
+Indeed the rows at 47 and 113 sum to $0111$, as do those at 31 and 19. Hence translation changes both sides equally. The readings on $D_0$ fix the constant. Reversing our naming convention at just one prime changes that constant. The two covers still give different relative signs.
+
+**Who cancelled at 233?** Write a lift $Z$ with $c_{233}=0$ as $X+Y$ above $U,V$ respectively. Each reads a half of $H_{233}$. They are opposite. Even the exact sum cannot tell us which input gave $(136,176)$. Indeed $T$ reads that half, so
+$$
+(X,Y)\longmapsto (X+2T,Y-2T)
+$$
+exchanges the two replies while preserving the labels and the sum. To name one input we can ask which agreed with $T$. Replacing the reference by $3T$ preserves its class modulo doubles and reverses the answer.
+
+<!-- page -->
+
+## Two tangent planes
+
+One cover suffices. Write $Z$ for a lift represented by $D_0$, and $\zeta$ for its image in $\mathcal X$ with the corresponding identification of the Jacobian. Put $\bar w$ for the image of a Selmer class $w$ in $\mathcal X$. Then $2\zeta=\bar L$. To detect a failure at the next lift it suffices to find **any** $w\in W$ with
+$$
+\langle\zeta,\bar w\rangle=1/2 .
+$$
+We shall make the test without finding the coordinates of $w$.
+
+Write $\xi v^2=\sum u_i\tau^i$. The two quadrics cutting out $D_0$ belong to the pencil
+$$
+Q_\infty=u_3,\qquad Q_t=(t+2)u_3-u_2 .
+$$
+Indeed $Q_t$ is the cubic coefficient of $(t-\tau)\xi v^2$. The matrix taking the cubic coefficient of a product of two variables has ones on the antidiagonal and zeros above it, hence determinant one. Multiplying one variable by $\xi$ or $(t-\tau)\xi$ contributes the corresponding norm. Thus the determinants are $d$ and $dF(t)$. Use the pole and the slope 6 again. Their determinants differ by a factor $34^2$.
+
+For each quadric with symmetric matrix $M_t$ take a rational zero $A$. Write $\ell_t(v)=A^{\mathsf T}M_t v$ for the tangent form. Here are the two zeros and their forms.
+
+| Member | $A$ | Coefficients of $\ell$ |
+|---|---|---|
+| $\infty$ | $(12,-1,-1,0)$ | $(42,127,377,1103)$ |
+| 6 | $(-253,-57,57,0)$ | $(5073,12933,35450,100529)$ |
+
+Each point need lie only on its own quadric. Split off a hyperbolic plane with $A$ on the first axis. In coordinates the form is $2ab+g(c,h)$ and the tangent plane is $b=0$. Since $-\det g$ is in the square class of $d$, this section consists of two lines conjugate over $k$. Each line cuts a degree-two divisor on $D_0$ by the other quadric.
+
+**Choose one line in each plane.** Call the resulting divisors $D^{(6)},D^{(\infty)}$. For $\sigma$ the nontrivial automorphism of $k$ we have, with multiplicities,
+$$
+\Delta=D^{(6)}-D^{(\infty)},\qquad
+\Delta+\sigma\Delta=\operatorname{div}_{D_0}(\ell_6/\ell_\infty).
+$$
+Thus the class of $\Delta$ in $\operatorname{Pic}^0(D_0)(k)=E^d(k)$ is anti-invariant. Untwisting gives a rational point on the original $E$. Take its class $w$ modulo doubles.
+
+As in §10, the cocycle with this divisor class as value at $\sigma$ represents $\bar w$. Indeed on a half of the original point the ordinary Kummer cocycle differs from the twisted coboundary by that point off the subgroup fixing $k$, and by zero on it. The common local conditions put the image in $\mathcal X$ everywhere. So we can use the divisor norm just as we used $6-t$.
+
+<!-- page -->
+
+## Where does the minus sign come from?
+
+Put $f=\ell_6/\ell_\infty$. By [Fisher, Lemma 5.1](https://antsmath.org/ANTSXV/papers/ANTS-XV_fisher.pdf#page=8) the divisor identity gives the quaternion algebra $(d,f)$ up to a constant. By [(10)](https://antsmath.org/ANTSXV/papers/ANTS-XV_fisher.pdf#page=6) take local points $R_v$ of $D_0$ away from its zeros and poles and compute
+$$
+\exp(2\pi i\langle\zeta,\bar w\rangle)=\prod_v(d,f(R_v))_v .
+$$
+Smoothness and local solubility allow the avoidance. A constant contributes product one.
+
+**Away from $d$.** At split places the sign is positive. These include infinity, 2 and 17 since $d$ is positive, $1\bmod8$ and $16\bmod17$. At every remaining odd prime $p\ne d$ the two matrices have unit determinant. Use primitive integral coordinates for $R_p$. Each tangent value has even valuation.
+
+Indeed we can split off the plane over $\mathbb Z_p$. Primitivity of $A$ and the unit determinant give a vector pairing to 1 with $A$. Subtract half its quadratic value times $A$ to make it isotropic. Now $\ell=b$ and $g$ is anisotropic modulo $p$ since $-\det g$ is a nonsquare unit. If $b$ is a nonunit then $c,h$ vanish modulo $p$, so $a$ is a unit. Hence
+$$
+v_p(b)=v_p(g(c,h))=2\min(v_p(c),v_p(h)).
+$$
+The [unramified norm test](https://www.bprim.org/sites/default/files/rlmain.pdf#page=3) gives sign $+1$. This argument also covers 117223. We used the determinants of the two individual quadrics.
+
+**At $d=118081$.** Take $v_*=(18110,45860,1,0)$. The two quadratic values are $6665110d,21244945d$. The first two coordinates of $M_\infty v_*,M_6 v_*$ give minor $85102\bmod d$, so we can lift. We get
+
+| Form | Value modulo $d$ | Quadratic character |
+|---|---:|---:|
+| $\ell_\infty$ | 90762 | $-1$ |
+| $\ell_6$ | 26979 | $+1$ |
+
+For instance $23261^2\equiv26979$ and $17523^2\equiv7\cdot90762\bmod d$, with 7 a nonsquare by reciprocity. The ratio is a nonsquare unit against the uniformizer $d$. Thus the product is $-1$ and
+$$
+\langle\zeta,\bar w\rangle=1/2,\qquad B_2(L,w)=1 .
+$$
+
+**Move the sign.** Multiply $\ell_6$ by 7. At $d$ the ratio is now a square. At 7 we have introduced one odd valuation and $d\equiv5\bmod7$ is nonsquare. Dropping 7 in this calculation would give the wrong answer.
+
+**Change the test.** Replace 6 by $-5$ and take $A=(-112,6,21,-3)$. The determinant is still $34^2d$ but the polar value at $v_*$ is now 29571, a nonsquare. This time the product really is positive. We have just seen that the very same $D_0$ has no rational point.
+
+<!-- page -->
+
+## What does 19 decide?
+
+Since $B_1=0$ and $B_2\ne0$, §10 gives
+$$
+W_3=\operatorname{rad} B_2=R_d=\langle K,T\rangle=\langle P_1,P_4\rangle.
+$$
+The twist by 118081 has **rank two**. Only 5 among the four primes of §10 sees only doubles. This agrees with the complex order two obtained there. We used no coefficient in the descent.
+
+The Kummer sequences give
+$$
+\dim_{\mathbb F_2}\mathcal X[2]=2,\qquad
+2\mathcal X[4]=\mathcal X[2],\qquad 4\mathcal X[8]=0 .
+$$
+The last equality excludes order eight and hence every higher 2-power order. The first two then give $\mathcal X[2^\infty]\simeq(\mathbb Z/4)^2$. In particular every element killed by two is a double. Pairing any two of those elements gives zero.
+
+**Read the whole form.** On the two-dimensional quotient by the radical there is just one nonzero alternating form. In the coordinates of the four original points it gives
+$$
+B_2(x,y)=x_2y_3+x_3y_2,\qquad
+B_2(x,V)=x_2+x_3,\qquad B_2(x,L)=x_2 .
+$$
+These last two are exactly the rows at 5 and 19. If $X,Y$ are any signed lifts of $L$ with $Y-X=j(u)$, then $\overline{j(u)}=\bar u$ by the Kummer sequences. Hence
+$$
+\langle\bar X,\bar Y\rangle
+=\langle\bar X,\bar u\rangle
+=\tfrac12 B_2(L,u)
+=\tfrac12\big(c_{19}(Y)-c_{19}(X)\big)\quad\bmod 1 .
+$$
+Thus $000$ and $001$ pair to $1/2$ whichever partner we choose. Neither translation is rational. Identifying the two generators up to units would have lost this pairing.
+
+**Take any two triples.** Fix a lift of the first. We may choose either sign of the second.
+
+* A rational translation exists exactly when **19 agrees**. The two candidate differences are $j(u),j(u+L)$. The kernel of $\lambda_{19}$ is $\langle K,T,L\rangle$. Inside it exactly one of $u,u+L$ belongs to the rational plane. Outside it neither does.
+* A rational translation keeping the reply at 47 fixed exists exactly when **19 and 233 agree**. Exactly one candidate has $\lambda_{47}=0$. For this candidate the two agreements cut out $\ker\lambda_{47}\cap\ker\lambda_{19}\cap\ker\lambda_{233}=\{0,K\}$, precisely the rational classes invisible at 47.
+
+For instance adding $2T$ keeps 19 and changes 233. The pairing vanishes. We can reach the target by a rational translation, but every such translation reverses 47.
+
+**Can the complete move ever succeed?** On $d'=274481$ take the [four points](https://github.com/Protonk/Dovetail/blob/beee1e8/reports/keep47/permission.md#a-case-where-the-complete-move-is-rational) $K',T',N,H$ of classes $P_4,P_1+P_4,P_2,L$ with positive ordinates and respective abscissas
+$$
+\frac{1695471528405604}{17565^2},\quad\frac{3096444704131672}{18681^2},\quad
+\frac{-425070586532}{411^2},\quad\frac{32223532}{3^2}.
+$$
+Start at $H+2(T'-K')$ and add $2(N-6T')$. Both reduce to $(5,10)$ at 47. The reply at 113 goes from $(69,-1)$ to $(69,1)$. The triple goes from $001$ to $000$, now with multiplier 7 at 19. This time both endpoints are rational. We assume no complex order on this twist.
+
+<!-- page -->
+
+## Can we insist on the whole point at 47?
+
+On 118081 we can even insist on its reduction modulo $47^a$ for any given $a\ge1$. When the rational move keeping 47 is nontrivial on lifts it adds $j(K)$. Use
+$$
+47^{a-1}\cdot 2(K-34T).
+$$
+The odd multiplier preserves this class and successive multiplications by 47 take the point one level deeper in the kernel of reduction.
+
+**More is possible.** For every $a,b\ge1$ the group generated by $K,T$ maps onto
+$$
+E^d(\mathbb Z/47^a)\times E^d(\mathbb Z/113^b).
+$$
+We mean reductions on the smooth projective curves, including the neighbourhood of $O$. The rational point can depend on the two requests and their precisions.
+
+Here is a check. At each prime take the indicated generator $G$ of the group of order $n=4n_p$ modulo $p$. Write $z=-X'/Y'$ at infinity. The two points in the middle columns are given modulo $p^2$.
+
+| $p$ | $G$ | $(x,y)=G$ | $(u,v)=(n-1)G$ | $z(nG)/p\bmod p$ |
+|---:|:---:|---|---|---:|
+| 47 | $T$ | $(458,607)$ | $(364,2166)$ | 35 |
+| 113 | $K$ | $(2918,1602)$ | $(7890,11958)$ | 78 |
+
+The last column is $((u-x)/p)/(v-y)$ modulo $p$ by the chord formula. The kernel at level $m$ has parameter $z\in p^m\mathbb Z_p$. In this parameter multiplication by $p$ is $pz+O(z^3)$ with integral coefficients by the [formal addition law](https://github.com/Protonk/Dovetail/blob/beee1e8/reports/keep47/permission.md#what-permits-the-move), since inversion negates $z$. Thus it raises a positive finite valuation by exactly one. Each successive quotient has order $p$. The two nonzero entries prove generation at every level.
+
+Both 2-primary parts have order eight and are unchanged by reduction to the first level. In the two generators the columns for $K,T$ give
+$$
+\begin{pmatrix}34&1\\1&34\end{pmatrix}\pmod 8.
+$$
+The determinant 1155 is odd. The odd parts have coprime orders $7\cdot47^{a-1}$ and $15\cdot113^{b-1}$. Use the separate generators on those parts and combine the coefficients by the Chinese remainder theorem. Inverting the matrix on the entire product would fail.
+
+**At 19 only three points occur.** Every rational point is $iK+jT+2N$ for some rational $N$. Both $K,T$ are killed on reduction by three. So is $2N$ since $\lambda_{19}(N)=0$. And $T$ gives $(4,16)$ of order three. No increase of precision at 47 and 113 could make our rational move change the reading at 19.
+
+<!-- page -->
+
+## Which class did the slope select?
+
+The rank proof needed just one nonzero entry. Can we name the two possible $w$ for slope 6 **before** using the rank? We can. The line on the original cubic and the two lines in the tangent plane are related by the following construction. Compare [Vogt, Exercise II.2.19(d)](https://swc-math.github.io/aws/2020/2020VogtProblems.pdf#page=29).
+
+**Recover the quartic.** Work over an algebraic closure and take any point $B$ on $D_0$. Cut $D_0$ by the planes
+$$
+B^{\mathsf T} M_t v=0
+$$
+as the quadric varies, including infinity. These are the tangent planes at $B$. Their common line is the tangent to $D_0$ there. It meets $D_0$ in exactly $2B$, since at least one of the two defining quadrics does not contain that line. Removing this fixed part from the plane sections of degree four gives a map $D_0\to\mathbb P^1$ of degree two.
+
+At each of the four simple roots of $F$ the quadric has rank three. Its vertex cannot be $B$ by smoothness of the intersection. The tangent plane cuts this cone in a doubled line. Removing $2B$ leaves a doubled point. This accounts for all the branching by Riemann–Hurwitz. Thus our map has the same branch points as $C\to\mathbb P^1$. The two double covers are isomorphic over the algebraic closure. Indeed the ratio of their defining square classes has even valuation everywhere on the projective line and is therefore a square.
+
+**Recover the difference.** On a smooth member the two lines through $B$ give the two residual points after removing $2B$. Each belongs to one of the two families of lines, called rulings. Lines of the same ruling are linearly equivalent on the quadric. Thus the degree-two divisor cut by any such line has class $B$ plus the corresponding residual point. This applies to the lines at our rational tangent points too.
+
+Subtracting the divisor from the member at infinity cancels $B$. Under the isomorphism just constructed we are subtracting a pole from a point of $C$ above $t$. On Jacobians this geometric identification can differ from the covering identifications only by sign. Indeed in the short equation on p.3 both the linear and constant coefficients are nonzero, so the only automorphisms fixing the origin are $\pm1$.
+
+On $E$ the poles are $O,P$. Above 6 we have $Q,P-Q$ by §10. The four possible differences, reduced modulo doubles, are therefore $U,V$ in either order. This computation concerns $w$ on the original curve. In $\mathcal X$ their images are exactly the differences between the lifts of $000$ and $001$, since $T$ is rational.
+
+Now try $-5$. One residual point is $P_4$, rational as a class on the twist. The other has class $L+P_4$. Both pair trivially with $\zeta$. Equal determinants concealed a change of class. Here is a [third check](https://github.com/Protonk/Dovetail/blob/beee1e8/reports/keep47/controls.md#choosing-a-different-member). By $B_2(L,w)=w_2$ the old sign at 19 of either residual point predicts the product.
+
+| Slope | Residual $x$ on $E$ | $s_{19}$ | Tangent product |
+|---:|---|:---:|:---:|
+| 6 | 4, 38 | $-$ | $-$ |
+| $-5$ | $-7$, 27 | $+$ | $+$ |
+| 3 | 5, 7 | $-$ | $-$ |
+
+<!-- page -->
+
+## What survives a change of choice?
+
+**Change one line.** In the tangent calculation replace $D^{(6)}$ by its conjugate. The divisor norm stays the same. What happens to the second argument of the pairing?
+
+The change of cocycle takes $g$ to the class of $gD^{(6)}-D^{(6)}$. It would be tempting to discard this as a coboundary. But $D^{(6)}$ has degree **two**. We need a coboundary in degree zero. In the sequence
+$$
+0\longrightarrow\operatorname{Pic}^0\longrightarrow\operatorname{Pic}
+\xrightarrow{\deg}\mathbb Z\longrightarrow0
+$$
+of the geometric curve $D_0$, this is the connecting image of 2. The image of 1 is the torsor class $\zeta$ by [Fisher, (12)](https://antsmath.org/ANTSXV/papers/ANTS-XV_fisher.pdf#page=7). Thus changing one line adds $2\zeta=\bar L\ne0$. Changing both restores the class.
+
+Thus **changing one line exchanges $\bar U$ and $\bar V$**. These are the two elements of $\mathcal X[2]$ pairing to $1/2$ with $\zeta$. The pairing cannot tell us which one we used, since $\langle\zeta,2\zeta\rangle=0$.
+
+**Continue the difference.** Neither lift in either pair comes from $S_3$ since $L\notin W_3$. Yet either difference comes from $S_3$. Each row below starts with an element of $S_2$.
+
+| Item | Through 4 | Through 8 | Through 16 |
+|---|:---:|:---:|:---:|
+| Any lift of $L$ in $S_2$ | yes | no | no |
+| $j(P_2)$ or $j(P_2+L)$ | yes | yes | no |
+| $j(K)$ | yes | yes | yes |
+
+Indeed for $n\ge2$ the element $j(u)$ comes from $S_n$ precisely when $u\in W_{n-1}$. Include a lift of $u$ on torsion to prove one direction. Conversely any lift of $j(u)$ projects to zero in $W$, so comes by inclusion from $S_{n-1}$ by the torsion sequence. The local conditions still require the same vanishing in local $H^1$ of the curve. Projecting to $S_2$ and using injectivity of $j$ recovers $u$ one level down.
+
+What survived through 8 was a class we could add. There is no pair of lifts there to which the comparison still applies. The rational substitute $j(K)$ continues at every depth, still changing 31 instead of 19.
+
+The decrease on 118081 came from a divisor on a cover. We still have the question of §10. **What could the nonzero complex coefficient alone have told us to exclude?**
 
 <!-- page -->
 
@@ -934,4 +1275,6 @@ For the Jacobi checks put $s=m^2$ and $A=ks+1$. Clearing by $(2s)^2$ gives $2(5A
 
 **Antecedents.** The [Mordell–Weil sieve, Bruin–Stoll §3.2](https://arxiv.org/pdf/0906.1934#page=8) treats common inverse images of finite restrictions. The same equation appears in [Cremona's slide 28](https://johncremona.github.io/papers/bsd50.pdf#page=133) as 234446b1 and in [the current LMFDB record](https://www.lmfdb.org/EllipticCurve/Q/234446/a/1) as 234446.a1. [Submission 140030](https://github.com/lefttosolve2/open-math-agents/pull/140030) uses the same four primes with a different root at 17. [Submission 159036](https://github.com/lefttosolve2/open-math-agents/pull/159036) classifies zeros of an even series with explicit coefficient hypotheses. See [the source comparison](https://github.com/Protonk/Dovetail/blob/main/notes/which-ten-sources.md) for normalizations and overlap. We make no claim of priority.
 
-**Scope of Lean.** Dovetail verifies conditional statements about monotone reports, finite observation, recognition, changes of verdict and some sign and recurrence identities. The equivalence in §9 assumes attainment of both numbers. The arithmetic here, including §10's pairing argument and complex enclosures, uses mathematical proofs and executable checks. Lean certifies neither these results nor BSD. We did not build the two external submissions.
+**The two covers.** [Fable](https://github.com/Protonk/Dovetail/tree/main/reports/fable-05) suggested comparing the rulings with the residual points. See the [local calculations](https://github.com/Protonk/Dovetail/tree/main/reports/cancellation) and [tangent checks](https://github.com/Protonk/Dovetail/tree/main/reports/keep47). The offline suite includes both.
+
+**Scope of Lean.** Dovetail checks conditional results on reports and finite observation, and some sign and recurrence identities. The equivalence in §9 assumes attainment of both numbers. The curve arithmetic, pairings and complex enclosures use mathematical proofs and executable checks. Lean certifies neither these results nor BSD. We did not build the two external submissions.

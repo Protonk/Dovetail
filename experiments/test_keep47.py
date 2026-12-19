@@ -126,6 +126,9 @@ class Fixed47(TestCase):
         self.assertEqual((pair.norm(13,-5,1),pair.norm(13,6,1)),(34**2,34**2))
         # Rescaling the second plane by 7 transfers a sign outside d.
         u,v = PLANES[0][3],PLANES[1][3]
+        self.assertEqual(23261**2%D,v)
+        self.assertEqual(17523**2%D,7*u%D)
+        self.assertEqual(w.symbol(7,D),-1)
         self.assertEqual(w.symbol(u*v,D),-1)
         self.assertEqual(w.symbol(u*7*v,D),1)
         self.assertEqual(w.symbol(D,7),-1)
@@ -135,6 +138,30 @@ class Fixed47(TestCase):
         self.assertEqual(gcd(*alt),1)
         self.assertEqual(value(B,alt),0)
         self.assertEqual(w.symbol(dot(polar(B,alt),TARGET),D),1)
+
+    def test_residual_points_and_rulings(self):
+        # Compare the old sign on E with each product on D_0. The geometric
+        # identification of the two families of lines is proved in §11.
+        results = {}
+        for t,xs in ((6,(4,38)),(-5,(-7,27)),(3,(5,7))):
+            s = t*t+t-2
+            root = isqrt(pair.norm(13,t,1))
+            self.assertEqual(root**2,pair.norm(13,t,1))
+            self.assertEqual(tuple(2*(x-1) for x in xs),(s-root,s+root))
+            points = [(x,t*(x-1)-15) for x in xs]
+            for x,y in points:
+                self.assertEqual(y*y+x*y,x**3-x*x-79*x+289)
+            self.assertEqual(w.add(19,*[(x%19,y%19) for x,y in points]),(1,14))
+            matrix = pencil(D,t)
+            zero = next(P for slope,P,*_ in PLANES if slope==t)
+            residue = dot(polar(matrix,zero),TARGET)
+            base = dot(polar(A,PLANES[0][1]),TARGET)
+            sign = w.symbol(residue*base,D)
+            self.assertEqual([w.sign(19,R,6) for R in points],[sign,sign])
+            results[t] = (w.det(matrix),sign)
+        # The same square factor in the determinant permits opposite tests.
+        self.assertEqual(results[6][0],results[-5][0])
+        self.assertEqual([results[t][1] for t in (6,-5,3)],[-1,1,-1])
 
     def test_independent_power_basis(self):
         # Reduce polynomials directly, independently of quartic_local's basis.
@@ -264,6 +291,11 @@ class Fixed47(TestCase):
     def test_permitted_translation(self):
         check_twist_inputs(self,OTHER)
         self.assertEqual(pair.span(SLOPES),tuple(range(16)))
+        for i,num,den in ((8,1695471528405604,17565),(9,3096444704131672,18681),
+                          (2,-425070586532,411),(13,32223532,3)):
+            x,y,z = pair.twist_point(OTHER,i,SLOPES[i])
+            self.assertEqual((x,z),(num,den))
+            self.assertGreater(y,0)
         for p,n,before,after in (
                 (233,61,None,None),(31,9,None,None),(19,7,(4,0),None),
                 (47,14,(8,3),(8,3)),(113,30,(69,112),(69,1))):

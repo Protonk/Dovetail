@@ -2074,6 +2074,25 @@
         }
       ]
     },
+    "RULINGS": {
+      "author": "Isabel Vogt",
+      "title": "Geometry and Arithmetic of Low Genus Curves",
+      "version": "2020 Arizona Winter School problem set, extended version, 5 March 2020",
+      "url": "https://swc-math.github.io/aws/2020/2020VogtProblems.pdf#page=29",
+      "passage": "Exercise II.2.19(d), printed p.29 (PDF 29)",
+      "pdf_page": 29,
+      "question": "Which degree-two divisor classes do the rulings of a pencil of quadrics give on its base curve?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/RULINGS.pdf",
+          "url": "https://swc-math.github.io/aws/2020/2020VogtProblems.pdf",
+          "sha256": "8bdf3c7ca649b93197c353228d36731691e403e71f08a0968d2582c411e56518",
+          "role": "text",
+          "pages": 31
+        }
+      ]
+    },
     "HSW2": {
       "author": "David Harvey and Andrew V. Sutherland",
       "title": "Computing Hasse–Witt matrices of hyperelliptic curves in average polynomial time, II",
