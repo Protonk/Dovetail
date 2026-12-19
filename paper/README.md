@@ -74,7 +74,7 @@ python3 -B -m unittest discover -s experiments -p test_cancellation.py -v
 python3 -B -m unittest discover -s experiments -p test_keep47.py -v
 ~~~
 
-The first command checks [the triples](../reports/cancellation/eight.md), [the two signed maps](../reports/cancellation/relative.md) and the ten local points on p.31. The second checks [the tangent calculation](../reports/keep47/pairing.md), [changes of choice](../reports/keep47/controls.md), [the simultaneous reductions](../reports/keep47/permission.md) and the residual points on the three lines on p.36. For the argument identifying the two families of lines see p.36 and [Vogt's exercise](https://swc-math.github.io/aws/2020/2020VogtProblems.pdf#page=29). The finite checks test the predictions of that argument.
+The first command checks [the triples](../reports/cancellation/eight.md), [the two signed maps](../reports/cancellation/relative.md) and the ten local points on p.31. The second checks [the tangent calculation](../reports/keep47/pairing.md), [changes of choice](../reports/keep47/controls.md), [the simultaneous reductions](../reports/keep47/permission.md) and the residual points on the three lines on p.36. It also changes the reference member and checks the three reversed signs. For the argument identifying the two families of lines see p.36 and [Vogt's exercise](https://swc-math.github.io/aws/2020/2020VogtProblems.pdf#page=29). The finite checks test the predictions of that argument.
 
 ## Which parts are in Lean?
 

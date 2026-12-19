@@ -163,6 +163,18 @@ class Fixed47(TestCase):
         self.assertEqual(results[6][0],results[-5][0])
         self.assertEqual([results[t][1] for t in (6,-5,3)],[-1,1,-1])
 
+    def test_reference_member(self):
+        # Either pole has positive sign. Using the member at 6 in place
+        # of infinity reverses every comparison, including its own.
+        self.assertEqual([w.sign(19,R,6) for R in (None,(1,14))],[1,1])
+        values = {t:dot(polar(pencil(D,t),zero),TARGET)%D
+                  for t,zero,*_ in PLANES}
+        def compare(t,base):
+            return w.symbol(values[t]*pow(values[base],-1,D),D)
+        self.assertEqual(compare(6,6),1)
+        for t in values:
+            self.assertEqual(compare(t,6),-compare(t,None))
+
     def test_independent_power_basis(self):
         # Reduce polynomials directly, independently of quartic_local's basis.
         def shifted(c):
@@ -250,6 +262,9 @@ class Fixed47(TestCase):
                 self.assertEqual(bit(fixed,31),bit(fixed,113))
         # Same 19, opposite 233. A rational matching exists but reverses 47.
         self.assertEqual((bit(9,19),bit(9,233),bit(9,47)),(0,1,1))
+        # The move 2T changes 31 too. The move 2(T-K) isolates 233 in the triple.
+        self.assertEqual([bit(9,p) for p in (233,31,19,47)],[1,1,0,1])
+        self.assertEqual([bit(9^8,p) for p in (233,31,19,47)],[1,0,0,1])
 
     def test_full_local_pairs(self):
         # First entry is K, second T. Use the exact points with positive Y'.
