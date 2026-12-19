@@ -1382,7 +1382,7 @@
       "title": "Algorithms for the arithmetic of elliptic curves using Iwasawa theory",
       "version": "Math. Comp. 82 (2013), 1757–1792, author offprint",
       "url": "https://wstein.org/papers/mcom2649-iwasawa-alg.pdf#page=24",
-      "passage": "§1.1 p.1759 (PDF 3), §3 pp.1762–1763, 1765–1766 (PDF 6–7, 9–10), §6 and Thm 6.1 pp.1775–1776 (PDF 19–20), Prop. 7.2 and Thms 7.3–5 p.1778 (PDF 22), §§7.1–8.1 pp.1779–1780 (PDF 23–24)",
+      "passage": "§1.1 p.1759 (PDF 3), §3 pp.1762–1763, 1765–1766 (PDF 6–7, 9–10), Eq. (4.1) pp.1770–71 and §4.4, Conj. 5.1 p.1774 (PDF 14–15, 18), §6 and Thm 6.1 pp.1775–1776 (PDF 19–20), Prop. 7.2 and Thms 7.3–5 p.1778 (PDF 22), §§7.1–8.1 pp.1779–1780 (PDF 23–24)",
       "pdf_page": 24,
       "question": "How do ordinary coefficients bound rank, and which direction of the 5-part inequality can we use in analytic rank zero?",
       "status": "pdf",
@@ -1552,9 +1552,9 @@
       "title": "Ranks of twists of elliptic curves and Hilbert’s tenth problem",
       "version": "arXiv:0904.3709v3",
       "url": "https://arxiv.org/pdf/0904.3709#page=7",
-      "passage": "§2 Lemma 2.10 p.7 (PDF 7)",
+      "passage": "§2 Lemmas 2.2(i–ii), 2.10 pp.5, 7, Lemma 3.5 pp.9–10, application p.13 (PDF same)",
       "pdf_page": 7,
-      "question": "When does a second twist leave every local Kummer condition unchanged?",
+      "question": "When do local Kummer conditions agree, and which doubling tests can be prescribed by Frobenius?",
       "status": "pdf",
       "files": [
         {
@@ -1656,6 +1656,220 @@
           "sha256": "d7d5bc31f1a8089fe3a29792b70749cb0236980b6ffd4b00f2fd24e141c60fc0",
           "role": "sibling",
           "url": "https://github.com/Protonk/landfall/blob/0ae637a90ae33828bc557e74b4085e2343cd1427/papers/what-must-be-put-right/WHAT-MUST-BE-PUT-RIGHT.md"
+        }
+      ]
+    },
+    "BINFILTER": {
+      "author": "J. E. Cremona",
+      "title": "On the computation of Mordell-Weil and 2-Selmer Groups of Elliptic Curves",
+      "version": "author PDF, 11 pp.",
+      "url": "https://johncremona.github.io/papers/filter.pdf#page=3",
+      "passage": "§§2.1–2.2 pp.2–4 (PDF same)",
+      "pdf_page": 3,
+      "question": "What is the local character at a root and how are the characters used together?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/BINFILTER.pdf",
+          "url": "https://johncremona.github.io/papers/filter.pdf",
+          "sha256": "c01900a771e7e96a14d63ac705c34ff4a8408df30fdd54d38e3fa973990a8027",
+          "role": "text",
+          "pages": 11
+        }
+      ]
+    },
+    "SIEVE": {
+      "author": "Nils Bruin and Michael Stoll",
+      "title": "The Mordell-Weil sieve: proving non-existence of rational points on curves",
+      "version": "arXiv:0906.1934v2, 30 November 2009",
+      "url": "https://arxiv.org/pdf/0906.1934#page=8",
+      "passage": "§§3, 3.2 pp.4–5, 8, Def. 3.1 (PDF same)",
+      "pdf_page": 8,
+      "question": "How does one retain simultaneous inverse images under homomorphisms to finite groups?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/SIEVE.pdf",
+          "url": "https://arxiv.org/pdf/0906.1934",
+          "sha256": "33f88cbd7b031914e9c73797eb6ffe1485d38122667a88cd9a5f88d842cd43dd",
+          "role": "text",
+          "pages": 47
+        }
+      ]
+    },
+    "HILBERT": {
+      "author": "Parvati Shastri",
+      "title": "Reciprocity Laws: Artin-Hilbert",
+      "version": "BPRIM PDF, printed pp.175–183",
+      "url": "https://www.bprim.org/sites/default/files/rlmain.pdf#page=7",
+      "passage": "Unramified norms p.177 (PDF 3), §§5–8 pp.178–181 (PDF 4–7), Thm 4 p.181 (PDF 7)",
+      "pdf_page": 7,
+      "question": "Which factors can remain in the quadratic Hilbert product?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/HILBERT.pdf",
+          "url": "https://www.bprim.org/sites/default/files/rlmain.pdf",
+          "sha256": "d4c8431bb2ad93836763b3275ebc5c9c18b685be1d8ca665a66d8ce22a1b6e24",
+          "role": "text",
+          "pages": 9
+        }
+      ]
+    },
+    "CREMONA50": {
+      "author": "John Cremona",
+      "title": "Numerical evidence for the Birch–Swinnerton-Dyer conjecture",
+      "version": "Cambridge BSD conference, 4 May 2011, author slides",
+      "url": "https://johncremona.github.io/papers/bsd50.pdf#page=133",
+      "passage": "slide 28 of 31 (PDF 133 including overlays)",
+      "pdf_page": 133,
+      "question": "Which model was called 234446b1 and which conclusions were numerical?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/CREMONA50.pdf",
+          "url": "https://johncremona.github.io/papers/bsd50.pdf",
+          "sha256": "eb71d9acf22de82dabbba0536f30720d0ef01b36634550f0df5faf79af27754a",
+          "role": "text",
+          "pages": 147
+        }
+      ]
+    },
+    "MST": {
+      "author": "Barry Mazur, William Stein and John Tate",
+      "title": "Computation of p-Adic Heights and Log Convergence",
+      "version": "Documenta Math., Extra Volume Coates (2006), 577–614, EMS",
+      "url": "https://ems.press/content/book-chapter-files/27479?nt=1#page=21",
+      "passage": "Eq. (1.1) and pairing p.579 (PDF 3), §4.5 p.597 (PDF 21)",
+      "pdf_page": 21,
+      "question": "Which cyclotomic functional scales the rank-four regulator?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/MST.pdf",
+          "url": "https://ems.press/content/book-chapter-files/27479?nt=1",
+          "sha256": "76f3ed4d6f790b263ee4ecfe24fbc99004783b84273d65af5f4ada0c3585dcd7",
+          "role": "text",
+          "pages": 38
+        }
+      ]
+    },
+    "DICHOTOMY": {
+      "author": "Yukako Kezuka and Don Zagier",
+      "title": "A Birch–Swinnerton-Dyer dichotomy",
+      "version": "author preprint, 16-page MPIM copy retrieved 18 December 2026",
+      "url": "https://people.mpim-bonn.mpg.de/zagier/files/preprints/BSD_Dichotomy.pdf#page=4",
+      "passage": "Conjecture 1 p.4 and discussion p.10 (PDF same)",
+      "pdf_page": 4,
+      "question": "In which direction does the conjectured defect constrain analytic order?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/DICHOTOMY.pdf",
+          "url": "https://people.mpim-bonn.mpg.de/zagier/files/preprints/BSD_Dichotomy.pdf",
+          "sha256": "795925b15e6778d8ca98702ad45ba2c0b4c5920c55ecb27c216c5c366dee46b2",
+          "role": "text",
+          "pages": 16
+        }
+      ]
+    },
+    "KUMMER2": {
+      "author": "David Holmes and René Pannekoek",
+      "title": "The Brauer–Manin obstruction on Kummer varieties and ranks of twists of abelian varieties",
+      "version": "arXiv:1404.3641v2, arXiv stamp 18 August 2015",
+      "url": "https://arxiv.org/pdf/1404.3641#page=5",
+      "passage": "§2 pp.3–6, Lemma 5 and Remark 6 p.5 (PDF same)",
+      "pdf_page": 5,
+      "question": "What object encodes two simultaneous points up to common sign on a single twist?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/KUMMER2.pdf",
+          "url": "https://arxiv.org/pdf/1404.3641",
+          "sha256": "35dad8242652607171072d2c717b66e64e5fb4ee2a3ba11f1962fde0230c8780",
+          "role": "text",
+          "pages": 11
+        }
+      ]
+    },
+    "STEINDB": {
+      "author": "LMFDB",
+      "title": "Elliptic curve 234446.a1",
+      "version": "HTML retrieved 18 December 2026",
+      "url": "https://www.lmfdb.org/EllipticCurve/Q/234446/a/1",
+      "passage": "Heading and minimal equation, HTML source lines 224, 543–544, unpaginated",
+      "question": "Which database label currently has the five model coefficients?",
+      "status": "web",
+      "files": [
+        {
+          "path": "sources/local/STEINDB.html",
+          "url": "https://www.lmfdb.org/EllipticCurve/Q/234446/a/1",
+          "sha256": "10a749ac0dd533fac354ebdb9a82e605dfd2436ed8dfe2fe41ce6fd56d768163",
+          "role": "text"
+        }
+      ]
+    },
+    "OMA140030": {
+      "author": "manolosake",
+      "title": "Birch and Swinnerton-Dyer research certificates and cyclotomic calculations",
+      "version": "submitted GitHub PR 140030, revision f53463daf511392325c5a84f3338bfde8f5be1cc",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/140030",
+      "passage": "ArithmeticAndPadic234446.lean lines 10–86, 125–149, 198–233, 297–332, 346–357. FourthMoment234446.lean lines 616–745. HigherMoments234446.lean lines 157–171. Companion programs, unpaginated",
+      "question": "Which descent and ordinary calculations are declarations, commentary or separate finite inputs?",
+      "status": "web",
+      "files": [
+        {
+          "path": "sources/local/OMA-ArithmeticAndPadic234446.lean.txt",
+          "url": "https://raw.githubusercontent.com/manolosake/open-math-agents/f53463daf511392325c5a84f3338bfde8f5be1cc/research/bsd/ArithmeticAndPadic234446.lean",
+          "sha256": "46115c28ad73f6b6c2d1ac99ced18221b9b30caadaa9e9e495ff4b4b1fefd854",
+          "role": "text"
+        },
+        {
+          "path": "sources/local/OMA-FourthMoment234446.lean.txt",
+          "url": "https://raw.githubusercontent.com/manolosake/open-math-agents/f53463daf511392325c5a84f3338bfde8f5be1cc/research/bsd/FourthMoment234446.lean",
+          "sha256": "8c31fd5147b1f75dadedd81eb577e99a722041c24877a9f72d33af38995fc4d2",
+          "role": "text"
+        },
+        {
+          "path": "sources/local/OMA-HigherMoments234446.lean.txt",
+          "url": "https://raw.githubusercontent.com/manolosake/open-math-agents/f53463daf511392325c5a84f3338bfde8f5be1cc/research/bsd/HigherMoments234446.lean",
+          "sha256": "f6e238f8803f2b4b058ed470977b22e14fe9d9769d68605508eed8523f6f3b26",
+          "role": "text"
+        },
+        {
+          "path": "sources/local/OMA-complex_second_234446.py.txt",
+          "url": "https://raw.githubusercontent.com/manolosake/open-math-agents/f53463daf511392325c5a84f3338bfde8f5be1cc/research/bsd/complex_second_234446.py",
+          "sha256": "a2935139db17302abe8913ad08f43760ef5412dcdfd6ad1076f033b9815d886c",
+          "role": "text"
+        },
+        {
+          "path": "sources/local/OMA-modular_symbols_234446.py.txt",
+          "url": "https://raw.githubusercontent.com/manolosake/open-math-agents/f53463daf511392325c5a84f3338bfde8f5be1cc/research/bsd/modular_symbols_234446.py",
+          "sha256": "34368ccfea70ce144c9bb9dad307e1cdde1f81f50df7837d7d8198814437fe3f",
+          "role": "text"
+        },
+        {
+          "path": "sources/local/OMA-descent_234446.py.txt",
+          "url": "https://raw.githubusercontent.com/manolosake/open-math-agents/f53463daf511392325c5a84f3338bfde8f5be1cc/research/bsd/descent_234446.py",
+          "sha256": "588c88eb9a8fc2d34ca0ad7997c6e2d7f2c518e0196a9ab2dcea3cf05e7c0724",
+          "role": "text"
+        }
+      ]
+    },
+    "OMA159036": {
+      "author": "manolosake",
+      "title": "Classify nearby zeros of the even completion for 234446.a1",
+      "version": "submitted GitHub PR 159036, revision 94e839eeebded10869545099513c7fee9cb56dbb",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/159036",
+      "passage": "LocalCentralZeros.lean lines 182–203, 267–319, unpaginated",
+      "question": "What hypotheses on an even series are needed for the numerical radius?",
+      "status": "web",
+      "files": [
+        {
+          "path": "sources/local/OMA-LocalCentralZeros.lean.txt",
+          "url": "https://raw.githubusercontent.com/manolosake/open-math-agents/94e839eeebded10869545099513c7fee9cb56dbb/research/bsd/LocalCentralZeros.lean",
+          "sha256": "e28d8f4ff1f446786ec099779dbcc6501a43b5f3e5d9303bb636eb23f02e6f84",
+          "role": "text"
         }
       ]
     }

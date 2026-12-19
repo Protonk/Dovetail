@@ -1,0 +1,16 @@
+discriminants 468892 120036352 index 16
+norm -303875 negative at all three real places
+p t b valuation 5 0 1 3
+p t b valuation 11 9 10 1
+p t b valuation 13 11 2 1
+p t b valuation 17 0 12 1
+norm -9352835 negative at all three real places
+p t b valuation 5 0 1 1
+p t b valuation 23 2 7 1
+p t b valuation 167 42 34 1
+p t b valuation 487 30 427 1
+p order trace root column 5 10 -4 1 0110
+p order trace root column 11 18 -6 10 0011
+p order trace root column 13 20 -6 2 0010
+p order trace root column 17 24 -6 12 0111
+isolated move 5 (0, 3) order 5

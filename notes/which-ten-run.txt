@@ -1,0 +1,89 @@
+discriminants 468892 120036352 index 16
+norm -303875 negative at all three real places
+p t b valuation 5 0 1 3
+p t b valuation 11 9 10 1
+p t b valuation 13 11 2 1
+p t b valuation 17 0 12 1
+norm -9352835 negative at all three real places
+p t b valuation 5 0 1 1
+p t b valuation 23 2 7 1
+p t b valuation 167 42 34 1
+p t b valuation 487 30 427 1
+p order trace root column 5 10 -4 1 0110
+p order trace root column 11 18 -6 10 0011
+p order trace root column 13 20 -6 2 0010
+p order trace root column 17 24 -6 12 0111
+isolated move 5 (0, 3) order 5
+isolated move 11 (0, 6) order 9
+isolated move 13 (6, 8) order 10
+isolated move 17 (7, 3) order 12
+start (-5, 0, -10, 0) record (None, None, None, (7, 7)) tour [None, (6, 8), (4, 3), (3, 3), (8, 11), (7, 3), (8, 7), (3, 7), (4, 6), (6, 12)]
+start (3, -7, 1, -5) record (None, None, (5, 10), (8, 2)) tour [(5, 10), (5, 11), (9, 5), (12, 12), (0, 9), (1, 1), (1, 11), (0, 4), (12, 2), (9, 12)]
+records 43200
+p order trace root column 5 10 -4 1 0110
+p order trace root column 23 30 -6 7 1011
+p order trace root column 167 154 14 34 0011
+p order trace root column 467 492 -24 441 0100
+multiply by 63140 at 23 order 3 vector (0, 0, 1, 0)
+multiply by 63140 at 467 order 3 vector (0, 0, 1, -1)
+multiply by 37884 at 5 order 5 vector (0, 0, 0, 1)
+multiply by 37884 at 23 order 5 vector (0, 0, 1, -2)
+multiply by 27060 at 167 order 7 vector (0, 0, 0, 1)
+multiply by 17220 at 167 order 11 vector (0, 0, 1, 0)
+multiply by 4620 at 467 order 41 vector (0, 0, 0, 1)
+multiply by 94710 at 467 order 2 vector (0, 1, 0, 0)
+fourth 467 index 1 records 22730400
+p order trace root column 5 10 -4 1 0110
+p order trace root column 23 30 -6 7 1011
+p order trace root column 167 154 14 34 0011
+p order trace root column 487 492 -4 427 1110
+multiply by 63140 at 23 order 3 vector (0, 0, 1, 1)
+multiply by 63140 at 487 order 3 vector (0, 0, 1, -1)
+multiply by 37884 at 5 order 5 vector (0, 0, 0, 1)
+multiply by 37884 at 23 order 5 vector (0, 0, 1, -2)
+multiply by 27060 at 167 order 7 vector (0, 0, 0, 1)
+multiply by 17220 at 167 order 11 vector (0, 0, 1, 0)
+multiply by 4620 at 487 order 41 vector (0, 0, 0, 1)
+multiply by 94710 at 487 order 2 vector (0, 0, 1, 0)
+fourth 487 index 2 records 11365200
+at 13 and 17 None (7, 7) sign 1 J bits 125445
+at 13 and 17 (0, 4) (7, 7) sign -1 J bits 125430
+at 13 and 17 (0, 9) (7, 7) sign -1 J bits 125430
+at 13 and 17 (1, 1) (7, 7) sign -1 J bits 125430
+at 13 and 17 (1, 11) (7, 7) sign -1 J bits 125430
+at 13 and 17 (3, 3) (7, 7) sign 1 J bits 125422
+at 13 and 17 (3, 7) (7, 7) sign 1 J bits 125422
+at 13 and 17 (4, 3) (7, 7) sign 1 J bits 125424
+at 13 and 17 (4, 6) (7, 7) sign 1 J bits 125424
+at 13 and 17 (5, 10) (7, 7) sign -1 J bits 125425
+at 13 and 17 (5, 11) (7, 7) sign -1 J bits 125425
+at 13 and 17 (6, 8) (7, 7) sign 1 J bits 125426
+at 13 and 17 (6, 12) (7, 7) sign 1 J bits 125426
+at 13 and 17 (7, 3) (7, 7) sign 1 J bits 125445
+at 13 and 17 (8, 7) (7, 7) sign 1 J bits 125428
+at 13 and 17 (8, 11) (7, 7) sign 1 J bits 125428
+at 13 and 17 (9, 5) (7, 7) sign -1 J bits 125428
+at 13 and 17 (9, 12) (7, 7) sign -1 J bits 125428
+at 13 and 17 (12, 2) (7, 7) sign -1 J bits 125430
+at 13 and 17 (12, 12) (7, 7) sign -1 J bits 125430
+at 13 and 17 None (8, 2) sign -1 J bits 125446
+at 13 and 17 (0, 4) (8, 2) sign 1 J bits 125430
+at 13 and 17 (0, 9) (8, 2) sign 1 J bits 125430
+at 13 and 17 (1, 1) (8, 2) sign 1 J bits 125430
+at 13 and 17 (1, 11) (8, 2) sign 1 J bits 125430
+at 13 and 17 (3, 3) (8, 2) sign -1 J bits 125431
+at 13 and 17 (3, 7) (8, 2) sign -1 J bits 125431
+at 13 and 17 (4, 3) (8, 2) sign -1 J bits 125422
+at 13 and 17 (4, 6) (8, 2) sign -1 J bits 125422
+at 13 and 17 (5, 10) (8, 2) sign 1 J bits 125424
+at 13 and 17 (5, 11) (8, 2) sign 1 J bits 125424
+at 13 and 17 (6, 8) (8, 2) sign -1 J bits 125425
+at 13 and 17 (6, 12) (8, 2) sign -1 J bits 125425
+at 13 and 17 (7, 3) (8, 2) sign -1 J bits 125419
+at 13 and 17 (8, 7) (8, 2) sign -1 J bits 125427
+at 13 and 17 (8, 11) (8, 2) sign -1 J bits 125427
+at 13 and 17 (9, 5) (8, 2) sign 1 J bits 125428
+at 13 and 17 (9, 12) (8, 2) sign 1 J bits 125428
+at 13 and 17 (12, 2) (8, 2) sign 1 J bits 125429
+at 13 and 17 (12, 12) (8, 2) sign 1 J bits 125429
+seven queries, new prime 137 u 63 valuation 1, sign -1
