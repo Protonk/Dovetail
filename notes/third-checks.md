@@ -57,6 +57,13 @@ On each equation put $U=4x,\ V=8y+4x$, giving $V^2=H(U)$ with $H$ respectively $
 
 Substitution checks the points. For the group orders use the monic model $Y^2=D^3 H(X/D)$ with $X=DU,\ Y=D^2 V$. Both primes are good. In each row the two orders are coprime, the first is prime to 13 and the second prime to 3. Prime-to-residue-characteristic torsion injects, so rational torsion is trivial. Each affine point has infinite order. The [low-order theorem](https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf#page=4) [WILES@4] forces both disputed central values to be **exactly zero**. Consequently neither application of Theorem A with $\chi_0$ is available. More accuracy in the sums could never have verified that hypothesis.
 
+Write $A_{C,\chi_0}(s)$ for the product of the three auxiliary factors above. Since $L(C,1)=L'(C,1)=0$, the product rule gives
+$$
+\left.\frac{d^2}{ds^2}\big(L(C,s)A_{C,\chi_0}(s)\big)\right|_{s=1}
+=L''(C,1)A_{C,\chi_0}(1)=0
+$$
+on **both** curves. This operation loses exactly the distinction we hoped to test. On 53771 we know independently that [$L''(C,1)>0$](strip.md).
+
 ## Keep the field and change the character
 
 Use the anticyclotomic $\mathbb Z_5$-extension of $K$, with group $\Gamma^-$. Its finite characters are ring class characters of 5-power conductor. The quadratic $\chi_0$ lies outside this family. In [Chida–Hsieh, Theorem D](https://arxiv.org/pdf/1204.2427#page=3) [CHIDA@1] [CHIDA@2] [CHIDA@3] [CHIDA@4] the notation is **$p=5,\ \ell=7$**, weight two. Here $5\nmid N$, $a_5=-4$ for both curves, $(31,N^-)=1$, $7\nmid5\cdot31N$ and the mod-7 representations are absolutely irreducible. The inert part and signs were checked above. Thus for each curve all but finitely many finite characters $\chi$ of $\Gamma^-$ have $L(C/K,\chi,1)\ne0$. We use only this consequence of their nonvanishing modulo 7. The union of the two exceptional sets is finite. No sampling law on characters enters this deduction. Their proof uses distribution results and a Galois average as described on p.4.

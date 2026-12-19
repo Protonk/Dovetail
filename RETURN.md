@@ -4,7 +4,7 @@
 
 **What could do for Bob's second coefficient what the rank inequality did for Charles's?**
 
-[What does the third direction rule out?](notes/third.md) At 17 take both classes on the first page, then add $P_4-P_1-P_2$. It vanishes modulo doubles at 17 and survives at 5. This already forces a diagonal generalized Kato class to vanish. With the [same auxiliary choices](notes/third-checks.md) the class survives on 53771. Would a nonzero **complex** quadratic coefficient force this class to survive for even one choice? Theorem B gives such an implication for a different series.
+[What does the third direction rule out?](notes/third.md) At 17 take both classes on the first page, then add $P_4-P_1-P_2$. It vanishes modulo doubles at 17 and survives at 5. This forces both a diagonal generalized Kato class and the quadratic coefficient of a 7-adic anticyclotomic theta element to vanish. With the [same auxiliary choices](notes/third-checks.md) the class survives on 53771. Would a nonzero **complex** quadratic coefficient force this class to survive for even one choice?
 
 Read [Which Ten?](paper/which-ten.md) and [the independent audit](reports/which-ten/README.md). The rational-point restriction now follows from reciprocity alone. In the seven-prime example a new bad prime, 137, contributes the missing minus sign. This proof permits every triple at 5, 11 and 13. If the three primes can be chosen freely in the full mod-2 family, banning every surjective triple would already imply rank at most two.
 

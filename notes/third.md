@@ -67,7 +67,14 @@ The converse from $d_7=2$ to $\kappa\ne0$ requires nonzero localization at 7. Po
 $$
 \sum_i r_i d_i\ \le\ h\ \le\ 2r_t .
 $$
-The last drop alone costs at least $2r_t$. So it is the only drop and its size is two. In particular any third independent rational direction forces $\kappa=0$ even without knowing the rank exactly.
+The last summand is at least $2r_t$. Hence if $\kappa\ne0$ there is only one drop and its size is two. Any third independent rational direction forces $\kappa=0$ even without knowing the rank exactly.
+
+**Which quadratic coefficient does vanish?** Only the upper bound (5.11) used $\kappa\ne0$. Equation (5.10) and the divisibility just below (5.11) still give
+$$
+\max_S\log_2|R_S(C)|-\dim_{\mathbb F_2}C(\mathbb Q)[2]
+=r\ \le\ d_7(C)=\sum_i d_i\ \le\ \sum_i r_i d_i\ \le\ h .
+$$
+Thus we have the desired inequality for the order of this particular **7-adic anticyclotomic theta element** under the stated hypotheses. Each drop has even size because the pairing on its quotient is nondegenerate and alternating (§5.4). On Stein the third direction alone gives $d_7\ge4$, hence $h\ge4$. In particular the coefficient of $T^2$ vanishes exactly. This gives no upper bound on $h$ and makes no assertion that $h=2$ on the comparison curve.
 
 **Same choices on two equations.** The following conclusions hold for every sufficiently high order finite character of the anticyclotomic $\mathbb Z_5$-extension in [the construction](third-checks.md#keep-the-field-and-change-the-character), using its unique square root of 5-power order to define $g$. The class is 7-adic. These are deductions from the published theorems. We have no numerical representative of the class or effective threshold for the character.
 
@@ -85,7 +92,7 @@ $$
 \left.\frac{d^2}{ds^2}L(s,f\otimes g\otimes g^*)\right|_{s=1}
 =A_{C,\chi}(1)L''(C,1),\qquad A_{C,\chi}(1)\ne0.
 $$
-Thus the derivative we want survives this multiplication. In contrast the explicit reciprocity law (1.6) on p.3 takes the **value** at 1. This is zero on both rows. It gets the class into the Selmer group.
+Thus the derivative we want survives this multiplication. The explicit reciprocity law (1.6) on p.3 takes the **value** at 1. This is zero on both rows. It gets the class into the Selmer group.
 
 Theorem B gives $h=2\Rightarrow\kappa\ne0$ under these hypotheses and positive rank. As a useful check the authors' [Table 1, p.27](https://web.math.ucsb.edu/~castella/Kato.pdf#page=27) [KATOCLASS@26] [KATOCLASS@27] includes our [389a1](389.md), with $p=11$ and $K=\mathbb Q(\sqrt{-2})$. Their theta computation has quadratic coefficient 10 modulo 121. The variable there is anticyclotomic. Our earlier $p$-adic calculations used the cyclotomic variable. The complex derivative above is in yet a third variable.
 
