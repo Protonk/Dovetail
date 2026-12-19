@@ -137,6 +137,13 @@ External example and independent calculation | On the specified model of conduct
 Counterexamples with external inputs | On the two fixed even models of conductors 62947 and 1712213, assuming modularity and the low-order theorem, at least two points are independent, $a_5=-4$, both tails change sign once above the center and $x>0$. The base crosses first on 1712213. Neither test imposes rank four or the full Stein path data. | [STEIN@12] [STEIN@13] [PARITY@5] [WILES@4], [first run](notes/area-run.txt), [second run](notes/area-order-run.txt), [proof and replays](notes/area-replay.md), `python3 -B experiments/area_order.py`
 Mathematical deduction and open question | On Stein the single base crossing gives a strictly increasing normalized transform for every positive real argument. A negative $x$ gives one simple real pair away from the center. In the certified small disc $x=0$ gives coincidence and $x>0$ gives a separated imaginary pair. Can the rational points rule out this last case? | [Proof](notes/area.md#what-the-single-crossing-still-tells-us-on-stein), [disc](notes/disc.md), [cut](notes/cuts.md), `python3 -B experiments/disc.py` and `python3 -B experiments/all_cuts.py`
 
+## What the four points can do together · 18 December 2026
+
+Status | Quantifiers and assumptions | Evidence and replay
+---|---|---
+Exact computation and external rank cap | For Stein's equation read the same point modulo doubles at 5, 11, 13, 17. Every three of the four requirements 1110 can hold. In the subgroup of the four original points no single point satisfies all four. With finite generation, no rational 2-torsion and the separate rank cap this covers all rational points. For the specified bit at 17 and the three ordinary bits each triple occurs twice among 16 subsets. No measure assumed. | [STEIN@16] [STEIN@32] [IWASAWA@20] [IWASAWA@22], [proof](notes/joint-points.md), [record](notes/joint-points-run.txt), `python3 -B experiments/test_joint_points.py`
+Exact control and open question | The two displayed lists on Stein have ranks four and three. For every integer combination the classes modulo doubles coincide over the rationals and after every good reduction. The original independence certificate remains sufficient. No implication from positive complex area to a missing triple at 5, 11, 13 is proved. | [UNDERHAND], [change one sign](notes/joint-points.md#change-one-sign), [original test](notes/four.md), `python3 -B -m unittest discover -s experiments -p test_joint_points.py`
+
 ## Evidence used in the searches
 
 Status | Quantifiers and assumptions | Evidence and replay
