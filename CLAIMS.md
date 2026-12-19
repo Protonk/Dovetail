@@ -2,6 +2,17 @@
 
 Use [source keys](sources/README.md). @ denotes the one-based PDF page. Replay of an external result opens a passage or exercises a consequence. It does not verify its proof. All curve claims below concern nonsingular integral models over Q.
 
+## What permits us to keep 47 fixed? · 19 December 2026
+
+The following [calculation](reports/keep47/README.md) settles the earlier open rank and rational-image questions on 118081. The other twist 132697 and the general analytic implication remain open here. Run `python3 -B -m unittest discover -s experiments -p test_keep47.py -v` and `./scripts/check.sh`. The finite controls use exact arithmetic. The curve proofs use external mathematics.
+
+Status | Quantifiers and assumptions | Evidence and replay
+---|---|---
+Arithmetic proof and external duality | On 118081 the quotient of two tangent forms on the cover for the displayed generator gives a Cassels–Tate value of 1/2 against a class killed by two. The second form has radical exactly the rational plane 0,1,8,9. Rank is two and the 2-primary Tate–Shafarevich group is the product of two cyclic groups of order four. Among 5,47,113,227 precisely 5 sees only doubles on the rational image. | [Pencil, divisor, local factors and rank](reports/keep47/pairing.md), [selection and controls](reports/keep47/controls.md), [QPAIR@6,8, HILBERT@4–7, PAIRING@2,5](sources/README.md), [prior local existence](reports/cancellation/eight.md#local-existence)
+Arithmetic consequence | For any two 4-Selmer lifts over label 13 on 118081, the pairing is 1/2 exactly when their bits at 19 differ. Between unsigned classes a rational matching exists iff 19 agrees, and one keeping 47 fixed iff both 19 and 233 agree. Neither matching of the normalized rows is a rational translation. Their differences alone lift through 8 but fail through 16, whereas the endpoints already fail through 8. | [Row computation](reports/keep47/pairing.md#what-the-unit-changes), [matchings and proof at each depth](reports/keep47/README.md#an-exact-answer-for-any-two-rows), [finite checks](experiments/test_keep47.py)
+Arithmetic consequence | Exchanging one conjugate line in the chosen tangent sections changes the second argument by twice the cover class. This swaps the two matching differences in the Tate–Shafarevich group and preserves the pairing. Exchanging both lines restores the argument. | [Degree sequence and the two lines](reports/keep47/controls.md#choosing-one-of-the-two-lines), [QPAIR@7](sources/README.md), same finite row check
+Exact witnesses and local proof | On 118081 the two displayed rational points generate every simultaneous pair of reductions modulo arbitrary positive powers of 47 and 113. The full rational image at 19 has order three. On 274481 rational points of label 13 realize the complete change at 19 while keeping 31, 233 and even the full reduction at 47 fixed and reversing 113. | [Group orders, formal parameters, construction and control](reports/keep47/permission.md), [point records](reports/one/pair.txt), [control slopes](reports/one/nextbox.txt)
+
 ## What fixes the meaning of cancellation at 233? · 19 December 2026
 
 Fix the twist by 118081, its common 2-Selmer labels and the slope-six quartic for label 13. These exact calculations use external arithmetic. Replay with `python3 -B -m unittest discover -s experiments -p test_cancellation.py -v` and `./scripts/check.sh`.
