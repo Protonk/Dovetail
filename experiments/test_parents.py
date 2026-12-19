@@ -1,7 +1,8 @@
 """Damage the inventory, the witnesses and the reports independently."""
+import re
 from contextlib import redirect_stdout
 from io import StringIO
-from itertools import combinations
+from itertools import combinations, product
 from pathlib import Path
 from unittest import TestCase
 
@@ -16,6 +17,77 @@ HERE = Path(__file__).resolve().parents[1] / "reports/opus-sol-02"
 
 
 class Parents(TestCase):
+    def test_printed_witnesses(self):
+        # Read the two halves of the actual table. Check each signed k
+        # using a resultant, then recover the missing root of
+        # each split prime from the independent schedule.
+        paper = (HERE.parents[1] / "paper/which-ten.md").read_text()
+        page = paper.split("## Thirty-one witnesses\n")[1].split("<!-- page -->")[0]
+        roots = m.schedule()
+        seen, bits = [], {}
+        for row in page.splitlines():
+            if not re.match(r"^\| \d", row):
+                continue
+            cells = row.split("|")[1:-1]
+            self.assertEqual(len(cells), 6)
+            for i, count in ((0,1), (3,2)):
+                if not cells[i].strip():
+                    self.assertFalse("".join(cells[i:]).strip())
+                    continue
+                p = int(cells[i])
+                self.assertEqual(len(roots[p]), 2*count-1)
+                uv = list(map(int, re.findall(r"-?\d+", cells[i+1])))
+                ks = list(map(int, re.findall(r"-?\d+", cells[i+2])))
+                self.assertEqual((len(uv),len(ks)), (2*count,count))
+                for u,v,k in zip(uv[::2],uv[1::2],ks):
+                    x = m.Slip(u,v)
+                    self.assertEqual(w.resultant(w.G, x.polynomial()), p*k)
+                    r, = [r for r in roots[p] if x.value(r)%p == 0]
+                    self.assertNotIn((p,r), bits)
+                    bits[p,r] = m.five_bit(x)
+                    seen.append((u,v))
+        self.assertCountEqual(seen, cover.CERTIFICATE)
+        for p,rr in roots.items():
+            if len(rr)==3:
+                r, = [r for r in rr if (p,r) not in bits]
+                bits[p,r] = sum(bits[p,s] for s in rr if s!=r)%2
+        excluded = {key for key,bit in bits.items() if bit}
+        self.assertEqual((len(bits),len(excluded)), (40,23))
+        self.assertEqual(excluded, m.examine(m.produce(6,80,False),False).pending)
+        self.assertEqual([r for r in roots[137] if bits[137,r]], [32,43])
+        # Reading v_5 of the norm without allowing for degree two fails.
+        for p,r,n in ((73,18,14600),(101,68,80800)):
+            self.assertEqual((bits[p,r],m.strip(n,5)[1]), (1,2))
+
+    def test_two_coordinates_at_137(self):
+        q = 137
+        _,a,s,_ = w.data(((5,10),(7,7)),w.BASE)
+        u = a*pow(s,-1,q)%q
+        rr = m.schedule()[q]
+        self.assertEqual(rr, (32,43,63))
+        self.assertEqual([w.poly(w.B,t)%q for t in rr], [u,131,83])
+        self.assertEqual(u,63)
+        self.assertEqual([w.poly(w.BETA,t)%q for t in rr], [40,9,113])
+        # The two excluded classes give opposite multiplier signs.
+        self.assertEqual([w.symbol(w.poly(w.BETA,t),q) for t in rr], [-1,1,-1])
+
+    def test_quotient_on_points(self):
+        # Compute the quotient character of the half-ideals independently
+        # of the local signs. All primes over 2 lie in <lambda>.
+        bits = {(p,r):m.five_bit(x) for p,r,x in m.produce(6)}
+        signs = []
+        for x,y in w.P:
+            ideal = old.support((1,6,4*x-46), (8*y+4*x)**2)
+            self.assertTrue(all(v%2 == 0 for v in ideal.values()))
+            signs.append((-1)**sum(v//2 * bits[k] for k,v in ideal.items() if k[0]!=2))
+        self.assertEqual(signs, [1,1,1,-1])
+        for vector in product(range(2), repeat=4):
+            eps = (-1)**sum(v for v,s in zip(vector,signs) if s==-1)
+            a,b,c,d = [w.sign(p,w.value(p,vector)) for p in (5,11,13,17)]
+            self.assertEqual((a*d,b*c), (eps,eps))
+            if vector == (0,1,0,0):
+                self.assertNotEqual(a, eps)
+
     def test_no_root_labels(self):
         rows = cover.CERTIFICATE
         rr = m.schedule()

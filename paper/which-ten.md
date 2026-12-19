@@ -255,19 +255,64 @@ The [Kummer map](https://arxiv.org/pdf/2001.02263#page=3) embeds $E(\mathbb Q)/2
 
 Let $W$ be the space of square classes with square norm and even finite valuations. Write $(\alpha)=\mathfrak a^2$ and send $[\alpha]$ to the ideal class $[\mathfrak a]$ in $\mathrm{Cl}(K)[2]$. Changing $\alpha$ by a square changes $\mathfrak a$ by a principal ideal. If $\mathfrak a=(z)$ then $\alpha/z^2$ is a unit. Thus the kernel consists exactly of the unit classes of norm $+1$. Dirichlet's unit theorem gives three unit dimensions modulo squares in this totally real cubic, and the norm of $-1$ removes one.
 
-**Two generators suffice.** Minkowski's bound is $\frac29\sqrt{468892}<153$. Thus primes over $p\le152$ generate the class group. An inert prime is principal. When $f$ factors as a linear times an irreducible quadratic, the two ideal classes are inverse. This leaves the 43 primes
+**Which primes do we owe an explanation?** Minkowski's bound is $\frac29\sqrt{468892}<153$. The primes over rational primes $p\le152$ therefore generate the class group. Write
 $$
-\mathfrak p_{p,r}=(p,t-r),\qquad f(r)\equiv0\bmod p .
+\mathfrak p_{p,r}=(p,t-r)\quad\text{when }f(r)\equiv0\bmod p,\qquad
+\mathfrak l=\mathfrak p_{2,0},\quad\mathfrak d=\mathfrak p_{2,1},\quad\mathfrak m=\mathfrak p_{5,0}.
 $$
-Start with $\mathfrak p_{2,0}$ and $\mathfrak p_{5,0}$. The other prime over 2 follows from $(2)=\mathfrak p_{2,0}^2\mathfrak p_{2,1}$. For $p>5$ suppose every prime over a smaller rational prime is already accounted for. Seek coprime $a,c$ with $1\le a\le5$, $|c|\le17$, $ar+c\equiv0\bmod p$ and
+At 2 we have $(2)=\mathfrak l^2\mathfrak d$ and at 3 the ideal $(3)$ is prime. At 5 we have $f\equiv T(T^2-T+1)\bmod5$, so $(5)=\mathfrak m\mathfrak q$ with $\mathfrak q$ of degree two. Put
 $$
-|\mathrm N(at+c)|=|c^3+ac^2-64a^2c-170a^3|=p\,m
+\lambda=[\mathfrak l],\quad\mu=[\mathfrak m],\qquad G=\langle\lambda,\mu\rangle .
 $$
-with all prime factors of $m$ smaller than $p$. Then $\mathfrak p_{p,r}$ occurs once in $(at+c)$ and all other factors are known. Indeed $a$ is invertible modulo $p$ and reduction forces $t=-c/a$. For instance $5t-17$ has norm $2\cdot17\cdot73$.
 
-The [complete list](https://github.com/Protonk/Dovetail/blob/main/reports/fable-02/audit-run.txt) gives 38 witnesses. Only $\mathfrak p_{137,32}$ and $\mathfrak p_{139,119}$ remain. Each is the third prime in a complete splitting, hence follows from $(p)$ and the other two. Finish 137 first. The norm of $4t+9$ is $-137\cdot139$ and the factor at 137 is precisely $\mathfrak p_{137,32}$.
+**What can a search find?** For a prime ideal $\mathfrak p$ of degree one above $p>5$, seek $z\in\mathbb Z[t]$ with
+$$
+z\in\mathfrak p,\qquad |\mathrm N(z)|=2^i5^jp,\qquad i,j\ge0 .
+$$
+Such a witness exists **if and only if** $[\mathfrak p]\in G$. Indeed $\mathfrak p$ occurs just once in $(z)$ and all other prime factors have classes in $G$. Conversely write $[\mathfrak p]^{-1}=\lambda^i\mu^j$, taking nonnegative exponents by finiteness. A generator of the integral principal ideal $\mathfrak p\mathfrak l^i\mathfrak m^j$ works.
 
-**Check for omissions.** For $p=3,7,37,41,61,67,71,83,97,103,127,131$ the resultant of $f$ and $T^p-T$ is nonzero modulo $p$. For each odd prime with one listed root, $117223$ is a nonsquare, so the remaining quadratic is irreducible. For the resultant, reduce $T^p-T$ first modulo $f$. For the quadratic, the discriminant of $f$ differs from that of the quadratic by a nonzero square. The list includes both tests. Shrinking the search to $|c|\le16$ misses the only root at 73.
+Enumerate the triples of coefficients in the basis $1,t,t^2$ by increasing maximum absolute value. This finds every witness eventually. It gives no deadline for finding the first one. We still owe a proof that every required class belongs to $G$.
+
+<!-- page -->
+
+## Thirty-one witnesses
+
+First make the list independently of the search. For each of the 33 primes $5<p\le152$, reduce $T^p-T$ modulo $f$ and $p$. The norm of the result at $t$ is nonzero modulo $p$ precisely when $f$ has no root there, by the resultant. This happens at
+$$
+7,\ 37,\ 41,\ 61,\ 67,\ 71,\ 83,\ 97,\ 103,\ 127,\ 131 .
+$$
+Then $f$ is irreducible and $(p)$ is prime. At each remaining prime divide out a linear factor. The discriminant of the remaining quadratic differs from $468892$ by a nonzero square factor. A nonsquare gives **one root**. One witness suffices since the degree-two prime has the inverse class. A square gives **three roots**. Two witnesses at different roots suffice since $(p)$ supplies the third class.
+
+Take $z=t^2+ut+v$. The table gives $k=\mathrm N(z)/p$ with its sign. Reducing $f(T)$ modulo $T^2+uT+v$ leaves $RT+S$, so
+$$
+R=u^2+u-v-64,\quad S=v(u+1)+170,\quad
+\mathrm N(z)=S^2-uRS+vR^2 .
+$$
+Each $|k|$ has only factors 2 and 5. The root hit is $-S/R\bmod p$, since $R\equiv0$ would force $S\equiv0$ and $p^2\mid\mathrm N(z)$.
+
+| $p$ (one) | $(u,v)$ | $k$ | $p$ (three) | $(u,v),(u',v')$ | $k,k'$ |
+|---:|:---:|---:|---:|:---:|---:|
+| 11 | $(-6,-5)$ | $-10$ | 17 | $(-3,0),(-6,-4)$ | $-40,-100$ |
+| 13 | $(-6,10)$ | $160$ | 29 | $(-2,-3),(-1,6)$ | $-32,1600$ |
+| 19 | $(4,6)$ | $5000$ | 53 | $(-4,3),(-5,2)$ | $-8,-128$ |
+| 23 | $(-5,6)$ | $-8$ | 59 | $(-2,-6),(-1,-10)$ | $-128,-160$ |
+| 31 | $(-6,1)$ | $-200$ | 89 | $(0,-10),(6,10)$ | $-40,1280$ |
+| 43 | $(-1,-4)$ | $100$ | 109 | $(-2,-2),(-3,-20)$ | $16,-80$ |
+| 47 | $(4,-14)$ | $200$ | 137 | $(-5,10),(-6,-10)$ | $80,80$ |
+| 73 | $(-1,-14)$ | $-200$ | 139 | $(5,-22),(-1,30)$ | $4,2000$ |
+| 79 | $(-5,-10)$ | $-40$ | 151 | $(3,-15),(3,-18)$ | $25,-8$ |
+| 101 | $(-6,26)$ | $800$ | | | |
+| 107 | $(-2,-22)$ | $-128$ | | | |
+| 113 | $(4,-21)$ | $-8$ | | | |
+| 149 | $(-4,-20)$ | $20$ | | | |
+
+The two roots in each pair are distinct. At 137 the norms agree, but the roots are 43 and 32. Thus $13+2\cdot9=31$ witnesses account for $13+3\cdot9=40$ degree-one primes. This proves $G=\mathrm{Cl}(K)$.
+
+**Can we check the pairs without naming a root?** At a complete split, two witnesses $x,y$ hit different primes exactly when
+$$
+p\nmid\mathrm N(x-y)\quad\text{or}\quad p\nmid\mathrm N(x+y).
+$$
+A shared zero makes both norms vanish modulo $p$. At distinct zeros neither sum nor difference vanishes. At the third root the two nonzero values cannot be both equal and opposite since $p$ is odd.
 
 <!-- page -->
 
@@ -281,13 +326,7 @@ $$
 $$
 All dimensions here are over $\mathbb F_2$. Every inclusion is equality and $W$ maps onto $\mathrm{Cl}(K)[2]$. By the [Kummer exact sequence](https://arxiv.org/pdf/1606.07178#page=5), the Tate–Shafarevich group has no nonzero element killed by two. The sign restriction holds for all 2-Selmer classes. Here we have proved separately that each such class comes from a rational point.
 
-**Read the points a second time.** Write
-$$
-\mathfrak l=\mathfrak p_{2,0},\quad \mathfrak d=\mathfrak p_{2,1},\quad
-\mathfrak m=\mathfrak p_{5,0},\qquad
-\lambda=[\mathfrak l],\quad\mu=[\mathfrak m].
-$$
-We know $[\mathfrak d]=\lambda^{-2}$. The norms of $t-3$ and $t-5$ are 4 and 50. Thus
+**Read the points a second time.** We know $[\mathfrak d]=\lambda^{-2}$. The norms of $t-3$ and $t-5$ are 4 and 50. Thus
 $$
 (t-3)=\mathfrak d^2,\qquad (t-5)=\mathfrak d\,\mathfrak m^2,
 \qquad\lambda^4=1,\quad\mu^2=\lambda^2 .
@@ -312,6 +351,41 @@ $$
 \mathrm{Cl}(K)\simeq C_4\times C_2 .
 $$
 Thus $P_1,P_2$ account for the two unit dimensions. The new directions $U,V$ at 5 and 11 account respectively for $\lambda/\mu$ and $\lambda^2$. This describes a basis modulo doubles. We need no claim that these points generate the rational group over the integers.
+
+<!-- page -->
+
+## Which primes can the search miss?
+
+Suppose we allow only $|\mathrm N(z)|=2^ip$ with $p>5$. At 137 the search can print the right rational prime infinitely often and miss two of its three roots forever. What decides which two?
+
+In the proof of the search criterion put $j=0$. A witness now exists exactly when $[\mathfrak p]$ belongs to $G_2=\langle\lambda\rangle$. Since $G_2$ has index two, give its classes sign $+1$ and the other classes sign $-1$. Call this character $\varepsilon$.
+
+**We have already read this sign.** For a rational point $P$ write $c(P)$ for the class of its ideal $\mathfrak a$ on the preceding page, taking $c(O)=1$. Then
+$$
+\varepsilon(c(P))=s_{11}(P)s_{13}(P)=s_5(P)s_{17}(P).
+$$
+Indeed all three characters give $+,+,+,-$ on the basis $P_1,\ldots,P_4$. The same quotient that detects the fourth point will tell us when to stop waiting for a prime ideal.
+
+**Read the table again.** Let $j=v_5(|k|)$. In $(z)$ the factors over 2 have sign $+1$. Both primes over 5 have sign $-1$, since their classes are $\mu$ and $\mu^{-1}$. Our monic quadratic cannot vanish at both, for then the cubic $f$ would divide it modulo 5. Thus the sign of the prime hit by $z$ is
+$$
+\varepsilon([\mathfrak p])=
+\begin{cases}
+(-1)^j & 5\mid v,\\
+(-1)^{j/2} & 5\nmid v .
+\end{cases}
+$$
+In the second case all the contribution at 5 comes from the degree-two prime. At a complete split multiply the two known signs to get the third.
+
+* At 73 the witness $t^2-t-14$ hits 18 and has norm $-14600$. Two factors of 5 in the norm mean **one** factor of $\mathfrak q$ in the ideal. The restricted search will never find 18.
+* At 137 both witnesses have $k=80$ and both constant terms are divisible by 5. The two signs are negative. The remaining root 63 has sign $+1$. Indeed $t^2+3t-48$ has norm $-4\cdot137$ and vanishes there. Multiply it by any power of 2 to visit 63 again.
+
+The excluded primes are the single degree-one prime at each of
+$$
+11,\ 13,\ 31,\ 43,\ 47,\ 73,\ 79,\ 101,\ 149
+$$
+and two primes apiece at $17,29,59,89,109,137,139$. Thus **23 of 40** are out of reach even if we try every algebraic integer. The other 17 all have [explicit witnesses](https://github.com/Protonk/Dovetail/blob/main/reports/opus-sol-02/run.txt).
+
+**Could we just have stopped too soon?** Allow 5 again. Trying $|u|\le5$, $|v|\le80$ misses the sole root 68 at 101. The very next width gives $t^2-6t+26$ of norm $80800=2^5\cdot5^2\cdot101$. For the search allowing only 2, the same witness proves that no increase in width will ever suffice at 101. Its constant term is 26, so the two factors of 5 give sign $-1$.
 
 <!-- page -->
 
@@ -474,7 +548,7 @@ All other places over $q$ contribute 1. Multiply to obtain the formula, invertin
 
 **A square that must come out.** At the root over 13, leaving $13^2$ in the denominator preserves the twisting square class. It makes the Jacobi symbol zero because $5u^2+113u-5238$ vanishes modulo 13. The lift and division in §5 remove exactly that factor. Lifting only modulo $13^2$ is insufficient too. The value $u=1211$ gives $h(u)/169\equiv8\bmod13$, a nonsquare.
 
-**A prime one can see.** In the first experiment take just the seven required primes and the forbidden opening record. Then $m=154734360$, $k=162$, $j=41$. The prime 137 divides $J$ exactly once. There $u\equiv63$, $h(63)\equiv0$, and the multiplier is a nonsquare. The negative factor is already visible at 137.
+**A prime one can see.** In the first experiment take just the seven required primes and the forbidden opening record. Then $m=154734360$, $k=162$, $j=41$. The prime 137 divides $J$ exactly once. There $u\equiv63$ and $h(63)\equiv0$. Which prime is this in our earlier table? We need $b\equiv63$. The three values $t=32,43,63$ give $b=63,131,83$ respectively. Thus we need $\mathfrak p_{137,32}$, one of the two primes the restricted norm search misses. Here $\beta\equiv40$ is a nonsquare. The other excluded prime, at $t=43$, gives $\beta\equiv9$, a square. The class group sign alone cannot tell us the sign of the multiplier.
 
 With all primes through 14653 inspected, 137 can no longer play this role. All forty trials still work, twenty with each sign. With just the seven required primes we also checked all 86,400 records, each with its own construction. A request with four roots takes $c=5\cdot11\cdot13\cdot17$.
 
@@ -618,6 +692,8 @@ For instance, under [the auxiliary conditions](https://github.com/Protonk/Doveta
 
 ~~~sh
 python3 -B experiments/directions.py
+python3 -B experiments/cover_primes.py
+python3 -B experiments/parents.py
 python3 -B experiments/which_descent.py
 python3 -B experiments/descent_audit.py
 python3 -B experiments/fourteen.py
@@ -634,7 +710,7 @@ The last command also requires Lean 4.33.1. The full suite compares the archived
 
 For the Jacobi checks put $s=m^2$ and $A=ks+1$. Clearing by $(2s)^2$ gives $2(5A^2+113As-5238s^2)$. The second check uses $s^2$ and inverts 2 instead. Neither needs a factorization of $J$.
 
-**Descent.** [Fable](https://github.com/Protonk/Dovetail/tree/main/reports/fable-02) asked us to finish the descent. [The earlier calculation](https://github.com/manolosake/open-math-agents/blob/f53463daf511392325c5a84f3338bfde8f5be1cc/research/bsd/ArithmeticAndPadic234446.lean#L34-L47) uses 44 relations on 46 prime ideals. Our check uses linear expressions and induction on the rational prime. The [return check](https://github.com/Protonk/Dovetail/tree/main/reports/fable-02) adds the missing-prime tests and independent units.
+**Descent.** [Fable](https://github.com/Protonk/Dovetail/tree/main/reports/fable-02) asked us to finish the descent. [The earlier calculation](https://github.com/manolosake/open-math-agents/blob/f53463daf511392325c5a84f3338bfde8f5be1cc/research/bsd/ArithmeticAndPadic234446.lean#L34-L47) uses 44 relations on 46 prime ideals. Our [first proof](https://github.com/Protonk/Dovetail/blob/main/reports/fable-02/audit-run.txt) uses 38 linear witnesses and induction. [Sol and Opus](https://github.com/Protonk/Dovetail/tree/main/reports/opus-sol-02) tested the shorter proof. The two new checks compare ideals without naming roots and by listing every root respectively.
 
 **Antecedents.** The [Mordell–Weil sieve, Bruin–Stoll §3.2](https://arxiv.org/pdf/0906.1934#page=8) treats common inverse images of finite restrictions. The same equation appears in [Cremona's slide 28](https://johncremona.github.io/papers/bsd50.pdf#page=133) as 234446b1 and in [the current LMFDB record](https://www.lmfdb.org/EllipticCurve/Q/234446/a/1) as 234446.a1. [Submission 140030](https://github.com/lefttosolve2/open-math-agents/pull/140030) uses the same four primes with a different root at 17. [Submission 159036](https://github.com/lefttosolve2/open-math-agents/pull/159036) classifies zeros of an even series with explicit coefficient hypotheses. See [the source comparison](https://github.com/Protonk/Dovetail/blob/main/notes/which-ten-sources.md) for normalizations and overlap. We make no claim of priority.
 

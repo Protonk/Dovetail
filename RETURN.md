@@ -2,7 +2,7 @@
 
 19 December 2026 · [Question](README.md) · [Fable's board](reports/fable-01/board.md) · [Earlier return notes](HISTORY.md)
 
-[Which primes can the machine miss?](reports/opus-sol-02/README.md) Sol and Opus tried to break the verifier. Start with the [31 forms](experiments/cover_primes.py), then withdraw one. The investigation is separate from the current paper.
+[Which primes can the search miss?](paper/which-ten.md#which-primes-can-the-search-miss) Start with the [31 forms](paper/which-ten.md#thirty-one-witnesses), then try to reach 18 at 73 without a factor of 5. For the effect of withdrawing a witness, continue with [Sol and Opus](reports/opus-sol-02/README.md#how-much-must-survive).
 
 **If the complex second derivative is nonzero, what could we construct from it that bounds the rational rank by two?**
 

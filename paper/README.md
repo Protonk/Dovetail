@@ -8,20 +8,23 @@
 |---|---|
 | 1–3 | What do the four points imply about rank and vanishing? |
 | 4–7 | Why do exactly ten replies work? How can we set the first three replies successively? |
-| 8–9 | How do the four points determine the 2-Selmer group and the class group of the cubic field? |
-| 10–11 | Which fourteen replies at 19 are possible? Must every sign relation have a multiplier? |
-| 12 | What can differ between two groups of order 492? |
-| 13–15 | Can the same finite list of local replies admit a different answer on another curve? |
-| 16–17 | Why does some finite set see the whole rank? Which functionals can be prescribed? |
-| 18–19 | What would a nonzero second derivative have to produce? |
-| 20 | What can be replayed independently? |
+| 8–10 | Why do 31 witnesses account for 40 prime ideals? How do four points determine the 2-Selmer group and the class group? |
+| 11 | Which 23 prime ideals can the restricted search never reach? How do the original signs detect the same quotient? |
+| 12–13 | Which fourteen replies at 19 are possible? Must every sign relation have a multiplier? |
+| 14 | What can differ between two groups of order 492? |
+| 15–17 | Can the same finite list of local replies admit a different answer on another curve? |
+| 18–19 | Why does some finite set see the whole rank? Which functionals can be prescribed? |
+| 20–21 | What would a nonzero second derivative have to produce? |
+| 22 | What can be replayed independently? |
 
 ## What to replay
 
-Run these commands from the repository root. The first computes [the classes and normalizations](../notes/directions-run.txt) directly. The next three check the [class group witnesses and 43,200 records](../reports/fable-02/descent-run.txt), the [root inventory and ideal classes](../reports/fable-02/audit-run.txt) and the [fourteen replies](../reports/fable-02/ray-proof.txt). Then construct a [twist for each of 86,400 requests](../reports/fable-02/prescribe-run.txt). The two earlier checks follow. One assumes the archived forty-row transcript. The other rebuilds the twist points and checks the finite group calculations independently of the visitor's code.
+Run these commands from the repository root. The first computes [the classes and normalizations](../notes/directions-run.txt) directly. The next two check the [31 witnesses](../experiments/cover_primes.py) without a supplied root list, then [enumerate every root](../reports/opus-sol-02/run.txt) and test the restriction at 5. The next three check the [older linear proof and 43,200 records](../reports/fable-02/descent-run.txt), the [root inventory and ideal classes](../reports/fable-02/audit-run.txt) and the [fourteen replies](../reports/fable-02/ray-proof.txt). Then construct a [twist for each of 86,400 requests](../reports/fable-02/prescribe-run.txt). The two earlier checks follow. One assumes the archived forty-row transcript. The other rebuilds the twist points and checks the finite group calculations independently of the visitor's code.
 
 ~~~sh
 python3 -B experiments/directions.py
+python3 -B experiments/cover_primes.py
+python3 -B experiments/parents.py
 python3 -B experiments/which_descent.py
 python3 -B experiments/descent_audit.py
 python3 -B experiments/fourteen.py
