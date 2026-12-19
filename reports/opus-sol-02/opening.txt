@@ -1,0 +1,15 @@
+Transcribed numerical observations from 19 December 2026 before this visit.
+Order of coefficients in the samples is A,B,C,N.
+
+(80, 18, 4) 40 missing [] extra set() sample [((73, 18), (-50, 1, 1, -1460)), ((137, 32), (-15, 7, 1, -685)), ((139, 119), (-22, 5, 1, 556))]
+C ≤ 0 records 28 missing [(29, 12), (59, 20), (73, 18), (89, 59), (89, 68), (101, 68), (107, 69), (109, 32), (137, 32), (137, 43), (137, 63), (139, 58)]
+C ≤ 1 records 40 missing []
+C ≤ 2 records 40 missing []
+C ≤ 3 records 40 missing []
+C ≤ 4 records 40 missing []
+monic alone 40 []
+80 18 40 []
+31 18 40 []
+30 18 39 [(139, 102)]
+limit 5 number of ideals 38 unseen [(101, 68), (139, 102)] wrong []
+limit 6 number of ideals 40 unseen [] wrong []

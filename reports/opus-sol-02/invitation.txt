@@ -1,0 +1,7 @@
+Adam has invited you to a small Dovetail reading. Work only from this message, by hand. No files, tools, web, other readers or edits. Reply here.
+
+Let f(T)=T^3-T^2-64T+170, f(t)=0, with ring of integers Z[t]. H contains all ideal classes over 2 and 5. At a completely split prime p>5 a slip is a checked monic quadratic x in t with signed norm ±2^i 5^j p. It accounts for the unique prime over p dividing (x), by putting its class in H. If two different primes are accounted for, (p) gives the third. We are auditing what the submitted slips establish by this rule alone.
+
+At 137 the roots are 32,43,63. Three distinct slips A=t^2-6t-10, B=t^2-5t+10 and C=t^2-65 have the same signed norm +10960. Two different slips arrive. A verifier says they add up to a complete account if and only if 137 does not divide the norm of their difference. Otherwise it records a repeat and moves on.
+
+Would you let this verifier become a subroutine for any such split prime in this same cubic, still requiring the two signed norms to be equal? What exactly can it tell here and elsewhere? Give an argument or a small test worth keeping and the most useful change you would make. Separate a failure of the evidence from a fact about the class group. Please keep your first account under 500 words.

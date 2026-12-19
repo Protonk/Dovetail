@@ -1,0 +1,25 @@
+At 137, A and C account for the prime with root 32, while B accounts for the prime with root 43. The verifier therefore gives the correct verdict on all three possible pairs. In fact,
+
+- \(A-B=-t-20\).
+- \(A-C=-6t+55\).
+- \(B-C=-5t+75\).
+
+Only the second difference vanishes at one of the three roots modulo 137.
+
+In general, I would retain the norm test as a sufficient criterion for completeness. At a completely split prime \(p\),
+
+\[
+p\mid N(x-y)
+\quad\Longleftrightarrow\quad
+x(r)=y(r)\pmod p
+\]
+
+for some root \(r\) of \(f\) modulo \(p\).
+
+If the slips account for the same prime, both values are zero at its root, so the difference necessarily has norm divisible by \(p\). But the norm test detects equality of values, which could also occur at the third root with both values nonzero. The equal signed norms condition would need a separate argument to exclude that possibility.
+
+I would change the subroutine to evaluate each slip at the three roots, record its unique zero, and count distinct roots. This directly implements the stipulated accounting rule and works independently of equality of signed norms.
+
+A useful regression test would check all three pairs of the supplied slips, together with a search for equal signed norm slips having distinct zeros and equal nonzero values at the remaining root. I have not established an actual example of the latter in this cubic.
+
+An unresolved norm test alone leaves the evidence of completeness undecided. Even a verified repeat establishes only that the submitted slips account for the same prime. It gives no evidence that either remaining prime has a class outside \(H\).
