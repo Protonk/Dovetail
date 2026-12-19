@@ -4,6 +4,8 @@ Use [source keys](sources/README.md). @ denotes the one-based PDF page. Replay o
 
 ## When does one of the four see only doubles? · 19 December 2026
 
+In [Which Ten?, §10](paper/which-ten.md#10-which-prime-sees-only-doubles) the [lifting argument](paper/which-ten.md#what-would-one-failed-lift-tell-us) is sufficient. The [six twists](paper/which-ten.md#can-the-coefficient-force-the-first-failure) disprove the requirement of a first-stage failure. The [comparison at five primes](paper/which-ten.md#keep-all-five-local-curves) leaves the rational implication open. [Replay and page guide](paper/README.md#checking-the-six-twists).
+
 Status | Quantifiers and assumptions | Evidence and replay
 ---|---|---
 Arithmetic proof using external duality | On Stein and every positive squarefree twist congruent to 1 modulo 8 prime to 234446 supported at inert primes, the given quartic sign computes the first Cassels–Tate entry on $U,V$. A negative product excludes every nonzero rational class in the kernel at 17. A zero residue in a comparison requires removing an even valuation. | [Divisor norm, local factors and example at 37](reports/one/quartic.md), [QPAIR@1,6,8 and HILBERT@4–7](sources/README.md), `python3 -B experiments/one_pair.py`

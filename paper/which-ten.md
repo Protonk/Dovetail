@@ -720,7 +720,184 @@ for the ordinary cyclotomic series. Already $P_1,P_2,U$ force its quadratic coef
 
 For instance, under [the auxiliary conditions](https://github.com/Protonk/Dovetail/blob/main/notes/third.md), [Castella and Hsieh, Theorem A](https://web.math.ucsb.edu/~castella/Kato.pdf#page=4) show that a nonzero diagonal generalized Kato class forces the 7-adic Selmer space to have dimension two. It contains $E(\mathbb Q)\otimes\mathbb Q_7$. Our third point already rules that class out. Their Theorem B produces a nonzero class from order two of an anticyclotomic 7-adic theta element. The complex implication is missing.
 
-**If $L''(E,1)\ne0$, what could we construct from it that would bound the rational rank by two?** That would contradict the third direction. Evenness and the fourth coefficient would then give order four.
+A rank bound of two from $L''(E,1)\ne0$ would contradict the third direction. But look again at the table on the second page. We can afford to let $V$ through. How little must we exclude?
+
+<!-- page -->
+
+## 10. Which prime sees only doubles?
+
+At 17 ask for a double. At 5 ask for a non-double. On our curve $U$ does the job. So does $U+V$. We shall keep the same sixteen candidates while changing which of them come from rational points.
+
+**Which twists?** Write
+$$
+E^d\colon Y'^2=d^3h(X'/d),\qquad b_2(d)=L''(E^d,1)/2
+$$
+with $h$ as in §1 and all finite Euler factors included. Take $d$ positive and squarefree, $d\equiv1\bmod8$, prime to $234446$, with $h$ irreducible modulo every prime dividing $d$. This includes $d=1$. Identify the 2-torsion by sending each root $\theta$ to $d\theta$.
+
+All the local 2-Selmer conditions agree by [Mazur and Rubin, Lemma 2.10](https://arxiv.org/pdf/0904.3709#page=7). At 2 and infinity $d$ is a square. At primes dividing $d$ both local quotients are zero. At 117223 the twist is unramified and the multiplicative discriminant valuation is odd. Elsewhere we have good reduction and an unramified twist.
+
+Thus $\mathrm{Sel}_2(E^d/\mathbb Q)$ is the same space $W$ of sixteen classes found in §3. Write $R_d\subseteq W$ for the image of $E^d(\mathbb Q)/2E^d(\mathbb Q)$. The names $P_i,U,V$ in $W$ refer to classes on the original curve. On each twist we must determine afresh which of them have rational representatives.
+
+**Four readings of one point.** Write its class at 17 as $aA+bB$, using the bits at the roots $0,12d$ respectively. Write $c$ for its bit at 5. Use §1 with $X'-d\theta$ in place of $X-\theta$, including the derivative rule at a root. Record $+1$ as 0 and $-1$ as 1. These bits depend only on the local Kummer class by §8. In the order $P_1,\ldots,P_4$ we get $a=1001$ and $b=0111$. Each prime below has just one root.
+
+| Prime | Root | Bits on $P_1,P_2,P_3,P_4$ | Bit on $W$ |
+|---:|---:|:---:|:---:|
+| 5 | $d$ | 0110 | $c$ |
+| 227 | $75d$ | 0001 | $c+b$ |
+| 113 | $39d$ | 1111 | $c+a$ |
+| 47 | $41d$ | 1000 | $c+a+b$ |
+
+Suppose **rational points fill 17**, meaning that all four pairs $(a,b)$ occur. Choose rational classes $S,T$ above $A,B$. Exactly one row vanishes on both, namely $c+c(S)a+c(T)b$. If it ever reads 1 on a rational class $Q$, form
+$$
+Q-a(Q)S-b(Q)T .
+$$
+This class reads 0 at 17 and 1 in **all four rows**. The kernel at 17 has basis $U,V$ with $c(U)=1,\ c(V)=0$. So the class just constructed is $U$ or $U+V$. Conversely either defeats all four rows. Exactly one prime sees only doubles on rational points if and only if both classes are absent from $R_d$.
+
+This is precisely what it means for the class at 17 to determine the bit at 5. For $d=1$ take $S=P_1,T=P_2$. Only 227 remains possible, since both points obey $c=b$. Adding $U$ changes 5 without changing 17. Adding $V$ changes neither. Could $b_2(d)\ne0$ force the rule selected by two points to hold for every point?
+
+<!-- page -->
+
+## What would one failed lift tell us?
+
+Keep 17 filled by rational points. For $n\ge1$ put
+$$
+S_n=\mathrm{Sel}_{2^n}(E^d/\mathbb Q),\qquad W_n=2^{n-1}S_n\subseteq S_1=W .
+$$
+The map comes from multiplication by $2^{n-1}$ on torsion. Thus $W_2$ records which of the original sixteen classes have **some** lift to the 4-Selmer group. To pass the next test a class must be reachable from the 8-Selmer group. A particular lift through 4 may fail to continue while a different one succeeds.
+
+Every rational point supplies a lift at every level by taking its Kummer class modulo $2^n$. The point itself need never be a double. We have
+$$
+W=W_1\supseteq W_2\supseteq W_3\supseteq\cdots\supseteq R_d .
+$$
+
+**Proposition.** At the first stage where even one of the sixteen classes has no lift, precisely four survive. They are the rational classes. The pairing at that stage identifies the unique prime in our table seeing only doubles.
+
+**Proof.** Write $\mathcal X$ for the Tate–Shafarevich group of $E^d$ over $\mathbb Q$. Use the Cassels–Tate pairing on the images in $\mathcal X$ under the [Kummer sequences](https://antsmath.org/ANTSXV/papers/ANTS-XV_fisher.pdf#page=1)
+$$
+0\longrightarrow E^d(\mathbb Q)/2^n E^d(\mathbb Q)\longrightarrow S_n
+\longrightarrow\mathcal X[2^n]\longrightarrow0 .
+$$
+For $x,y\in W_n$ choose lifts $X,Y\in S_n$. Read $0,1/2$ in $\mathbb Q/\mathbb Z$ as $0,1$ in $\mathbb F_2$ and put
+$$
+B_n(x,y)=\langle x,Y\rangle
+=2^{n-1}\langle X,Y\rangle=\langle X,y\rangle .
+$$
+The two outside expressions show independence of the lifts. The middle one gives alternation since the pairing for an elliptic curve is alternating. As $y$ and its lift vary, $Y$ runs through $S_n$. Thus [Morgan and Smith, (1.5)](https://arxiv.org/pdf/2103.08530#page=2) with exponents $2$ and $2^n$ gives
+$$
+\{x\in W_n:B_n(x,y)=0\text{ for every }y\in W_n\}=W_{n+1}.
+$$
+Indeed the left kernel of the pairing of $S_1$ with $S_n$ is the image of $S_{n+1}$ in $S_1$.
+
+At the first decrease $W_n=W$. An alternating form has even rank. Since $W_{n+1}$ contains $R_d$ and 17 is filled, its dimension falls from four to two. Hence $W_{n+1}=R_d$. The kernel at 17 complements $R_d$ in $W$, so the form is nondegenerate on $\langle U,V\rangle$. In particular $B_n(U,V)=1$.
+
+Now $x\mapsto B_n(x,V)$ vanishes on $R_d$ and reads $1,0$ on $U,V$. There are exactly four linear functionals on $W$ with these two values. They are the four rows of our table. To identify the prime, evaluate the functional on $P_1,\ldots,P_4$ and find the matching row. These four classes need no rational representatives on the twist. This proves the proposition.
+
+**A test in both directions.** While all sixteen remain, a single entry decides whether there is a decrease. A 1 at $(U,V)$ forces one. A 0 means that the entire form vanishes and all sixteen pass again. The hypothesis about rational points matters. On [the twist by 409](https://github.com/Protonk/Dovetail/blob/main/reports/one/pair.txt) the first form is nonzero, yet $U,V$ are both rational classes and only the zero class occurs at 17.
+
+**Try letting $V$ through.** Suppose $R_d=\langle S,T,V\rangle$ with $S,T$ as on the preceding page. The row selected by $S,T$ still vanishes on every rational class since it vanishes on $V$. Yet all sixteen must lift forever. A decrease would leave room for only four of the eight rational classes. This is a possibility in the linear algebra. We have exhibited no twist with this rational image.
+
+<!-- page -->
+
+## A line of slope six
+
+We compute the entry for the first lift. On the original equation take
+$$
+P=(1,14),\qquad Q=(4,3).
+$$
+Their bits at 17, 5 and 11 identify their classes as $U+V,U$. Thus $B_1(P,Q)=B_1(U,V)$. Draw a line of slope $t$ through $-P=(1,-15)$. The other two intersections have abscissas $1+u$ with
+$$
+u^2-(t^2+t-2)u+29t-63=0 .
+$$
+Its discriminant is $F(t)=t^4+2t^3-3t^2-120t+256$. The line to $Q$ has slope 6 and $F(6)=34^2$. For each $p\mid d$ let $r_p$ be the unique root of $F$ modulo $p$. We claim
+$$
+(-1)^{B_1(U,V)}=\prod_{p\mid d}\left(\frac{6-r_p}{p}\right).
+$$
+
+**Why this line?** For $d=1$ all classes are rational and the product is empty. Otherwise take the smooth projective curve $C$ given by $dz^2=F(t)$. Over $L=\mathbb Q(\sqrt d)$ recover a point of $E$ by taking $2u=t^2+t-2+z\sqrt d$. Interchanging the residual intersections sends $X$ to $P-X$, so conjugation on $C$ becomes $X\mapsto P-\bar X$. Its Jacobian is $E^d$ and its class in $\mathcal X$ is the image of $P\in W$. Indeed for $2H=P$ the ordinary Kummer cocycle $\sigma H-H$ differs from the twisted coboundary by $P$ off the subgroup fixing $L$, and by zero on it.
+
+The poles of $t$ are $O,P$. On $C$ the divisor $(Q)-(O)$ over $L$ has norm
+$$
+(Q)+(P-Q)-(O)-(P)=\operatorname{div}(6-t).
+$$
+Its degree-zero class is $Q$. By the same cocycle calculation and [Fisher, Lemma 5.1](https://antsmath.org/ANTSXV/papers/ANTS-XV_fisher.pdf#page=8) and [(10)](https://antsmath.org/ANTSXV/papers/ANTS-XV_fisher.pdf#page=6), the sign is the product of Hilbert symbols $(d,6-t_v)_v$ evaluated at local points of $C$ away from zeros and poles. Such points exist since $P\in W$.
+
+**Which places contribute?** At a prime $p\mid d$ the group $E(\mathbb F_p)$ has odd order. A repeated residual intersection is a point $H$ with $2H=P$, and the line through $-P$ tangent at such an $H$ gives a root of $F$. Hence exactly one root lies in $\mathbb F_p$. It is simple since $\operatorname{disc}F=2^{10}\cdot117223$. Lift it and take $z=0$. Since $p\nmid34$, the second argument is a unit. The first has valuation one, giving the displayed Legendre symbol.
+
+Where $d$ is a square the symbol is trivial. This covers 2 and infinity. At any remaining prime $d$ is a nonsquare unit. Monicity forces $t_v$ integral, since at a pole $F(t_v)/t_v^4$ would be a square. If $6-t_v$ is a nonunit, the residues of $dz_v^2$ and $34^2$ agree. Both must vanish, forcing the prime to be 17. The root there is simple. Thus $6-t_v$ has the valuation of $34^2-dz_v^2$, which is even since equal valuations cannot cancel. The [unramified norm test](https://www.bprim.org/sites/default/files/rlmain.pdf#page=3) gives sign $+1$ in both the unit and nonunit cases.
+
+**Why take the points in this order?** Reversing them gives slope $-7$ and a quartic taking the value $37^2$ there. Now 37 can divide $d$. Its root 30 gives a zero residue in the sign test. [Lifting the root](https://github.com/Protonk/Dovetail/blob/main/reports/one/quartic.md#a-zero-residue-at-37) gives $30111$ modulo $37^3$, and $-7-30111=-22\cdot37^2$. The unit $-22$ gives a minus sign. The slope six calculation avoids this extra step at every allowed prime.
+
+<!-- page -->
+
+## Can the coefficient force the first failure?
+
+Try $d=201$. On $E^{201}$ take the points
+$$
+(3568,75752),\qquad(5248,100648).
+$$
+Their classes at 17 are $B,A+B$ and both give 1 at 5. Thus $c=b$ is the only possible rule. The two primes dividing 201 are 3 and 67. The roots of the quartic are 2 and 41 respectively. At 3 we test 4, a square. At 67 we test $-35\equiv32$, a nonsquare. The product is negative. Exactly four classes survive, the rule holds for every rational point and 227 sees only doubles.
+
+Here are six twists on which rational points fill 17. The roots are listed in order of increasing prime divisor of $d$. The last two columns give the **only possible** rule and prime, determined by two rational classes before testing the sign.
+
+| $d$ | Roots $r_p$ | Product | $b_2(d)$ lies in | Rule | Prime |
+|---:|---|:---:|:---:|:---:|---:|
+| 1281 | $2,4,49$ | $-$ | $(42,44)$ | $c=0$ | 5 |
+| 201 | $2,41$ | $-$ | $(54,55)$ | $c=b$ | 227 |
+| 1561 | $4,145$ | $-$ | $(42,45)$ | $c=a$ | 113 |
+| 3049 | $192$ | $-$ | $(12,45)$ | $c=a+b$ | 47 |
+| 118081 | $24925$ | $+$ | $(145,197)$ | $c=0$ | 5 |
+| 132697 | $49637$ | $+$ | $(173,254)$ | $c=a$ | 113 |
+
+**All four rules occur.** The first four products are negative. To check the [points](https://github.com/Protonk/Dovetail/blob/main/reports/three/classes.txt) on 1281 use abscissas 24592 and 25432. On 3049 use $-122152$ and 60784. On 1561 use 37888 and 38900. These last two points give $A+B,B$ at 17 and $1,0$ at 5. Over $A$ every point on 1561 therefore gives 1 at 5, while every point on 201 gives 0.
+
+**The last two products are positive.** Both twisting factors are prime. Square roots of $6-r_d$ are respectively 10995 and 19871 modulo $d$. Thus $B_1(U,V)=0$. On each curve **every one of the sixteen classes lifts through 4**, including $U$ and $U+V$. A [second check](https://github.com/Protonk/Dovetail/blob/main/reports/one/pair.txt) computes all six entries above the diagonal on the original basis and compares all 210 ordered pairs of distinct nonzero classes.
+
+**The complex calculation.** Each curve has no rational 2-torsion. Filling 17 gives rank at least two, hence both lower coefficients vanish by [Wiles, p.4](https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf#page=4). For these six twists the [functional equation](https://www.math.mcgill.ca/radziwill/QuadraticTwists.pdf#page=2) has sign $\chi_d(-N)=+1$, where $\chi_d$ is the quadratic character of conductor $d$. With $t=2\pi e^v/(d\sqrt N)$ the Mellin integral and evenness give
+$$
+b_2(d)=\int_0^\infty v^2 t\sum_{m\ge1}a_m\chi_d(m)e^{-mt}\,dv .
+$$
+Use mesh $1/8$ in $v$ and 1024 fractional bits for the exponentials. The [first four bounds](https://github.com/Protonk/Dovetail/blob/main/reports/three/bounds.md) use 128-bit fractions through height 16 or 18. The [last two](https://github.com/Protonk/Dovetail/blob/main/reports/one/bounds.md) go through 21 with 64 fractional bits for $e^{-t}$ and 18 for Horner evaluation. Up to $6\cdot12582912$ we bound omitted terms with a prime factor above 12582912 separately from those with known factors. The intervals include grid and rounding errors and both tails.
+
+All six complex orders are two. A nonzero coefficient cannot force even one class to fail at the first lift. On the last two curves the rational question remains open.
+
+<!-- page -->
+
+## Keep all five local curves
+
+Compare $d=118081$ with $d=341929=7\cdot48847$. At $17,5,47,113,227$ the quadratic characters of both twisting factors are respectively
+$$
++1,\quad+1,\quad+1,\quad+1,\quad-1 .
+$$
+Their ratio is a square at each place. The local isomorphisms respect our root labels. The same sixteen classes pass the 2-Selmer conditions everywhere. All sixteen lift through 4 on both curves.
+
+We can even keep the same two rational classes. Here are abscissas $X'$ on the two twists. Recover either ordinate by taking a square root of $d^3h(X'/d)$. Check the classes as on the second page. Every point listed gives 1 at 11.
+
+| Class in $W$ | 17 | 5 | $118081$ | $341929$ |
+|---|:---:|:---:|---:|---:|
+| $P_4$ | $A+B$ | 0 | $3073803620/247^2$ | $6672143$ |
+| $P_1+P_4$ | $B$ | 0 | $726084106992/481^2$ | $21642319067800/1127^2$ |
+| $U$ | 0 | 1 | unknown | $-10664641704/49^2$ |
+| $V$ | 0 | 0 | unknown | $11470680$ |
+
+The first two rows leave only 5 as a possibility. On 341929 the third row alone defeats it. Taking the ordinate $4222185563505328/49^3$ gives **one rational point** which is a double at 17 and a non-double at 5, 47, 113 and 227. We use 11 to see the fourth direction. All sixteen classes are rational. We make no claim about the complex order on 341929.
+
+On 118081 we know the complex order. We have yet to exclude either $U$ or $U+V$. On 132697 try the [two abscissas](https://github.com/Protonk/Dovetail/blob/main/reports/one/pair.txt)
+$$
+28983990990068/2303^2,\qquad20386550156661664/67175^2 .
+$$
+They give $A,B$ at 17 and $1,0$ at 5, so only 113 remains possible there. Both ranks are between two and four. Failure to find a point in the [search](https://github.com/Protonk/Dovetail/blob/main/reports/one/plan.md) supplies no exclusion.
+
+There is also a case where all sixteen are rational and we did run the complex calculation. On 23689 the [refined interval](https://github.com/Protonk/Dovetail/blob/main/reports/one/intervals.txt) for $b_2$ is $[-0.001884,0.001878]$. It contains zero.
+
+**What would a failure at any depth cost?** With 17 filled, a finite decrease is equivalent to rank two and finiteness of the 2-primary part of $\mathcal X$. In the Kummer sequence multiplication by $2^{n-1}$ carries the point classes onto $R_d$, giving
+$$
+W_n/R_d\simeq 2^{n-1}\mathcal X[2^n]\subseteq\mathcal X[2].
+$$
+Once $W_n=R_d$, the rank is two and $\mathcal X$ has no element of order $2^n$ or higher 2-power order. Each fixed torsion level is finite. Conversely finiteness kills the quotient eventually and rank two gives the decrease.
+
+Our question allows $V$ as a third rational direction. It also allows classes in $\mathcal X[2]$ divisible by arbitrarily high powers of two. We have no implication from $b_2(d)\ne0$ to a later failure, or even to the exclusion of $U$ and $U+V$. On Stein's curve $U$ already defeats all four primes. A positive answer would give $b_2(1)=0$ and hence complex order four.
+
+**When rational points fill 17, what could a nonzero complex quadratic coefficient do that would require at least one of 5, 47, 113 and 227 to see only doubles?**
 
 <!-- page -->
 
@@ -729,22 +906,25 @@ For instance, under [the auxiliary conditions](https://github.com/Protonk/Doveta
 **Draft of 19 December 2026.** The [Dovetail working files](https://github.com/Protonk/Dovetail) include inputs and corrections. With Python 3.9+ replay the finite arithmetic, descent and interval calculations.
 
 ~~~sh
-python3 -B experiments/directions.py
-python3 -B experiments/cover_primes.py
-python3 -B experiments/parents.py
-python3 -B experiments/parent_character.py
-python3 -B experiments/half_ideal.py
-python3 -B experiments/which_descent.py
-python3 -B experiments/descent_audit.py
-python3 -B experiments/fourteen.py
-python3 -B experiments/prescribe.py
+for name in directions cover_primes parents parent_character half_ideal \
+            which_descent descent_audit fourteen prescribe
+do
+    python3 -B "experiments/$name.py"
+done
 python3 -B experiments/dovetail_check.py notes/euler-more-run.txt
 python3 -B experiments/which_ten.py
 python3 -B experiments/strip.py
+python3 -B experiments/twist_graphs.py
+python3 -B experiments/one_pair.py
 ./scripts/check.sh
 ~~~
 
-The last command also requires Lean 4.33.1. The full suite compares the archived outputs and checks earlier experiments. A C compiler accelerates the longer point counts. No table, private text, network connection or Git history is required.
+The last command requires Lean 4.33.1. No private text, external table, network or Git history is needed. For the [six twist intervals](https://github.com/Protonk/Dovetail/blob/main/paper/README.md#checking-the-six-twists) run two further commands. The second requires GMP and a C compiler supporting 128-bit integers.
+
+~~~sh
+python3 -B experiments/twist_moments.py --three
+python3 -B experiments/one_grid.py
+~~~
 
 **Two calculations.** The [returning reader](https://github.com/Protonk/Dovetail/tree/main/reports/which-ten) supplied the opening, multipliers, Jacobi identity, equal-order comparison and first Python program after reading revision `714eb78`. That program grows the subgroup in the transformed coordinates, checks primary projections and reconstructs all forty archived rows. Our [second program](https://github.com/Protonk/Dovetail/blob/main/experiments/which_ten.py) uses the original equation, resultants, isolated moves and integer minors. For $k$ binary columns stack the point rows above $2I_k$. The gcd of the maximal minors is the image index by Smith normal form. We also check all local additions. The constructions share the specified data. The second check regenerates the points using the earlier twist constructor.
 
@@ -754,4 +934,4 @@ For the Jacobi checks put $s=m^2$ and $A=ks+1$. Clearing by $(2s)^2$ gives $2(5A
 
 **Antecedents.** The [Mordell–Weil sieve, Bruin–Stoll §3.2](https://arxiv.org/pdf/0906.1934#page=8) treats common inverse images of finite restrictions. The same equation appears in [Cremona's slide 28](https://johncremona.github.io/papers/bsd50.pdf#page=133) as 234446b1 and in [the current LMFDB record](https://www.lmfdb.org/EllipticCurve/Q/234446/a/1) as 234446.a1. [Submission 140030](https://github.com/lefttosolve2/open-math-agents/pull/140030) uses the same four primes with a different root at 17. [Submission 159036](https://github.com/lefttosolve2/open-math-agents/pull/159036) classifies zeros of an even series with explicit coefficient hypotheses. See [the source comparison](https://github.com/Protonk/Dovetail/blob/main/notes/which-ten-sources.md) for normalizations and overlap. We make no claim of priority.
 
-**Scope of Lean.** Dovetail verifies conditional statements about monotone reports, finite observation, recognition, changes of verdict and some sign and recurrence identities. In particular the equivalence in §9 uses the assumed attainment of both numbers. The descent, reciprocity, finite images, twists, Galois argument and complex error analysis in this paper are mathematical proofs with executable checks. None is a Lean certification of Theorems 1 or 2 or of BSD. We did not build the two external submissions.
+**Scope of Lean.** Dovetail verifies conditional statements about monotone reports, finite observation, recognition, changes of verdict and some sign and recurrence identities. The equivalence in §9 assumes attainment of both numbers. The arithmetic here, including §10's pairing argument and complex enclosures, uses mathematical proofs and executable checks. Lean certifies neither these results nor BSD. We did not build the two external submissions.

@@ -15,8 +15,11 @@
 | 15 | What can differ between two groups of order 492? |
 | 16–18 | Can the same finite list of local replies admit a different answer on another curve? |
 | 19–20 | Why does some finite set see the whole rank? Which functionals can be prescribed? |
-| 21–22 | What would a nonzero second derivative have to produce? |
-| 23 | What can be replayed independently? |
+| 21–22 | How far do the point counts and the Taylor bounds take us on Stein's curve? |
+| 23–24 | [Which prime sees only doubles?](which-ten.md#10-which-prime-sees-only-doubles) How would losing a single class identify it? |
+| 25–26 | [Why slope six?](which-ten.md#a-line-of-slope-six) Can the quadratic coefficient force a failure at the first lift? |
+| 27 | [What can we keep fixed](which-ten.md#keep-all-five-local-curves) while admitting a point that defeats every proposed exclusion? |
+| 28 | What can be replayed independently? |
 
 ## What to replay
 
@@ -42,6 +45,21 @@ python3 -B experiments/strip.py
 
 Compare the [visitor's output](../reports/which-ten/visitor-run.txt), [independent calculation](../notes/which-ten-run.txt) and [complex endpoints](../notes/strip-run.txt). See [the error proof](../notes/strip.md), [the old rank argument](../notes/last-prime.md), [the conductor test](../notes/euler.md) and [two records on one twist](../notes/two-tuples.md). Try the [halves with rational abscissas](../experiments/test_directions.py) and the [changed sign at 17](../experiments/test_which_ten.py). The [ledger](../CLAIMS.md) gives the hypotheses.
 
+## Checking the six twists
+
+Start with the two points on the twist by 201 on p.26. Try selecting a prime from the table on p.23 before testing the two residues on p.26. For the last two rows keep the same distinction between **the only possible prime** and **a prime proved to see only doubles**.
+
+~~~sh
+python3 -B experiments/twist_graphs.py
+python3 -B experiments/one_pair.py
+python3 -B experiments/twist_moments.py --three
+python3 -B experiments/one_grid.py
+~~~
+
+The first two commands check the [smaller twists](../reports/three/classes.txt), the [pairings and larger points](../reports/one/pair.txt) and the [calculation at 37](../reports/one/quartic.md#a-zero-residue-at-37). The records use the numbers 1, 2, 4 and 8 for the classes of $P_1,P_2,P_3,P_4$ and add their labels bitwise modulo two. Thus the first two rows on p.27 have labels 8 and 9, the last two 11 and 6. See [the proof and limits of the lifting test](../reports/one/README.md#what-happens-if-we-keep-lifting).
+
+The last two commands reproduce the intervals for the [first four twists](../reports/three/bounds.md) and the [last two](../reports/one/bounds.md). The long calculation requires GMP and a C compiler supporting signed 128-bit integers. It also retains [both intervals for 23689](../reports/one/intervals.txt). The standard offline suite checks the archived results and smaller controls. Run the long calculation separately to rebuild its prime counts and bounds.
+
 ## Which parts are in Lean?
 
 For §9 the key statements are `Reports.fixed_iff`, `Reports.equal_iff` and the family application `allInputs`. Under soundness, monotonic accumulation and eventual attainment, the reports are fixed from a date exactly when both true values have been reached there. Universal equality is equivalent to eventual permanent agreement on each input. For §7, `Reader.finiteUse` gives transcript preservation from agreement on the finitely used queries, and `Reader.noYes` gives the obstruction **assuming** matching rivals. The arithmetic constructions supply the premises on paper.
@@ -53,7 +71,7 @@ For §9 the key statements are `Reports.fixed_iff`, `Reports.equal_iff` and the 
 | [Revision](../Dovetail/Revision.lean) | Online equality display, interval of agreement, necessity of two changes on some legal history |
 | [Signs](../Dovetail/Signs.lean), [Unsigned](../Dovetail/Unsigned.lean) | Finite sign choices and their transfer, the squared identity for the integer recurrence and ambiguity of shorter observations |
 
-The [offline script](../scripts/check.sh) builds the client, checks modules and audits named declarations for `sorryAx`. None of these files proves the curve-specific arithmetic, Hilbert reciprocity, the two theorems, the Chebotarev argument or any numerical enclosure. The cited external Lean submissions have their own dependencies and hypotheses.
+The [offline script](../scripts/check.sh) builds the client, checks modules and audits named declarations for `sorryAx`. None of these files proves the curve-specific arithmetic, Hilbert reciprocity, the two theorems, the Chebotarev argument, the pairing argument in §10 or any numerical enclosure. The cited external Lean submissions have their own dependencies and hypotheses.
 
 ## Rebuilding the typeset paper
 
