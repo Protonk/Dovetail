@@ -2,6 +2,15 @@
 
 Use [source keys](sources/README.md). @ denotes the one-based PDF page. Replay of an external result opens a passage or exercises a consequence. It does not verify its proof. All curve claims below concern nonsingular integral models over Q.
 
+## One local condition at 227 · 19 December 2026
+
+Status | Quantifiers and assumptions | Evidence and replay
+---|---|---
+Literature and finite check | Under Kim §1.6 Theorem 1.10's hypotheses and minimal nonvanishing, the indicated mod-$p$ localization map is an isomorphism for $p\ge5$. On 389a1 the original two points give all 25 pairs of classes modulo five at 41 and 61. Only the local group calculation is repeated. Castella §5.2 describes a strict line under his separate hypotheses. | [Sources and limits](reports/direction/README.md#2-where-has-such-a-method-succeeded), [KIMLOC@6,8,35 and CASTLOC@15–16](sources/README.md), `python3 -B -m unittest discover -s experiments -p test_twist_directions.py`
+Arithmetic deduction from twist comparison | On Stein and twists 249, 409, 921 the local condition at 227 reads the fourth basis coordinate. Twisting by $347\cdot227$ changes only that condition, lowering the 2-Selmer dimension from four to three in the first three cases and raising it from two to three in the last. On 921, $U$ is excluded and $V$ occurs. Uses the descent and [LOCAL2@7–9](sources/README.md). | [Proof](reports/direction/README.md#how-the-twist-comparison-is-checked), [selection and failed sign filter](reports/direction/plan.md), [classes](reports/direction/classes.txt), `python3 -B experiments/twist_directions.py`
+Exact points and enclosures | On the same cubic the twists 249, 409 and 921 have complex order two. Their rational ranks are at least two, exactly two for 921. On 409 the Selmer conditions agree everywhere with Stein's and both $U,V$ come from points. Twists 89 and 489 have order and rank zero, with opposite lines in the kernel at 17 in their 2-Selmer groups. Uses [TWISTS@2 and WILES@4](sources/README.md). | [Identities](reports/direction/README.md#checking-the-points), [error bounds](reports/direction/bounds.md), [first intervals](reports/direction/wide.txt), [final intervals](reports/direction/moments.txt), `python3 -B experiments/twist_moments.py`
+Open | On Stein, no implication from a nonzero complex quadratic coefficient to a missing rational observation at 227 has been obtained. Order two and full **Selmer** image at 17 together do not imply that absence in the twist family. | [Counterexample and remaining question](reports/direction/README.md#what-i-would-ask-next)
+
 ## Can we decide before the search? · 19 December 2026
 
 Status | Quantifiers and assumptions | Evidence and replay

@@ -1,0 +1,8 @@
+d followed by points (A, positive numerator of Y', e) in the first box
+89 []
+489 []
+
+a_117223, then d and floating central sum with 380000 terms, no error allowance
+1
+89 10.083282739371922
+489 4.301730703346742

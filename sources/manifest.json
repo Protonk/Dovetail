@@ -1616,7 +1616,7 @@
       "title": "Ranks of twists of elliptic curves and Hilbert’s tenth problem",
       "version": "arXiv:0904.3709v3",
       "url": "https://arxiv.org/pdf/0904.3709#page=7",
-      "passage": "§2 Lemmas 2.2(i–ii), 2.10 pp.5, 7, Lemma 3.5 pp.9–10, application p.13 (PDF same)",
+      "passage": "§2 Lemmas 2.2(i–ii), 2.10–11 pp.5, 7, §3 Lemma 3.2, Prop. 3.3 and Cor. 3.4 pp.8–9, Lemma 3.5 pp.9–10, application p.13 (PDF same)",
       "pdf_page": 7,
       "question": "When do local Kummer conditions agree, and which doubling tests can be prescribed by Frobenius?",
       "status": "pdf",
@@ -1627,6 +1627,46 @@
           "sha256": "3254bed3e6ebfa9f9bd8268ba66526e7b44374ea514d03795fb34e883d9c905a",
           "role": "text",
           "pages": 26
+        }
+      ]
+    },
+    "KIMLOC": {
+      "author": "Chan-Ho Kim",
+      "title": "The structure of Selmer groups and the Iwasawa main conjecture for elliptic curves",
+      "version": "arXiv:2203.12159v6, 14 May 2025",
+      "retrieved": "2026-12-19",
+      "url": "https://arxiv.org/pdf/2203.12159#page=8",
+      "passage": "§1.4.1–4 p.6, Theorem 1.10 p.8 and §8 example (1) p.35 (PDF same)",
+      "pdf_page": 8,
+      "question": "When can a modular symbol calculation certify an entire localization map?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/KIMLOC.pdf",
+          "url": "https://arxiv.org/pdf/2203.12159",
+          "sha256": "c1288640f2643cd163fd1464f45d9330f9177af962d688b08d41a3f7f652e093",
+          "role": "text",
+          "pages": 40
+        }
+      ]
+    },
+    "CASTLOC": {
+      "author": "Francesc Castella",
+      "title": "Nonvanishing of generalised Kato classes and Iwasawa main conjectures",
+      "version": "arXiv:2312.01481v1, 3 Dec 2023",
+      "retrieved": "2026-12-19",
+      "url": "https://arxiv.org/pdf/2312.01481#page=16",
+      "passage": "Cor. 5.1.3, §5.2 and Choice 5.2.1 p.15, Theorem 5.2.3 and Remark 5.2.5 p.16 (PDF same)",
+      "pdf_page": 16,
+      "question": "Which line in the Selmer group does a nonzero generalised Kato class generate?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/CASTLOC.pdf",
+          "url": "https://arxiv.org/pdf/2312.01481",
+          "sha256": "682cb97d18c84a5f78a86e7889d707b93dc4fbb844f72e56ab346c2eb12123fe",
+          "role": "text",
+          "pages": 20
         }
       ]
     },
