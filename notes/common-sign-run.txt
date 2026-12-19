@@ -1,0 +1,10 @@
+D -199 M 380000 signs at 2,3,5,7,199 [1, -1, 1, 1, 0]
+traces 32299 a_117223 1
+model (1, -1, 0, -79, 289) Δ 468892 N 234446 a2 -1
+model (1, 0, 0, -30, 41) delta 914107 c4 1441 N 53771
+p 5 point is double (False, True)
+p 7 point is double (True, False)
+N 234446 twisted N 9284296046 sign +1, q times 10000000000000000 9999347934506588 9999347934506589
+twisted L(1)/2 in millionths 908076 908078 included tail radius <= 1
+N 53771 twisted N 2129385371 sign +1, q times 10000000000000000 9998638482685530 9998638482685531
+twisted L(1)/2 in millionths 148019 148020 included tail radius <= 1

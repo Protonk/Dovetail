@@ -1338,6 +1338,44 @@
         }
       ]
     },
+    "GU1": {
+      "author": "Qiyuan (Alex) Gu",
+      "title": "Counterexamples to Selberg’s orthogonality conjectures",
+      "version": "Hexagon 2612.02573v1, 15 pp.",
+      "url": "https://hexagonmath.org/pdf/2612.02573v1#page=2",
+      "passage": "§1, Thms 1.3–1.4 pp.1–2 (PDF same)",
+      "pdf_page": 2,
+      "question": "Which prime sums can be made large by opposite coefficients on a sparse set?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/GU1.pdf",
+          "url": "https://hexagonmath.org/pdf/2612.02573v1",
+          "sha256": "3b4e175b992b10d04089bedf3ce5168f7912252c5cd2df99efd1d5e170146699",
+          "role": "text",
+          "pages": 15
+        }
+      ]
+    },
+    "GU4": {
+      "author": "Qiyuan Gu and Jonas Iskander",
+      "title": "The Riemann hypothesis, the orthogonality conjectures and the degree conjecture fail in the Selberg class",
+      "version": "Hexagon 2612.02573v4, 75 pp.",
+      "url": "https://hexagonmath.org/pdf/2612.02573v4#page=3",
+      "passage": "§1 Thms 1.3–1.5 pp.1–3, §§4.1–4.3 pp.8–9, Lemma 5.5 pp.15–16, Thms 14.1 and 15.4 pp.50, 53, Question 19.4 p.73 (PDF same)",
+      "pdf_page": 3,
+      "question": "What information do common prime signs erase, and how far does fixing a completion constrain the zeros?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/GU4.pdf",
+          "url": "https://hexagonmath.org/pdf/2612.02573v4",
+          "sha256": "eb0d5af80bb73a32c58711b108b55513a6789a4ab1a6f55c61618ae067d43874",
+          "role": "text",
+          "pages": 75
+        }
+      ]
+    },
     "TWISTS": {
       "author": "Maksym Radziwiłł and K. Soundararajan",
       "title": "Moments and distribution of central L-values of quadratic twists of elliptic curves",

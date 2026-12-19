@@ -84,6 +84,13 @@ Finite computation with external arithmetic | On 53771 at 7 the second ordinary 
 Deduction using external theorems | In the degree $p^n$ cyclotomic layers, all $n\ge0$, rank stays fixed on both curves at 5 and 7. The $p$-primary Tate–Shafarevich groups vanish on Stein at 5 and 53771 at 7. They are two equal cyclic factors of order $7^n$ on Stein at 7 and $5^{m+n}$ on 53771 at 5 with fixed unknown $0\le m\le2$. Sharpens the earlier eventual formula. | [Lattices and local restrictions](notes/layers.md), [IWASAWA@19] [IWASAWA@22] [GREENBERG@22] [GREENBERG@23] [GREENBERG@24] [GREENBERG@52] [PAIRING@2] [PAIRING@10] [PAIRING@12] [PAIRING@40], [controls](experiments/test_layer.py), `./scripts/check.sh`
 Finite consequence and open comparison | At 5 on the two specified curves, all positive layers give 5-Selmer dimension four. Restriction on 125-Selmer groups to the first layer has index 1 on Stein and 25 on 53771. This index is deduced without a direct descent. No implication proved from complex separation to a proper image at 5. | [First-layer test](notes/first-layer.md#a-finite-question-to-take-back), [PAIRING@1] [IWASAWA@9], `python3 -B -m unittest discover -s experiments -p test_layer.py -v`
 
+## What does a common sign hide? · 18 December 2026
+
+Status | Quantifiers and assumptions | Evidence and replay
+---|---|---
+External preprint comparison | Gu v1 starts with a degree-101 pair. Gu–Iskander v4 characterizes certain leading matrices in integer degrees at least five. The simultaneous twist statement in Thm 1.4 starts at eleven. No application of these theorems to our degree-two curves. | [Editions and use of signs](notes/common-sign.md#what-to-take-from-the-paper), [GU1@2] [GU4@2] [GU4@3] [GU4@9] [GU4@16] [GU4@50] [GU4@53] [GU4@73], `./scripts/read GU4 16`
+Exact identity and interval computation | On Stein and 53771 the common twist by −199 preserves every pairwise Tate-module tensor product, both signs and local isomorphism classes at 5 and 7. Prime trace products agree away from 199. Both twisted central values are strictly positive. Conductors change and the double-zero premise fails. | [Frozen choices](notes/common-sign-input.md), [argument](notes/common-sign.md), [TWISTS@2], [intervals](notes/common-sign-run.txt), `python3 -B experiments/common_sign.py`, `./scripts/check.sh`
+
 ## Evidence used in the searches
 
 Status | Quantifiers and assumptions | Evidence and replay
