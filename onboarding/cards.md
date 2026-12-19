@@ -15,7 +15,7 @@ Set the conjecture aside. What can you sign on Tuesday? A clerk proposes writing
 
 Wednesday brings the same two numbers. On Thursday an independent calculation proves $a\le4$. The reports still read $(4,4)$.
 
-Which entries are settled now? Give two continuations if you think a decision remains open. Label any invented history as such. Could waiting for a specified number of unchanged reports resolve it?
+Which entries are settled now? If a decision remains open, give two possible report histories under the stated worker guarantees. Label invented histories. You need not find curves realizing them. Could waiting for a specified number of unchanged reports resolve it?
 
 ## Friday
 

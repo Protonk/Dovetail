@@ -83,6 +83,18 @@ class Desk(unittest.TestCase):
             self.assertNotIn("remainder of the repository",text)
             self.assertNotIn(row["model"],text)
 
+    def test_original_unsigned(self):
+        flight.prepare(self.out, replay="unsigned")
+        saved = flight.HERE.parent/"sol-unsigned-01/raw"
+        for name in ("roster.csv", "play.py", "01/cards.json", "02/cards.json"):
+            self.assertEqual((self.out/name).read_bytes(), (saved/name).read_bytes())
+        current = {**flight.packet(), **flight.packet(flight.RETURNS, flight.EXTRA)}
+        for _, cards, replies, missing in flight.sessions(self.out):
+            self.assertEqual(list(cards), list(current))
+            self.assertEqual([s for s in cards if cards[s] != current[s]], ["thursday", "balance"])
+            self.assertFalse(replies)
+            self.assertEqual(missing, list(cards))
+
     def compare_saved(self, number):
         raw = flight.HERE.parent/("sol-luna-"+number)/"raw"
         for name in ("roster.csv","play.py",*(f"{n:02}/cards.json" for n in range(1,9))):

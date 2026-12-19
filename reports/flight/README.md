@@ -25,7 +25,7 @@ Archive once after everyone finishes. Keep `raw` unchanged. Let a fresh reviewer
 
 ## Sol and the three later reports
 
-For one or two fresh readers, append [the unsigned exercise](../../onboarding/unsigned.md) to the five original cards. This is a prepared invitation. No reader has answered this deck.
+For one or two fresh readers, append [the unsigned exercise](../../onboarding/unsigned.md) to the first five cards. [Two Sol readers](../sol-unsigned-01/README.md) completed the original packet. Thursday and Balance now have revised wording. Keep the findings back during a fresh reading.
 
 ~~~sh
 work=$(mktemp -d)
@@ -37,9 +37,9 @@ Use one seat for a single reader. Give each fresh context only its own player co
 
 > Work from the dated file you receive. When you think an answer is forced, say what alternative the latest evidence excluded.
 
-Use the same ten cards for both seats. Keep the equation and verifier's table back through **Slip** and **Later**. A generic integer continuation and an actual curve carry different claims. **Paths** reveals the arithmetic witnesses. **Heights** supplies the lift identity as a premise. **Balance** gives the exact total and asks what measurement would settle the earlier question. No previous visit, answer key, comparison between seats or other repository access is part of the opening invitation.
+Use the same ten cards for both seats. Keep the equation and verifier's table back through **Slip** and **Later**. A generic integer continuation and an actual curve carry different claims. **Paths** reveals the arithmetic witnesses. **Heights** supplies the lift identity as a premise. **Balance** asks what the total settles, then brings the two lower bounds on separate dates. No previous visit, answer key, comparison between seats or other repository access is part of the opening invitation.
 
-Archive as above. Before showing either reader the notes, save the first reading of **Tuesday** and the answers as written at **Slip**, **Later** and **Balance**. Check when a reader first distinguishes a zero in the path exercise from Bob's zero. Record any extra premise used to turn two equal bounds into two achieved bounds.
+Archive as above. Before showing either reader the notes, save the first reading of **Tuesday**, the answers as written and any [questions about the wording](../sol-unsigned-01/questions.md#before-the-notes-both-readers). Check when a reader first distinguishes a zero in the path exercise from Bob's zero. At **Balance** record what the first bound excludes, what the second excludes and what could supply either.
 
 Only afterwards, give out [the arithmetic](../../notes/unsigned.md) and [the two measurements](../../notes/balance.md). If there are two readers, ask one to look for a relation between different denominators that detects the common addition. Ask the other to try to certify a lower bound separately on each list and to run the attempt on 53771. One reader can take either question. Save the proposed tests before revealing [the shared-height calculation](../../notes/height.md). Keep future work separate from the frozen archive.
 
@@ -47,4 +47,4 @@ Only afterwards, give out [the arithmetic](../../notes/unsigned.md) and [the two
 
 The [first protocol](first.md) and [second protocol](../tie/plan.md) describe earlier questions. Their original packets, dates, first impressions and reviews are kept in [01](../sol-luna-01/record.md) and [02](../sol-luna-02/record.md). To check a saved sitting use `python3 -B reports/flight/flight.py status reports/sol-luna-01/raw` or change 01 to 02. To deal an earlier exercise with blank answers, add `--replay 01` or `--replay 02` to preparation in a new directory. It uses the actual recorded assignments. The old seeds are historical metadata. Rebuilding a saved archive preserves the recorded UTC times.
 
-The [tests](../../experiments/test_flight.py) compare both earlier decks byte for byte and check interruption, a missing answer, reordering and changed content. [Archive checks](../../experiments/test_sitting.py) reconstruct both views and check marks and visits.
+Use `--replay unsigned` for the two original Sol seats with blank answers. The [tests](../../experiments/test_flight.py) compare all three earlier decks byte for byte and check interruption, a missing answer, reordering and changed content. [Archive checks](../../experiments/test_sitting.py) reconstruct both views and check marks and visits.

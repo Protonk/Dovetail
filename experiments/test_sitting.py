@@ -26,10 +26,18 @@ class Sitting(unittest.TestCase):
     def test_tie(self):
         self.check_archive(REPORTS/"sol-luna-02", 64)
 
-    def check_archive(self, folder, total):
+    def test_unsigned(self):
+        folder = REPORTS/"sol-unsigned-01"
+        self.check_archive(folder, 20, seats=2)
+        self.check_visits(folder/"return", [
+            "../questions.md", "01-before.md", "02-before.md", "01-test.md", "02-test.md",
+            "02-check.md", "01-check.md", "revision.md", "01-revision.md", "02-revision.md",
+        ])
+
+    def check_archive(self, folder, total, seats=8):
         raw = folder / "raw"
         sessions = list(flight.sessions(raw))
-        self.assertEqual(len(sessions),8)
+        self.assertEqual(len(sessions), seats)
         logged = rows(raw / "times.csv")
         expected = [(r["seat"],stage) for r,cards,_,_ in sessions for stage in cards]
         self.assertEqual(len(expected),total)

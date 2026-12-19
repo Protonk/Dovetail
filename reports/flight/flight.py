@@ -14,6 +14,7 @@ CARDS = ROOT / "onboarding/cards.md"
 STAGES = ("tuesday", "thursday", "friday", "curves", "every")
 RETURNS = ROOT / "onboarding/unsigned.md"
 EXTRA = ("slip", "later", "paths", "heights", "balance")
+REPLAYS = {"01": "sol-luna-01", "02": "sol-luna-02", "unsigned": "sol-unsigned-01"}
 
 
 def packet(path=CARDS, stages=STAGES):
@@ -44,9 +45,9 @@ def prepare(path, seats=1, *, replay=None, unsigned=False):
         packets = [((f"{i:02}", "", topic, "dated"), cards) for i in range(1,seats+1)]
         player = HERE / "play.py"
     else:
-        if replay not in ("01","02") or seats != 1 or unsigned:
+        if replay not in REPLAYS or seats != 1 or unsigned:
             raise ValueError("A replay keeps the recorded roster")
-        raw = HERE.parent / ("sol-luna-"+replay) / "raw"
+        raw = HERE.parent / REPLAYS[replay] / "raw"
         packets = [(tuple(row[k] for k in ("seat","model","topic","order")), cards)
                    for row,cards,_,_ in sessions(raw)]
         source = {"replay": replay, "plan": digest(raw/"plan.json")}
@@ -166,7 +167,7 @@ def main():
     prep.add_argument("--unsigned", action="store_true", help="follow the five cards with the return exercise")
     choice = prep.add_mutually_exclusive_group()
     choice.add_argument("--seats", type=int, default=1)
-    choice.add_argument("--replay", choices=("01","02"), help="use a historical packet and roster")
+    choice.add_argument("--replay", choices=tuple(REPLAYS), help="use a historical packet and roster")
     subs.add_parser("status").add_argument("path", type=Path)
     collect = subs.add_parser("archive")
     collect.add_argument("path", type=Path)
