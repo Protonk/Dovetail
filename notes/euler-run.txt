@@ -1,0 +1,8 @@
+p 3 trace -3 no line for [2, 5]
+p 5 trace -4 no line for [3, 7]
+weight 2 level 234446 bad factors fixed (2, 117223) prime bound 14653
+places 7 k 162 j 41 D bits 251
+m 154734360 D 2202197170577516680327698018755405160681095860816955956930621037415318367921
+D positive nonsquare, local squares, row at 5 11 13 17 [None, None, (5, 10), (7, 7)]
+places 1717 k 75 j 20 D bits 167236
+D positive nonsquare, local squares, row at 5 11 13 17 [None, None, (5, 10), (7, 7)]
