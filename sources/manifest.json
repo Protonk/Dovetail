@@ -602,6 +602,44 @@
         }
       ]
     },
+    "ATG": {
+      "author": "OpenAI",
+      "title": "Arithmetic tensor geometry",
+      "version": "OpenAI Math Release, 11 December 2026 edition, title page dated 9 December",
+      "url": "https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf",
+      "passage": "Lemma 5.5 pp.14–15, Thm 16.7 pp.82–83, Thm A.1 p.92, Lemma A.4 p.94, (A.7) p.96 (PDF same)",
+      "pdf_page": 94,
+      "question": "After a feasible prefix, which symbols can come next at the remaining prime?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/ATG.pdf",
+          "url": "https://raw.githubusercontent.com/openai/math/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf",
+          "sha256": "532b755b3da3966c6bcca40d8fc0ecbace19c87170c0ee0eb41456185f763a68",
+          "role": "text",
+          "pages": 104
+        }
+      ]
+    },
+    "ETG": {
+      "author": "OpenAI",
+      "title": "Euclidean geometry in the asymptotic spectrum of tensors",
+      "version": "OpenAI Math Release, 24 November 2026 edition",
+      "url": "https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf",
+      "passage": "§3.1 Thm 3.1 statement p.11 (PDF same)",
+      "pdf_page": 11,
+      "question": "Which old evaluations are held fixed on inserting one more site?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/ETG.pdf",
+          "url": "https://raw.githubusercontent.com/openai/math/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf",
+          "sha256": "7800f8d812fefb03a080baf10662fa905cb932aaa3da94c8897eb8477fc385e5",
+          "role": "text",
+          "pages": 86
+        }
+      ]
+    },
     "PAULY": {
       "author": "Arno Pauly",
       "title": "On the topological aspects of the theory of represented spaces",
