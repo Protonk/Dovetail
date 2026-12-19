@@ -12,7 +12,7 @@ At 5 and 11 ask for infinity, at 13 for $(5,10)$. Changing just the point at 17 
 
 [Fable asked us to finish the descent](reports/fable-02/README.md). It shows that the first two points account for the unit classes and the next two directions account for the ideal classes killed by two. [Adding 19](paper/which-ten.md#which-fourteen) gives fourteen completions for every permitted record while the number of classes stays sixteen.
 
-[Thirty-one witnesses](paper/which-ten.md#thirty-one-witnesses) account for forty prime ideals. Forbid the factor 5 in the norms and [twenty-three become unreachable](paper/which-ten.md#which-primes-can-the-search-miss). On rational points the same distinction is visible at 11 and 13.
+[Thirty-one witnesses](paper/which-ten.md#thirty-one-witnesses) account for forty prime ideals. Forbid the factor 5 in the norms and [twenty-three become unreachable](paper/which-ten.md#which-primes-can-the-search-miss). A [square test](paper/which-ten.md#a-square-test-before-the-search) now decides this for every degree-one prime over $p>5$. It also explains why [one of the four directions needs fourth roots of unity](reports/fable-03/README.md#why-a-sign-misses-v) when read through the class group.
 
 Coming from [Wiles's problem statement](https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf), start with [the four points](paper/which-ten.md#how-many-directions-are-there). At 17 we see two independent classes modulo doubles. Together with a torsion check at 3 they already force the constant and linear Taylor coefficients to vanish. At 5 a third direction appears. What would make it force the quadratic coefficient to vanish?
 

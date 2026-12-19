@@ -389,6 +389,44 @@ and two primes apiece at $17,29,59,89,109,137,139$. Thus **23 of 40** are out of
 
 <!-- page -->
 
+## A square test before the search
+
+Take any degree-one prime $\mathfrak p_{p,r}$ with $p>5$. The search with only 2 allowed will reach it **if and only if**
+$$
+(4r-27)(12r-35)\quad\text{is a square modulo }p.
+$$
+We can prove this without the rank, even beyond the primes used for the descent.
+
+**A character from the cubic alone.** Put
+$$
+\delta=(4t-27)(12t-35)=945-464t+48t^2.
+$$
+The two factors have norms 1 and 625. Indeed $f(27/4)=-1/64$ and $f(35/12)=-625/1728$. Together with the signs at $-9,2,7$, this locates one root below 2, one between 2 and $35/12$, and one above $27/4$. Thus $\delta$ is totally positive. At $\mathfrak q$ over 5 the residue $4t+2$ has norm $3\bmod5$, so $(\delta)=\mathfrak m^4$.
+
+Every finite valuation is even. At both places above 2, $\delta\equiv1\bmod8$ is a square by Hensel's lemma applied at 1, since $v(\delta-1)>2v(2)$. Thus $K(\sqrt\delta)/K$ is everywhere unramified. Its splitting sign is an ordinary class group character by [Lemmermeyer, pp.9–10, pairing (5)](https://arxiv.org/pdf/1108.5674#page=10).
+
+The sign is $+1$ on $\lambda$. Since 3 is a nonsquare modulo 5, the residue at $\mathfrak q$ is a nonsquare. Thus the sign is $-1$ on $[\mathfrak q]$ and on $\mu$. Already this rules out every prime ideal of sign $-1$. For the converse use the 31 witnesses and $\mu^2=\lambda^2$. They give $[\mathrm{Cl}(K):G_2]\le2$. Thus the character is $\varepsilon$ and its kernel is exactly $G_2$. For $p>5$ the residue of $\delta$ is a unit, giving the announced test.
+
+**Three predictions outside the list.** These are the roots in §4, given there in the $b$ coordinate. The norms displayed here are signed.
+
+| $p$ | $b$ | $t$ | $\delta\bmod p$ | Witness or exclusion | Norm |
+|---:|---:|---:|---:|:---|---:|
+| 167 | 34 | 42 | 164 | Nonsquare | |
+| 467 | 441 | 455 | 349 | $t^2+9t-36$ | 3736 |
+| 487 | 427 | 30 | 31 | $t^2+3t-16$ | 1948 |
+
+**Where did this character come from?** [Fable](https://github.com/Protonk/Dovetail/tree/main/reports/fable-03) proposed using the product of the Kummer representatives of $P_1,P_3$. Reducing modulo $f$ gives
+$$
+\delta=(b+40)(b+32)\left(\frac{(t-3)(t-5)}{8(t-4)}\right)^2 .
+$$
+At a good $p>5$ with $\theta_p=b(r)$, we have $\varepsilon([\mathfrak p_{p,r}])=s_p(P_1+P_3)$. Indeed $s_p(P_1)s_p(P_3)$ reads the square class of $(b+40)(b+32)$ wherever it is a unit. Its norm is $16^2\cdot152^2$. The only exception for $p>5$ is $(p,r)=(19,4)$, where the root rule in §1 and the square test both give $+1$.
+
+For a rational point $P$ reducing to a double at 17, the preceding page gives $\varepsilon(c(P))=s_5(P)$. This detects $U$ and misses $V$.
+
+**Can another sign see $V$?** Every homomorphism $\mathrm{Cl}(K)\to\{1,-1\}$ kills $c(V)=\lambda^2$. With our full class group calculation we can [allow fourth roots of unity](https://github.com/Protonk/Dovetail/tree/main/reports/fable-03#why-a-sign-misses-v). Set $\psi(\lambda)=i$ and $\psi(\lambda/\mu)=1$. Then $\psi(c(P))=s_{13}(P)$ for every rational point. Indeed both give $+,+,-,+$ on the basis and $-1$ on $V$.
+
+<!-- page -->
+
 ## Which fourteen?
 
 **A second proof of exclusion.** The product of the four signs is a character of $E(\mathbb Q)/2E(\mathbb Q)$. We now know that $P_1,\ldots,P_4$ form a basis there. The product is $+1$ on each, so it is $+1$ everywhere. Reciprocity gave this answer without a rank bound and will follow the sign to a twist. The descent lets us try **any** further prime by testing four points.
@@ -673,7 +711,7 @@ The equality uses both lower vanishings. We doubled the archived bound on $g''(0
 $$
 r\le\operatorname{ord}_{T=0}L_p(E,T)
 $$
-for the ordinary cyclotomic series. With just $P_1,P_2,U$, three directions force its quadratic coefficient to vanish. Conversely, the computed nonzero fourth coefficient gives $r\le4$ without the descent.
+for the ordinary cyclotomic series. Already $P_1,P_2,U$ force its quadratic coefficient to vanish. The four points and the nonzero fourth coefficient give $r=\operatorname{ord}_{T=0}L_p(E,T)=4$ at both primes without the descent.
 
 * Without either rank bound, Theorems 1 and 2 and $\rho\in\{2,4\}$ survive.
 * Without the complex estimates, rank stays four. The low-order theorem gives $\rho\ge2$. Neither rank bound gives a complex upper bound of four.
@@ -694,6 +732,8 @@ For instance, under [the auxiliary conditions](https://github.com/Protonk/Doveta
 python3 -B experiments/directions.py
 python3 -B experiments/cover_primes.py
 python3 -B experiments/parents.py
+python3 -B experiments/parent_character.py
+python3 -B experiments/half_ideal.py
 python3 -B experiments/which_descent.py
 python3 -B experiments/descent_audit.py
 python3 -B experiments/fourteen.py
@@ -710,7 +750,7 @@ The last command also requires Lean 4.33.1. The full suite compares the archived
 
 For the Jacobi checks put $s=m^2$ and $A=ks+1$. Clearing by $(2s)^2$ gives $2(5A^2+113As-5238s^2)$. The second check uses $s^2$ and inverts 2 instead. Neither needs a factorization of $J$.
 
-**Descent.** [Fable](https://github.com/Protonk/Dovetail/tree/main/reports/fable-02) asked us to finish the descent. [The earlier calculation](https://github.com/manolosake/open-math-agents/blob/f53463daf511392325c5a84f3338bfde8f5be1cc/research/bsd/ArithmeticAndPadic234446.lean#L34-L47) uses 44 relations on 46 prime ideals. Our [first proof](https://github.com/Protonk/Dovetail/blob/main/reports/fable-02/audit-run.txt) uses 38 linear witnesses and induction. [Sol and Opus](https://github.com/Protonk/Dovetail/tree/main/reports/opus-sol-02) tested the shorter proof. The two new checks compare ideals without naming roots and by listing every root respectively.
+**Descent.** [Fable](https://github.com/Protonk/Dovetail/tree/main/reports/fable-02) asked us to finish the descent. [The earlier calculation](https://github.com/manolosake/open-math-agents/blob/f53463daf511392325c5a84f3338bfde8f5be1cc/research/bsd/ArithmeticAndPadic234446.lean#L34-L47) uses 44 relations on 46 prime ideals. Our [first proof](https://github.com/Protonk/Dovetail/blob/main/reports/fable-02/audit-run.txt) uses 38 linear witnesses and induction. [Sol and Opus](https://github.com/Protonk/Dovetail/tree/main/reports/opus-sol-02) tested the shorter proof. One check avoids naming roots and another lists every root. [Fable's return](https://github.com/Protonk/Dovetail/tree/main/reports/fable-03) led to the square test.
 
 **Antecedents.** The [Mordell–Weil sieve, Bruin–Stoll §3.2](https://arxiv.org/pdf/0906.1934#page=8) treats common inverse images of finite restrictions. The same equation appears in [Cremona's slide 28](https://johncremona.github.io/papers/bsd50.pdf#page=133) as 234446b1 and in [the current LMFDB record](https://www.lmfdb.org/EllipticCurve/Q/234446/a/1) as 234446.a1. [Submission 140030](https://github.com/lefttosolve2/open-math-agents/pull/140030) uses the same four primes with a different root at 17. [Submission 159036](https://github.com/lefttosolve2/open-math-agents/pull/159036) classifies zeros of an even series with explicit coefficient hypotheses. See [the source comparison](https://github.com/Protonk/Dovetail/blob/main/notes/which-ten-sources.md) for normalizations and overlap. We make no claim of priority.
 

@@ -2,6 +2,15 @@
 
 Use [source keys](sources/README.md). @ denotes the one-based PDF page. Replay of an external result opens a passage or exercises a consequence. It does not verify its proof. All curve claims below concern nonsingular integral models over Q.
 
+## Can we decide before the search? · 19 December 2026
+
+Status | Quantifiers and assumptions | Evidence and replay
+---|---|---
+Arithmetic equivalence using ordinary class field theory | In §2's cubic, for every degree-one prime $(p,t-r)$ over $p>5$, some integral $z$ there has absolute norm $2^ip$, $i\ge0$, iff $(4r-27)(12r-35)$ is a square modulo $p$. For exclusion use the totally positive representative congruent to 1 modulo 8 with ideal $\mathfrak m^4$. For sufficiency also use the 31 witnesses and $\mu^2=\lambda^2$. An exhaustive search never reaches a negative case. | [Proof](paper/which-ten.md#a-square-test-before-the-search), [RAYPAIR@9–10](sources/README.md), [planned trials](reports/fable-03/plan.md), [first run](reports/fable-03/first-run.txt), `python3 -B experiments/parent_character.py`
+Two evaluations and controls | At good $p>5$ and $\theta_p=b(r)$ the ideal character equals $s_p(P_1+P_3)$ with the derivative rule at $(19,4)$. For every rational point on Stein its half-ideal gives the Jacobi calculation in the report, including the factors at 5. Eleven specified rows and 80 nonzero signed choices in a three-value box agree with local addition. Changing the root at 17, dropping a unit and omitting 5 each give errors. | [Calculation](reports/fable-03/README.md#the-test-on-points), [run](reports/fable-03/points-run.txt), `python3 -B experiments/half_ideal.py`
+Arithmetic deduction and exact checks | For all rational points on Stein, the character $\psi(\lambda)=i,\ \psi(\lambda/\mu)=1$ evaluated on $c(P)$ gives $s_{13}(P)$. Uses the full class group and the point basis modulo doubles. Every ordinary class character valued in signs kills $c(V)$. A direct check uses three odd factors of the ideal of $V$. | [Calculation](reports/fable-03/README.md#why-a-sign-misses-v), [witnesses](reports/fable-03/v-first.txt), `python3 -B -m unittest discover -s experiments -p test_parent_character.py`
+Reader record | One isolated Fable session at a10c6ac. The first reading was confined to the revised paper. The second message included the new representative, three results and a question about the two evaluations. The visitor did not see the subsequent tests or final paper. | [First account](reports/fable-03/first.md), [return](reports/fable-03/second.md), [scope and receipt](reports/fable-03/README.md#record)
+
 ## Which primes can the machine miss? · 19 December 2026
 
 Status | Quantifiers and assumptions | Evidence and replay

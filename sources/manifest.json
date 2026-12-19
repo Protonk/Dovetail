@@ -1729,9 +1729,9 @@
       "version": "arXiv:1108.5674v1, 29 Aug 2011",
       "retrieved": "2026-12-19",
       "url": "https://arxiv.org/pdf/1108.5674#page=10",
-      "passage": "Definitions and Lemma 2.1 p.2, Artin symbols pp.9–10, Theorem 6.3 pairing (2) p.10 (PDF same)",
+      "passage": "Definitions and Lemma 2.1 p.2, Artin symbols pp.9–10, Theorem 6.3 pairings (2) and (5) p.10 (PDF same)",
       "pdf_page": 10,
-      "question": "When is an odd ideal a square in the ray class group modulo 4 and all real places?",
+      "question": "When is an odd ideal a square in the ray class group modulo 4 and all real places? Which residue tests descend to the ordinary class group?",
       "status": "pdf",
       "files": [
         {
