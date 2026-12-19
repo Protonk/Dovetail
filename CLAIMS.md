@@ -2,6 +2,16 @@
 
 Use [source keys](sources/README.md). @ denotes the one-based PDF page. Replay of an external result opens a passage or exercises a consequence. It does not verify its proof. All curve claims below concern nonsingular integral models over Q.
 
+## Which primes can the machine miss? · 19 December 2026
+
+Status | Quantifiers and assumptions | Evidence and replay
+---|---|---
+Arithmetic equivalence | In the fixed cubic for Stein, every degree-one prime above $p>5$ eventually occurs in the unrestricted norm search iff its class belongs to the subgroup generated above 2 and 5. Stripping only 2 replaces that subgroup by $\langle\lambda\rangle$. Requires exhaustive enumeration of integral elements. Waiting for an excluded pair never terminates. | [Both directions](reports/opus-sol-02/before.md#what-can-the-norm-search-print), [field](paper/which-ten.md#2-a-restriction-on-every-rational-point), [plan](reports/opus-sol-02/plan.md)
+Written proof and exact checks | Four residue tests on two units and two elements with square ideals give $H\simeq C_4\times C_2$ before the upper bound. Of the 40 positions for $5<p\le152$, all have monic witnesses for $H$. Exactly 17 have witnesses using only 2 and 23 are excluded even with unrestricted coefficients. Uses Dirichlet's unit theorem. | [Proof](reports/opus-sol-02/before.md#how-to-refuse-a-request-before-completing-the-census), [initial restriction](reports/opus-sol-02/two-first.txt), [inventory](reports/opus-sol-02/run.txt), `python3 -B experiments/parents.py`
+Finite certificate | When each slip accounts for one position and the only additional relation per prime is its full product, 31 slips suffice and are necessary for coverage, 53 to survive any one withdrawal. The caller checks every prime through Minkowski's bound and needs no root labels from the producer. This proves $H=\mathrm{Cl}(K)$. Tripling a relation tests the difference between integral and binary information. | [Proof and scope](reports/opus-sol-02/README.md#a-verifier-that-receives-no-root-list), [deletions](experiments/test_parents.py), `python3 -B experiments/cover_primes.py`
+Reader and controls | At a split prime with all three verified positions available, a deterministic receiver sees the positions in order. At length $n\ge3$ the current answer and every single retrospective deletion require $n+2$ possible records, or $3n+4$ for arbitrary continuations. Valid indices, no replay or outside clock. | [Proof](reports/opus-sol-02/README.md#how-much-must-survive), [run](reports/opus-sol-02/withdraw-run.txt), `python3 -B -m unittest discover -s experiments -p test_parents.py -v`
+Paired readings | Sol and Opus received three identical questions apiece, one conversation each. The first question withheld the example at 53. Both later saw the controls. The second answers are preserved before corrections. | [Messages and first accounts](reports/opus-sol-02/README.md#three-questions-for-two-readers), [scope and Berman receipt](reports/opus-sol-02/README.md#record-of-the-visits)
+
 ## Fable reads Which Ten? · 19 December 2026
 
 Status | Quantifiers and assumptions | Evidence and replay

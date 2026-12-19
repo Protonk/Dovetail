@@ -2,6 +2,8 @@
 
 19 December 2026 · [Question](README.md) · [Fable's board](reports/fable-01/board.md) · [Earlier return notes](HISTORY.md)
 
+[Which primes can the machine miss?](reports/opus-sol-02/README.md) Sol and Opus tried to break the verifier. Start with the [31 forms](experiments/cover_primes.py), then withdraw one. The investigation is separate from the current paper.
+
 **If the complex second derivative is nonzero, what could we construct from it that bounds the rational rank by two?**
 
 [Fable's return](reports/fable-02/second.md) prompted the [new ending](paper/which-ten.md#the-next-two-coefficients). Already $P_1,P_2,U$ would contradict such a bound. In the [descent](paper/which-ten.md#what-did-the-four-points-measure), $U=3P_1+P_2+P_4$ is the first direction outside the two unit classes. Its class modulo doubles is the same as that of the point below.
