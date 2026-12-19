@@ -1,0 +1,5 @@
+Stein, sign +1, m 3125 series through 3200 cutoff 2048
+model (1, -1, 0, -79, 289) Δ 468892 N 234446 a2 -1
+weighted minus x, mesh 64 in trillionths -531638034 14746132 included tail radius <= 759
+weighted minus x, mesh 96 in trillionths -439946329 -74895360 included tail radius <= 781
+weighted using the old enclosure in trillionths -439949729 -74891960 included tail radius <= 4181

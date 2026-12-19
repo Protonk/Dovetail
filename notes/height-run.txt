@@ -1,0 +1,18 @@
+sign +1, m 3125 series through 3200 mesh denominator 64
+model (1, -1, 0, -79, 289) Δ 468892 N 234446 a2 -1
+N 234446 q times 10000000000000000 9871073057096488 9871073057096489
+m 3125 weighted comparison error <= 324 / 10^ 3
+m 15625 weighted comparison error <= 118 / 10^ 11
+m 78125 weighted comparison error <= 281 / 10^ 48
+constant weight in trillionths -6494247550 -6494247548 included tail radius <= 1
+weighted minus x in trillionths -936166755 419274854 included tail radius <= 404529481
+weighted using the old enclosure in trillionths -936170155 419278254 included tail radius <= 404532881
+model (1, 0, 0, -30, 41) delta 914107 c4 1441 N 53771
+p 5 point is double (False, True)
+p 7 point is double (True, False)
+N 53771 q times 10000000000000000 9732677651916574 9732677651916575
+m 3125 weighted comparison error <= 432 / 10^ 6
+m 15625 weighted comparison error <= 338 / 10^ 22
+m 78125 weighted comparison error <= 383 / 10^ 97
+constant weight in trillionths 4451464 4451466 included tail radius <= 1
+weighted directly in trillionths 2875946897924 3126678648928 included tail radius <= 149

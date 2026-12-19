@@ -2,6 +2,7 @@ import Dovetail.Reader
 import Dovetail.Recognition
 import Dovetail.Revision
 import Dovetail.Signs
+import Dovetail.Unsigned
 open Dovetail Bound
 
 theorem atStop (s : Reports) (a b t : Nat) (h : s.Sound a b)
@@ -151,3 +152,21 @@ theorem spend : pick ⟨1, 1⟩ = true ∧ fits ⟨1, 1⟩ true ∧ fits ⟨1, 1
   simp [pick, fits]
 
 end CommonSigns
+
+namespace LaterReports
+open Dovetail.Unsigned
+
+-- Give away even the second sign. Both earlier values still fit.
+theorem two :
+    next 16 (-10) = -40 ∧ next 0 10 = -40 ∧
+    ∀ a b : Int, b.natAbs = 10 → next a b = -40 → a = 0 ∨ a = 16 := by
+  refine ⟨rfl, rfl, ?_⟩
+  unfold next
+  omega
+
+-- The additional report decides the old zero without any sign.
+theorem three :
+    next (-10) (-40) = 210 ∧ next 10 (-40) = 110 ∧
+    recover 10 40 210 = 32000 ∧ recover 10 40 110 = 0 := by decide
+
+end LaterReports

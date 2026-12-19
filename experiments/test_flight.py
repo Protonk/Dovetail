@@ -36,6 +36,31 @@ class Desk(unittest.TestCase):
         with self.assertRaises(ValueError):
             flight.prepare(self.out, 0)
 
+    def test_unsigned(self):
+        many = self.desk.parent / "returns"
+        flight.prepare(many, 2, unsigned=True)
+        a, b = list(flight.sessions(many))
+        self.assertEqual(a[1], b[1])
+        self.assertEqual(tuple(a[1]), flight.STAGES + flight.EXTRA)
+        for stage, text in flight.packet().items():
+            self.assertEqual(a[1][stage], text)
+        with self.assertRaises(ValueError):
+            flight.prepare(self.out, unsigned=True, replay="01")
+        for row, cards, _, _ in (a, b):
+            seat = row["seat"]
+            for stage, text in cards.items():
+                page = play.deal(many, seat)
+                self.assertIn(text, page)
+                if stage in ("slip", "later"):
+                    self.assertNotIn("53771", page)
+                if stage == "slip":
+                    self.assertNotIn("210", page)
+                play.deal(many, seat, stage, "fixture-"+stage+"\n")
+        flight.archive(many, self.out)
+        self.assertNotIn("fixture-slip", (self.out/"first/01.md").read_text())
+        self.assertIn("fixture-balance", (self.out/"full/02.md").read_text())
+        self.assertEqual((self.out/"raw/01/slip.md").read_text(), "fixture-slip\n")
+
     def test_routes(self):
         flight.prepare(self.out,replay="01")
         self.compare_saved("01")

@@ -1,0 +1,21 @@
+prime, traces on Stein and 53771, multiplicity
+251 6 -6 111
+499 -7 17 56
+751 32 26 2
+K = sum of multiplicity times log(prime)^2
+N 234446 old second moment multiplier 0
+m 25 at 9 11 12 -16 -14 8
+m 125 at 9 11 12 4 12 -8
+lower -54 T_0 through T_3 16 -10 -40 210
+unsigned weighted returns 1 through 3 in units of 2K 10 40 210
+125 T_0^2 32000
+anchor at 12/25 in units of K -16
+N 53771 old second moment multiplier 0
+m 25 at 9 11 12 0 -2 -8
+m 125 at 9 11 12 -2 0 6
+lower -10 T_0 through T_3 0 10 -40 110
+unsigned weighted returns 1 through 3 in units of 2K 10 40 110
+125 T_0^2 0
+anchor at 12/25 in units of K 16
+full second moment multipliers at 5 through 3125 -6 20 -50 100 -150
+two offsets in units of x/Omega+ 800 -800

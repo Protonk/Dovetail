@@ -12,16 +12,18 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 CARDS = ROOT / "onboarding/cards.md"
 STAGES = ("tuesday", "thursday", "friday", "curves", "every")
+RETURNS = ROOT / "onboarding/unsigned.md"
+EXTRA = ("slip", "later", "paths", "heights", "balance")
 
 
-def packet():
-    _, *blocks = CARDS.read_text().split("\n## ")
+def packet(path=CARDS, stages=STAGES):
+    _, *blocks = path.read_text().split("\n## ")
     cards = {}
     for block in blocks:
         name, body = block.split("\n", 1)
         cards[name.lower()] = body.strip()
-    if tuple(cards) != STAGES or len(blocks) != len(cards) or not all(cards.values()):
-        raise ValueError("Check the card boundaries in "+str(CARDS))
+    if tuple(cards) != stages or len(blocks) != len(cards) or not all(cards.values()):
+        raise ValueError("Check the card boundaries in "+str(path))
     return cards
 
 
@@ -29,16 +31,20 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def prepare(path, seats=1, *, replay=None):
+def prepare(path, seats=1, *, replay=None, unsigned=False):
     if replay is None:
         if seats < 1:
             raise ValueError("Give at least one seat")
         cards = packet()
-        packets = [((f"{i:02}", "", "finality", "dated"), cards) for i in range(1,seats+1)]
         source = {"cards": digest(CARDS), "desk": digest(Path(__file__))}
+        if unsigned:
+            cards.update(packet(RETURNS, EXTRA))
+            source["unsigned"] = digest(RETURNS)
+        topic = "unsigned" if unsigned else "finality"
+        packets = [((f"{i:02}", "", topic, "dated"), cards) for i in range(1,seats+1)]
         player = HERE / "play.py"
     else:
-        if replay not in ("01","02") or seats != 1:
+        if replay not in ("01","02") or seats != 1 or unsigned:
             raise ValueError("A replay keeps the recorded roster")
         raw = HERE.parent / ("sol-luna-"+replay) / "raw"
         packets = [(tuple(row[k] for k in ("seat","model","topic","order")), cards)
@@ -157,6 +163,7 @@ def main():
     subs = parser.add_subparsers(dest="action", required=True)
     prep = subs.add_parser("prepare")
     prep.add_argument("path", type=Path)
+    prep.add_argument("--unsigned", action="store_true", help="follow the five cards with the return exercise")
     choice = prep.add_mutually_exclusive_group()
     choice.add_argument("--seats", type=int, default=1)
     choice.add_argument("--replay", choices=("01","02"), help="use a historical packet and roster")
@@ -167,7 +174,7 @@ def main():
     args = parser.parse_args()
     try:
         if args.action == "prepare":
-            prepare(args.path, args.seats, replay=args.replay)
+            prepare(args.path, args.seats, replay=args.replay, unsigned=args.unsigned)
         elif args.action == "status":
             status(args.path)
         else:

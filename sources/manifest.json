@@ -1508,6 +1508,42 @@
           "pages": 50
         }
       ]
+    },
+    "LRETURN": {
+      "author": "Adam Hyland",
+      "title": "What a Return Remembers",
+      "version": "0ae637a90ae33828bc557e74b4085e2343cd1427",
+      "url": "https://github.com/Protonk/landfall/blob/0ae637a90ae33828bc557e74b4085e2343cd1427/papers/return-remembers/WHAT-A-RETURN-REMEMBERS.md",
+      "passage": "Markdown §§3, 5–6, common report words and rearming at arrivals",
+      "pdf_page": null,
+      "question": "When can later reports decide an earlier comparison?",
+      "status": "sibling",
+      "files": [
+        {
+          "path": "../landfall/papers/return-remembers/WHAT-A-RETURN-REMEMBERS.md",
+          "sha256": "a6e5fecb0ed87ccb862dd9e03274a9fc40ab4bf093fa0c1f11257ea8bbcf3794",
+          "role": "sibling",
+          "url": "https://github.com/Protonk/landfall/blob/0ae637a90ae33828bc557e74b4085e2343cd1427/papers/return-remembers/WHAT-A-RETURN-REMEMBERS.md"
+        }
+      ]
+    },
+    "LREPAIR": {
+      "author": "Adam Hyland",
+      "title": "What Must Be Put Right",
+      "version": "0ae637a90ae33828bc557e74b4085e2343cd1427",
+      "url": "https://github.com/Protonk/landfall/blob/0ae637a90ae33828bc557e74b4085e2343cd1427/papers/what-must-be-put-right/WHAT-MUST-BE-PUT-RIGHT.md",
+      "passage": "Markdown, Two boxes in Dido’s ledger and What can Dido write without the sign?",
+      "pdf_page": null,
+      "question": "Which instructions admit a common repair after the direction is lost?",
+      "status": "sibling",
+      "files": [
+        {
+          "path": "../landfall/papers/what-must-be-put-right/WHAT-MUST-BE-PUT-RIGHT.md",
+          "sha256": "d7d5bc31f1a8089fe3a29792b70749cb0236980b6ffd4b00f2fd24e141c60fc0",
+          "role": "sibling",
+          "url": "https://github.com/Protonk/landfall/blob/0ae637a90ae33828bc557e74b4085e2343cd1427/papers/what-must-be-put-right/WHAT-MUST-BE-PUT-RIGHT.md"
+        }
+      ]
     }
   }
 }
