@@ -1,0 +1,86 @@
+d 177 primes [3, 59] local square signs -1 -1 Selmer size 4
+  X Y e mask z 3232 52840 1 4 (9, 22, -270)
+  X Y e mask z 5632 203320 1 3 (-47, -250, 3770)
+  rational (0, 3, 4, 7) size at 17 4 size at 17,5 4 rule 011 zero on all rational classes [227]
+d 201 primes [3, 67] local square signs -1 1 Selmer size 16
+  X Y e mask z 3568 75752 1 4 (3, 10, 102)
+  X Y e mask z 5248 100648 1 3 (53, -2, -2462)
+  exclude 1 helper 4 a b sqrtNorm 22 3 775 roots 0 60 signs 1 -1
+  exclude 8 helper 1 a b sqrtNorm -25 3 802 roots 0 39 signs -1 1
+  exclude 14 helper 2 a b sqrtNorm -4 1 31 roots 0 8 signs -1 1
+  rational (0, 3, 4, 7) size at 17 4 size at 17,5 4 rule 011 zero on all rational classes [227]
+d 249 primes [3, 83] local square signs -1 1 Selmer size 16
+  X Y e mask z 4240 126712 1 14 (-105, -1062, 14326)
+  X Y e mask z 4696 67888 1 11 (233, -474, -7638)
+  exclude 1 helper 2 a b sqrtNorm 16 1 301 roots 0 45 signs 1 -1
+  exclude 2 helper 1 a b sqrtNorm -17 1 302 roots 2 49 signs -1 1
+  exclude 8 helper 1 a b sqrtNorm -25 3 802 roots 0 46 signs -1 1
+  rational (0, 5, 11, 14) size at 17 2 size at 17,5 4 rule - zero on all rational classes []
+d 409 primes [409] local square signs 1 1 Selmer size 16
+  X Y e mask z -16384 48232 1 11 (1813, -1074, -75358)
+  X Y e mask z 12120 550352 1 6 (109, 78, -4526)
+  exclude 1 helper 2 a b sqrtNorm 16 1 301 roots 109 signs -1
+  exclude 2 helper 1 a b sqrtNorm -17 1 302 roots 370 signs -1
+  exclude 8 helper 1 a b sqrtNorm -25 3 802 roots 54 signs -1
+  rational (0, 6, 11, 13) size at 17 1 size at 17,5 2 rule - zero on all rational classes []
+d 577 primes [577] local square signs 1 -1 Selmer size 4
+  X Y e mask z 20632 1707760 1 3 (-93, -510, 7790)
+  X Y e mask z 424856 112473296 5 9 (557, -2, -24462)
+  rational (0, 3, 9, 10) size at 17 4 size at 17,5 4 rule 101 zero on all rational classes [113]
+d 849 primes [3, 283] local square signs 1 1 Selmer size 16
+  X Y e mask z 10288 1662776 1 1 (-11, -74, 946)
+  X Y e mask z 16792 190864 1 11 (-13, -1470, 10926)
+  exclude 2 helper 3 a b sqrtNorm 33 1 1148 roots 2 12 signs 1 -1
+  exclude 4 helper 4 a b sqrtNorm 40 1 1663 roots 2 70 signs -1 1
+  exclude 7 helper 2 a b sqrtNorm -11 7 730 roots 0 49 signs 1 -1
+  rational (0, 1, 10, 11) size at 17 2 size at 17,5 4 rule - zero on all rational classes []
+d 921 primes [3, 307] local square signs -1 1 Selmer size 4
+  X Y e mask z -2792 4171312 1 4 (39, 34, -1482)
+  X Y e mask z 25600 1402984 1 6 (-57, -262, 5798)
+  rational (0, 2, 4, 6) size at 17 2 size at 17,5 2 rule - zero on all rational classes [227, 47]
+d 1281 primes [3, 7, 61] local square signs -1 1 Selmer size 16
+  X Y e mask z 24592 648152 1 14 (-219, -2610, 22114)
+  X Y e mask z 25432 304912 1 1 (1, -26, 202)
+  exclude 2 helper 4 a b sqrtNorm 35 2 1391 roots 2 5 29 signs 1 1 -1
+  exclude 4 helper 4 a b sqrtNorm 40 1 1663 roots 2 0 14 signs -1 -1 -1
+  exclude 8 helper 2 a b sqrtNorm -37 2 1399 roots 0 0 27 signs -1 -1 -1
+  rational (0, 1, 14, 15) size at 17 4 size at 17,5 4 rule 000 zero on all rational classes [5]
+d 1561 primes [7, 223] local square signs -1 1 Selmer size 16
+  X Y e mask z 37888 1150568 1 3 (-93, -366, 6542)
+  X Y e mask z 38900 1522676 1 15 (-4709, -20622, 352126)
+  exclude 1 helper 3 a b sqrtNorm 10 1 137 roots 2 198 signs 1 -1
+  exclude 4 helper 1 a b sqrtNorm -11 1 139 roots 0 93 signs -1 1
+  exclude 5 helper 1 a b sqrtNorm -152 37 9266 roots 6 132 signs 1 -1
+  rational (0, 3, 12, 15) size at 17 4 size at 17,5 4 rule 101 zero on all rational classes [113]
+d 3049 primes [3049] local square signs -1 1 Selmer size 16
+  X Y e mask z -122152 708944 1 14 (-2611, -16546, 230738)
+  X Y e mask z 60784 891880 1 4 (-13, -150, 390)
+  exclude 1 helper 2 a b sqrtNorm 16 1 301 roots 2819 signs -1
+  exclude 2 helper 1 a b sqrtNorm -17 1 302 roots 878 signs -1
+  exclude 7 helper 1 a b sqrtNorm -2 3 142 roots 2441 signs -1
+  rational (0, 4, 10, 14) size at 17 4 size at 17,5 4 rule 110 zero on all rational classes [47]
+d 4201 primes [4201] local square signs 1 1 Selmer size 16
+  X Y e mask z 68208 10413848 1 4 (51, 106, -1658)
+  X Y e mask z 81980 2966276 1 7 (-145, -3766, 32774)
+  exclude 1 helper 4 a b sqrtNorm 22 3 775 roots 1231 signs -1
+  exclude 8 helper 1 a b sqrtNorm -25 3 802 roots 3215 signs -1
+  exclude 14 helper 1 a b sqrtNorm -12 5 609 roots 1470 signs -1
+  rational (0, 3, 4, 7) size at 17 4 size at 17,5 4 rule 011 zero on all rational classes [227]
+prime 5 (root,mask) ((1, 6),)
+prime 11 (root,mask) ((10, 12),)
+prime 13 (root,mask) ((2, 4),)
+prime 17 (root,mask) ((0, 9), (8, 7), (12, 14))
+prime 47 (root,mask) ((41, 1),)
+prime 73 (root,mask) ((52, 14),)
+prime 113 (root,mask) ((39, 15),)
+prime 137 (root,mask) ((63, 12), (83, 8), (131, 4))
+prime 227 (root,mask) ((75, 8),)
+prime 3947 (root,mask) ((2020, 5), (2817, 1), (3060, 4))
+d 249 rule at 137 and 5 101
+d 409 rule at 137 and 5 110
+d 249 rule at 3947 and 5 110
+d 409 rule at 3947 and 5 110
+Stein 17 and 5 bits on U,V 1 0 joint size 8
+Stein 17 and 11 bits on U,V 1 1 joint size 8
+Stein 17 and 13 bits on U,V 0 1 joint size 8
+Stein 17 and 73 bits on U,V 0 0 joint size 4

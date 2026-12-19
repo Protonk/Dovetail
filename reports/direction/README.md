@@ -132,6 +132,8 @@ Distinct nonzero classes on each row pair give two independent directions since 
 
 ## What I would ask next
 
+*Follow-up on 19 December.* [Which of four primes must see only doubles?](../three/README.md) answers the two outstanding rank questions on 249 and 409 and gives examples of every possible rule at 17 and 5.
+
 **When two rational classes already fill the quotient at 17, can a nonzero complex quadratic coefficient force the class at 5 to be determined by the class at 17?**
 
 On Stein this would permit $V$ in the kernel and forbid $U$. With the actual $P_1,P_2$, it would give the precise equation $s_5=s_{17,12}$, or the missing observation at 227. A rational $V$ in addition to two independent classes at 17 would itself give rank at least three. The proposed test could pass such a record. It would therefore be weaker in its conclusion than a rank bound of two.

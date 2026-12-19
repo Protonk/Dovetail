@@ -1,0 +1,18 @@
+P 1 F (1, 2, 63, 46, 9) disc 120036352 /117223 1024
+roots at 3 83 409 0 45 109
+roots mod 2^k for k=1..10 0 0 0 0 0 0 0 0 0 0
+line P 2 a b sqrtNorm 16 1 301 signs 1 -1 -1
+line P 3 a b sqrtNorm 10 1 137 signs 1 1 -1
+line P 4 a b sqrtNorm 22 3 775 signs 1 -1 -1
+P 2 F (1, 2, 57, -60, 16) disc 120036352 /117223 1024
+roots at 3 83 409 2 49 370
+roots mod 2^k for k=1..10 2 4 4 8 4 0 0 0 0 0
+line P 1 a b sqrtNorm -17 1 302 signs -1 1 -1
+line P 3 a b sqrtNorm 33 1 1148 signs 1 -1 1
+line P 4 a b sqrtNorm 35 2 1391 signs 1 -1 -1
+P 4 F (1, 2, 45, -128, 84) disc 120036352 /117223 1024
+roots at 3 83 409 0 46 54
+roots mod 2^k for k=1..10 2 4 4 4 4 8 16 16 16 16
+line P 1 a b sqrtNorm -25 3 802 signs -1 1 -1
+line P 2 a b sqrtNorm -37 2 1399 signs -1 1 -1
+line P 3 a b sqrtNorm -41 1 1664 signs 1 -1 -1

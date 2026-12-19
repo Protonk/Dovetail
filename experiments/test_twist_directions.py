@@ -130,3 +130,31 @@ class Directions(TestCase):
             self.assertGreater(int(line.rsplit("(",1)[1].split(",")[0]),0)
         self.assertTrue(all("(-" in line.rsplit(" ",2)[-2]
                             for line in (HERE/"wide.txt").read_text().splitlines()[5:]))
+
+        # Hide known primes and check the new error budget against exact
+        # coefficients, including products with a single hidden prime.
+        last = 117223
+        hidden = base[:last+1]
+        signed,budget = m.extend(hidden,3*last,True)
+        self.assertEqual(len(signed),2*last+1)
+        for n in range(last+1,3*last+1):
+            term = signed[n] if n<len(signed) else 0
+            if abs(base[n]-term)>budget[n-last-1]:
+                self.fail("tail bound at "+str(n))
+        self.assertEqual(signed[2*last],base[2*last])
+        p = next(j for j in range(last+1,2*last) if w.prime(j) and base[j])
+        self.assertEqual(signed[p],0)
+        self.assertGreaterEqual(budget[p-last-1],abs(base[p]))
+        with self.assertRaises(AssertionError):
+            m.enclose(base,4201,2)
+        for name,cases,refine in (("moments",m.EXTRA,False),
+                                  ("larger",m.LARGER,False),
+                                  ("refined",m.LARGER,True)):
+            with redirect_stdout(StringIO()) as out:
+                m.run(base,cases,refine)
+            self.assertEqual(out.getvalue(),(HERE.parent/"three"/(name+".txt")).read_text())
+            for row in out.getvalue().splitlines():
+                if row[0].isdigit():
+                    lower,upper = map(int,row.rsplit("(",1)[1][:-1].split(","))
+                    self.assertGreater(upper,0)
+                    self.assertEqual(lower<0,name=="larger" and row.startswith("4201 "))

@@ -1,0 +1,6 @@
+E twists, c=2*pi/(d*sqrt(234446)), sign +1, g(z)=c^(-z) Gamma(1+z) L(1+z)
+v=k/8 through 18, up to 760000 terms per sample, 128-bit fractional Horner
+absolute tail blocks of 5000 through 2280000 then divisor and geometric bounds
+include composites only above 380000, omitted primes still charged
+d j terms finite_interval Fourier_tail full_interval in units 1e-6 for g^(j)(0)/j!
+4201 2 25773486 (32928294, 32928295) 9700654 (23227641, 42628948)
