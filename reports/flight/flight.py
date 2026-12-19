@@ -14,7 +14,8 @@ CARDS = ROOT / "onboarding/cards.md"
 STAGES = ("tuesday", "thursday", "friday", "curves", "every")
 RETURNS = ROOT / "onboarding/unsigned.md"
 EXTRA = ("slip", "later", "paths", "heights", "balance", "morning", "evening", "meter", "again")
-REPLAYS = {"01": "sol-luna-01", "02": "sol-luna-02", "unsigned": "sol-unsigned-01"}
+REPLAYS = {"01": "sol-luna-01", "02": "sol-luna-02",
+           "unsigned": "sol-unsigned-01", "witness": "sol-unsigned-02"}
 
 
 def packet(path=CARDS, stages=STAGES):

@@ -30,7 +30,9 @@ After [Opus and Sol](reports/opus-sol-01/README.md), try [the day Bob wrote four
 
 [Can we get even the first witness?](notes/witnesses.md) After [two Sol readings](reports/sol-unsigned-01/README.md), let the proof of $A\ge16K$ arrive first. On Stein that gives $x\le0$. At a true zero every finite list of our common-height error estimates still permits either sign. [Four paths](notes/witnesses.md#make-the-first-witness-fail) leave Stein's readings unchanged and make this first bound fail on 53771. Which input would a proof have to use to distinguish the files?
 
-After Balance, give the reader [the question alone](onboarding/first-witness.md) before revealing the paths.
+After the fourteen cards, give the reader [the question alone](onboarding/first-witness.md) before revealing the paths. Hold the [two further exercises](onboarding/after-witness.md) for a return.
+
+[Two fresh readers](reports/sol-unsigned-02/README.md) asked about the signed integral above a cut. [Each tail on Stein changes sign once](notes/cuts.md), while both on 53771 stay positive. Put the cut at the unique positive zero of the base tail. Can the four rational points tell us whether the negative area before that cut, weighted by distance from the center, is at least the positive area beyond it?
 
 * For the original curve, the [first interval](notes/four-run.txt) for $\widetilde\Lambda''(1)/4$ was $[-221871,221871]10^{-6}$. The [weighted sum](notes/contrast.md#what-can-be-signed) narrows it to within $[-3.4,3.4]10^{-9}$ with tails included. A proof of vanishing would close the file at four. A certified nonzero value would force a crossing. Compare the two [synthetic germs](notes/four.md#try-to-spend-it-again).
 * If an idea uses nonvanishing of central twists, explain how it gets information at the trivial character in the complex variable. The [two towers](notes/charles.md#what-returns-to-bob) already supply infinitely many nonzero twisted values.

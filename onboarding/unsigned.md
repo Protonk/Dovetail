@@ -16,7 +16,7 @@ What does the new report settle? Try $210$ in place of $110$. Can three later ma
 
 ## Paths
 
-Here are real arithmetic inputs for the exercise. On either curve $z_m(a)$ is the normalized real modular symbol of the path at $a/m$. It is periodic in $a$ modulo $m$, with $z_m(-a)=z_m(a)$. At the denominators below the entries are certified integers. Use $a=9,11,12$ in that order.
+On either curve $z_m(a)$ is the normalized real modular symbol of the path at $a/m$. It is periodic in $a$ modulo $m$, with $z_m(-a)=z_m(a)$. For $m=25,125$ it is a certified integer for **every** numerator coprime to $m$. The table gives $a=9,11,12$ in that order.
 
 Curve | $z_{25}$ | $z_{125}$
 ---|---|---
@@ -38,7 +38,7 @@ $$
 I_{m,a}(t)=\frac{4\pi}{\Omega^+}\int_0^\infty
 \operatorname{Re} f(a/m+iy)(m\sqrt N y)^t\,dy .
 $$
-Here $N$ is the conductor, $\Omega^+$ the least positive real period and $f$ the normalized newform with real coefficients. At zero this gives $z_m(a)$. The second derivative inserts a squared logarithm. The lift equation at 5 still holds.
+Here $N$ is the conductor, $\Omega^+$ the least positive real period and $f$ the normalized newform with real coefficients. At zero this gives $z_m(a)$. The new reading is the second derivative at zero of a sum of these functions. Differentiating twice inserts a squared logarithm.
 
 For $m=125\cdot5^n$ keep all descendants of the three paths. At an additional good prime $q$ coprime to $m$, take all lifts with $q\nmid a+jm$. You may use the following identity, with $\bar q$ the inverse modulo $m$.
 

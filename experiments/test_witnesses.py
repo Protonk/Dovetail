@@ -12,6 +12,27 @@ from unsigned import CURVES, NOTES, symbols
 
 
 class Witnesses(TestCase):
+    def test_two_meter_readings(self):
+        # In units of 2K the first reading is |z|-8. The same interval
+        # can identify a magnitude without revealing a numerator or a sign.
+        tables = symbols("quadratic-run.txt")
+        possible = []
+        for n, _ in CURVES:
+            table = tables[n][25]
+            possible.append({z for z in table.values() if abs(abs(z)-8) <= F(1, 8)})
+        self.assertEqual(possible, [{8}, {-8}])
+        # For A the same box can be the start of a sequence about zero.
+        # Use normalized displacements only, with no curve realization.
+        for depth in (0, 1, 12, 100):
+            widths = [F(1, 4*2**k) for k in range(depth+1)]
+            for d in (0, widths[-1]/4, -widths[-1]/4):
+                a, b = abs(-8-d), abs(-8+d)
+                self.assertEqual(a+b, 16)
+                self.assertTrue(all(abs(a-8) <= w/2 for w in widths))
+                self.assertEqual(a == 8, d == 0)
+                if d:
+                    self.assertGreater(abs(a-8), widths[-1]/8)
+
     def test_same_anchor(self):
         data = symbols("quadratic-run.txt")
         with redirect_stdout(StringIO()) as output:

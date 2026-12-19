@@ -1,0 +1,21 @@
+sign +1, degree 8 margin lower bounds in trillionths
+model (1, -1, 0, -79, 289) Δ 468892 N 234446 a2 -1
+N 234446 base
+decreasing 1 33/32 cells 1 margin 565334711940
+negative 33/32 387/16 cells 197 margin 94785800
+increasing 387/16 775/32 cells 1 margin 441180585675
+positive 775/32 125 cells 121 margin 475470863
+N 234446 units
+decreasing 1 33/32 cells 1 margin 6297041744253
+negative 33/32 525/16 cells 233 margin 63256821292
+increasing 525/16 275/8 cells 2 margin 3921785607845
+positive 275/8 625 cells 180 margin 89010532017
+model (1, 0, 0, -30, 41) delta 914107 c4 1441 N 53771
+p 5 point is double (False, True)
+p 7 point is double (True, False)
+N 53771 base
+increasing 1 33/32 cells 1 margin 260494770085
+positive 33/32 125 cells 319 margin 8271551630
+N 53771 units
+increasing 1 33/32 cells 1 margin 4038762567311
+positive 33/32 625 cells 415 margin 128033879039

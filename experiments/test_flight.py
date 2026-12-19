@@ -108,7 +108,19 @@ class Desk(unittest.TestCase):
         for _, cards, replies, missing in flight.sessions(self.out):
             self.assertEqual(list(cards), list(current)[:10])
             self.assertEqual([s for s in cards if cards[s] != current[s]],
-                             ["thursday", "every", "balance"])
+                             ["thursday", "every", "paths", "heights", "balance"])
+            self.assertFalse(replies)
+            self.assertEqual(missing, list(cards))
+
+    def test_witness_replay(self):
+        flight.prepare(self.out, replay="witness")
+        saved = flight.HERE.parent/"sol-unsigned-02/raw"
+        for name in ("roster.csv", "play.py", "01/cards.json", "02/cards.json"):
+            self.assertEqual((self.out/name).read_bytes(), (saved/name).read_bytes())
+        for _, cards, replies, missing in flight.sessions(self.out):
+            self.assertEqual(tuple(cards), flight.STAGES+flight.EXTRA)
+            self.assertEqual(list(cards)[-5:], ["balance", "morning", "evening", "meter", "again"])
+            self.assertNotIn("withhold that signature", str(cards))
             self.assertFalse(replies)
             self.assertEqual(missing, list(cards))
 

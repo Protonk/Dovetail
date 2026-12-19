@@ -34,6 +34,14 @@ class Sitting(unittest.TestCase):
             "02-check.md", "01-check.md", "revision.md", "01-revision.md", "02-revision.md",
         ])
 
+    def test_witness(self):
+        folder = REPORTS/"sol-unsigned-02"
+        self.check_archive(folder, 28, seats=2)
+        self.check_visits(folder/"return", [
+            "four.md", "01-before.md", "02-before.md", "01-attempt.md", "02-attempt.md",
+            "inputs.md", "02-paths.md", "01-paths.md", "01-last.md", "02-last.md",
+        ])
+
     def check_archive(self, folder, total, seats=8):
         raw = folder / "raw"
         sessions = list(flight.sessions(raw))
