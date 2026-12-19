@@ -1,0 +1,3 @@
+seat,stage,verdict,support,evidence,snag_or_question
+01,tuesday,"The reader signs Tuesday's meeting at (4,4) and a ≥ b. A rise by Alice or a fall by Bob would overturn the date.",,"To accept Tuesday as final the reader would rule out a fifth independent point and every nonzero coefficient below index 4.","The reader says the meeting alone leaves both possibilities open."
+02,tuesday,"The reader signs a ≥ b and dates the latest observed revision to Tuesday. Another independent point or a nonzero coefficient at a lower index could still change the pair.",,"Proofs that rank is at most 4 and order at least 4 would let the clerk certify Tuesday retrospectively.","The reader leaves open whether the last revision has happened yet."

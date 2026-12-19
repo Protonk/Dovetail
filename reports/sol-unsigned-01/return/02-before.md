@@ -1,0 +1,7 @@
+On the balance card, “the total of these two magnitudes” initially requires distinguishing an aggregate from two readings. I took it to mean only A+B, which is constant even in the known nonzero case. If the clerk instead saw both numerical readings, their equality or inequality would settle the missing zero question. The smallest clarification would be “the clerk sees only A+B, without the individual values.”
+
+On the Thursday card, the request for two continuations made me supply an explicit hypothetical history consistent with the supplied monotonicity and attainment premises, without claiming that this history is realized by a rational elliptic curve. A reading that required real curves would introduce an arithmetic existence question instead. I would clarify “two possible report histories under the stated worker guarantees.”
+
+The question I most want to test is whether an independently accessible observation on Stein can certify equality of A and B with exact arithmetic, without using vanishing of the second Taylor coefficient. I would test a proposed certificate on the matched 53771 example. Any proposal that certifies equality there too, or derives the same certificate from the shared sum 32K alone, would be ruled out by the stated positive second derivative. Finite approximations with an enclosure including zero also leave possible imbalance unless there is a separate exactness argument.
+
+No outside information was consulted. No play interruptions occurred.

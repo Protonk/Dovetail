@@ -1,0 +1,11 @@
+{
+  "source": {
+    "cards": "e308f52cd23d27d5df81ba98f4bb2256846de1f17d3e404e0f4bdad8918fd414",
+    "desk": "789e85ce9fbbc0f3261b344648a672cb6576e4c6cc58a4a2ab5e080d0c6944db",
+    "unsigned": "aa62c6ce79f9aa722c3bdb76a1dd369e19a88c3ee3aa7e5e0e5cca0532cfa401"
+  },
+  "seats": 2,
+  "prepared": "2026-12-19T02:59:51.613125+00:00",
+  "roster": "c03bb7fb9617eb3c0e81ba7512ca1c351bcc6fa18b1790b442560da569e09be3",
+  "player": "135f8c7c6c70a216face7976911197d2e14c7e069cbe8e658b675a47f18cc100"
+}
