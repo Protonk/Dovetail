@@ -1,0 +1,10 @@
+Tangent residues at infinity, 6, -5, 3 verified. Ratio signs -, +, -.
+All 12 prime rows verified. Subspaces filling 17 by dimension {2: 16, 3: 12, 4: 1}
+K = ((0, 1), None, None)  T = ((2, 2), (4, 16), None)  comparison on 1281 OK
+Level    5   19   13   Joint
+    2   10   12    8     480
+    4   10   12    8     480
+    8    5    6    4     120
+   16    5    3    2      30
+   32    5    3    1      15
+   64    5    3    1      15

@@ -41,7 +41,7 @@ Now start at $3P_1-7P_2+P_3-5P_4$. This gives the affirmative answer. Add $2R$ a
 
 Between them these two columns contain every point at 13. Why can no other rational point put even one entry from the second column into the first?
 
-This is Stein's rank-four curve of conductor 234446. We prove the exclusion by reciprocity and follow the missing sign when a quadratic twist admits a forbidden record. Along the way we ask how much of the rank, and how much of the order of vanishing, these reductions can certify.
+This is Stein's rank-four curve of conductor 234446. We prove the exclusion by reciprocity and follow the missing sign when a quadratic twist admits a forbidden record. How much of the rank and order of vanishing can reductions certify? We end back at 13, asking when we can promise a rational point to anyone whose replies pass a finite test.
 
 <!-- page -->
 
@@ -1244,6 +1244,236 @@ The decrease on 118081 came from a divisor on a cover. We still have the questio
 
 <!-- page -->
 
+## 12. Which of twelve?
+
+Suppose again that rational points fill 17 on a twist of §10. There we asked whether a nonzero quadratic coefficient could force us to exclude both $U$ and $U+V$. **How much would we gain from knowing only that $U$ and $V$ cannot both be rational?**
+
+Write $a,b$ for the two bits at 17. In the first row below keep $c$ as in §10. In the next two rows use the bits at 11 and 13 in turn. Each entry gives a prime and, in parentheses, the unique root of $h$ there. Multiply the root by $d$ on the twist. All twelve primes stay good since each has a root and hence cannot divide $d$.
+
+| Choice of $c$ | $c$ | $c+b$ | $c+a$ | $c+a+b$ |
+|---|---|---|---|---|
+| $\lambda_5$ | 5 (1) | 227 (75) | 113 (39) | 47 (41) |
+| $\lambda_{11}$ | 11 (10) | 19 (6) | 233 (27) | 79 (61) |
+| $\lambda_{13}$ | 13 (2) | 379 (168) | 23 (7) | 419 (66) |
+
+Check the columns on $P_1,\ldots,P_4$ using §1. The three starting strings are $0110,0011,0010$. On $U,V$ the rows give respectively $(1,0),(1,1),(0,1)$. Moving across a row adds all four functionals vanishing on $\langle U,V\rangle$. Thus we have listed exactly the twelve functionals on $W$ nonzero on the kernel at 17.
+
+Try $d=1$ with just $P_1,P_2$ in hand. The first two bits must be zero. That leaves $227,11,13$. Add $P_3$. Now only $227$ remains. Add $P_4$. There are none left.
+
+**Count the primes seeing only doubles.** Since 17 is filled, no nonzero combination of $a,b$ vanishes on the rational image $R_d$. Every nonzero functional vanishing on $R_d$ therefore occurs once in the table. There is no rational 2-torsion, so for rank $r$ the count is
+$$
+2^{4-r}-1=|\mathcal X[2]|-1
+$$
+by the Kummer sequence. Two rational classes filling 17 leave one candidate per row. If $r=2$ all three work. At rank three just one works, whichever direction in $\langle U,V\rangle$ is rational. At rank four none works.
+
+For example, on 1281 the three primes are $5,11,379$. On 118081 they are $5,19,13$. On the latter curve we can complete the calculation on p.34 by addition.
+$$
+\lambda_5=B_2(\cdot,V),\qquad
+\lambda_{19}=B_2(\cdot,L),\qquad
+\lambda_{13}=B_2(\cdot,U).
+$$
+
+Suppose instead that $U$ alone of the three nonzero kernel classes is rational. Every prime in the first two rows would see a non-double. We would need the third row to find the surviving rule. This case is allowed by the linear algebra. We know no example in this family.
+
+**The weaker question.** Could $b_2(d)\ne0$ force at least one of the twelve primes to see only doubles? This asks exactly that $R_d\ne W$, or equivalently that $U,V$ cannot both be rational. On Stein's curve both are rational. An affirmative answer would suffice for the vanishing sought in §9. We have no such implication. Counting the candidates supplies no exclusion.
+
+What does the return of 13 in the third row allow us to say about the points themselves?
+
+<!-- page -->
+
+## 13. Back to 13
+
+At 5 and 19 I want the point at infinity. At 13 I want $(4,0)$. How far can I get on the twist by 118081?
+
+**Through 16. At 32 the reply disappears.** By 8 we already knew exactly which of the sixteen classes modulo doubles were rational.
+
+Use the primed coordinates of §10. Let $A=E^{118081}$ and $G_p=A(\mathbb F_p)$. Keep the primes in the order $5,19,13$. Direct addition gives
+$$
+G=G_5\times G_{19}\times G_{13}\simeq C_{10}\times C_{12}\times C_8 ,
+$$
+where $C_j$ is cyclic of order $j$. Write $I\subset G$ for the records of rational points. A record passes **through $2^n$** if a single class in $S_n$ gives that record modulo $2^nG$. Write $H_n$ for all full records passing this test. The local Kummer classes give just such cosets since multiplication by $2^n$ is invertible on the kernel of reduction at a good odd prime. Thus
+$$
+G\supseteq H_1\supseteq H_2\supseteq H_3\supseteq\cdots\supseteq I .
+$$
+
+Here are the sizes of the three projections and of the simultaneous image. The last column gives the possible replies at 13 **with $O$ at both other places**.
+
+| Test | 5 | 19 | 13 | Joint | At 13 with $O,O$ |
+|---|---:|---:|---:|---:|---|
+| Through 2 | 10 | 12 | 8 | 480 | $O,(4,0),(3,\pm2)$ |
+| Through 4 | 10 | 12 | 8 | 480 | $O,(4,0),(3,\pm2)$ |
+| Through 8 | 5 | 6 | 4 | 120 | $O,(4,0),(3,\pm2)$ |
+| Through 16 | 5 | 3 | 2 | 30 | $O,(4,0)$ |
+| Through 32 and later | 5 | 3 | 1 | 15 | $O$ |
+| Rational | 5 | 3 | 1 | 15 | $O$ |
+
+In the first two rows all eight replies at 13 occur if we release the other places. The four we gain are $(2,\pm1),(10,\pm3)$. From the third row on every combination of the three projections occurs.
+
+**Start with the bottom row.** At 13 both $K,T$ reduce to $O$. Their denominators on p.27 contain 13 and the numerators do not. Since they span modulo doubles, the rational image at 13 equals its double. Three doublings kill the entire group there.
+
+At 5 the rational image lies in the doubles, of order five. At 19 it has order three by §11. And $T$ alone gives $((2,2),(4,16),O)$ of respective orders $5,3,1$. Thus $I$ is exactly the odd part of $G$. We know all fifteen records before doing any further lifting.
+
+**Try 1281.** Both twists have rank and complex order two and select 5 in §10. Since $118081/1281\equiv4\bmod13$, scaling by $(4,8)$ identifies their reductions at 13. It takes the reduction of $(24592,648152)$ to $(10,10)$ of order eight. On 1281 every reply at 13 occurs.
+
+**When the last impossible reply disappears, what are we permitted to do and what permits us to do it?**
+
+<!-- page -->
+
+## What can three replies distinguish?
+
+The rational records have odd order. They therefore give zero in $G/2^nG$. By the Kummer sequence on p.24, reading a class in $S_n$ at the three places gives a well-defined map
+$$
+\Psi_n\colon\mathcal X[2^n]\longrightarrow G/2^nG .
+$$
+We can choose any representative in $S_n$. Two choices differ by the Kummer class of a rational point. To get $H_n$ take **every point of every coset** in the image.
+
+**Through 2.** The three bits sum to zero by p.38. The last two are independent, so four cosets of size 120 pass. For instance $(2,1)$ at 13 is a non-double. Asking for it obliges us to take a non-double at exactly one of the other two places.
+
+**Through 4.** Read just the last two places.
+$$
+\mathcal X[4]\longrightarrow G_{19}/4G_{19}\times G_{13}/4G_{13}\simeq C_4\times C_4 .
+$$
+This is onto modulo doubles since $W_2=W$. Its cokernel equals its double and is killed by four, so vanishes. By §11 both sides have order sixteen. Use these two coordinates $u,v$ on $\mathcal X[4]$, choosing a generator of each local 2-part. At 5 the bit is still their sum modulo two. Nothing has been excluded since the first test.
+
+**How to go on.** For $1\le a\le n$ use the [maps of Kummer sequences](https://arxiv.org/pdf/2103.08530#page=2). Write $\iota_{a,n}\colon S_a\to S_n$ for inclusion on torsion and $p_{n,a}$ for the reverse map induced by multiplication by $2^{n-a}$. If $2^a J=N$ for a local representative $N$, the same $J$ gives $2^n J=2^{n-a}N$.
+
+| Map | Local coset | Image in $\mathcal X$ |
+|---|---|---|
+| Include | Multiply by $2^{n-a}$ | Keep the element |
+| Project | Forget precision | Multiply by $2^{n-a}$ |
+
+Since four kills $\mathcal X[2^\infty]$, inclusion from level 4 accounts for every element of $\mathcal X[2^n]$ at each later test. In the last column count the inputs giving the coset of $(O,O,(4,0))$.
+
+| Through | $\Psi_n(u,v)$ at $5,19,13$ | Values | Matches |
+|---|---|---:|---:|
+| 4 | $(u+v\bmod 2,u,v)$ | 16 | 1 |
+| 8 | $(0,2u\bmod 4,2v\bmod 8)$ | 8 | 2 |
+| 16 | $(0,0,4v\bmod 8)$ | 2 | 8 |
+| 32 and later | $(0,0,0)$ | 1 | 0 |
+
+Multiply the third column by $30,15,15,15$ respectively to recover the joint counts. At 8 the kernel is $\{0,\bar U\}$ and the two inputs giving the request are $\bar L,\bar V$. Indeed $j(w)$ gives $(2\lambda_{19}(w),2\lambda_{13}(w))$ in our coordinates. At 16 the last bit is $v\bmod2$, or $B_2(x,U)$ for $x$ the projection to $W$ of the chosen lift through 4.
+
+At 32 **all sixteen** give the identity coset, even on projection to every earlier level.
+
+**Could we have kept just the zero class at 8?** It admits precisely $8G$. Multiples of $T$ give all fifteen records there. To discard the rest we need $I\subseteq8G$. On p.39 we used the descent for this direction, starting with the fact that $K,T$ span modulo doubles.
+
+On 1281 the zero class again admits only $O$ at 13. We would lose seven genuine replies.
+
+<!-- page -->
+
+## Which difference reaches 16?
+
+We can get the reply $(O,O,(4,0))$ from the two covers we already have. Keep the signs of the maps on p.31. Call the classes of $D_0,D_1$ in $S_2$ respectively $X,Y$. They agree at 113. By p.29
+$$
+Y-X=j(P_2+L),\qquad -Y-X=j(P_2).
+$$
+
+Add two lines to the calculation on p.31. At 13 the multiplier is 2. With $s=t^2+t-2$ and $a=(2t+1)s-58$ the same chord gives
+$$
+Y'=d\left(a(4+2s-4x)/z-(2+4t)dz\right),\qquad x=X'/(4d).
+$$
+Both minors are units. Here are the two points and their doubles.
+
+| Cover | $v$ | Minor | $(t,z)$ | $(X',Y')$ | Twice |
+|---|---|---:|---|---|---|
+| $D_0$ | $(1,0,8,11)$ | 4 | $(12,11)$ | $(10,3)$ | $(3,-2)$ |
+| $D_1$ | $(1,5,7,9)$ | 8 | $(1,4)$ | $(2,-1)$ | $(3,2)$ |
+
+Put $X_n=\iota_{2,n}X$, $Y_n=\iota_{2,n}Y$ and $\Delta_n=Y_n-X_n$. From 8 on, both give the identity coset at 5 and 19. Indeed doubling kills the 2-part at 5 and $L$ is a double at 19, where the 2-part has order four. At 13 we now read actual points.
+
+| Through | $X_n$ | $Y_n$ | $\Delta_n$ |
+|---|---|---|---|
+| 8 | $(3,-2)$ | $(3,2)$ | $(4,0)$ |
+| 16 | $(4,0)$ | $(4,0)$ | $O$ |
+| 32 and later | $O$ | $O$ | $O$ |
+
+**Read across.** At 8 the difference gives our request. Had we kept 47 instead, replacing $Y$ by $-Y$, we would get $O$. Indeed $\lambda_{13}+\lambda_{47}=\lambda_{233}$ on $W$. Between lifts agreeing at 233, keeping 47 keeps the doubled point at 13.
+
+**Read down.** Each row starts afresh by inclusion. To continue $\Delta_3$ we need a class projecting to it. Choose any $Z\in S_2$ above $P_2+L$, possible since $W_2=W$. For every $n\ge2$
+$$
+p_{n+1,n}(\iota_{2,n+1} Z)=\iota_{1,n}(P_2+L)=\Delta_n .
+$$
+Indeed multiplication by two on the included 4-torsion factors through the projection to 2-torsion. Thus $\iota_{2,4} Z$ gives the request through 16 since level 8 already specifies the whole 2-part of $G$. Its projection through 4 is zero. The entry $\Delta_4$ in the table projects to zero even through 8.
+
+We can check the reply directly. Since $P_2+L=V+T$ has bit 1 at 13, a representative of $Z$ there has order eight. Multiplying by four gives $(4,0)$ and kills the 2-parts at 5 and 19. The same argument works with any lift of $P_3$.
+
+Neither endpoint lifts once. Its image in $\mathcal X$ has order four since it doubles to $\bar L\ne0$. It cannot itself be a double in the 2-primary group. The difference lifts once but cannot lift twice since its image is $\bar V\ne0$ and four kills this group. This happens at **every** level from 4 on, even after the last impossible reply has disappeared.
+
+<!-- page -->
+
+## What permits us to stop?
+
+Take any elliptic curve over $\mathbb Q$ and any fixed finite list of good odd primes. Form $G,I,H_n$ as on p.39. Suppose the rational points we have in hand generate a group $J$ of records. Then
+$$
+J\subseteq I\subseteq H_n .
+$$
+
+**We may stop testing these records as soon as the two ends agree.** Every passing record now has a rational witness, obtained by adding the points in hand. Every rejected record is impossible. All later tests give the same answer. This argument requires no bound on $\mathcal X$. If the ends differ we may have missed a rational point, or we may have admitted an impossible record.
+
+On 118081 take just $T$. Through 16 exactly fifteen records remain outside $J$. They form the single coset
+$$
+(O,O,(4,0))+J .
+$$
+Every one of them fails together with our request. Had we taken just $K$ instead, even through 32 we would still be missing ten records, all rational.
+
+There are two ways an impossible record can still pass. The test admits all of $2^nG$ even for the zero class. And after we divide out both this ambiguity and the rational records, the Kummer sequence gives a map
+$$
+\mathcal X[2^n]\longrightarrow G/(I+2^nG)
+$$
+with image $H_n/(I+2^nG)$. Thus $H_n=I$ exactly when $2^nG\subseteq I$ and this map is zero. Through 16 on our twist the first condition holds and the second fails.
+
+**Can we tell when the last change will come?** Suppose $2^m$ kills $\mathcal X[2^\infty]$ for some $m\ge1$. Then for every $k\ge0$
+$$
+H_{m+k}=I+2^k H_m .
+$$
+Indeed every class at the higher level has the same image in $\mathcal X$ as the inclusion of some class from $S_m$. They differ by a rational Kummer class. Conversely we can include any such class and add any rational point. Taking full records loses nothing since $2^k H_m$ contains $2^{m+k}G$.
+
+Doubling eventually kills the 2-part and permutes the odd part. Thus the eventual answer is $I+G_{\mathrm{odd}}$. An unrealized odd-order record can **never** be removed this way. From $m$ on, equality of two consecutive tables implies stability by the formula. Before that, two identical tables can deceive us. We had $H_1=H_2$ and then lost 360 records.
+
+If $H_m/I$ has exponent $2^e>1$, the first equality with $I$ comes exactly at $m+e$. One step earlier the quotient still has a nonzero multiple by $2^{e-1}$. If $H_m=I$ we know only that equality came by $m$.
+
+Here $m=2$. Modulo $I$, the last two coordinates of $H_2$ run freely over $C_4\times C_8$ and determine the first by parity. Thus $e=3$. The last change comes at $2^{2+3}=32$. We could list all the rational records on p.39. What we have just dated is when we can admit **every Selmer class** and accept a record on the strength of its passing the test.
+
+<!-- page -->
+
+## What may we do with the fifteen replies?
+
+Return to the twist by 118081. Someone gives us a record passing through 32 and asks for a rational point. Find $i$ between 0 and 14 by matching the first reply against multiples of $(2,2)$ modulo 5 and the second against multiples of $(4,16)$ modulo 19. These determine $i$ modulo 5 and 3 respectively. Return $iT$. For instance
+$$
+(O,(4,16),O)\quad\longmapsto\quad 10T .
+$$
+
+What became of the class that passed the test? We never used it. Every element of $\mathcal X[32]$ gives the same coset. We have supplied a point for the record. Only a class with zero image in $\mathcal X$ could itself have come from a rational point.
+
+Write $\rho\colon A(\mathbb Q)\to G$ for our three reductions. We can replace every point by the indicated multiple of $T$ in a question exactly when the answer is constant on the fibres of $\rho$. To ask whether **some** point gives a specified pattern of these replies, we can try just fifteen points.
+
+**Did the replies determine a class?** By 8 we knew the four rational classes modulo doubles. Now, even with all three replies specified, **all four remain possible**. Indeed prescribe any rational class modulo $2^k$ and take a representative $P$. We can give it the record of $iT$ by adding $2^k jT$. Just solve
+$$
+2^k j\,\rho(T)=\rho(iT)-\rho(P)
+$$
+in the cyclic group of order fifteen. This works for every $k\ge1$. For example $O$ is a double and $15T$ is not. They give identical replies.
+
+**Can we make the replacement respect addition?** Adding the records of $14T$ and $T$ gives the record of $O$. Adding the chosen points gives $15T$. No choice can work. Since 15 kills $I$, an additive choice would take values in $A(\mathbb Q)[15]$. This group injects at the good prime 13 into a group of order eight, so is trivial.
+
+**Put 17 back.** For any further reduction $\psi$, the possible replies above the record of $iT$ are precisely
+$$
+\psi(iT)+\psi(\ker\rho).
+$$
+How much do we lose at 17 if we keep only our chosen point? Try the following two changes.
+
+| Point | 5 | 19 | 13 | 17 | Order at 17 |
+|---|---|---|---|---|---:|
+| $K$ | $(0,1)$ | $O$ | $O$ | $(10,4)$ | 6 |
+| $T$ | $(2,2)$ | $(4,16)$ | $O$ | $(15,13)$ | 4 |
+| $K-12T$ | $O$ | $O$ | $O$ | $(10,4)$ | 6 |
+| $15T$ | $O$ | $O$ | $O$ | $(15,4)$ | 4 |
+
+At 17 the last two cyclic subgroups have distinct points of order two, $(0,0)$ and $(9,0)$. Their intersection is trivial. Their $6\cdot4$ sums exhaust $G_{17}$. Thus **every one of the fifteen records admits all 24 replies**. Even at the earlier tests we can change just this reply by adding rational points.
+
+At 5, 19 and 13 we may replace every rational point by one of fifteen multiples of $T$. To put 17 back we used two points the replacement sends to $O$.
+
+<!-- page -->
+
 ## Verification and provenance
 
 **Draft of 19 December 2026.** The [Dovetail working files](https://github.com/Protonk/Dovetail) include inputs and corrections. With Python 3.9+ replay the finite arithmetic, descent and interval calculations.
@@ -1269,7 +1499,7 @@ python3 -B experiments/twist_moments.py --three
 python3 -B experiments/one_grid.py
 ~~~
 
-**Two calculations.** The [returning reader](https://github.com/Protonk/Dovetail/tree/main/reports/which-ten) supplied the opening, multipliers, Jacobi identity, equal-order comparison and first Python program after reading revision `714eb78`. That program grows the subgroup in the transformed coordinates, checks primary projections and reconstructs all forty archived rows. Our [second program](https://github.com/Protonk/Dovetail/blob/main/experiments/which_ten.py) uses the original equation, resultants, isolated moves and integer minors. For $k$ binary columns stack the point rows above $2I_k$. The gcd of the maximal minors is the image index by Smith normal form. We also check all local additions. The constructions share the specified data. The second check regenerates the points using the earlier twist constructor.
+**Two calculations.** The [returning reader](https://github.com/Protonk/Dovetail/tree/main/reports/which-ten) supplied the opening, multipliers, Jacobi identity, equal-order comparison and first program after reading `714eb78`. It reconstructs forty rows by subgroup growth and primary projection in transformed coordinates. Our [second program](https://github.com/Protonk/Dovetail/blob/main/experiments/which_ten.py) checks the original equation, resultants, isolated moves and local additions, regenerating points with the earlier twist constructor. For $k$ binary columns stack the point rows above $2I_k$. The gcd of the maximal minors is the image index by Smith normal form.
 
 For the Jacobi checks put $s=m^2$ and $A=ks+1$. Clearing by $(2s)^2$ gives $2(5A^2+113As-5238s^2)$. The second check uses $s^2$ and inverts 2 instead. Neither needs a factorization of $J$.
 
@@ -1279,4 +1509,6 @@ For the Jacobi checks put $s=m^2$ and $A=ks+1$. Clearing by $(2s)^2$ gives $2(5A
 
 **The two covers.** [Fable](https://github.com/Protonk/Dovetail/tree/main/reports/fable-05) suggested the comparison of rulings and residual points. See the [local calculations](https://github.com/Protonk/Dovetail/tree/main/reports/cancellation) and [tangent checks](https://github.com/Protonk/Dovetail/tree/main/reports/keep47).
 
-**Scope of Lean.** Dovetail checks conditional results on reports and finite observation, and some sign and recurrence identities. The equivalence in §9 assumes attainment of both numbers. The curve arithmetic, pairings and complex enclosures use mathematical proofs and executable checks. Lean certifies neither these results nor BSD. We did not build the two external submissions.
+**Back to 13.** A [ChatGPT reader's note and program](https://github.com/Protonk/Dovetail/tree/main/reports/back-to-13) suggested the twelve primes, the request, the counts, the comparison with 1281 and the formula dating the last change. The suite checks §§12–13 using the descent of §§10–11.
+
+**Scope of Lean.** Dovetail checks conditional results on finite observations, signs and recurrences. The equivalence in §9 assumes attainment of both numbers. Curve arithmetic, pairings and complex bounds are outside Lean. We did not build the external submissions.

@@ -1,0 +1,10 @@
+12 forms; 29 planes or larger spaces filling 17.
+Silent primes on 118081 and 1281: [5, 13, 19] [5, 11, 379]
+D 0 first v and (point, minor, t, z): ((1, 0, 8, 11), ((10, 3), 4, 12, 11)) doubled: (3, 11)
+D 1 first v and (point, minor, t, z): ((1, 5, 7, 9), ((2, 12), 8, 1, 4)) doubled: (3, 2)
+Through 2 visible obstruction values 4 records 480 target True
+Through 4 visible obstruction values 16 records 480 target True
+Through 8 visible obstruction values 8 records 120 target True
+Through 16 visible obstruction values 2 records 30 target True
+Through 32 visible obstruction values 1 records 15 target False
+Through 64 visible obstruction values 1 records 15 target False

@@ -18,6 +18,8 @@ Coming from [Wiles's problem statement](https://www.claymath.org/wp-content/uplo
 
 On the twist by 118081, [two rational points](paper/which-ten.md#11-can-we-keep-47-fixed) supply every pair of reductions at any prescribed powers of 47 and 113. Can we keep 47 and reverse 113 while passing between two particular covers? [The answer at 19](paper/which-ten.md#what-does-19-decide) rules this out. We prove rank two on this twist. The question about the quadratic coefficient remains open.
 
+On this same twist ask for $O$ at 5 and 19 and $(4,0)$ at 13. [The request survives through 16](paper/which-ten.md#13-back-to-13). At 32 it disappears with fourteen others. **What does this entitle us to do?** We can give a rational point to anyone whose three replies pass. [Fifteen multiples of one point suffice](paper/which-ten.md#what-may-we-do-with-the-fifteen-replies). Each reply still admits every rational class modulo doubles.
+
 ## What the date would mean
 
 By *last revision* we mean the first date from which **both numbers** remain fixed. The evidence file stays open. A proof received on Friday can establish that Tuesday was the last change. A final pair can be unequal. A verdict of inequality can even arrive while both numbers are still open.

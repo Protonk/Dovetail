@@ -24,7 +24,12 @@
 | 32–33 | How do [two tangent planes](which-ten.md#two-tangent-planes) detect the first failure at 8? Where does the sign go if we rescale a plane? |
 | 34–35 | [What does 19 decide?](which-ten.md#what-does-19-decide) What can two rational points do at every finite precision at 47 and 113? |
 | 36–37 | [Which class did the slope select?](which-ten.md#which-class-did-the-slope-select) How can a difference lift after both endpoints fail? |
-| 38 | What can be replayed independently? |
+| 38 | [Which of twelve?](which-ten.md#12-which-of-twelve) How little would the complex coefficient need to exclude? |
+| 39–40 | [Back to 13](which-ten.md#13-back-to-13). When could we keep only the zero class? When can we admit them all? |
+| 41 | [Which difference reaches 16?](which-ten.md#which-difference-reaches-16) Is including the difference again the same as lifting it? |
+| 42 | [What permits us to stop?](which-ten.md#what-permits-us-to-stop) What if the last two tables agree? |
+| 43 | [What may we do with the fifteen replies?](which-ten.md#what-may-we-do-with-the-fifteen-replies) Can we put 17 back? |
+| 44 | What can be replayed independently? |
 
 ## What to replay
 
@@ -75,6 +80,16 @@ python3 -B -m unittest discover -s experiments -p test_keep47.py -v
 ~~~
 
 The first command checks [the triples](../reports/cancellation/eight.md), [the two signed maps](../reports/cancellation/relative.md) and the ten local points on p.31. The second checks [the tangent calculation](../reports/keep47/pairing.md), [changes of choice](../reports/keep47/controls.md), [the simultaneous reductions](../reports/keep47/permission.md) and the residual points on the three lines on p.36. It also changes the reference member and checks the three reversed signs. For the argument identifying the two families of lines see p.36 and [Vogt's exercise](https://swc-math.github.io/aws/2020/2020VogtProblems.pdf#page=29). The finite checks test the predictions of that argument.
+
+## Checking the last change
+
+At 5 and 19 insist on $O$. Try to predict which points at 13 remain possible through 4, then release the other two places. Compare both answers with the [first reading and arithmetic checks](../reports/back-to-13/README.md).
+
+~~~sh
+python3 -B -m unittest discover -s experiments -p test_back_to_13.py -v
+~~~
+
+The checks read the twelve prime rows and record counts from the paper, rebuild the signed reductions at 13 and test the two changes at 17. They take the global descent from §§10–11. The proof for all later levels is on pp.40–42.
 
 ## Which parts are in Lean?
 

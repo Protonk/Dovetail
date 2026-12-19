@@ -1,0 +1,8 @@
+d 118081 (5, 19, 13, 17)
+K ((0, 1), None, None, (10, 4)) order in product 30
+T ((2, 2), (4, 16), None, (15, 13)) order in product 60
+K-12T (None, None, None, (10, 4)) order in product 6
+15T (None, None, None, (15, 4)) order in product 4
+24 replies in old kernel {(None, None, None)}
+360 distinct full replies, projected 15
+using T alone 60
