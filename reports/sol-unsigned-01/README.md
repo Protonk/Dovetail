@@ -31,7 +31,11 @@ Both had already used the intended aggregate and distinguished invented historie
 
 We gave **both** readers Sol II's boundary case and specifically asked about the derivation. Sol I used strictness of the logarithm estimate. Sol II also found strictness in the very first omitted multiplier. Both arguments work. At that boundary the actual estimate would already prove a shortfall. On a true zero, any finite list of these estimates alone leaves *both* signs open. The gap between one witness and two is real for some evidence, but this way of measuring cannot supply even the first witness on a zero.
 
-**Next question.** Which arithmetic property of the common form would certify just $A\ge16K$ on Stein, allowing $A>16K$? A candidate should explain why it permits $A>16K$ on 53771 and why changing the sign of a small formal displacement can defeat it. A proof that works only after setting $x=0$ has already used both witnesses.
+## A question to take back to either reader
+
+Can you prove just $A\ge16K$ on Stein while allowing a strict excess? How would you tell if your proposed argument simply certified this bound on every file?
+
+The original control has $A>16K$ on 53771. After the visits we found [four paths](../../notes/witnesses.md#make-the-first-witness-fail) that keep both readings unchanged on Stein and give $A<16K$ on 53771. An argument using only the common anchor and the total now has a direct counterexample. We would give the question first and hold back the four paths until the reader has proposed a test.
 
 ## Record and recall
 

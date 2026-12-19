@@ -17,6 +17,25 @@ A later witness $B\ge M$ on the same file forces $x=0$ since $A+B=2M$. On Stein 
 
 [Sol II's example](../reports/sol-unsigned-01/return/02-check.md) gives the reader a signed $X$ and only the rule $|X-x|\le E$, with $E>0$. At $X=-E$ the permitted interval is $[-2E,0]$. This signs the first bound on Stein. A separate $X'=E'$ would give $[0,2E']$. Together they isolate zero even if neither alone does. With only $|X|=E$ the possibilities reflect across zero, so the first bound alone cannot be signed.
 
+## Make the first witness fail
+
+The original 53771 control catches a false proof of equality. It would accept a rule that blindly certified $A\ge M$ on every file. Can we keep the question on Stein exactly the same and make that rule fail on 53771?
+
+Keep the full lists and the three primes with their original multiplicities. In the construction of $C$ replace $12/25$ by four paths with numerators $1,1,2,7$ at 25. Count the first one twice. The [isolated integers](quadratic-run.txt) give
+
+File | $z_{25}(1)$ | $z_{25}(2)$ | $z_{25}(7)$ | $2z_{25}(1)+z_{25}(2)+z_{25}(7)$
+---|---:|---:|---:|---:
+Stein | $-10$ | $16$ | $12$ | $8$
+53771 | $2$ | $4$ | $0$ | $8$
+
+The [lift calculation](unsigned.md#three-primes-that-work-together) applies separately to each unit path, since the primes are all $\pm1$ modulo 25. Take the magnitude **after** summing. The new anchor is $-2K\cdot8=-M$ on both files. On Stein this leaves both measurements exactly as they were, for every admitted $x$. On 53771 it exchanges them. Since $x>0$ there, we now have
+$$
+A_{\rm new}=M-h < M < M+h=B_{\rm new}.
+$$
+Even the total stays fixed. Thus the very first claim has a negative control with the same anchor, the same measuring instructions and a strict shortfall. This construction alone gives no sign on Stein.
+
+The [question fixed before the search](anchor-input.md) asks for a common multiset of unit paths at 25 with positive integer multiplicities. In this class four is minimal. Up to reflection the [first run](anchor-run.txt) exhausted $10+55+220$ multisets of lengths one to three. Length four succeeded at the fifteenth. The inputs are the [previously isolated symbols](unsigned.md#replay-and-scope), with displayed enclosures in millionths and each tail at most $10^{-9}$. Everything after isolation is exact. Replay with `python3 -B experiments/anchor.py`. The tests independently try every shorter ordered list including reflected paths.
+
 ## Where the endpoint went
 
 Now use the [actual common-height proof](height.md#what-can-the-reader-certify). For $m=5^j$, $j\ge2$, write $J=(m/5+1)/2$, $c=2\pi/\sqrt N$. The first omitted term alone gives strict slack. Its multiplier is $\cos(2\pi/5)$, so its distance to one is strictly less than two. Even if its Fourier coefficient vanishes, its budget $4e^{-cJ}/(c^2J^2)$ is positive. Alternatively $\log Y<Y-1$ for $Y>1$ gives strictness for every nonzero omitted term. All the remaining budgets sum absolutely. Thus

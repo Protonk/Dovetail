@@ -1,13 +1,43 @@
 """Finite controls for the two Sol returns. See notes/witnesses.md."""
+from contextlib import redirect_stdout
 from fractions import Fraction as F
+from io import StringIO
 from itertools import product
 from math import factorial
 from unittest import TestCase
 
+import anchor
 from height import multiplier
+from unsigned import CURVES, NOTES, symbols
 
 
 class Witnesses(TestCase):
+    def test_same_anchor(self):
+        data = symbols("quadratic-run.txt")
+        with redirect_stdout(StringIO()) as output:
+            found = anchor.first(data)
+        self.assertEqual(output.getvalue(), (NOTES/"anchor-run.txt").read_text())
+        self.assertEqual(found, (1, 1, 2, 7))
+        tables = [data[n][25] for n, _ in CURVES]
+        def totals(paths):
+            return tuple(sum(z[a] for a in paths) for z in tables)
+        # Independently try ordered lists, including reflected numerators.
+        for size in (1, 2, 3):
+            self.assertFalse(any(totals(p) == (8, 8) for p in product(tables[0], repeat=size)))
+        self.assertEqual(totals(found), (8, 8))
+        self.assertEqual(totals((12,)), (8, -8))
+        self.assertNotEqual(totals((1, 2, 7)), (8, 8))
+        # In units of K a positive displacement on 53771 now refutes A >= 16.
+        for h in (F(1, 10**9), 1, 15):
+            def readings(paths):
+                c = -2*totals(paths)[1]
+                return abs(c+h), abs(c-h)
+            old = readings((12,))
+            new = readings(found)
+            self.assertEqual(old[::-1], new)
+            self.assertTrue(new[0] < 16 < old[0])
+            self.assertEqual(sum(new), 32)
+
     def test_two_reports(self):
         # The two closed reports certify opposite weak signs one at a time.
         left, right = ((-2, 2), (3, 3))

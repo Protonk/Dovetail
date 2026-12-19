@@ -1,0 +1,6 @@
+length 1 exhausted 10
+length 2 exhausted 55
+length 3 exhausted 220
+length 4 hit at 15 paths 1 1 2 7
+N 234446 symbols -10 -10 16 12 sum 8
+N 53771 symbols 2 2 4 0 sum 8
