@@ -13,21 +13,22 @@ from height import bounds
 DEGREE = 8
 
 
-def series(coeffs, a, b):
-    """For a <= t <= b enclose sum a_n exp(-nt)/n and sum a_n exp(-nt)."""
+def series(coeffs, a, b, *, derivative=False):
+    """Enclose B and P, or P and -P' when checking the density itself."""
     m, h = (a+b)/2, (b-a)/2
     count = ceil(32/a)
     assert 0 < a <= b < 128 and 2*h < m and count < len(coeffs)
     # A constant interval for exp(-m) suffices for all Taylor coefficients.
     low, high = power(exp_poly(m/128, 19)//1, ceil(exp_poly(m/128, 18)), 128)
     assert 0 <= low <= high <= S
-    left, right = [0]*(DEGREE+2), [0]*(DEGREE+2)
+    size = DEGREE+2+int(derivative)
+    left, right = [0]*size, [0]*size
     l = u = S
     for n in range(1, count+1):
         l, u = l*low//S, (u*high+S-1)//S
         c = coeffs[n]
         p, q = min(c*l, c*u)//n, -(-max(c*l, c*u)//n)
-        for j in range(DEGREE+2):
+        for j in range(size):
             left[j] += p
             right[j] += q
             p, q = p*n, q*n
@@ -35,12 +36,17 @@ def series(coeffs, a, b):
     # Geometric remainders for both series, since exp(-32) < 2^-45.
     tail = 2*(1+1/a)/2**45
     taylor = (2*h/m)**(DEGREE+1)*4/m
-    errors = (tail+taylor, tail*(count+1+1/a)+2*taylor/m)
+    errors = [tail+taylor, tail*(count+1+1/a)+2*taylor/m]
+    if derivative:
+        # The extra factor of n costs the second moment of a geometric sum.
+        first = count+1
+        errors.append(tail*(first**2+2*first/a+2*(1+1/a)**2)
+                      + 2*taylor/m*(1+4/m))
     boxes = []
-    for offset, error in enumerate(errors):
+    for offset in range(len(errors)-2, len(errors)):
         # First sum the signed coefficients, then bound their variation.
         radius = sum(max(abs(left[j+offset]), abs(right[j+offset]))*h**j/factorial(j)
-                     for j in range(1, DEGREE+1))/S + error
+                     for j in range(1, DEGREE+1))/S + errors[offset]
         boxes.append((F(left[offset], S)-radius, F(right[offset], S)+radius))
     return boxes
 
@@ -73,10 +79,9 @@ def encloser(coeffs, conductor):
     return both
 
 
-def cover(box, units, steps=32):
+def cover(box, units, steps=32, *, marks=(1, 2, 4, 5, 10, 20, 24, 25, 50, 100, 125, 250, 500, 625)):
     """Use exact adjacent endpoints. Each interval includes both ends."""
     stop = 625 if units else 125
-    marks = (1, 2, 4, 5, 10, 20, 24, 25, 50, 100, 125, 250, 500, 625)
     for start, end in zip(marks, marks[1:]):
         if start >= stop:
             break
