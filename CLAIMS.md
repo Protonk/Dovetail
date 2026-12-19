@@ -2,6 +2,15 @@
 
 Use [source keys](sources/README.md). @ denotes the one-based PDF page. Replay of an external result opens a passage or exercises a consequence. It does not verify its proof. All curve claims below concern nonsingular integral models over Q.
 
+## What did taking the ideal forget? · 19 December 2026
+
+Status | Quantifiers and assumptions | Evidence and replay
+---|---|---
+Reader record | One fresh Fable session on just the Markdown paper at 4deae77. We saved the first response before posing the agreed question. The visitor saw the cubic representative, then three generators and 193, without the later controls. | [Visit and receipt](reports/fable-04/README.md#record-and-replay), [first](reports/fable-04/first.md), [question](reports/fable-04/second.md), [cubic](reports/fable-04/third.md), [quartic](reports/fable-04/fourth.md)
+Deduction using §3 and §10 | For the common space on every allowed twist, the classes admitting principal ideal representatives with all valuations multiples of 2, 4 and 8 number 16, 8 and 4. In the kernel at 17 the fourth powers leave exactly 0 and V. Every allowed twist splits at 117223 by reciprocity, giving global sign +1. | [Ideal powers and limits](reports/fable-04/ideal.md), [bad prime](reports/fable-04/README.md#what-we-learned-about-the-first-reading), [TWISTS@2](sources/README.md), `python3 -B -m unittest discover -s experiments -p test_fourth_ideal.py -v`
+Arithmetic proof and point certificates | In the slope-six quartic field on every allowed twist with principal prime product, the Hilbert product against the generator over 2 is the first pairing sign on U,V. On 193, 63889 and 871249 the prime product is principal and the lift through 4 of U+V fails. On the last two, rational classes fill 17 and 113 sees only doubles. | [Proof](reports/fable-04/quartic.md), [HILBERT@3–7 and QPAIR@6,8](sources/README.md), [points](reports/fable-04/quartic-points.txt), `python3 -B -m unittest discover -s experiments -p test_quartic_ideal.py -v`
+Local comparison and negative control | With a common rational scalar, global unit and squares allowed in the quartic algebra over 2, the generator class on 118081 differs from 341929 and agrees with 274481. On 274481 the five local twist types, labels 8 and 9 and first lifting image agree with 118081, yet all sixteen classes are rational. Uses Dirichlet's unit theorem and Hensel lifting. No new analytic order or rank bound on 118081 or 132697. | [Local proof](reports/fable-04/local.md), [search](reports/fable-04/quartic-plan.md), `python3 -B experiments/quartic_local.py` and the quartic tests above
+
 ## When does one of the four see only doubles? · 19 December 2026
 
 In [Which Ten?, §10](paper/which-ten.md#10-which-prime-sees-only-doubles) the [lifting argument](paper/which-ten.md#what-would-one-failed-lift-tell-us) is sufficient. The [six twists](paper/which-ten.md#can-the-coefficient-force-the-first-failure) disprove the requirement of a first-stage failure. The [comparison at five primes](paper/which-ten.md#keep-all-five-local-curves) leaves the rational implication open. [Replay and page guide](paper/README.md#checking-the-six-twists).

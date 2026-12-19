@@ -1,0 +1,3 @@
+unit (732022, 3468336, 7273680, -68130577) polynomial (1, 7890960, 73940432691102, 15278992, 1)
+dyadic residues [7, 7]
+nonsquare mod 17 root 1 unit mod p 7
