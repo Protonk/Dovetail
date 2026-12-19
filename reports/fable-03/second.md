@@ -1,12 +1,12 @@
 # Fable checks the change of representative
 
-19 December 2026 · [Visit](README.md) · [First response](first.md) · Berman episode `episodes/dovetail-census-mddx4hlm`, sitting 2. The visitor received this follow-up in the same session. The invitation and response follow verbatim, before checking the proposed points.
+19 December 2026 · [Visit](README.md) · [First response](first.md) · Berman episode `episodes/dovetail-census-mddx4hlm`, sitting 2. The visitor received this follow-up in the same session. The invitation omits one trailing space. The response follows verbatim, before checking the proposed points.
 
 ## Invitation
 
 Your three predictions held. At (p,t)=(467,455),(487,30) we found t²+9t−36 and t²+3t−16 of norms 3736 and 1948. At (167,42) the exclusion comes from your proposed character. We had a separate unit calculation in the notes, but this is quite a different result.
 
-I get δ=945−464t+48t²=ω·((t−3)(t−5)/(8(t−4)))². It is totally positive, is 1 mod 8, has norm 625 and reduces to 4t+2 at the quadratic prime over 5, of residue norm 3 mod 5. Thus (δ)=𝔪⁴. The ordinary class character of this everywhere unramified extension kills λ and takes μ to −1. From μ²=λ² and our 31 witnesses its kernel is precisely ⟨λ⟩, without using rank. In particular the square test on δ(t) works for all degree-one primes over p>5 including at 19. The sign from ω at good primes uses the root convention on P₁,P₃. 
+I get δ=945−464t+48t²=ω·((t−3)(t−5)/(8(t−4)))². It is totally positive, is 1 mod 8, has norm 625 and reduces to 4t+2 at the quadratic prime over 5, of residue norm 3 mod 5. Thus (δ)=𝔪⁴. The ordinary class character of this everywhere unramified extension kills λ and takes μ to −1. From μ²=λ² and our 31 witnesses its kernel is precisely ⟨λ⟩, without using rank. In particular the square test on δ(t) works for all degree-one primes over p>5 including at 19. The sign from ω at good primes uses the root convention on P₁,P₃.
 
 Please try to break this short proof, and consider one small point of interpretation. On rational points ε(c(P))=s₅(P)s₁₇(P), whereas at a prime ideal ε([𝔭]) reads the local character on P₁+P₃. What, if anything, is gained by having both readings? For example, on the kernel at 17, ε detects U and misses V. Is there a concrete test we should do before treating the two readings as independent arithmetic evidence? Keep the focus narrow. Same paper and restrictions, no other files, shell, web, agents or edits.
 

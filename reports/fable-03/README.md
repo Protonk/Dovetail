@@ -16,7 +16,9 @@ $$
 $$
 Here $z$ runs over the algebraic integers in the ideal. A positive answer guarantees eventual success for exhaustive enumeration. It promises no bound on the coefficients of $z$ and no particular shape for it.
 
-The first paper Fable saw used the rank lower bound to separate the two cosets of $\langle\lambda\rangle$. We already had [an independent unit calculation](../opus-sol-02/before.md#how-to-refuse-a-request-before-completing-the-census) outside the paper. Fable supplied a different idea, a single quadratic residue test that also works beyond the list.
+**Return to the forgotten root.** At $(73,18)$ we get $(4r-27)(12r-35)\equiv42\bmod73$ and $42^{36}\equiv-1\bmod73$. Even an unlimited search allowing only 2 cannot find that root. Yet $t^2-t-14$ reaches it as soon as 5 is allowed. Neither test will tell a caller who omitted 73 from the schedule to ask about it. The [independent inventory](../../paper/which-ten.md#thirty-one-witnesses) is still essential.
+
+The revision Fable first saw used the rank lower bound to separate the two cosets of $\langle\lambda\rangle$. We already had [an independent unit calculation](../opus-sol-02/before.md#how-to-refuse-a-request-before-completing-the-census) outside the paper. Fable supplied a different idea, a single quadratic residue test that also works beyond the list.
 
 **The change of representative.** Fable suggested $\omega=(b+40)(b+32)$ from the points $P_1,P_3$ and asked for a check at 2. In the [first experiment](plan.md) I replaced it by
 $$
