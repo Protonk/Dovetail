@@ -564,6 +564,44 @@
         }
       ]
     },
+    "DELAUNAY": {
+      "author": "Christophe Delaunay",
+      "title": "Critical and ramification points of the modular parametrization of an elliptic curve",
+      "version": "J. Théor. Nombres Bordeaux 17 (2005), 109–124, Numdam scan",
+      "url": "https://www.numdam.org/item/JTNB_2005__17_1_109_0.pdf#page=4",
+      "passage": "Thm 1.1 (Mazur–Swinnerton-Dyer) p.112 (PDF 4)",
+      "pdf_page": 4,
+      "question": "What does counting sign changes on the imaginary axis bound?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/DELAUNAY.pdf",
+          "url": "https://www.numdam.org/item/JTNB_2005__17_1_109_0.pdf",
+          "sha256": "9e615ae207f92b3d57a259765e240ce0daa2fa595fe85b792e5084c40b35f19a",
+          "role": "text",
+          "pages": 16
+        }
+      ]
+    },
+    "BGZ": {
+      "author": "Joe P. Buhler, Benedict H. Gross and Don B. Zagier",
+      "title": "On the Conjecture of Birch and Swinnerton-Dyer for an Elliptic Curve of Rank 3",
+      "version": "Math. Comp. 44 (1985), 473–481, author-hosted JSTOR scan with cover",
+      "url": "https://people.mpim-bonn.mpg.de/zagier/files/doi/10.2307/2007967/fulltext.pdf#page=8",
+      "passage": "Models (1)–(2) p.473 (PDF 2), §4 and (14) p.479 (PDF 8), note added in proof p.480 (PDF 9)",
+      "pdf_page": 8,
+      "question": "What makes a small first derivative exactly zero at conductor 5077?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/BGZ.pdf",
+          "url": "https://people.mpim-bonn.mpg.de/zagier/files/doi/10.2307/2007967/fulltext.pdf",
+          "sha256": "27a48bdef3824f0d225793ec19575f59fc0617d2800f761639e67b0df807c628",
+          "role": "text",
+          "pages": 10
+        }
+      ]
+    },
     "PAULY": {
       "author": "Arno Pauly",
       "title": "On the topological aspects of the theory of represented spaces",

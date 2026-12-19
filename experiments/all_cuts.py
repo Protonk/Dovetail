@@ -79,9 +79,12 @@ def encloser(coeffs, conductor):
     return both
 
 
-def cover(box, units, steps=32, *, marks=(1, 2, 4, 5, 10, 20, 24, 25, 50, 100, 125, 250, 500, 625)):
+MARKS = (1, 2, 4, 5, 10, 20, 24, 25, 50, 100, 125, 250, 500, 625)
+
+
+def cover(box, units, steps=32, *, marks=MARKS, base_end=125):
     """Use exact adjacent endpoints. Each interval includes both ends."""
-    stop = 625 if units else 125
+    stop = base_end*(5 if units else 1)
     for start, end in zip(marks, marks[1:]):
         if start >= stop:
             break

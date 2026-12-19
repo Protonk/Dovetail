@@ -77,14 +77,19 @@ def odd_cells(coeffs, n):
     return cover(density, False, marks=(1,2,4,8,16,32))
 
 
-def second(coeffs, n):
+def second(coeffs, n, *, bound=41, cutoff=1024):
     cl,ch,_,hi = bounds(n)
     q = F(hi, S)
     omitted = 2*F(ceil(q**len(coeffs)*S), S)/(1-q)
-    ((cells,a,b,r),) = moments(coeffs, cl, ch, hi, omitted, 41, 1024, 64, [2])
+    ((cells,a,b,r),) = moments(coeffs, cl, ch, hi, omitted, bound, cutoff, 64, [2])
     print("weighted area in trillionths", (a-r)*SCALE//1, ceil((b+r)*SCALE),
           "cells", cells, "included tail radius <=", ceil(r*SCALE))
     return a-r,b+r
+
+
+def coefficients(cubic, bad, a2, size):
+    return fourier(cubic, size, 1, bad, traces={2:a2, **{
+        p:p+1-count(cubic,p) for p in range(3,size+1,2) if prime(p)}})
 
 
 def run():
@@ -94,8 +99,8 @@ def run():
         cubic,n,bad,a2,sign = local(model, factors)
         odd, masks = independence(model, pts, cubic, n)
         print("points", pts, "odd count at", odd, "masks", masks)
-        coeffs = fourier(cubic, SIZE, 1, bad, traces={2:a2, **{
-            p:p+1-count(cubic,p) for p in range(3,SIZE+1,2) if prime(p)}})
+        assert odd and all(masks)
+        coeffs = coefficients(cubic, bad, a2, SIZE)
         print("a5", coeffs[5])
         if model == ODD:
             assert sign == -1

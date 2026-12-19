@@ -1,0 +1,15 @@
+signs and lower margins in trillionths, through 8000
+model (1, -1, 0, -19, -66) delta -1712213 bad traces {1712213: 1} a2 1 sign 1
+points ((6, 0), (22, 88)) odd count at 7 masks [3, 3, 3]
+a5 -4
+base tail
+decreasing 1 33/32 cells 1 margin 176900610062
+negative 33/32 425/16 cells 225 margin 5613653095
+increasing 425/16 875/32 cells 1 margin 924138262487
+positive 875/32 500 cells 157 margin 9239763398
+unit tail
+decreasing 1 33/32 cells 1 margin 5358802464373
+negative 33/32 875/32 cells 226 margin 15930585874
+increasing 875/32 225/8 cells 1 margin 8152760731977
+positive 225/8 2500 cells 252 margin 65661594024
+weighted area in trillionths 3129461389651 3699716381912 cells 537 included tail radius <= 1030573
