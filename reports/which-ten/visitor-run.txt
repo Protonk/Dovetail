@@ -1,0 +1,20 @@
+multiplier (-255, -64, -4) norm -303875 roots (1, 10, 2, 12)
+multiplier (-28535, 960, 484) norm -9352835 roots (1, 7, 34, 427)
+original columns ['0110', '0011', '0010', '0111'] generated records 43200
+467 mod 2 image size 16
+467 mod 3 image size 9
+467 mod 5 image size 25
+467 mod 7 image size 7
+467 mod 11 image size 11
+467 mod 41 image size 41
+467 generated records 22730400
+487 mod 2 image size 8
+487 mod 3 image size 9
+487 mod 5 image size 25
+487 mod 7 image size 7
+487 mod 11 image size 11
+487 mod 41 image size 41
+487 generated records 11365200
+40 sign checks passed, 20 of each sign
+(5, 10) (7, 7) -1
+(5, 10) (8, 2) 1
