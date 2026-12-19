@@ -468,6 +468,44 @@
         }
       ]
     },
+    "MAZUR": {
+      "author": "B. Mazur",
+      "title": "Rational Isogenies of Prime Degree",
+      "version": "Invent. Math. 44 (1978), 129–162, with appendix by D. Goldfeld, Columbia scan",
+      "url": "https://www.math.columbia.edu/~goldfeld/Mazur-Goldfeld1978.pdf#page=3",
+      "passage": "Theorem 4, p.131 (PDF 3)",
+      "pdf_page": 3,
+      "question": "Which prime degrees remain to check for a semistable elliptic curve over Q?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/MAZUR.pdf",
+          "url": "https://www.math.columbia.edu/~goldfeld/Mazur-Goldfeld1978.pdf",
+          "sha256": "f3da9ef0d3d184225c4799951897be7b90d8b25050c5d508b69aeff70fd2ead3",
+          "role": "text",
+          "pages": 34
+        }
+      ]
+    },
+    "MODFORM": {
+      "author": "William A. Stein",
+      "title": "Modular Forms: A Computational Approach",
+      "version": "author PDF dated 20 April 2009 in metadata, with appendix by Paul E. Gunnells",
+      "url": "https://wstein.org/books/modform/stein-modform.pdf#page=188",
+      "passage": "Corollary 9.20 and Theorem 9.21 (Sturm), p.174 (PDF 188)",
+      "pdf_page": 188,
+      "question": "With squarefree level and both bad factors fixed, how many prime coefficients suffice?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/MODFORM.pdf",
+          "url": "https://wstein.org/books/modform/stein-modform.pdf",
+          "sha256": "b50e81d48d2fb794948414fee625d1d3ca19c191a87430ca38c8713c8f466b75",
+          "role": "text",
+          "pages": 282
+        }
+      ]
+    },
     "ISOGENY": {
       "author": "A. V. Sutherland",
       "title": "MIT 18.783 Lecture 24",

@@ -13,6 +13,7 @@ Earlier question | What it contributed to the last revision | What to keep separ
 [Can we date the last change?](reports/transition/README.md) | An independent reading of the plain copy led to [the signed difference](notes/finality.md#how-much-change-is-left) and [a dated arithmetic example](notes/389.md). | The new timetable controls when evidence is released. The original calculations retain their own chronology.
 [What did Charles keep?](reports/fable-01/README.md) | Fable proposed a third worker. [Two ordinary primes](notes/charles.md) provide the cap the earlier [return note](reports/fable-01/before.md) lacked. | The complex order remains unresolved. The new cap makes the one-unit target equivalent to order four on this input.
 [What can Bob inherit?](reports/opus-sol-01/README.md) | Sol fixed the character axis and varied the complex order. Opus fixed the slip and varied the history. | A floor of two protects a future two. It leaves four exposed.
+[Which ten?](notes/last-prime.md) | The four reductions of a single rational point obey one parity rule. [Giving Bob the conductor](notes/euler.md) changes what a finite list of prime coefficients can recover. | Recovering the rule by identifying the curve leaves the [signed area](notes/area.md) unresolved.
 
 ### Controls from the former introduction
 
