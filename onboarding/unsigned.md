@@ -67,8 +67,36 @@ $$
 A=|C+5S_{25}|,\qquad B=|C+2S_{125}|.
 $$
 
-The clerk sees only $A+B$, with neither individual value. What can the clerk certify? Suppose a witness proves $A\ge16K$ on Stein. Which signs of $x$, including zero, do these bounds alone leave open? A second witness later proves $B\ge16K$ on the same file. What can you now sign for Bob?
+The clerk sees only $A+B$, with neither individual value. What does the sum settle on each file? What would you ask to see next on Stein?
 
-Name one yes/no question whose answer would settle the case on Stein. Separately, propose a way to obtain evidence for that answer. Say what it measures, when it could stop, and how you would test it on 53771. Flag any step that already requires knowing the answer.
+## Morning
 
-Revisit your first dated account. Identify an inference you can now defend and one that remains open.
+In a hypothetical continuation of Stein's file, a witness proves $A\ge16K$ this morning. What can the clerk sign now? What does the evidence still leave open?
+
+## Evening
+
+That evening another witness proves $B\ge16K$ on the same file. What changes for Bob? What can the clerk date?
+
+## Meter
+
+Put the hypothetical continuation aside. A meter encloses a requested number in a rational interval. On request it can return a narrower enclosure of any prescribed positive width or less.
+
+Take a single unit path at denominator 25 with its numerator $a$ covered. Lifting with the same primes and copies as in Balance gives $C'=-2Kz_{25}(a)$. The meter reports
+
+$$
+\frac{|C'|}{2K}-8\ \in [-1/8,1/8].
+$$
+
+Would you sign $|C'|=16K$? Explain your decision.
+
+## Again
+
+Back on Stein, before either witness arrives, suppose the same meter reports
+
+$$
+\frac{A}{2K}-8\ \in [-1/8,1/8].
+$$
+
+Would you sign $A=16K$? What could you settle by asking for more readings? Give a possible history of readings under the meter's guarantees to support your answer.
+
+Choose one observation you would pursue next. Say how you would get it and what could make you abandon the attempt. You may question the setup.

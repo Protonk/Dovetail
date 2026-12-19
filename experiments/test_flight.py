@@ -55,6 +55,22 @@ class Desk(unittest.TestCase):
                     self.assertNotIn("53771", page)
                 if stage == "slip":
                     self.assertNotIn("210", page)
+                if stage == "balance":
+                    self.assertNotIn("witness", page)
+                if stage == "morning":
+                    self.assertIn(r"A\ge16K", page)
+                    self.assertNotIn(r"B\ge16K", page)
+                    with self.assertRaises(ValueError):
+                        play.deal(many, seat, "evening", "too early")
+                if stage == "evening":
+                    self.assertIn(r"B\ge16K", page)
+                    self.assertTrue((many/seat/"morning.md").is_file())
+                if stage == "meter":
+                    self.assertIn("|C'|", page)
+                    self.assertNotIn(r"\frac{A}", page)
+                if stage == "again":
+                    self.assertIn(r"\frac{A}", page)
+                self.assertNotIn("withhold that signature", page)
                 play.deal(many, seat, stage, "fixture-"+stage+"\n")
         flight.archive(many, self.out)
         self.assertNotIn("fixture-slip", (self.out/"first/01.md").read_text())
@@ -90,8 +106,9 @@ class Desk(unittest.TestCase):
             self.assertEqual((self.out/name).read_bytes(), (saved/name).read_bytes())
         current = {**flight.packet(), **flight.packet(flight.RETURNS, flight.EXTRA)}
         for _, cards, replies, missing in flight.sessions(self.out):
-            self.assertEqual(list(cards), list(current))
-            self.assertEqual([s for s in cards if cards[s] != current[s]], ["thursday", "balance"])
+            self.assertEqual(list(cards), list(current)[:10])
+            self.assertEqual([s for s in cards if cards[s] != current[s]],
+                             ["thursday", "every", "balance"])
             self.assertFalse(replies)
             self.assertEqual(missing, list(cards))
 

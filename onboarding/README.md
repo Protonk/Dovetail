@@ -16,4 +16,4 @@ The player prints the command for saving each answer and showing the next card. 
 
 After the last entry, compare the [two dates](../notes/finality.md) with your own. The [facilitator's page](../reports/flight/README.md) has the archive commands.
 
-For a longer sitting, the [unsigned exercise](unsigned.md) follows the first five cards with an old entry and three later reports. Add `--unsigned` to the preparation command before dealing the first card. In this version save all ten replies before opening the comparisons.
+For a longer sitting, the [unsigned exercise](unsigned.md) follows the first five cards with an old entry and three later reports. Add `--unsigned` to the preparation command before dealing the first card. Save all fourteen replies before opening the comparisons.

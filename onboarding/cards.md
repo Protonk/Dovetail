@@ -38,6 +38,6 @@ Which pairs can you certify as final? List exactly what each unresolved side sti
 
 For every elliptic curve over the rationals the Clay problem asks whether the rational rank equals the order of vanishing at 1. Take the guarantees on the workers from Tuesday as given for each equation.
 
-Someone proves that every time the reports agree the pair will stay fixed. Does that settle the problem? Test the argument against reports that remain apart or jump past one another. State the extra existence assertion you need. Distinguish a date that exists, a procedure that finds one, and evidence that can be checked when it arrives.
+Someone proves that every time the reports agree the pair will stay fixed. Does that settle the problem? What could a clerk who waits for agreement now promise? Defend your answer.
 
 Revisit the first entry. Name one change to your answer, or one premise you can now identify more precisely.

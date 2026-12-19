@@ -21,11 +21,11 @@ python3 -B reports/flight/flight.py status "$work/run"
 python3 -B reports/flight/flight.py archive "$work/run" "$work/review"
 ~~~
 
-Archive once after everyone finishes. Keep `raw` unchanged. Let a fresh reviewer see only `first` and save what the reader thought could still move. Preserve that account before sharing `full` or the [mathematical notes](../../notes/finality.md). On each later entry record what the additional proof ruled out, which date it justified, and whether the example is a stream or a curve. Keep disagreements. The final card tests whether the reader can say what must hold for **every** curve.
+Archive once after everyone finishes. Keep `raw` unchanged. Let a fresh reviewer see only `first` and save what the reader thought could still move. Preserve that account before sharing `full` or the [mathematical notes](../../notes/finality.md). On each later entry record what the additional proof ruled out, which date it justified, and whether the example is a stream or a curve. Keep disagreements. Card five asks what must hold for **every** curve.
 
 ## Sol and the three later reports
 
-For one or two fresh readers, append [the unsigned exercise](../../onboarding/unsigned.md) to the first five cards. [Two Sol readers](../sol-unsigned-01/README.md) completed the original packet. Thursday and Balance now have revised wording. Keep the findings back during a fresh reading.
+For one or two fresh readers, append [the unsigned exercise](../../onboarding/unsigned.md) to the first five cards. [Two Sol readers](../sol-unsigned-01/README.md) completed the original ten. Keep the findings back during a fresh reading.
 
 ~~~sh
 work=$(mktemp -d)
@@ -37,11 +37,11 @@ Use one seat for a single reader. Give each fresh context only its own player co
 
 > Work from the dated file you receive. When you think an answer is forced, say what alternative the latest evidence excluded.
 
-Use the same ten cards for both seats. Keep the equation and verifier's table back through **Slip** and **Later**. A generic integer continuation and an actual curve carry different claims. **Paths** reveals the arithmetic witnesses. **Heights** supplies the lift identity as a premise. **Balance** asks what the total settles, then brings the two lower bounds on separate dates. No previous visit, answer key, comparison between seats or other repository access is part of the opening invitation.
+Use the same fourteen cards for both seats. Keep the equation and verifier's table back through **Slip** and **Later**. **Paths** reveals the arithmetic witnesses. **Heights** supplies the lift identity as a premise. **Balance**, **Morning** and **Evening** release the total and the two lower bounds separately. **Meter** and **Again** give the same interval for different quantities. Keep earlier visits, notes and the other seat's replies out of the invitation.
 
-Archive as above. Before showing either reader the notes, save the first reading of **Tuesday**, the answers as written and any [questions about the wording](../sol-unsigned-01/questions.md#before-the-notes-both-readers). Check when a reader first distinguishes a zero in the path exercise from Bob's zero. At **Balance** record what the first bound excludes, what the second excludes and what could supply either.
+Archive as above. Ask each reader which words made them supply a premise, what they would remove and what they would investigate. Save these impressions before showing the notes. Look at what the reader asked to measure before meeting either witness, then what the first proof alone bought.
 
-Only afterwards, give out [the arithmetic](../../notes/unsigned.md) and [the two measurements](../../notes/balance.md). If there are two readers, ask one to look for a relation between different denominators that detects the common addition. Ask the other to try to certify a lower bound separately on each list and to run the attempt on 53771. One reader can take either question. Save the proposed tests before revealing [the shared-height calculation](../../notes/height.md). Keep future work separate from the frozen archive.
+Return to each original context with [the saved question](../../onboarding/first-witness.md). It changes the starting paths on both files. Save the readers' attempts before showing [the four paths](../../notes/witnesses.md#make-the-first-witness-fail). Give them the arithmetic they need to pursue their own proposals. Ask what the example does to their argument. Keep later visits separate from the first replies.
 
 ## Recorded sittings
 
