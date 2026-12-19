@@ -1,6 +1,7 @@
 import Dovetail.Reader
 import Dovetail.Recognition
 import Dovetail.Revision
+import Dovetail.Signs
 open Dovetail Bound
 
 theorem atStop (s : Reports) (a b t : Nat) (h : s.Sound a b)
@@ -133,3 +134,20 @@ theorem noGap (n : Nat) : ¬ Gap send inside (· = 0) 0 id n := by
   exact Nat.succ_ne_zero n (gap (n + 1) same (Or.inr (Nat.le_succ n)))
 
 end Delayed
+
+namespace CommonSigns
+open Dovetail.Signs
+
+-- The two sums on 12 and 13, with sign at 3 fixed positive.
+-- Clear the denominator 6. Adding two copies of the second test
+-- makes the old choice inadmissible at 13.
+theorem reversal :
+    pick ⟨6, 1⟩ = false ∧ pick ⟨-6, 3⟩ = true ∧ ¬ fits ⟨-6, 3⟩ (pick ⟨6, 1⟩) := by
+  simp [pick, fits]
+
+-- On 8 and 9 the positive cost is admissible, even though its opposite
+-- would lower the score.
+theorem spend : pick ⟨1, 1⟩ = true ∧ fits ⟨1, 1⟩ true ∧ fits ⟨1, 1⟩ false := by
+  simp [pick, fits]
+
+end CommonSigns

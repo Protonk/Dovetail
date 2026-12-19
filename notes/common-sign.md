@@ -6,6 +6,8 @@
 
 ## What to take from the paper
 
+For the later attempt to do the selection in Lemma 5.5 without a coin, start with [the two sums on 8 and 9](signs.md).
+
 [Gu's v1, Theorems 1.3–1.4, p.2](https://hexagonmath.org/pdf/2612.02573v1#page=2) [GU1@2] starts with a degree-101 pair with opposite coefficients on a sparse set of primes. The statement about primitive factors is separate. [Gu and Iskander's v4, pp.2–3](https://hexagonmath.org/pdf/2612.02573v4#page=2) [GU4@2] [GU4@3] changes the scope substantially. All page numbers here are the same in print and PDF.
 
 * **What is observed?** Write $w_p$ for the column of prime coefficients of several functions in unitary normalization. The matrix in Theorem 1.3 sums $w_p w_p^*/p$. A common sign $w_p\mapsto\epsilon_p w_p$ is invisible term by term. In every integer degree at least five, under their local parameter condition, the authors characterize the possible leading matrices for distinct primitive functions. [Definition 4.1 and the calculation on pp.8–9](https://hexagonmath.org/pdf/2612.02573v4#page=8) [GU4@8] [GU4@9] separate the common signs from small corrections. Those corrections do affect the summands. Their cost in the leading-matrix argument is summable.

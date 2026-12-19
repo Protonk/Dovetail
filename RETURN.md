@@ -24,6 +24,8 @@ After [Opus and Sol](reports/opus-sol-01/README.md), try [the day Bob wrote four
 
 [What does a common sign hide?](notes/common-sign.md) A test from Gu and Iskander. A common twist of the two equations preserves all pairwise tensor products, both root numbers and the local curves at 5 and 7. Both central zeros disappear. Any argument that already takes the double zeros as input needs a further test.
 
+[What did the coin make easy?](notes/signs.md) Put the sums on 8 and 9 on the board. The [selection rule](notes/selection.md) gives one signing for all four families in Lemma 5.5. Prescribing some signs in advance ties terms together. We can [measure the loss](notes/signs.md#how-many-signs-may-we-be-given) for general tests. On Stein the signs are given. Which groups of terms in Bob's actual sum have a forced internal cancellation?
+
 * For the original curve, the [first interval](notes/four-run.txt) for $\widetilde\Lambda''(1)/4$ was $[-221871,221871]10^{-6}$. The [weighted sum](notes/contrast.md#what-can-be-signed) narrows it to within $[-3.4,3.4]10^{-9}$ with tails included. A proof of vanishing would close the file at four. A certified nonzero value would force a crossing. Compare the two [synthetic germs](notes/four.md#try-to-spend-it-again).
 * If an idea uses nonvanishing of central twists, explain how it gets information at the trivial character in the complex variable. The [two towers](notes/charles.md#what-returns-to-bob) already supply infinitely many nonzero twisted values.
 * In a universal argument, identify which inequality it establishes and on what family. Test the proposed inference on [389a1](notes/389.md) and the [false zero exclusion](notes/small.md#can-either-side-finish).

@@ -19,6 +19,7 @@ lake env leanchecker Dovetail.Finality
 lake env leanchecker Dovetail.Reader
 lake env leanchecker Dovetail.Recognition
 lake env leanchecker Dovetail.Revision
+lake env leanchecker Dovetail.Signs
 lake env leanchecker Client
 audit=$(mktemp -d)
 trap 'rm -f "$audit/Audit.lean" "$audit/out" "$audit/small"; rmdir "$audit"' EXIT
@@ -37,6 +38,8 @@ trap 'rm -f "$audit/Audit.lean" "$audit/out" "$audit/small"; rmdir "$audit"' EXI
     for n in signed_slack signed_progress signed_close; do echo "#print axioms Dovetail.Reports.$n"; done
     echo '#print axioms oneShort'
     for n in online learns interval forced; do echo "#print axioms Dovetail.Revision.$n"; done
+    for n in within robust extend compatible transfer; do echo "#print axioms Dovetail.Signs.$n"; done
+    for n in reversal spend; do echo "#print axioms CommonSigns.$n"; done
     echo '#print axioms Mixed.oneFoil'
     echo '#print axioms Mixed.obstruction'
     for n in named common noStage settles; do echo "#print axioms Appointments.$n"; done
