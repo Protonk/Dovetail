@@ -1,0 +1,34 @@
+At \(53\),
+
+- D vanishes at 8.
+- E and F both vanish at 45.
+- \(D-E=62-9t\) vanishes at 1 modulo 53.
+- \(E-F=50-7t\) vanishes at 45 modulo 53.
+
+DE supplies a complete account. EF supplies a repeat. The original verifier records a repeat for both, so DE is an explicit counterexample even under the equal signed norm requirement.
+
+**Receiver without deletion**
+
+Exactly five states suffice, including the initial state.
+
+- No positions seen.
+- Only position 1 seen.
+- Only position 2 seen.
+- Only position 3 seen.
+- At least two different positions seen.
+
+The last state is absorbing. These states are pairwise distinguishable by their current answers or by suitable next slips. In particular, two distinct singleton states give different answers when the next slip repeats the position of one of them.
+
+Thus the receiver requires five states, or three bits in a fixed-width binary representation. After the first turn only four states remain reachable.
+
+**Receiver with deletion**
+
+Suppose the deletion is a single retrospective query. For each \(i\in\{1,\ldots,n\}\), consider a history of \(n\ge3\) turns containing position 1 everywhere except at turn \(i\), where position 2 occurs.
+
+Every such history currently answers yes. But deleting turn \(i\) changes the answer to no, while deleting any other turn preserves yes.
+
+The receiver must therefore distinguish all \(n\) histories. It needs at least \(\lceil\log_2 n\rceil\) bits, so no fixed finite number of states suffices.
+
+That logarithmic growth is also achievable. Keep the current turn number and, for each position, record whether it occurred zero times, exactly once, or at least twice. For a position occurring exactly once, retain its turn number. A deletion query removes a position from the set of observed positions precisely when it deletes that position's unique occurrence.
+
+This uses \(O(\log n)\) bits for one retrospective deletion. Multiple permanent deletions would require a different memory analysis, since a position previously occurring several times could eventually become a singleton.
