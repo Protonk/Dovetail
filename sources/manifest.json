@@ -1723,6 +1723,26 @@
         }
       ]
     },
+    "BSPT": {
+      "author": "Daniel Barrera Salazar, Ariel Pacetti and Gonzalo Tornaría",
+      "title": "On 2-Selmer groups and quadratic twists of elliptic curves",
+      "version": "arXiv:2001.02263v3, 17 Sep 2020",
+      "retrieved": "2026-12-19",
+      "url": "https://arxiv.org/pdf/2001.02263#page=3",
+      "passage": "§1 p.3, Definition 2.2 p.9 (PDF same)",
+      "pdf_page": 3,
+      "question": "How does the square class of X minus a root describe the global and local Kummer maps?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/BSPT.pdf",
+          "url": "https://arxiv.org/pdf/2001.02263",
+          "sha256": "bdd11117093dec757a8f1d07a032f565c80aa1f69161b7dfe5c1641494681964",
+          "role": "text",
+          "pages": 20
+        }
+      ]
+    },
     "BINFILTER": {
       "author": "J. E. Cremona",
       "title": "On the computation of Mordell-Weil and 2-Selmer Groups of Elliptic Curves",

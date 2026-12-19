@@ -7,18 +7,22 @@
 | Pages | Question |
 |---|---|
 | 1–3 | What do the four points imply about rank and vanishing? |
-| 4–7 | Why do exactly ten replies work? What do we lose by keeping only signs? |
-| 8–10 | Can the same finite set of local replies admit a different answer on another curve? |
-| 11–12 | Why does some finite set see the whole rank? Which functionals can be prescribed? |
-| 13–14 | How does Tunnell turn counts into a central value? Which of the two rank inequalities have we proved on this curve? |
-| 15 | What can be replayed independently? |
+| 4–7 | Why do exactly ten replies work? How can we set the first three replies successively? |
+| 8 | Why does the same cubic suffice to finish the 2-descent? |
+| 9 | What can differ between two groups of order 492? |
+| 10–12 | Can the same finite list of local replies admit a different answer on another curve? |
+| 13–14 | Why does some finite set see the whole rank? Which functionals can be prescribed? |
+| 15–16 | How does Tunnell turn counts into a central value? Which of the two rank inequalities have we proved on this curve? |
+| 17 | What can be replayed independently? |
 
 ## What to replay
 
-Run these commands from the repository root. The first computes [the classes and normalizations](../notes/directions-run.txt) directly. The second assumes the archived forty-row transcript. The third rebuilds the twist points and checks the finite group calculations independently of the visitor's code.
+Run these commands from the repository root. The first computes [the classes and normalizations](../notes/directions-run.txt) directly. The next two check the [class group witnesses and 43,200 records](../reports/fable-02/descent-run.txt) and construct a [twist for each of 86,400 requests](../reports/fable-02/prescribe-run.txt). The two earlier checks follow. One assumes the archived forty-row transcript. The other rebuilds the twist points and checks the finite group calculations independently of the visitor's code.
 
 ~~~sh
 python3 -B experiments/directions.py
+python3 -B experiments/which_descent.py
+python3 -B experiments/prescribe.py
 python3 -B experiments/dovetail_check.py notes/euler-more-run.txt
 python3 -B experiments/which_ten.py
 python3 -B experiments/strip.py

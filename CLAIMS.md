@@ -2,6 +2,14 @@
 
 Use [source keys](sources/README.md). @ denotes the one-based PDF page. Replay of an external result opens a passage or exercises a consequence. It does not verify its proof. All curve claims below concern nonsingular integral models over Q.
 
+## Fable reads Which Ten? · 19 December 2026
+
+Status | Quantifiers and assumptions | Evidence and replay
+---|---|---
+Exact construction | On the fixed equation, in the order 17, 5, 11, 13, coefficients of $P_1,P_2,U,V$ in the half-open ranges of lengths 12, 2, 10, 180 give each of 43,200 permitted records once. $54V$ agrees with $2R$ in the product. Uniqueness concerns the indices. | [Inputs](reports/fable-02/plan.md), [proof](paper/which-ten.md#from-signs-back-to-points), [run](reports/fable-02/descent-run.txt), `python3 -B experiments/which_descent.py`
+Arithmetic deduction and exact witnesses | On the same curve, even valuations for the local Kummer images, Minkowski's bound, two generators for the ideal class group and Dirichlet's unit theorem give 2-Selmer dimension at most four. The four point classes attain four and Sha[2] vanishes. No p-adic rank bound required. The smaller box misses 73. | [Descent](paper/which-ten.md#how-many-directions-can-the-cubic-allow), [first elimination](reports/fable-02/linear-first.txt), [BSPT@3] [BSPT@9] [KSW@5] [OMA140030], `python3 -B -m unittest discover -s experiments -p test_which_descent.py -v`
+Constructive theorem | For every finite inspection and each separate prescription on finitely many good odd primes including 5, 11, 13 and 17, §5 gives a matching positive twist. It can be taken nontrivial with sign +1 and complex order at least two. The §6 transfer formula assumes $u$ integral off the enlarged set, $w$ a unit off it and $J$ positive coprime to it. The finite run checks all 86,400 requests with the seven required primes, plus two more targets in one trial. | [Construction](paper/which-ten.md#5-preserving-a-finite-list-of-answers), [replay](reports/fable-02/prescribe-run.txt), [TWISTS@2] [WILES@4], `python3 -B experiments/prescribe.py`
+
 ## What a third direction excludes · 19 December 2026
 
 Status | Quantifiers and assumptions | Evidence and replay

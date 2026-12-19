@@ -2,7 +2,7 @@
 
 19 December 2026 · [Which Ten?](../paper/which-ten.md) · [Auxiliary calculations](third-checks.md) · [First attempt](third-run.txt) · [Ledger](../CLAIMS.md)
 
-Take the first three rows of [the four-point table](../paper/which-ten.md#how-many-directions-are-there). We can already get all four classes at 17. Now add
+Take the first three rows of [the four-point table](../paper/which-ten.md#how-many-directions-are-there). We can already get all four classes at 17. The paper now adds $U=3P_1+P_2+P_4$. Since $U$ differs by $2(2P_1+P_2)$ from the original witness below, their classes agree everywhere. For the original calculation add
 $$
 P_4-P_1-P_2 .
 $$

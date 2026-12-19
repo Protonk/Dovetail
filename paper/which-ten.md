@@ -41,13 +41,15 @@ Now start at $3P_1-7P_2+P_3-5P_4$. This gives the affirmative answer. Add $2R$ a
 
 Between them these two columns contain every point at 13. Why can no other rational point put even one entry from the second column into the first?
 
+This is Stein's rank-four curve of conductor 234446. We prove the exclusion by reciprocity and follow the missing sign when a quadratic twist admits a forbidden record. Along the way we ask how much of the rank, and how much of the order of vanishing, these reductions can certify.
+
 <!-- page -->
 
 ## How many directions are there?
 
 We already have a rational point, $O$. [Wiles opens the Clay problem](https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf#page=1) by distinguishing this question of existence from the question of how many more points there are. By Mordell's theorem, for any elliptic curve $C/\mathbb Q$,
 $$
-C(\mathbb Q)\simeq\mathbb Z^r\oplus T,\qquad T\text{ finite}.
+C(\mathbb Q)\simeq\mathbb Z^r\oplus F,\qquad F\text{ finite}.
 $$
 There are infinitely many points precisely when $r>0$. Can we read $r$ from experiments like the one on the first page?
 
@@ -56,22 +58,24 @@ $$
 R_S(C)=\operatorname{im}\left(C(\mathbb Q)/2C(\mathbb Q)
 \longrightarrow\prod_{p\in S}C(\mathbb F_p)/2C(\mathbb F_p)\right).
 $$
-With $t_C=\dim_{\mathbb F_2} C(\mathbb Q)[2]$, the source has size $2^{r+t_C}$ since $|T/2T|=|T[2]|$. Each doubling of the image size therefore witnesses one more independent direction modulo two. We prove after §7 that some finite $S$ sees them all.
+With $t_C=\dim_{\mathbb F_2} C(\mathbb Q)[2]$, the source has size $2^{r+t_C}$ since $|F/2F|=|F[2]|$. Each doubling of the image size witnesses one more direction modulo two. We prove after §7 that some finite $S$ sees them all.
 
 **Try 17 first.** On our curve $E$, the group at 3 has order seven. Rational 2-torsion injects there, so $t_E=0$. At 17 the doubles are
 $$
 O,\ (1,2),\ (1,14),\ (2,16),\ (4,3),\ (4,10).
 $$
-The two opening replies represent distinct nonzero classes $A,B$ among four. Here are four points and their classes. At 5, 11 and 13 write 0 for a double and 1 for the other class.
+At 17, $P_1$ reduces to $(7,7)$ and $P_2$ to $(8,2)$. Their classes $A,B$ are nonzero and distinct since their sum $(6,16)$ is also missing from the list. At 5, 11 and 13 write 0 for a double and 1 for the other class.
 
 | Rational point | 17 | 5 | 11 | 13 |
 |---|:---:|:---:|:---:|:---:|
 | $P_1$ | $A$ | 0 | 0 | 0 |
 | $P_2$ | $B$ | 1 | 0 | 0 |
-| $P_4-P_1-P_2$ | 0 | 1 | 1 | 0 |
-| $P_3-P_2$ | 0 | 0 | 1 | 1 |
+| $U=3P_1+P_2+P_4$ | 0 | 1 | 1 | 0 |
+| $V=2P_1+P_2+P_3$ | 0 | 0 | 1 | 1 |
 
-Read from the left. At 17 the first two rows give four answers. The third holds 17 fixed and changes 5. The fourth holds both fixed and changes 11. Thus 17, then 5, then 11 give exactly $4,8,16$ classes, filling each product. In particular $r\ge4$.
+Read from the left. At 17 the first two rows give four classes. Adding $U$ holds 17 fixed and changes 5. Adding $V$ holds both fixed and changes 11. Thus 17, then 5, then 11 give exactly $4,8,16$ classes, filling each product. In particular $r\ge4$.
+
+We chose these sums so that “fixed” holds even for the points themselves. At 17 both sums give $O$. At 5, $V$ also gives $O$. We use this again in §3.
 
 Adding 13 gives no further direction among these sums. Could another rational point give us one? This is the question behind the two lists of ten.
 
@@ -92,11 +96,11 @@ L_{\mathrm W}(C,s)=c(s-1)^r+\cdots,\qquad c\ne0,
 $$
 The formula for $c$ after restoring the omitted factors is a further conjecture.
 
-**Which function do we differentiate?** For [Stein's example (1.4.1)](https://wstein.org/books/bsd/bsd.pdf#page=16) on the first page, $U=4x-1,\ Y=8y+4x$ give
+**Which function do we differentiate?** For our curve [Stein (1.4.1)](https://wstein.org/books/bsd/bsd.pdf#page=16), $Z=4x-1,\ Y=8y+4x$ give
 $$
-Y^2=U^3-1267U+17230,\qquad \Delta_{\mathrm{cub}}=2^{10}\cdot117223 .
+Y^2=Z^3-1267Z+17230,\qquad \Delta_{\mathrm{cub}}=2^{10}\cdot117223 .
 $$
-Both omitted primes are multiplicative (§2). Counting on the minimal model gives $a_2=-1$, $a_{117223}=1$. Write $L$ for the series with all finite factors. Then
+Both omitted primes are multiplicative, as we check in §2. Counting on the minimal model gives $a_2=-1$, $a_{117223}=1$. Write $L$ for the series with all finite factors. Then
 $$
 L_{\mathrm W}(E,s)=(1+2^{-s})(1-117223^{-s})L(E,s).
 $$
@@ -144,12 +148,9 @@ $$
 $$
 Exactly 43,200 of the 86,400 records occur. Every assignment at any three sites occurs and admits half the remaining group as completions.
 
-**Theorem 2.** For any finite set of inspected primes and any of the forty records $(O,O,Q_{13},Q_{17})$ with $Q_{17}=(7,7)$ or $(8,2)$, there is a quadratic twist locally isomorphic to $E$ at every inspected prime, with identical reduced equations there, and a rational point realizing the record. For the construction in §5 the product of its four signs equals
-$$
-\left(\frac{(5u^2+113u-5238)/2}{J}\right)_{\mathrm{Jacobi}},
-\qquad h(u)=J(c/m^3)^2 .
-$$
-Here $J$ is a positive odd integer coprime to all inspected primes and to $2m$. A negative product forces a negative local factor at a newly bad prime outside the inspected set.
+**Theorem 2.** Fix any finite set of inspected primes. Prescribe one point at each of finitely many good odd primes, including $I$. A positive quadratic twist of $E$ has a rational point giving all these replies, while preserving the reduced equations and local isomorphism classes at every inspected prime. The twist can depend on the whole request. It can be chosen nontrivial, with sign $+1$ and analytic order at least two.
+
+In our construction, if the four signs multiply to $-1$, at least one new bad prime must contribute a minus sign. We give the transfer formula in §6 and locate such a prime for the opening request.
 
 <!-- page -->
 
@@ -159,14 +160,14 @@ The cubic and the valuation argument come from [manolosake, ArithmeticAndPadic23
 
 On the original equation $\Delta=4\cdot117223$ and $c_4=3801$ is a unit at both bad primes. The model is minimal with multiplicative reduction at each, so the conductor is $N=234446$.
 
-Let $K=\mathbb Q(t)$ with $g(t)=0$, where
+Let $K=\mathbb Q(t)$ with $f(t)=0$, where
 $$
-g(T)=T^3-T^2-64T+170,\qquad b=46-6t-t^2 .
+f(T)=T^3-T^2-64T+170,\qquad b=46-6t-t^2 .
 $$
-The cubic $g$ has no root modulo 3. Substitution gives $h(b)=0$, and $b$ is nonrational by the power basis. The two discriminants are
+The cubic $f$ has no root modulo 3. Substitution gives $h(b)=0$, and $b$ is nonrational by the power basis. The two discriminants are
 $$
-\operatorname{disc}(g)=4\cdot117223,\qquad
-\operatorname{disc}(h)=256\operatorname{disc}(g).
+\operatorname{disc}(f)=4\cdot117223,\qquad
+\operatorname{disc}(h)=256\operatorname{disc}(f).
 $$
 The integer 117223 is prime by trial division. The only possible nontrivial index for $\mathbb Z[t]$ is two. It would give field discriminant $117223\equiv3\bmod4$, impossible for a number field. Thus $\mathcal O_K=\mathbb Z[t]$, and $\mathbb Z[b]$ has index 16.
 
@@ -174,7 +175,7 @@ The integer 117223 is prime by trial division. The only possible nontrivial inde
 
 * At a pole the leading term gives $2v_p(Y)=3v_p(X)$. Hence $v_p(X)$ is even. At every place above $p$, subtracting the integral element $b$ preserves the valuation of $X$.
 * For integral $X$ at an odd prime, any divisor above $p$ must contain $b-X$. Since $b$ generates the local order, quotienting by $p,b-X$ leaves at most $\mathbb F_p$. Thus there is at most one such place and its residue degree is one, even at 117223.
-* At 2, $g(T)\equiv T^2(T-1)$. The two primes have degree one and the residues of $b$ are 0 and 1. Again at most one can divide $\alpha$.
+* At 2, $f(T)\equiv T^2(T-1)$. The two primes have degree one and the residues of $b$ are 0 and 1. Again at most one can divide $\alpha$.
 
 In the last two cases the valuation of the norm is the sum of the ideal valuations weighted by residue degrees. It is even, as required.
 
@@ -183,13 +184,18 @@ $$
 \beta=1-(2t+16)^2=-255-64t-4t^2
       = (5b^2+113b-5238)/2 .
 $$
-Its norm is $-5^3\cdot11\cdot13\cdot17$. The roots of $g$ lie in $(-8.7,-8.6),(2,3),(6,7)$ by endpoint signs. Hence $\beta$ is totally negative. Also $\beta\equiv1\bmod4\mathcal O_K$.
+Its norm is $-5^3\cdot11\cdot13\cdot17$. The roots of $f$ lie in $(-8.7,-8.6),(2,3),(6,7)$ by endpoint signs. Hence $\beta$ is totally negative. Also $\beta\equiv1\bmod4\mathcal O_K$.
 
 <!-- page -->
 
 ## 3. Exclusion and attainment
 
-The norm is the resultant of $g$ and the multiplier polynomial. Their common roots give the whole support. A nonzero quadratic with a linear factor has no irreducible quadratic factor. The norm now gives each valuation.
+Which prime above 17 should enter? Our question asks for the character with root 12. Looking for linear factors that vanish at the selected residues of $t$ gives
+$$
+\beta=-(2t+15)(2t+17),\qquad
+\mathrm N(2t+15)=-5^3\cdot11,\quad \mathrm N(2t+17)=-13\cdot17.
+$$
+These norms are resultants with $f$. In each pair, substituting the root of the linear factor gives the unique prime above $p$ in its support. For instance $f\equiv T(T^2-T+1)\bmod 5$ and only $T=0$ works. The norm gives each exponent.
 
 | $p$ | $t\bmod p$ | $b\bmod p$ | $v_{\mathfrak p}(\beta)$ |
 |---:|---:|---:|---:|
@@ -197,6 +203,8 @@ The norm is the resultant of $g$ and the multiplier polynomial. Their common roo
 | 11 | 9 | 10 | 1 |
 | 13 | 11 | 2 | 1 |
 | 17 | 0 | 12 | 1 |
+
+The two factors belong together. On $P_2$ the signs at 5 and 11 multiply to $-1$, and so do the signs at 13 and 17. Neither pair alone gives a product identically $+1$. The minus sign in $\beta$ gives the congruence at 2 and the real signs we need.
 
 Apply the product formula $\prod_v(\alpha,\beta)_v=1$ for quadratic Hilbert symbols over $K$ [Shastri, §§5–8, Theorem 4](https://www.bprim.org/sites/default/files/rlmain.pdf#page=7).
 
@@ -206,22 +214,68 @@ Apply the product formula $\prod_v(\alpha,\beta)_v=1$ for quadratic Hilbert symb
 
 At each of those four places the field is locally $\mathbb Q_p$. At an ordinary affine reduction the factor is $\chi_p(X-\theta_p)$. At the root write $h(X)=(X-b)h_1(X)$. The other factor is a unit reducing to $h'(\theta_p)$. The square $Y^2$ gives the asserted unit character. At a pole $h(X)/X^3$ and $(X-b)/X$ both reduce to 1, so the unit part of $X-b$ is a square. The rational identity gives four plus signs directly. This proves exclusion.
 
-**Attainment.** The sign table generates all eight even words. The following sums of the $P_i$ are $O$ everywhere except the indicated prime. Each generates its entire local kernel there.
+<!-- page -->
 
-| Prime | Coefficients | Reduction | Order |
-|---:|---|---|---:|
-| 5 | $(2,2,4,-2)$ | $(0,3)$ | 5 |
-| 11 | $(2,6,0,2)$ | $(0,6)$ | 9 |
-| 13 | $(0,-6,2,0)$ | $(6,8)$ | 10 |
-| 17 | $(5,0,10,0)$ | $(7,3)$ | 12 |
+## From signs back to points
 
-Choose the signs first, then correct the entries separately by these moves. This proves Theorem 1. The **8 sign patterns** give **16 classes** in $R_I(E)$ since the sign at 17 leaves two classes. Each class gives $5\cdot9\cdot10\cdot6$ actual replies, for **43,200 records**.
+The exclusion applies to every rational point. For attainment we need only the four sums from the first pages. Here are their reductions in the order in which we will set the replies.
+
+| Point | 17 | 5 | 11 | 13 |
+|---|---|---|---|---|
+| $P_1$ | $(7,7)$ | $(0,2)$ | $(1,7)$ | $(3,7)$ |
+| $P_2$ | $(8,2)$ | $(1,4)$ | $(2,8)$ | $(4,6)$ |
+| $U$ | $O$ | $(1,0)$ | $(7,3)$ | $(4,6)$ |
+| $V$ | $O$ | $O$ | $(4,3)$ | $(9,5)$ |
+| Order of $V$ | 1 | 1 | 18 | 20 |
+
+**A recipe.** Take
+$$
+iP_1+jP_2+kU+\ell V,\qquad
+0\le i<12,\quad 0\le j<2,\quad 0\le k<10,\quad 0\le\ell<180 .
+$$
+
+* At 17, $P_1$ has order 12. Its multiples have classes $0,A$, so $P_2$ is outside that subgroup. The two cosets give all 24 points. Pick $i,j$.
+* At 5, $U$ has order 10. Pick $k$ to correct the reply there. This leaves 17 fixed.
+* At 11, $V$ has order 18. Pick $\ell$ modulo 18 to correct that reply. This leaves 17 and 5 fixed.
+* At 13, $V$ has order 20. The ten remaining choices of $\ell$ differ by multiples of $18V$, which has order ten there. They give ten different replies, all with the required sign. The sign kernel has size ten, so that is the entire list.
+
+Each permitted record occurs exactly once in these ranges. This is uniqueness of the four indices for the record. Adding a multiple of $180V$ gives further rational points with the same record. The number of records is $24\cdot10\cdot180=43200$. Every three replies can be completed since each sign occurs equally often at the remaining prime. This proves Theorem 1.
+
+**Where was the opening tour?** At all four primes $54V$ and $2R$ agree. At 13 the step is $(6,8)$. Thus the opening uses every third step in a cycle of length ten.
+
+There are three counts here. Keeping just one sign at 17 gives **8 sign patterns**. Restoring the second bit there gives **16 classes** in $R_I(E)$. Restoring the points gives $16\cdot6\cdot5\cdot9\cdot10$ **records**. The choice of root 12 matters precisely because it reads $B$ and forgets $A$.
+
+<!-- page -->
+
+## How many directions can the cubic allow?
+
+The same calculation starts a 2-descent. We finish it here, independently of the proof of Theorem 1. A reader interested only in the twists can go straight to §5.
+
+The [Kummer map](https://arxiv.org/pdf/2001.02263#page=3) sends a point to the square class of $X-b$ in $K^\times/K^{\times2}$, with $O$ sent to 1. A [2-Selmer class](https://arxiv.org/pdf/2001.02263#page=9) is a square class of square norm which comes from a point over every completion, possibly a different point at each. Over $\mathbb Q_p$ one uses the product of the fields above $p$. We can choose a local representative away from $O$ and the roots, since adding doubles gives infinitely many choices. Thus §2 gives even valuations also for Selmer classes, and §3 gives the same sign restriction on their local images. That restriction alone cannot tell us whether one rational point accounts for them all.
+
+Let $W$ be the space of square classes with square norm and even finite valuations. For a class in $W$ write $(\alpha)=\mathfrak a^2$ and take the ideal class of $\mathfrak a$. This maps $W$ to $\mathrm{Cl}(K)[2]$. Its kernel consists of square classes of units of norm $+1$. By Dirichlet's unit theorem the totally real cubic has three unit dimensions modulo squares, and the norm of $-1$ removes one.
+
+**Two generators suffice for the class group.** Minkowski's bound is
+$\frac29\sqrt{468892}<153$. We need only primes above $p\le152$. Inert primes give principal ideals. In a linear times quadratic splitting the quadratic prime is inverse to the linear one in the class group. Thus retain the 43 primes $(p,t-r)$ with $f(r)=0\bmod p$. Start with $(2,t)$ and $(5,t)$. The other prime above 2 is accounted for by $(2)=(2,t)^2(2,t-1)$.
+
+For each remaining $(p,t-r)$ find coprime $a,c$ with $1\le a\le5$, $|c|\le17$, $ar+c\equiv0\bmod p$ and
+$$
+|\mathrm N(at+c)|=|c^3+ac^2-64a^2c-170a^3|=p\,m
+$$
+with all prime factors of $m$ smaller than $p$. Then the prime occurs once in $(at+c)$ and every other factor lies above a smaller prime. For instance $5t-17$ has norm $2\cdot17\cdot73$. The [finite check](https://github.com/Protonk/Dovetail/blob/main/reports/fable-02/descent-run.txt) misses only $(137,32)$ and $(139,119)$ in $(p,r)$ notation. Both primes split completely. In each case the other two roots have witnesses, so the principal ideal $(p)$ accounts for the third. Induction finishes the proof. With $|c|\le16$ the check would already miss the only root at 73.
+
+Thus $\dim\mathrm{Cl}(K)[2]\le2$ and
+$$
+4\le r=\dim E(\mathbb Q)/2E(\mathbb Q)\le\dim\mathrm{Sel}_2(E/\mathbb Q)
+\le\dim W\le4 .
+$$
+Every inequality is equality. By the [Kummer exact sequence](https://arxiv.org/pdf/1606.07178#page=5), the Tate–Shafarevich group has no nonzero element killed by two. No further prime can increase our sixteen classes.
 
 <!-- page -->
 
 ## 4. Two groups of order 492
 
-This comparison is exploratory. The returning reader inspected the columns of signs, then chose two fourth primes with cyclic groups of equal order. One column was required to be independent of the first three and the other to be their sum. The trace $a_p=p+1-\#E(\mathbb F_p)$ and the prime labels stay visible. Write a minus sign as 1.
+This comparison is exploratory. The [reader who proposed the example](https://github.com/Protonk/Dovetail/tree/main/reports/which-ten) inspected the columns of signs, then chose two fourth primes with cyclic groups of equal order. One column was required to be independent of the first three and the other to be their sum. The trace $a_p=p+1-\#E(\mathbb F_p)$ and the prime labels stay visible. Write a minus sign as 1.
 
 | Prime | Order | $a_p$ | Root | Bits on the same four points |
 |---:|---:|---:|---:|:---:|
@@ -233,9 +287,9 @@ This comparison is exploratory. The returning reader inspected the columns of si
 
 All five groups are cyclic. This can be checked by exhibiting an element whose multiple by $n/\ell$ is nonzero for each prime $\ell$ dividing the group order $n$. Each sign detects the non-doubles.
 
-**Upper bound at 487.** Replace $\beta$ by $\eta=-28535+960t+484t^2$. Its norm is $-5\cdot23\cdot167\cdot487$. The selected residues of $t$ are respectively $0,2,42,30$. The multiplier is 1 modulo 4. It is negative on the first two isolating intervals by convexity and the endpoints. The norm then forces negativity at the third embedding. The proof of §3 applies verbatim. At 5 only the multiplier has a repeated root modulo 5. Its common factor with $g$ is simple.
+**Upper bound at 487.** Replace $\beta$ by $\eta=-28535+960t+484t^2$. Its norm is $-5\cdot23\cdot167\cdot487$. The selected residues of $t$ are respectively $0,2,42,30$. It is 1 modulo 4 and negative on the first two isolating intervals by convexity. At the third embedding $b$ is the smallest root of $h$, so $X-b>0$ and the sign of $\eta$ there is immaterial. Thus §3 applies. At 5 only the multiplier has a repeated root modulo 5. Its common factor with $f$ is simple.
 
-**Lower bounds.** The product exponent is $L=189420$. Multiplication by $L/\ell$ isolates the order-$\ell$ directions in the table below. Each entry gives a point whose indicated multiple is nonzero only at the listed site. Write $q$ for the chosen fourth prime.
+**Lower bounds.** The product exponent is $e=189420$. Multiplication by $e/\ell$ isolates the order-$\ell$ directions in the table below. Each entry gives a point whose indicated multiple is nonzero only at the listed site. Write $q$ for the chosen fourth prime.
 
 | $\ell$ | Site | For $q=467$ | For $q=487$ |
 |---:|---:|---|---|
@@ -248,29 +302,29 @@ All five groups are cyclic. This can be checked by exhibiting an element whose m
 | 41 | $q$ | $P_4$ | $P_4$ |
 | 2 | $q$ | $P_2$ | $P_3$ |
 
-The odd primary parts are full. The last line supplies the kernel of reduction modulo 2 on $C_2^3\times C_4$. The binary columns give image sizes 16 and 8. Hence every triple occurs in either experiment. With 467 all 492 completions occur, giving 22,730,400 records. With 487 there are 246 per triple, giving 11,365,200. All proper projections agree after identifying the cyclic groups.
+The odd primary parts are full. The last line supplies the kernel of reduction modulo 2 on $C_2^3\times C_4$. The binary columns give image sizes 16 and 8. Hence every triple occurs in either experiment. With 467 all 492 completions occur, giving 22,730,400 records. With 487 there are 246 per triple, giving 11,365,200. All proper projections agree after identifying the cyclic groups. Which Frobenius data distinguish the two columns? We return to this in §8.
 
 <!-- page -->
 
 ## 5. Preserving a finite list of answers
 
-Enlarge the finite set $S$ of inspected primes by $2,3,5,11,13,17,117223$. We require $O$ at 5 and 11. Let $T$ consist of the primes among 13 and 17 where the target is affine. In the transformed coordinates call it $(U_p,V_p)$. Put
+Take the union $S$ of the inspected and prescribed primes and $2,3,5,11,13,17,117223$. Let $T$ consist of the primes with a prescribed affine point. Call its transformed coordinates $(X_p,Y_p)$. Put
 $$
 m=8\prod_{p\in S\setminus(\{2\}\cup T)}p,\qquad
-c=\prod_{p\in T,\ V_p=0}p,\qquad u=k+1/m^2 .
+c=\prod_{p\in T,\ Y_p=0}p,\qquad u=k+1/m^2 .
 $$
-Only the request $(7,3)$ at 13 gives $c=13$. Otherwise $c=1$.
+We want $h(u)$ to be a local square everywhere in $S$. A pole will give $O$. At an affine target choose $u\equiv X_p\bmod p$. If $Y_p=0$, lift instead to
+$$
+h(u)\equiv c^2\bmod p^3,\qquad u\equiv X_p\bmod p .
+$$
+The derivative is a unit at a simple root. Choose the least $k\ge40$ satisfying all these congruences by the Chinese remainder theorem. The cutoff keeps the original forty trials reproducible and $h(u)>0$. Those trials fixed $O$ at 5 and 11, either opening reply at 17, and any reply at 13. Among them only $(7,3)$ at 13 requires a lift. Then $c=13$, $h'(2)\equiv10\bmod13$ and $u\equiv873\bmod2197$.
 
-Choose the least integer $k\ge40$ such that $u\equiv U_p\bmod p$ at each affine target. For the root at 13 also impose $h(u)\equiv13^2\bmod13^3$. Since $h'(2)\equiv10\bmod13$, the unique lift is $873\bmod2197$. The Chinese remainder theorem applies. Now put
-$$
-F=m^6h(u),\qquad J=F/c^2 .
-$$
-Then $F$ is a positive integer congruent to 1 modulo $m$. At ordinary targets $F\equiv m^6 V_p^2\bmod p$. At the exceptional target the lift gives $J\equiv m^6\bmod13$. Thus $J$ is a positive integer coprime to every prime in $S$.
+Put $F=m^6h(u)$ and $J=F/c^2$. The integer $F$ is 1 modulo $m$. At ordinary targets $F\equiv m^6Y_p^2\bmod p$. At each root the lift gives $J\equiv m^6\bmod p$ after division by $c^2$. Thus $J$ is a positive integer coprime to every prime in $S$.
 
 Choose $d_0=c+jm$ with the least $j\ge0$ satisfying
 $$
-d_0m^3 V_p\equiv c\bmod p\quad(V_p\ne0),\qquad
-d_0m^3\equiv1\bmod p\quad(V_p=0).
+d_0m^3 Y_p\equiv c\bmod p\quad(Y_p\ne0),\qquad
+d_0m^3\equiv1\bmod p\quad(Y_p=0).
 $$
 Set $D=d_0^2J$. Then $D\equiv1\bmod m$ and $D\equiv1\bmod p$ for $p\in T$. Direct substitution gives the point
 $$
@@ -287,30 +341,28 @@ $$
 $$
 It is invertible over $\mathbb Z_p$ and induces the identity on the reduced equation. This fixes the coordinates in which we compare the answers.
 
-**Optional extra condition.** The least-$k$ rule allows the trivial square class. To force a nontrivial twist even for a permitted record, take $z=h(0)\prod_{p\in S}p$. The integer $h(z)/h(0)>1$ is 1 modulo every prime of $S$. At a prime divisor $q$ it supplies a simple root of $h$ outside $S$. In the choice of $k$, also require $u\equiv z\bmod q$ and avoid the unique lift that is a root modulo $q^2$. Then $v_q(J)=1$.
-
 <!-- page -->
 
 ## 6. Where did the missing sign go?
 
-Apply reciprocity in $K$ to $\alpha=u-b$ and the **same** multiplier $\beta$. The norm has changed.
+**Transfer formula.** Let $S$ contain the seven required primes. Suppose $u\in\mathbb Q$ has poles only in $S$, $h(u)$ is a nonzero square at each prime of $S$, and $h(u)=Jw^2$ for a positive integer $J$ prime to $S$ and a rational $w$ whose numerator and denominator have prime factors only in $S$. At each $p\in I$ reduce either local point with abscissa $u$ on $Y^2=h(X)$ back in our original coordinates, obtaining $Q_p$. Then
 $$
-\operatorname{N}(\alpha)=h(u)=J(c/m^3)^2 .
+\prod_{p\in I}s_p(Q_p)
+=\left(\frac{(5u^2+113u-5238)/2}{J}\right)_{\mathrm{Jacobi}}.
 $$
+Apply reciprocity to $\alpha=u-b$ and $\beta$. The norm $h(u)$ is positive. All valuations away from $J$ are even by §2, using local points in $S$ and the square norm up to $J$ elsewhere. Thus §3 applies there, with four factors reading the desired signs. They are independent of the choice of ordinate.
 
-It remains positive. At places over 2 the pole has even valuation, so the unramified argument still applies. Outside $J$, the reasoning of §2 again gives even finite valuations. At the four inspected primes $J$ is a local square since $D=d_0^2J$ is one. Thus $h(u)$ is locally a square. On identifying the twist with $E$ the abscissa is $u$. The root, ordinary and pole calculations of §3 give exactly the four requested signs.
-
-**A new factor.** Let $q\mid J$. This is an odd prime outside $S$. Since $m$ is a unit there, $u$ is integral. The same local order argument gives exactly one prime ideal dividing $u-b$ over $q$. Its residue degree is one, $b\equiv u$ there, and the valuation is $v_q(J)$. Now $\beta$ is a unit. By symmetry of the quadratic Hilbert symbol the factor at this place is
+**A new factor.** Let $q\mid J$. This is an odd prime outside $S$. Here $u$ is integral and $w$ is a unit. The same local order argument gives exactly one prime ideal dividing $u-b$ over $q$. Its residue degree is one, $b\equiv u$ there, and the valuation is $v_q(J)$. Now $\beta$ is a unit. By symmetry of the quadratic Hilbert symbol the factor at this place is
 $$
 \left(\frac{(5u^2+113u-5238)/2}{q}\right)^{v_q(J)} .
 $$
-All other places over $q$ contribute 1. Multiplication gives Theorem 2, since a sign is its own inverse. Denominators are inverted modulo $J$. For $J=1$ the empty product is 1.
+All other places over $q$ contribute 1. Multiply to obtain the formula, inverting denominators modulo $J$ and using 1 for the empty product. In §5 take $w=c/m^3$. The local identifications give abscissa $u$ and the required signs. A negative product forces a negative factor at a prime occurring to odd order in $J$. It is good for $E$ and bad for the twist, proving Theorem 2.
 
 **A square that must come out.** At the root over 13, leaving $13^2$ in the denominator preserves the twisting square class. It makes the Jacobi symbol zero because $5u^2+113u-5238$ vanishes modulo 13. The lift and division in §5 remove exactly that factor. Lifting only modulo $13^2$ is insufficient too. The value $u=1211$ gives $h(u)/169\equiv8\bmod13$, a nonsquare.
 
 **A prime one can see.** In the first experiment take just the seven required primes and the forbidden opening record. Then $m=154734360$, $k=162$, $j=41$. The prime 137 divides $J$ exactly once. There $u\equiv63$, $h(63)\equiv0$, and the multiplier is a nonsquare. The negative factor is already visible at 137.
 
-In general a forbidden record forces at least one negative factor at a prime of odd valuation in $J$. This prime divides the squarefree part of $D$. It was good for $E$ and is bad for the twist. With all primes through 14653 inspected, 137 can no longer play this role. All forty trials still work, twenty with each sign.
+With all primes through 14653 inspected, 137 can no longer play this role. All forty trials still work, twenty with each sign. With just the seven required primes we also checked all 86,400 records, each with its own construction. The case of four roots takes $c=5\cdot11\cdot13\cdot17$.
 
 <!-- page -->
 
@@ -318,13 +370,19 @@ In general a forbidden record forces at least one negative factor at a prime of 
 
 At coordinate $p$ record the reduced equation in the displayed coordinates and the local isomorphism class over $\mathbb Q_p$. Use the discrete topology on these replies and the product topology on the lists. At the four targets reductions use §5's identifications. We can also supply the global sign and the fact of central vanishing.
 
-Let $d$ be the positive squarefree part of $D$. For a forbidden tuple $d>1$ by §6. It is 1 modulo 8 and a square locally at both original bad primes. It is a fundamental discriminant coprime to $2N$, $N=234446$. The [coprime twist formula](https://www.math.mcgill.ca/radziwill/QuadraticTwists.pdf#page=2) gives conductor $Nd^2$ and sign $w(E)\chi_d(-N)=+1$. The point is a non-double at 17. There is no rational 2-torsion since the good fibre at 3 has order seven. A torsion point would have odd order and be a double. Thus the point has infinite order. The [theorem for analytic orders zero and one](https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf#page=4) forces central vanishing. The same reasoning applies to permitted rows, including a possible trivial twist.
+Let $d$ be the positive squarefree part of $D$. For a forbidden record $d>1$ by §6. It is 1 modulo 8 and a local square at both original bad primes. For $d>1$ it is a fundamental discriminant coprime to $2N$. The [coprime twist formula](https://www.math.mcgill.ca/radziwill/QuadraticTwists.pdf#page=2) gives conductor $Nd^2$ and sign $w(E)\chi_d(-N)=+1$.
+
+**Even if every target is $O$.** The point in §5 is affine over $\mathbb Q$. The groups at 3 and 5 have orders 7 and 10. Each prime part of rational torsion injects at primes of other residue characteristic, so there is no rational torsion. Our point has infinite order. The [low-order theorem](https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf#page=4) forces central vanishing, and the sign gives order at least two. This includes $d=1$.
+
+To force $d>1$ even for a permitted record, take $z=h(0)\prod_{p\in S}p$. The integer $h(z)/h(0)>1$ is 1 modulo every prime of $S$. A prime divisor $q$ gives a simple root of $h$ outside $S$ since all divisors of $h(0)$ lie in $S$. Impose $u\equiv z\bmod q$ and avoid the unique root lift modulo $q^2$ in choosing $k$. Then $v_q(J)=1$.
 
 **A sequence.** Fix one forbidden record. At step $n$ include in $S$ all primes through $n$ and all prime divisors of earlier squarefree parameters. These finite operations terminate, for instance by trial division. Every new parameter is nontrivial and supported away from all the preceding ones. The twists are pairwise distinct, have constant $j$-invariant and disjoint new ramification. Every fixed local reply eventually agrees with $E$. The record occurs on every member of the sequence and fails on the limit.
 
 A deterministic reader restricted to those replies cannot certify the exclusion on $E$ at any finite stop. Include all its queries up to that date in $S$. The twist then reproduces even an adaptive conversation. The argument does not cover a reader given the rational coefficients, a conductor or intervals for $L''$.
 
-**Give back the conductor.** With $N$ fixed, agreement of $a_p$ through 14653 and at 117223 suffices. This test uses both bad coefficients omitted from $L_{\mathrm W}$. Modularity gives integral weight-two newforms. With those coefficients fixed, [Sturm's bound, Theorem 9.21](https://wstein.org/books/modform/stein-modform.pdf#page=188) is $2\cdot3\cdot117224/(12\cdot4)=14653$. Apply it modulo every prime for equality. [Faltings–Tate](https://math.mit.edu/classes/18.783/2021/LectureSlides24.pdf#page=22) gives isogeny. There is no stable line in $E[\ell]$ by [Mazur, Theorem 4](https://www.math.columbia.edu/~goldfeld/Mazur-Goldfeld1978.pdf#page=3) for $\ell\ge11$, and by the rootless Frobenius polynomials $T^2+3T+3$ modulo 2, 5 and $T^2+4T+5$ modulo 3, 7. A least-degree isogeny to the candidate therefore has degree one, since otherwise it factors through multiplication by a prime dividing its degree. The identification is unique up to sign. Both multiplicative types and at most two bad primes already fix $N$. Two coefficients of magnitude one alone supply no such promise.
+**Give back the conductor.** Fix $N=234446$. Suppose $a_p$ agrees through 14653 and at 117223, including both bad coefficients. By modularity compare normalized integral newforms of weight two at the same squarefree level. [Sturm's refined bound, Theorem 9.21](https://wstein.org/books/modform/stein-modform.pdf#page=188) divides the usual prime bound by $2^{\#I_0}$ when the coefficients at $I_0\subseteq\{p:p\mid N\}$ agree exactly. Taking both gives $2\cdot3\cdot117224/(12\cdot4)=14653$. Apply the congruence modulo every prime to get equality.
+
+[Faltings–Tate](https://math.mit.edu/classes/18.783/2021/LectureSlides24.pdf#page=22) gives an isogeny. Our curve is semistable, so [Mazur, Theorem 4](https://www.math.columbia.edu/~goldfeld/Mazur-Goldfeld1978.pdf#page=3) excludes a stable line in $E[\ell]$ for $\ell\ge11$. For $\ell=2,5$ use Frobenius at 3 with rootless polynomial $T^2+3T+3$ modulo $\ell$. For $\ell=3,7$ use Frobenius at 5 with $T^2+4T+5$. A least-degree isogeny out of $E$ therefore has degree one. Otherwise its kernel contains all $E[\ell]$ for any prime dividing its degree and it factors through multiplication by $\ell$. The rational identification is unique up to sign since $j\ne0,1728$. Negation preserves the rule.
 
 <!-- page -->
 
@@ -353,7 +411,7 @@ We used actual halves. On $y^2=x^3+x$ the halves of $(0,0)$ have $x=\pm1$ but $y
 | For every $S$, $\lvert R_S(C)\rvert\le 2^{\rho+t_C}$ | $r\le\rho$ |
 | For some $S$, $\lvert R_S(C)\rvert\ge 2^{\rho+t_C}$ | $\rho\le r$ |
 
-The proof allows $S$ to depend on $C$. It supplies no test for when the largest image has been seen. Given $P$ known to be a non-double, testing successive primes terminates. For a double the same search runs forever. The next result asks how much freedom we have to specify individual observations.
+The proof allows $S$ to depend on $C$. It supplies no test for when the largest image has been seen. Given $P$ known to be a non-double, testing successive primes terminates. For a double this prime search runs forever. Divisibility itself is decidable. For $P\ne O$ solve the duplication quartic for rational abscissas, test the ordinates and double the candidates. The identity is already a double.
 
 <!-- page -->
 
@@ -377,7 +435,7 @@ The second term disappears in $M/(g-1)M$. The first induces the unique identific
 
 By [Mazur–Rubin, Lemma 2.2(ii), p.5](https://arxiv.org/pdf/0904.3709#page=5), evaluation at Frobenius gives the local Kummer quotient. Good reduction identifies this with the quotient of the finite group by doubles since multiplication by two is invertible on the reduction kernel. Compare their [application on p.13](https://arxiv.org/pdf/0904.3709#page=13).
 
-Full image excludes rational 2-torsion, so $\dim V$ equals the rank. In dimension at least three choose three independent functionals and distinct realizing primes. In dimension at most two no three can be independent. This proves the corollary. On our curve the irreducible cubic and nonsquare discriminant verify the hypothesis. Even here, selecting three primes realizing the same functional would miss most triples.
+Full image excludes rational 2-torsion, so $\dim V$ equals the rank. In dimension at least three choose three independent functionals and distinct realizing primes. In dimension at most two no three can be independent. This proves the corollary. On our curve the irreducible cubic and nonsquare discriminant verify the hypothesis. In §4 the joint action on the halves of the four points reads the fourth column at Frobenius by exactly this rule. At 487 it gives the sum of the first three columns. At 467 it gives a fourth independent functional. The two group orders alone leave that question open.
 
 <!-- page -->
 
@@ -412,23 +470,27 @@ Run both searches together. At a meeting at $k$ we only know $\rho\le k\le r$. U
 
 On Stein's curve we can separate what the two searches have settled.
 
-**Points.** At $S=\{5,11,17\}$ we have sixteen classes. Theorem 1 proves that adding 13 leaves exactly sixteen, even if we use every rational point. To say that *no further prime* can increase this number we use the [ordinary $p$-adic rank bound at 5 or 7](https://github.com/Protonk/Dovetail/blob/main/notes/charles.md). At either prime the order of the ordinary $p$-adic series bounds $r$ from above and its fourth coefficient is nonzero. Thus $r=4$.
+**Points.** The sixteen classes at $17,5,11$ witness $r\ge4$. Theorem 1 says that 13 adds no further direction. The descent says that *no* prime can add one. Thus $r=4$. Every further local bit is a linear combination of our first four.
 
 **Coefficients.** We saw on the first pages that $\rho\ge2$. The functional equation has sign $+1$, so $g$ is even. Our [fourth coefficient bound](https://github.com/Protonk/Dovetail/blob/main/notes/four.md) and [second derivative enclosure](https://github.com/Protonk/Dovetail/blob/main/notes/strip.md) give
 $$
 \frac{g^{(4)}(0)}{4!}>8,\qquad
-\left|\frac{g''(0)}4\right|=\left|\frac{L''(E,1)}4\right|<1.51\cdot10^{-268}.
+\left|\frac{g''(0)}{2!}\right|=\left|\frac{L''(E,1)}{2!}\right|<3.02\cdot10^{-268}.
 $$
-The equality uses both lower vanishings. The second bound includes the tails and rounding errors of a sum with mesh $1/80$ through log height 12 at 1024 binary fractional places. Its interval includes zero. We count four zeros with multiplicity within $10^{-134}$ of the centre. Either two or four lie at the centre itself.
+The equality uses both lower vanishings. We doubled the archived bound on $g''(0)/4$ to display the Taylor coefficient. The bound includes the tails and rounding errors of a sum with mesh $1/80$ through log height 12 at 1024 binary fractional places. Its interval includes zero. We count four zeros with multiplicity within $10^{-134}$ of the centre. Either two or four lie at the centre itself.
 
 **Which inequality remains?** We have $\rho\le4\le r$. Thus some finite $S$ already supplies at least $2^\rho$ classes. The other direction would require $r\le\rho$. [Wiles, Remark 3](https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf#page=2) points to Artin and Tate's proof of this direction over function fields. Over $\mathbb Q$ compare [Kezuka and Zagier, Conjecture 1](https://people.mpim-bonn.mpg.de/zagier/files/preprints/BSD_Dichotomy.pdf#page=4) and their [discussion of finiteness](https://people.mpim-bonn.mpg.de/zagier/files/preprints/BSD_Dichotomy.pdf#page=10).
 
-* Without the rank bound the two theorems and $\rho\in\{2,4\}$ survive. A fifth independent rational point is no longer ruled out by our argument.
-* Without the complex estimates the rank stays four. The low-order theorem still gives $\rho\ge2$. The $p$-adic calculation supplies no complex upper bound of four.
+**What a third direction already forces.** For $p=5,7$ the [ordinary cyclotomic calculation](https://github.com/Protonk/Dovetail/blob/main/notes/charles.md) gives
+$$
+r\le\operatorname{ord}_{T=0}L_p(E,T).
+$$
+Read this first with just $P_1,P_2,U$. Three independent directions already force the quadratic coefficient to vanish. Read it again with the nonzero fourth coefficient of that series. We recover $r\le4$ without the descent.
 
-It would suffice to exclude order two. Suppose we proved that $L''(E,1)>0$ forbids one triple at 5, 11 and 13. Since all eight triples occur, we could conclude $L''(E,1)\le0$. Either nonzero sign would still give order two.
+* Without either rank bound, Theorems 1 and 2 and $\rho\in\{2,4\}$ survive.
+* Without the complex estimates, rank stays four. The low-order theorem gives $\rho\ge2$. Neither rank bound provides a complex upper bound of four.
 
-At 17, once we have checked the torsion at 3, two independent classes force the first two coefficients to vanish. The point $P_4-P_1-P_2$ is a double at 17 and a non-double at 5. **What could make this third direction force the quadratic coefficient to vanish?** Evenness would take care of the cubic term of $g$.
+At 17 the first two directions, with the torsion check at 3, force $L(E,1)=L'(E,1)=0$. At 5, $U$ changes the reply while leaving 17 fixed. **What could make this third direction force the complex quadratic coefficient to vanish?** Evenness would take care of the cubic term of $g$.
 
 <!-- page -->
 
@@ -438,6 +500,8 @@ At 17, once we have checked the torsion at 3, two independent classes force the 
 
 ~~~sh
 python3 -B experiments/directions.py
+python3 -B experiments/which_descent.py
+python3 -B experiments/prescribe.py
 python3 -B experiments/dovetail_check.py notes/euler-more-run.txt
 python3 -B experiments/which_ten.py
 python3 -B experiments/strip.py
@@ -450,6 +514,8 @@ The last command also requires Lean 4.33.1. The full suite compares the archived
 
 For the independent Jacobi calculations put $s=m^2$ and $A=ks+1$. Multiplying the numerator in Theorem 2 by $(2s)^2$ gives $2(5A^2+113As-5238s^2)$. The second program uses the square $s^2$ and inverts 2 instead. Neither needs a factorization of $J$. The sign at 137 can be checked directly.
 
+**Descent.** [Fable](https://github.com/Protonk/Dovetail/tree/main/reports/fable-02) asked us to finish the descent. [The earlier calculation](https://github.com/manolosake/open-math-agents/blob/f53463daf511392325c5a84f3338bfde8f5be1cc/research/bsd/ArithmeticAndPadic234446.lean#L34-L47) uses 44 relations on 46 prime ideals. Our check uses linear expressions and induction on the rational prime. It also enumerates the records in the coefficient ranges of §3.
+
 **Antecedents.** The [Mordell–Weil sieve, Bruin–Stoll §3.2](https://arxiv.org/pdf/0906.1934#page=8) treats common inverse images of finite restrictions. The same equation appears in [Cremona's slide 28](https://johncremona.github.io/papers/bsd50.pdf#page=133) as 234446b1 and in [the current LMFDB record](https://www.lmfdb.org/EllipticCurve/Q/234446/a/1) as 234446.a1. [Submission 140030](https://github.com/lefttosolve2/open-math-agents/pull/140030) uses the same four primes with a different root at 17. [Submission 159036](https://github.com/lefttosolve2/open-math-agents/pull/159036) classifies zeros of an even series with explicit coefficient hypotheses. See [the source comparison](https://github.com/Protonk/Dovetail/blob/main/notes/which-ten-sources.md) for normalizations and overlap. We make no claim of priority.
 
-**Scope of Lean.** Dovetail verifies conditional statements about monotone reports, finite observation, recognition, changes of verdict and some sign and recurrence identities. In particular the equivalence in §9 uses the assumed attainment of both numbers. The number field, product formula, finite images, twist construction, Galois argument and complex error analysis in this paper are mathematical proofs with executable checks. None is a Lean certification of Theorems 1 or 2 or of BSD. We did not build the two external submissions.
+**Scope of Lean.** Dovetail verifies conditional statements about monotone reports, finite observation, recognition, changes of verdict and some sign and recurrence identities. In particular the equivalence in §9 uses the assumed attainment of both numbers. The descent, reciprocity, finite images, twists, Galois argument and complex error analysis in this paper are mathematical proofs with executable checks. None is a Lean certification of Theorems 1 or 2 or of BSD. We did not build the two external submissions.
