@@ -1,3 +1,4 @@
+import Client.VisibleDimension
 import Client.LocalCosets
 import Client.ResidualChord
 import Client.UsingLocalSigns

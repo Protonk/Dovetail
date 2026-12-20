@@ -243,6 +243,8 @@ $$
 
 Each permitted record occurs exactly once in these ranges. This is uniqueness of the four indices for the record. Adding a multiple of $180V$ gives further rational points with the same record. The number of records is $24\cdot10\cdot180=43200$. Every three replies can be completed since each sign occurs equally often at the remaining prime. This proves Theorem 1.
 
+Ask for $O$ at 17, 5 and 11 and $(7,3)$ at 13. Start with all indices zero. At 13 we need the point of order two, so we want $\ell\equiv10\bmod20$ while $\ell\equiv0\bmod18$. Take $90V$. Replacing $(7,3)$ by $(5,10)$ changes just the sign. No adjustment can give it.
+
 **Which points must the correction work on?** Ask for a prescribed record at the first three places. We have constructed one point $M$ for it. To complete the record at 13 we need only correct $M$. Even if someone else hands us a different point with the same first three replies, we may put it aside and start from $M$.
 
 In [`Dovetail.JointImage`](https://github.com/Protonk/Dovetail/blob/main/Dovetail/JointImage.lean) the operation `Decoder.extend` takes the old recipe and the new correction. Its two proofs have different jobs. Check the restriction on **every** point. Check the correction just on the points the recipe constructs. The [client](https://github.com/Protonk/Dovetail/blob/main/clients/Client/UsingJointImage.lean) does this for clocks with six and four positions.
@@ -880,7 +882,7 @@ Compare $d=118081$ with $d=341929=7\cdot48847$. At $17,5,47,113,227$ the quadrat
 $$
 +1,\quad+1,\quad+1,\quad+1,\quad-1 .
 $$
-Their ratio is a square at each place. The local isomorphisms respect our root labels. The same sixteen classes pass the 2-Selmer conditions everywhere. All sixteen lift through 4 on both curves.
+Their ratio is a square at each place. The local isomorphisms respect our root labels. On both curves all sixteen Selmer classes lift through 4.
 
 We can even keep the same two rational classes. Here are abscissas $X'$ on the two twists. Either square root of $d^3h(X'/d)$ gives the same class modulo doubles. For a class modulo quadruples the choice can matter. Every point listed gives 1 at 11.
 
@@ -891,7 +893,7 @@ We can even keep the same two rational classes. Here are abscissas $X'$ on the t
 | $U$ | 0 | 1 | absent (§11) | $-10664641704/49^2$ |
 | $V$ | 0 | 0 | absent (§11) | $11470680$ |
 
-The first two rows leave only 5 as a possibility. On 341929 the third row alone defeats it. Taking the ordinate $4222185563505328/49^3$ gives **one rational point** which is a double at 17 and a non-double at 5, 47, 113 and 227. We use 11 to see the fourth direction. All sixteen classes are rational. We make no claim about the complex order on 341929.
+Only 5 remains after two rows. On 341929 the third row alone defeats it. Taking the ordinate $4222185563505328/49^3$ gives **one rational point** which is a double at 17 and a non-double at 5, 47, 113 and 227. We use 11 to see the fourth direction. All sixteen classes are rational. We make no claim about the complex order on 341929.
 
 On 118081 the first two rows span the entire rational image, as we prove in §11. On 132697 try the [two abscissas](https://github.com/Protonk/Dovetail/blob/main/reports/one/pair.txt)
 $$
@@ -905,9 +907,9 @@ There is also a case where all sixteen are rational and we did run the complex c
 $$
 W_n/R_d\simeq 2^{n-1}\mathcal X[2^n]\subseteq\mathcal X[2].
 $$
-At the first strict decrease the proposition gives $W_n=R_d$ of dimension two. Equality kills the displayed quotient, so there is no element of order $2^n$ or higher 2-power order. Each torsion level is finite. Conversely finiteness gives eventual equality. Rank two then forces a decrease. On $d=1$ equality holds from the start at rank four.
+At a first drop to $W_n$ we proved $W_n=R_d$ of dimension two. Equality kills the displayed quotient, so there is no element of order $2^n$ or higher 2-power order. Each level is finite. Conversely finiteness gives eventual equality. At rank two this requires a drop. On $d=1$ equality holds immediately at rank four.
 
-Our question allows $V$ as a third rational direction. It also allows infinitely divisible classes in $\mathcal X[2]$. We have no implication from $b_2(d)\ne0$ to a later failure, or even to the exclusion of $U$ and $U+V$. On Stein's curve $U$ already defeats all four primes. A positive answer would give $b_2(1)=0$ and hence complex order four.
+Our question allows $V$ as a third rational direction. It also allows classes divisible by arbitrarily high powers of two in $\mathcal X[2]$. We have no implication from $b_2(d)\ne0$ to a later failure, or even to the exclusion of $U$ and $U+V$. On Stein's curve $U$ already defeats all four primes. A positive answer would give $b_2(1)=0$ and hence complex order four.
 
 **When rational points fill 17, what could a nonzero complex quadratic coefficient do that would require at least one of 5, 47, 113 and 227 to see only doubles?**
 
@@ -1439,6 +1441,8 @@ Since four kills $\mathcal X[2^\infty]$, inclusion from level 4 accounts for eve
 
 At 8 we need $2v=4\bmod 8$. Both $(0,2)$ and $(2,2)$ work. Project either answer to the test through 4. On $\mathcal X$ this doubles the pair in $C_4\times C_4$. We get $(0,0)$ both times. Including that pair again would leave us at $(0,0)$.
 
+Compare a cyclic group of order twelve. There $4G=8G=\{0,4,8\}$. On inclusion, 4 remains an available reply. It comes from 8, since 4 itself doubles to 8. On our group of order eight, $4G$ has no such supplier.
+
 Multiply the third column by $30,15,15,15$ respectively to recover the joint counts. At 8 the kernel is $\{0,\bar U\}$ and the two inputs giving the request are $\bar L,\bar V$. Indeed $j(w)$ gives $(2\lambda_{19}(w),2\lambda_{13}(w))$ in our coordinates. At 16 the last bit is $v\bmod2$, or $B_2(x,U)$ for $x$ the projection to $W$ of the chosen lift through 4.
 
 At 32 **all sixteen** give the identity coset locally. Project to any earlier level and the local coset is still zero. The element of $\mathcal X$ can survive that projection.
@@ -1461,7 +1465,7 @@ Count actual Selmer classes giving our request. The two coordinates counted thei
 | 16 | 8 | 2048 | 0 |
 | 32 | 0 | 0 |  |
 
-**Can we divide one row by the preceding one?** Only if every old entry has the same number of continuations. First check that each matching image has a preimage under doubling in the next row, until 32.
+**Can we divide one row by the preceding one?** Only if every old entry has the same number of continuations. Check each transition up to 16 by doubling the matching images in the later row.
 
 * Through 2 the matching image is zero. Through 4 it is again zero.
 * Both matches through 8 double to the match through 4.
@@ -1567,7 +1571,7 @@ Indeed every class at the higher level has the same image in $\mathcal X$ as the
 
 Doubling eventually kills the 2-part and permutes the odd part. Thus the eventual answer is $I+G_{\mathrm{odd}}$. An unrealized odd-order record can **never** be removed this way. From $m$ on, equality of two consecutive tables implies stability by the formula. Before that, two identical tables can deceive us. We had $H_1=H_2$ and then lost 360 records.
 
-If $H_m/I$ has a nonzero odd part, equality with $I$ never comes. If its exponent is $2^e>1$, the first equality with $I$ comes exactly at $m+e$. One step earlier the quotient still has a nonzero multiple by $2^{e-1}$. If $H_m=I$ we know only that equality came by $m$.
+If $H_m/I$ has a nonzero odd part, equality with $I$ never comes. If $H_m/I$ has exponent $2^e>1$, the first equality with $I$ comes exactly at $m+e$. One step earlier the quotient still has a nonzero multiple by $2^{e-1}$. If $H_m=I$ we know only that equality came by $m$.
 
 Here $m=2$. Modulo $I$, the last two coordinates of $H_2$ run freely over $C_4\times C_8$ and determine the first by parity. Thus $e=3$. The last change comes at $2^{2+3}=32$. We could list all the rational records before lifting. What we have just dated is when we can admit **every Selmer class** and accept a record on the strength of its passing the test.
 
@@ -1625,7 +1629,41 @@ It is two or three, since at most one dimension was lost. But $W_1$ has dimensio
 
 With eight triples even permanent agreement can conceal a missing point. Take $d=1$. Give the reader just $P_1,P_2,P_4$. Their sums supply all eight triples, while $P_3$ is outside their span modulo doubles. Knowing the dimension from the count and having the witnesses in hand are different accomplishments.
 
-Here we needed the projected image to count its triples. The order ratio alone gives the dimension directly if we have it.
+In [`Dovetail.VisibleDimension`](https://github.com/Protonk/Dovetail/blob/main/Dovetail/VisibleDimension.lean) try `candidates 4 1 1`. The inputs are the starting dimension, the dimension seen and the most we can lose. With a second dimension hidden, `candidates 4 2 2` returns both 2 and 4.
+
+To count the triples we needed the projected image. The order ratio gives the dimension directly when available.
+
+<!-- page -->
+
+## If only two triples survive
+
+Suppose our three signs give exactly two triples on $W_n$ and points in hand give both. We make **no assumption** that 17 is filled.
+
+By the count, $W_n$ has dimension two. Since its image has dimension one, it contains the missing direction $D=P_1+P_3$. A rational witness for the nonzero triple gives a different direction.
+
+**Will $D$ survive the next lift?** It belongs to every later $W_m$. Another drop would remove two dimensions and leave no room for the rational witness. This is `stable` in [`Dovetail.VisibleDimension`](https://github.com/Protonk/Dovetail/blob/main/Dovetail/VisibleDimension.lean). We have said nothing about continuing an individual lift.
+
+Thus on these hypotheses
+$$
+D\in R_d\quad\Longleftrightarrow\quad r=2
+\quad\Longleftrightarrow\quad \mathcal X[2^\infty]\text{ is finite}.
+$$
+If $D$ is rational the two directions span $W_n$, so $2^{n-1}$ already kills the primary group. Conversely finiteness gives $R_d=W_m$ eventually. The plane cannot have shrunk. If $D$ were missing, the rank would be one and its nonzero image in $\mathcal X[2]$ would be divisible by every power of two. We have no example of that alternative.
+
+**Try $d=249=3\cdot83$.** Both primes are inert in the cubic. Check these points on the primed equation and read their classes with the four bits on p.48.
+
+| $(X',Y')$ | Four bits | Class | Restricted triple |
+|---|:---:|---|:---:|
+| $(4240,126712)$ | 1100 | $P_2+P_3+P_4$ | 011 |
+| $(4696,67888)$ | 0011 | $P_1+P_2+P_4$ | 011 |
+
+They span $W_2$. To see the upper bound repeat the chord calculation of §10 for $P_1,P_2$. The line from $-P_1=(-10,3)$ to $P_2$ has slope 16. The residual discriminant is
+$$
+F_1(t)=(t^2+t+31)^2-4(238+4t),\qquad F_1(16)=301^2 .
+$$
+The unique roots at 3 and 83 are simple, 0 and 45. The two symbols of $16-r_p$ are plus and minus. At 7 and 43, the factors of 301, $F_1'(16)=19982$ is a unit. The same valuation argument applies. Thus $B_1(P_1,P_2)=1$, leaving at most two dimensions.
+
+Cover either point but keep the projected triples. The other point and $O$ suffice for every visible answer from $W_2$ onwards. Uncover the point and add the two. We have recovered $D$ without changing a single visible answer.
 
 <!-- page -->
 
@@ -1689,7 +1727,9 @@ A rational point giving $O$ at both places must be a triple. At 113 direct addit
 
 Use $P=K-12T$ again. It gives $73K$ at 113, a generator. Multiples of $6P$ keep all four identity replies and supply all twenty multiples of six. These are precisely the rational replies since we also need triples. At any test the zero class admits the whole odd part, $8G_{113}$. Adding it to $6G_{113}$ gives $2G_{113}$, all sixty doubles.
 
-So there are forty impossible replies left. For each we can keep a compatible chain forever by using the Kummer classes of one fixed rational point and changing its reply by an odd-order point. To refuse $(74,52)$ we needed just the first test modulo triples.
+So there are forty impossible replies left. For each we can keep a compatible chain forever by using the Kummer classes of one fixed rational point and changing its reply by an odd-order point. Above any other rationally realized record at the first four places, translate by a point giving that record. The counts stay twenty and sixty.
+
+To refuse $(74,52)$ we used the **rational** quotient by triples. We have made no computation of the 3-Selmer group.
 
 <!-- page -->
 
@@ -1720,7 +1760,19 @@ python3 -B experiments/one_grid.py
 
 For the chord picture, run `python3 -B experiments/chords.py` for the exact points and residues. Add `--svg` to draw the real locus. The plot uses separate scales for the two axes. Only the horizontal separations are compared.
 
-The scripts replay particular descents and local computations. The two searches for a meeting assume exact finite Selmer orders at any fixed depth. We have no general implementation of that operation here.
+The scripts replay particular descents and local computations. The rank search using a ratio assumes exact finite Selmer orders at any fixed depth. We have no general implementation of that operation here.
+
+To try a Lean operation in a file of your own, build the library with `lake build Dovetail`. For example the clock with twelve positions on p.43 can be run directly.
+
+~~~lean
+import Dovetail.LocalCosets
+open Dovetail.LocalCosets
+
+#eval (replies 2 (0 : Fin 12) (List.finRange 12)).eraseDups
+#eval (replies 3 (0 : Fin 12) (List.finRange 12)).eraseDups
+~~~
+
+Run `lake env lean Clock.lean` from the repository root. Change both occurrences of 12 in each line to 8. Which reply have we lost?
 
 <!-- page -->
 
