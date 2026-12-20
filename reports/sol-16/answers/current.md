@@ -1,0 +1,13 @@
+# Can the operation need an angle and then erase it?
+
+Yes, given a particular form of the input. Suppose the input is a current of 4 amperes at angle 90° relative to the voltage, a first current of 5 amperes relative to the lab clock with angle zero, and a voltage angle α relative to the lab clock. The operation is to find the squared magnitude of the total current. Rotating to the lab clock and adding gives
+
+|5 + 4je^(jα)|² = 41 − 40 sin α.
+
+For α=0 the answer is 41; for α=90° it is 1. So a procedure without any information about α cannot return the correct answer for all inputs. But the answer 21 could come from α=30° or α=150°. With these angles, the lab sums are respectively 3+2√3 j and 3−2√3 j, whose squared magnitudes are both 21. Once I have kept just that squared magnitude, I cannot recover α uniquely. Even the first current and second current's magnitude and relative phase to the voltage would not help distinguish these cases.
+
+Trying to break this, I realize I can perform the calculation from sin α alone. The whole angle is not necessary as an input datum. Also the result can uniquely determine the angle for some values (e.g. the answer 1, modulo full turns), and if I restrict α to a single monotone interval for sine, the angle is recoverable. My example needs the two alternatives to be allowed. It establishes that the output depends on the angle, but not that every aspect of the angle is essential before taking the squared magnitude.
+
+For a more literal example, the operation can itself be to find the voltage-frame representation of an input phasor. Give me a lab current 5e^(jα) and a voltage angle α; the correct operation is multiplication by e^(−jα), yielding 5 in every case. If I hold the lab current fixed at 5 and change α, the rotated result must change, so in general I do need the specified reference. Yet the result 5 by itself cannot recover α. The objection is that for these specially correlated inputs one can spot the shared argument and cancel it without separately finding α, just like the chapter's first impedance calculation. If the input lab current itself is retained, then the result and that current do recover the rotation (unless the current is zero).
+
+The two examples make me distinguish the general operation and its inputs from an algorithm that must numerically evaluate an angle. I do not see a reason that a numerical angle calculation must occur when an equivalent complex number or trigonometric component is already available. But knowing enough about the direction to distinguish possible inputs can be essential, even if the output cannot subsequently tell them all apart.
