@@ -2,6 +2,13 @@
 
 Use [source keys](sources/README.md). @ denotes the one-based PDF page. Replay of an external result opens a passage or exercises a consequence. It does not verify its proof. All curve claims below concern nonsingular integral models over Q.
 
+## What transports to 118081? · 19 December 2026
+
+Status | Inputs, scope and conclusion | Evidence and replay
+---|---|---
+Host proof after the Opus constructor's first reading | Assuming §§10–13, at 5, 11, 13, 17 on 118081, the counts through 2, 4, 8, 16, 32 are 5760, 5760, 1440, 720, 360. The last equals the rational image. R1 and R2 last through 4 and 8. Full rank on the §10 family would fill the permitted 2-parts there. The odd parts require a separate argument. | [Proof, inputs and replay](reports/opus-01/records.md), [local checks](experiments/test_opus_records.py)
+Constructor's control, checked on the original curve | The rank bound of §3 and the five binary rows at 47, 19, 13, 227, 113 give a minimal impossible request detected already modulo doubles. Arbitrary subset requests escape the size bound. | [Five sites](reports/opus-01/records.md#five-sites-without-waiting), run `python3 -B -m unittest discover -s experiments -p test_opus_records.py`.
+
 ## Can a sixth prime be necessary? · 19 December 2026
 
 Status | Inputs, scope and conclusion | Evidence and replay
