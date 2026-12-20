@@ -27,10 +27,12 @@
 | 39–40 | [Which of twelve?](which-ten.md#12-which-of-twelve) What does it cost to strike out one prime? |
 | 41–44 | [Back to 13](which-ten.md#13-back-to-13). How can 2,048 entries lose their last continuation together? |
 | 45–46 | [Which difference reaches 16?](which-ten.md#which-difference-reaches-16) Which earlier entry did we keep? |
-| 47 | [What permits us to stop?](which-ten.md#what-permits-us-to-stop) What if the last two tables agree? |
-| 48–50 | [When does agreement certify the rank?](which-ten.md#when-does-agreement-certify-the-rank) Hide either point on 249. |
-| 51–52 | [What may we do with the fifteen replies?](which-ten.md#what-may-we-do-with-the-fifteen-replies) Put 17 back, then add 113. |
-| 53–54 | What can be replayed independently? |
+| 47–48 | [Can you give me my entry back?](which-ten.md#can-you-give-me-my-entry-back) How many moves bring the same class back? |
+| 49–51 | [Keep one ordinate](which-ten.md#keep-one-ordinate). Which journeys can we recover with every ordinate covered? |
+| 52 | [What permits us to stop?](which-ten.md#what-permits-us-to-stop) What if the last two tables agree? |
+| 53–55 | [When does agreement certify the rank?](which-ten.md#when-does-agreement-certify-the-rank) Hide either point on 249. |
+| 56–57 | [What may we do with the fifteen replies?](which-ten.md#what-may-we-do-with-the-fifteen-replies) Put 17 back, then add 113. |
+| 58–59 | What can be replayed independently? |
 
 ## What to replay
 
@@ -90,12 +92,22 @@ At 5 and 19 insist on $O$. Try to predict which points at 13 remain possible thr
 python3 -B -m unittest discover -s experiments -p test_back_to_13.py -v
 ~~~
 
-The checks read the twelve prime rows and record counts from the paper, rebuild the signed reductions at 13 and test the two changes at 17. They take the global descent from §§10–11. The proof for all later levels is on pp.42–47. For the two counts, the hidden row, the missing class on 249 and the permanent reply at 113, run
+The checks read the twelve prime rows and record counts from the paper, rebuild the signed reductions at 13 and test the two changes at 17. They take the global descent from §§10–11. The proof for all later levels is on pp.42–44 and 52. For the two counts, the hidden row, the missing class on 249 and the permanent reply at 113, run
 
 ~~~sh
 for test in deletions continue_13 sol_13 visible_dimension; do
     python3 -B -m unittest discover -s experiments -p "test_$test.py" -v
 done
+~~~
+
+On pp.47–51 keep the two reference classes fixed. Try changing the fourth instruction before taking a fifth step. Compare the [first search, second search and walk](../reports/return/README.md) with the [checks on every pair of lifts](../experiments/test_return_entry.py).
+
+~~~sh
+python3 -B experiments/return_entry.py
+python3 -B experiments/return_entry.py --next
+python3 -B experiments/exchange_walk.py
+python3 -B experiments/exchange_walk.py --adjacent
+python3 -B -m unittest discover -s experiments -p test_return_entry.py -v
 ~~~
 
 The [chord calculation](../experiments/chords.py) uses integer arithmetic. To rebuild the vector drawing run `python3 -B experiments/chords.py --svg > paper/chords.svg`. The real locus alone uses floating point. The labelled intersections and residue calculations have [separate checks](../experiments/test_chords.py).
@@ -112,6 +124,7 @@ Run `lake build Dovetail` once from the root. Put an import and a use in your ow
 | [`Dovetail.VanishingTests`](../Dovetail/VanishingTests.lean) | [Delete a test](../clients/Client/VanishingTests.lean) on a given list of candidates. Changing the order can change the size of the answer. |
 | [`Dovetail.LocalCosets`](../Dovetail/LocalCosets.lean) | [Double or project the replies](../clients/Client/LocalCosets.lean). At index $n$ the modulus is $2^n$. |
 | [`Dovetail.Continuation`](../Dovetail/Continuation.lean) | [Change when a version is disclosed](../clients/Client/Continuation.lean). The two sets of lifts are inputs. |
+| [`Dovetail.Exchange`](../Dovetail/Exchange.lean) | [Reconstruct a walk](../clients/Client/Exchange.lean) from a single disclosed offset, or decode one from four marks at two visits. The prime readings are inputs. |
 | [`Dovetail.VisibleDimension`](../Dovetail/VisibleDimension.lean) | [Recover a hidden dimension and protect it](../clients/Client/VisibleDimension.lean) under parity and a bound on loss. |
 
 ## Which parts are in Lean?

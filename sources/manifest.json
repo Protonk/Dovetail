@@ -2694,6 +2694,25 @@
           "pages": 40
         }
       ]
+    },
+    "BACKWHERE": {
+      "author": "Adam Hyland",
+      "title": "Back Where?",
+      "version": "widdershins 82939e6ed4f86fb5c4df3985f94eec694b41100f",
+      "url": "https://github.com/Protonk/widdershins/blob/82939e6ed4f86fb5c4df3985f94eec694b41100f/papers/back-where/back-where.pdf#page=8",
+      "passage": "Sheet 6b, Follow one row (PDF 8). Sheet 8a, three starts (PDF 11)",
+      "pdf_page": 8,
+      "question": "Which journey did I make?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/BACKWHERE.pdf",
+          "url": "https://raw.githubusercontent.com/Protonk/widdershins/82939e6ed4f86fb5c4df3985f94eec694b41100f/papers/back-where/back-where.pdf",
+          "sha256": "83a1398b1507ef7b472f925baa9465c582bbf547ab29087f4b530d53b4e12f06",
+          "role": "text",
+          "pages": 12
+        }
+      ]
     }
   }
 }

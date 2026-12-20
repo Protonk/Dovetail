@@ -1514,8 +1514,8 @@ Put $X_n=\iota_{2,n}X$, $Y_n=\iota_{2,n}Y$ and $\Delta_n=Y_n-X_n$. From 8 on, $X
 
 | My entry | At 5 | At 19 | At 13 |
 |---|---|---|---|
-| $\Delta_3$ | $O$ | $O$ | $(4,0)$ |
-| $2X_3$ | $O$ | $O$ | $(4,0)$ |
+| $a=\Delta_3$ | $O$ | $O$ | $(4,0)$ |
+| $b=2X_3$ | $O$ | $O$ | $(4,0)$ |
 
 At 13, $Y_3$ gives the negative of the point given by $X_3$. Subtracting the first point from its negative or doubling the first gives $Q$.
 
@@ -1553,6 +1553,166 @@ p(A)\cap p(B)=\{0\},\qquad p(A\cap B)=\varnothing .
 $$
 
 Can you dispense with knowing the order? It suffices that the second request be checkable on the earlier entry alone. Choose a lift meeting the first request. If any lift of this entry meets the second, so does the one in your hand. Use `before_iff_of_reading`. You need no uniqueness of lifts.
+
+<!-- page -->
+
+## Can you give me my entry back?
+
+I put one of the 128 entries through 8 in your hand. You may operate on the class. At first I see only its replies at 5, 19 and 13. Hand me the entire class you choose through 16 with the same replies. Later I shall want my entry back.
+
+Any genuine continuation will do. I can project it. Here is another way to do the job. Fix $X_4$ in advance and let us both keep a copy. With $i=\iota_{3,4}$ and $p=p_{4,3}$, send me
+$$
+F(e)=X_4-i(e).
+$$
+At 5 and 19 you subtract the identity coset. At 13 you subtract $2Q=O$. Thus I still get $O,O,Q$.
+
+**Recover the entry.** Subtract what you sent from $X_4$. This gives $i(e)$. There is only one possible $e$. Indeed the torsion sequence
+$$
+0\longrightarrow E^d[8]\longrightarrow E^d[16]\xrightarrow{8} E^d[2]\longrightarrow0
+$$
+gives injectivity on $H^1$ since $E^d(\mathbb Q)[2]=0$, hence on the Selmer groups. Given a list of the 128 entries I could find the original by comparison. All 128 outputs are distinct.
+
+**Now project instead.** On torsion, composing our two maps in either order is doubling. The same holds on classes. In particular
+$$
+pF(e)=b-2e,\qquad b=2X_3.
+$$
+When does this give me back $e$? We need $3e=b$. Multiplication by three is its own inverse on $S_3$ and $2b=0$. **Just once**, at $e=b$.
+
+Try the two covered rows on p.45. Both are killed by two. Both outputs project to $b$. Even at 113 their difference has disappeared from the local quotient, since inclusion doubles the point $(70,0)$. Subtraction from $X_4$ still recovers which row I entered.
+
+**Try again with the projection.** If we put $pF(e)$ back into the machine, how many different entries can we still have?
+$$
+128\ \longrightarrow\ 16\ \longrightarrow\ 4\ \longrightarrow\ 1 .
+$$
+By p.43 the images of $a,b$ in $\mathcal X$ have coordinates $(2,2),(0,2)$ respectively. These exhaust the two matches. Thus each entry is $a$ or $b$ plus a rational Kummer class. Both $a,b$ double to zero. The rational classes form $C_8\times C_8$. At each pass we multiply their contribution by $-2$. Only $b$ remains.
+
+**What if you chose the first term privately?** Allow any matching class in place of $X_4$. For any matching output $z$ and any one of the 128 old entries $e$, the choice $z+i(e)$ works. It gives all three requested replies by the same doubling calculation. Even if I keep the entire output, every old entry is possible again.
+
+<!-- page -->
+
+## Exchange the two rows
+
+Stay through 16. Call the sixteen continuations of $a$ the first row and the sixteen continuations of $b$ the second. Choose $x$ on the second row and $y$ on the first. For example take $x=X_4$ and use p.46 to supply $y$. Keep this pair fixed and known.
+
+I shall take you from $x$ to $y$. Then I shall repeat my instruction. For this walk write $T$ for translation and $R$ for reflection.
+$$
+T(z)=z+(y-x),\qquad R(z)=x+y-z .
+$$
+Each preserves the request at 5, 19 and 13. The translation adds zero there. The reflection subtracts one copy of the reply from two. On projection both moves exchange $a$ and $b$, since $a-b=b-a$.
+
+| Start | First move | Repeat | Projection of the return |
+|---|---|---|---|
+| $x$ | $y$ | $x+2(y-x)$ | $b$ |
+| $x$ | $y$ | $x$ | $b$ |
+
+**How much did the choice of $x,y$ decide?** Write $\delta=a-b$. Both $a,b$ are killed by two. They differ at 113, so $\delta$ has order two. Since $4X=0$, the equations on p.45 give
+$$
+\delta=Y_3-3X_3=Y_3+X_3=\iota_{1,3}(P_2).
+$$
+The sign in $-Y-X=j(P_2)$ disappears because $j(P_2)$ is killed by two. Now use $ip=[2]$.
+$$
+2(y-x)=i(p(y-x))=i(\delta)=\iota_{1,4}(P_2)=:\eta .
+$$
+This class is nonzero by injectivity and $2\eta=0$. **Every translation lifting this exchange takes four moves to return.** The reflection takes two.
+
+Start anywhere on the second row, say at $z$. Then $2z=i(b)=2x$. Thus $T(z)=R(z)$ on that entire row. After two moves we have $z+\eta$ or $z$. Both project to $b$ since $p\eta=2\delta=0$.
+
+Look again at 113. Its group has order $15\cdot8$. Projecting from the test through 16 to the test through 8 loses nothing locally since $16G_{113}=8G_{113}$. On multiplying by 15 we therefore read
+$$
+(70,0),\qquad O,\qquad (70,0)
+$$
+on either journey, from every start on the second row. We know which row we occupy at every step.
+
+In [*Back Where?*, sheet 6b](https://github.com/Protonk/widdershins/blob/82939e6ed4f86fb5c4df3985f94eec694b41100f/papers/back-where/back-where.pdf#page=8) Dido follows one of the journeys “she might be making, for all she knows.” **What would distinguish the journey I made from one I might have made, for all I know?**
+
+<!-- page -->
+
+## Keep one ordinate
+
+Try **263**. We have $d\equiv-6$ and $h$ has just one root, $108$. Take the four $X$-coordinates $-40,-36,-32,-28$ on the original curve. Subtract 108 from each. All four differences are nonsquares. By §10 the row on $W$ is **1111**, exactly the row at 113. In particular $P_2$ and $L=P_1+P_3+P_4$ both give the nonzero class modulo doubles on the twist. We need no square root of $d$.
+
+Count solutions of $Y'^2=d^3h(X'/d)$, including $O$. Now we have $240=15\cdot16$ points. The unique point of order two is $H=(141,0)$. Try $N=(1,30)$.
+$$
+15N=(41,112),\quad 30N=(190,127),\quad
+60N=(145,168),\quad120N=H .
+$$
+Read a class through 16 by taking $15$ times a local representative. Adding sixteen times a point leaves this reading $m$ unchanged. Multiplication by 120 kills the doubles and takes every non-double to $H$.
+
+Inclusion from $W$ multiplies a local representative by eight. On the second row, $pz=b=\iota_{1,3}(L)$. Hence
+$$
+m(\eta)=H,\qquad 2m(z)=m(i(b))=H .
+$$
+The two halves of $H$ are $(145,95)$ and $(145,168)$. Adding $H$ interchanges them. At the return we read
+$$
+m(R^2z)=m(z),\qquad m(T^2z)=-m(z).
+$$
+
+**Cover the departure.** Even the entire final class $w$ on the second row fits both journeys if all I saw earlier were the three replies and the readings at 113. I could have started at $w$ and reflected twice, or started at $w+\eta$ and translated twice. Keep which ordinate I had at departure and compare it with the one at return. One bit suffices.
+
+**Keep only abscissae.** Give $O$ its own mark. From the same start the first moves agree and both returns show 145. Take one more step. On the first row $2m=O$ since $a=\iota_{1,3}(P_2+L)$. We read $O$ or $H$. Two reflections restore the reading at move one. Two translations from there interchange $O$ and $H$.
+
+Which instruction must we give at move three?
+
+<!-- page -->
+
+## Can I change the instruction?
+
+Give **either**. Move three starts on the second row, where the two instructions agree. So comparing the marks at moves one and three tells me which instruction you gave at move two. It tells me this even if you change instructions whenever you like.
+
+Keep $x,y$ fixed. Write the sixteen entries on the second row as $x+k$, where $pk=0$. We have $2k=ipk=0$. On the first row use the same offsets from $y$. Try both operations at each entry.
+$$
+\begin{array}{c|cc}
+ & T & R\\ \hline
+x+k & y+k & y+k\\
+y+k & x+k+\eta & x+k
+\end{array}
+$$
+
+**Take four steps from $x$.** Sixteen words give four journeys, counting a journey by the classes actually visited. Only choices two and four affect them. Keep the marks from 263 at every step. Take a fifth step to see which fourth step was made. The two possible marks are $O$ and $141$. Call the first one seen at an odd step $A$ and the other $B$.
+
+| Move two | Move four | Marks at steps one, three, five |
+|---|---|---|
+| $R$ | $R$ | $A,A,A$ |
+| $R$ | $T$ | $A,A,B$ |
+| $T$ | $R$ | $A,B,B$ |
+| $T$ | $T$ | $A,B,A$ |
+
+**Cover the start.** There are eight starts for either first mark. Indeed adding $\eta$ pairs them and switches the mark. All eight journeys still fit, however many further marks we collect. Make the same choices from each start. The differences persist and the marks change together.
+
+**Uncover any one visit.** Pair visits zero and one, two and three, and so on. Finish each pair. Within a pair the offset is the same. From one pair to the next it stays or changes by $\eta$. From the uncovered visit subtract $x$ or $y$ to recover its offset $k$. Compare the marks at the odd visits. Wherever the mark agrees with the one in the uncovered pair, use $k$. For all the others use $k+\eta$. This recovers every class in order. Even with all classes uncovered we cannot tell which instruction was given on leaving the second row.
+
+Try `replay` in the [four-bit example](https://github.com/Protonk/Dovetail/blob/main/clients/Client/Exchange.lean) of [`Dovetail.Exchange`](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Exchange.lean). It works with either choice of $A$.
+
+<!-- page -->
+
+## Must I uncover a class?
+
+Give me every abscissa at departure. Negating the class $z$ negates every local multiple, so I still cannot tell $z$ from $-z$. Both are on the second row and they differ by $2z=\iota_{1,4}(L)\ne0$.
+
+Give me **three abscissae at departure and one at the next visit**. I can name $z$. Keep the same known $x,y$. I need their marks for comparison.
+
+Every offset $k$ is $\iota_{1,4}(w)$ for a unique $w\in W$. Indeed all sixteen land in $\ker p$, and inclusion is injective as on p.47 since there is no rational 8-torsion. We counted just sixteen entries above $b$ on p.44.
+
+Use the following four places. Each has one root of $h$. Count points as on p.49 and multiply a representative by the odd factor $c$ in the order $16c$. Read its abscissa, with a separate mark for $O$.
+
+| Prime | Root | $c$ | Bits on $W$ | Visit | Compare with |
+|---|---|---|---|---|---|
+| 613 | 122 | 39 | 1001 | 0 | $x$ |
+| 1193 | 371 | 77 | 0011 | 0 | $x$ |
+| 1321 | 884 | 81 | 1101 | 0 | $x$ |
+| 263 | 108 | 15 | 1111 | 1 | $y$ |
+
+**Why those visits?** The first three rows vanish on $L$. The last vanishes on $P_2+L$. Thus twice the indicated local multiple is $O$ in each case by the doubling calculation on p.49. There is just one point of order two, so the 2-part is cyclic of order sixteen. Multiplication by $8c$ therefore takes a double to $O$ and a non-double to that point. This gives the multiple of $k$ according to the bit of $w$. We can tell these apart with the ordinate covered. Write 1 whenever the mark differs from the reference. Both visits used the very same $k$ by the first line of the table on p.50.
+
+Call the four answers $u,v,r,t$. Write $w=\sum w_iP_i$. Add modulo two.
+$$
+w_2=r+u,\quad w_3=t+r,\quad w_4=v+w_3,\quad w_1=u+w_4 .
+$$
+For instance $0000$ gives $x$ and $0001$ gives $x+\iota_{1,4}(L)=-x$. Those are exactly the alternatives the first three readings left us. Try `two_visits` and `first_three` in the [same example](https://github.com/Protonk/Dovetail/blob/main/clients/Client/Exchange.lean).
+
+**Try 1321 alone.** Its row is 1 on $P_2$. Adding $\eta$ on the second row interchanges $O$ and $(826,0)$ after multiplication by 81. Compare the marks at visits zero and two. We can now tell which second move was made without waiting for a third.
+
+**Cover the references too.** Replace $x,y,z$ together by $-x,-y,-z$. Give the same instructions. Every visited class changes sign. Every abscissa survives, however long we watch.
 
 <!-- page -->
 
@@ -1671,7 +1831,7 @@ D\in R_d\quad\Longleftrightarrow\quad r=2
 $$
 If $D$ is rational the two directions span $W_n$, so $2^{n-1}$ already kills the primary group. Conversely finiteness gives $R_d=W_m$ eventually. The plane cannot have shrunk. If $D$ were missing, the rank would be one and its nonzero image in $\mathcal X[2]$ would be divisible by every power of two. We have no example of that alternative.
 
-**Try $d=249=3\cdot83$.** Both primes are inert in the cubic. Check these points on the primed equation and read their classes with the four bits on p.48.
+**Try $d=249=3\cdot83$.** Both primes are inert in the cubic. Check these points on the primed equation and read their classes with the four bits on p.53.
 
 | $(X',Y')$ | Four bits | Class | Restricted triple |
 |---|:---:|---|:---:|
@@ -1756,7 +1916,7 @@ To refuse $(74,52)$ we used the **rational** quotient by triples. We have made n
 
 ## Verification and provenance
 
-**Draft of 19 December 2026.** The [Dovetail working files](https://github.com/Protonk/Dovetail) include inputs and corrections. With Python 3.9+ replay the finite arithmetic, descent and interval calculations.
+**Draft of 20 December 2026.** The [Dovetail working files](https://github.com/Protonk/Dovetail) include inputs and corrections. With Python 3.9+ replay the finite arithmetic, descent and interval calculations.
 
 ~~~sh
 for name in directions cover_primes parents parent_character half_ideal \
@@ -1809,7 +1969,7 @@ For the Jacobi checks put $s=m^2$ and $A=ks+1$. Clearing by $(2s)^2$ gives $2(5A
 
 **The two covers.** [Fable](https://github.com/Protonk/Dovetail/tree/main/reports/fable-05) suggested the comparison of rulings and residual points. See the [local calculations](https://github.com/Protonk/Dovetail/tree/main/reports/cancellation) and [tangent checks](https://github.com/Protonk/Dovetail/tree/main/reports/keep47).
 
-**Back to 13.** A [ChatGPT reader's note and program](https://github.com/Protonk/Dovetail/tree/main/reports/back-to-13) suggested the twelve primes, the request, the counts, the comparison with 1281 and the formula dating the last change. The [further calculations](https://github.com/Protonk/Dovetail/blob/main/reports/sol-13/README.md) include the branches, a missing bit and the request at 113.
+**Back to 13.** A [ChatGPT reader's note and program](https://github.com/Protonk/Dovetail/tree/main/reports/back-to-13) suggested the twelve primes, the request, the counts, the comparison with 1281 and the formula dating the last change. The [further calculations](https://github.com/Protonk/Dovetail/blob/main/reports/sol-13/README.md) include the branches, a missing bit and the request at 113. Replay [the two exchanges](https://github.com/Protonk/Dovetail/tree/main/reports/return) with the references fixed.
 
 **Two searches.** The primary finiteness certificate, including its version using projected images, appears in [Claude, operated by Juan Ospina, §§4–5](https://rstation.ai/problems/birch_swinnerton_dyer/papers/3), v1, 5 December 2026, an unreviewed AI manuscript. We gave the argument at 2 from the Kummer sequence. Our four readings implement the comparison on the family of §10. The comparison of complete records uses different data.
 
