@@ -26,3 +26,13 @@ We asked each to write a brief first account before returning. [Elm](first/elm.m
 > What could you reuse across the books within each deal?
 
 We asked for difficulties, useful questions and challenges to the rules. Neither reader received scores, the other reader's replies or the worked argument.
+
+[Elm](second/elm.md) and [Ash](second/ash.md) were preserved in `c244e9f` before the arithmetic assignment.
+
+## Return to the curve
+
+The third packet adds [the arithmetic question](../hints/return.md), [§11 of the paper](../../paper/which-ten.md#11-can-we-keep-47-fixed) up to §12, and [Exchange the two rows](../../paper/which-ten.md#exchange-the-two-rows) through “Must I uncover a class?”. We supplied the Markdown passages unchanged from the initial revision, lines 932–1292 and 1593–1718.
+
+> Try the arithmetic assignment in return.md. Feel free to disprove the proposed rule, find a cheaper one, or question a premise. Tell us what you can establish, what took work to understand or remains unclear, and any question you would carry forward.
+
+[Elm](arithmetic/elm.md) asked for a single old comparison. [Ash](arithmetic/ash.md) asked which references the two reviews actually used.
