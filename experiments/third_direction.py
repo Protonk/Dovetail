@@ -36,10 +36,12 @@ class Triple:
 BASE = Triple(Q)
 
 
-def paths(last_n=8, last_k=9):
+def paths(last_n=8, last_k=9, odd=1):
+    if odd <= 0 or odd % 2 == 0 or last_n < 0 or last_k < 1:
+        raise ValueError("need odd positive multiplier, n >= 0 and k >= 1")
     def advance(state, multiplier):
         return Triple(add(Q,scale(multiplier,state.offset)))
-    return (walk(Triple(add(Q,P4)), [2]*last_n, advance),
+    return (walk(Triple(add(Q,scale(odd,P4))), [2]*last_n, advance),
             walk(1, [1]*(last_k-1), lambda k,inc: k+inc))
 
 
@@ -107,11 +109,22 @@ def rounds_away(state,k,gram):
     return UNKNOWN
 
 
-def sheets(primes=PRIMES, stage=6, last_n=8, last_k=9):
-    a,b = paths(last_n,last_k)
+def volume_sheet(last_n=8, last_m=6, odd=1):
+    """First row is the dependent control. Each column adds one doubling."""
+    if last_m < 0:
+        raise ValueError("negative stage")
+    visits = paths(last_n,odd=odd)[0]
+    points = walk(BASE,(t.offset for t in visits),lambda _,v: Triple(add(Q,v)))
+    stages = walk(0,[1]*last_m,lambda m,inc: m+inc)
+    return compare(points,stages,lambda t,m: zero_volume(t,enclose(m)))
+
+
+def sheets(primes=PRIMES, stage=6, last_n=8, last_k=9, odd=1):
+    a,b = paths(last_n,last_k,odd)
+    sites = tuple(primes)
     gram = enclose(stage)
     return (compare(a,b,rational),
-            compare(a,b,lambda t,k: all(local(t,k,p) for p in primes)),
+            compare(a,b,lambda t,k: all(local(t,k,p) for p in sites)),
             compare(a,b,lambda t,k: rounds_away(t,k,gram)))
 
 
@@ -120,10 +133,10 @@ def pixels(sheet):
     return ' '.join(''.join(key[x] for x in row) for row in sheet.rows)
 
 
-def inspect(n,k,primes=PRIMES,stage=6):
+def inspect(n,k,primes=PRIMES,stage=6,odd=1):
     if n < 0 or k < 1:
         raise ValueError("need n >= 0 and k >= 1")
-    global_sheet, finite, rounding = sheets(primes,stage,n,k)
+    global_sheet, finite, rounding = sheets(primes,stage,n,k,odd)
     t,depth = global_sheet.pair(n,k-1)
     print("triples", BASE.points, t.points, "depth", depth)
     print("same global class", global_sheet[n,k-1], "same local classes", finite[n,k-1])
@@ -163,9 +176,14 @@ def report():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pair", type=int, nargs=2, metavar=("N","K"))
-    parser.add_argument("--primes", type=int, nargs="+", default=PRIMES)
+    parser.add_argument("--primes", type=int, nargs="+")
+    parser.add_argument("--odd", type=int, help="positive odd factor in the displacement")
+    parser.add_argument("--stage", type=int, help="duplications used to enclose heights")
     args = parser.parse_args()
     if args.pair:
-        inspect(*args.pair, args.primes)
+        inspect(*args.pair, args.primes or PRIMES,
+                6 if args.stage is None else args.stage, 1 if args.odd is None else args.odd)
+    elif any(x is not None for x in (args.primes,args.odd,args.stage)):
+        parser.error("choose --pair N K before changing an input")
     else:
         report()

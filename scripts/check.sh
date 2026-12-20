@@ -23,6 +23,7 @@ trap 'rm -f "$audit/Audit.lean" "$audit/out" "$audit/small"; rmdir "$audit"' EXI
 {
     echo "import Client"
     for n in reaches depth shift; do echo "#print axioms Dovetail.ThirdDirection.$n"; done
+    echo '#print axioms ThirdDirection.margin'
     for n in uniform adjacent; do echo "#print axioms Dovetail.Origin.$n"; done
     for n in bound vanishes; do echo "#print axioms Dovetail.CommonEstimate.$n"; done
     for n in mem_candidates unique_of_loss_one bounds of_reading stable; do echo "#print axioms Dovetail.VisibleDimension.$n"; done

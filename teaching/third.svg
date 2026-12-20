@@ -1,0 +1,210 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="910" height="868" viewBox="0 0 910 868">
+<title>Can we still see the third direction?. Each step down doubles the offset. Each step right doubles the modulus or the scale.</title>
+<rect width="910" height="868" fill="#fffdf7"/>
+<text x="28" y="39" fill="#152f3c" text-anchor="start" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-size="26">Can we still see the third direction?</text>
+<text x="28" y="68" fill="#4e6570" text-anchor="start" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="17">Each step down doubles the offset. Each step right doubles the modulus or the scale.</text>
+<rect x="30" y="90" width="16" height="16" rx="2" fill="#006d67"/>
+<text x="54" y="104" fill="#152f3c" text-anchor="start" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="16">Same class</text>
+<rect x="210" y="90" width="16" height="16" rx="2" fill="#624595"/>
+<text x="234" y="104" fill="#152f3c" text-anchor="start" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="16">Rounds to zero</text>
+<rect x="423" y="90" width="16" height="16" rx="2" fill="#e2e7e7"/>
+<text x="447" y="104" fill="#152f3c" text-anchor="start" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="16">No</text>
+<rect x="515" y="90" width="16" height="16" rx="2" fill="#bb591d"/>
+<text x="539" y="104" fill="#152f3c" text-anchor="start" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="16">Undecided</text>
+<text x="879" y="104" fill="#4e6570" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="16">n down   ·   k across</text>
+<text x="54" y="149" fill="#152f3c" text-anchor="start" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-size="20">Over the rationals</text>
+<svg x="54" y="196" width="225" height="225" viewBox="0 0 9 9" preserveAspectRatio="none" shape-rendering="crispEdges">
+<rect width="9" height="9" fill="#e2e7e7"/>
+<path fill="#006d67" d="M0 1h1v1h-1zM0 2h1v1h-1zM1 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM0 4h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM0 7h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM0 8h1v1h-1zM1 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1z"/>
+</svg>
+<text x="66.5" y="186" fill="#4e6570" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">1</text>
+<text x="42" y="214" fill="#4e6570" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">0</text>
+<text x="91.5" y="186" fill="#4e6570" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">2</text>
+<text x="42" y="239" fill="#4e6570" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">1</text>
+<text x="116.5" y="186" fill="#4e6570" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">3</text>
+<text x="42" y="264" fill="#4e6570" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">2</text>
+<text x="141.5" y="186" fill="#4e6570" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">4</text>
+<text x="42" y="289" fill="#4e6570" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">3</text>
+<text x="166.5" y="186" fill="#4e6570" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">5</text>
+<text x="42" y="314" fill="#4e6570" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">4</text>
+<text x="191.5" y="186" fill="#4e6570" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">6</text>
+<text x="42" y="339" fill="#4e6570" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">5</text>
+<text x="216.5" y="186" fill="#4e6570" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">7</text>
+<text x="42" y="364" fill="#4e6570" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">6</text>
+<text x="241.5" y="186" fill="#4e6570" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">8</text>
+<text x="42" y="389" fill="#4e6570" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">7</text>
+<text x="266.5" y="186" fill="#4e6570" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">9</text>
+<text x="42" y="414" fill="#4e6570" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">8</text>
+<path d="M79 196v225 M54 221h225" stroke="#fffdf7" opacity=".8"/>
+<path d="M104 196v225 M54 246h225" stroke="#fffdf7" opacity=".8"/>
+<path d="M129 196v225 M54 271h225" stroke="#fffdf7" opacity=".8"/>
+<path d="M154 196v225 M54 296h225" stroke="#fffdf7" opacity=".8"/>
+<path d="M179 196v225 M54 321h225" stroke="#fffdf7" opacity=".8"/>
+<path d="M204 196v225 M54 346h225" stroke="#fffdf7" opacity=".8"/>
+<path d="M229 196v225 M54 371h225" stroke="#fffdf7" opacity=".8"/>
+<path d="M254 196v225 M54 396h225" stroke="#fffdf7" opacity=".8"/>
+<text x="54" y="445" fill="#006d67" text-anchor="start" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="16">36 yes   ·   45 no</text>
+<text x="349" y="149" fill="#152f3c" text-anchor="start" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-size="20">At the six primes</text>
+<svg x="349" y="196" width="225" height="225" viewBox="0 0 9 9" preserveAspectRatio="none" shape-rendering="crispEdges">
+<rect width="9" height="9" fill="#e2e7e7"/>
+<path fill="#006d67" d="M0 1h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM8 1h1v1h-1zM0 2h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM0 4h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM8 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM0 7h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM0 8h1v1h-1zM1 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1z"/>
+</svg>
+<text x="361.5" y="186" fill="#4e6570" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">1</text>
+<text x="337" y="214" fill="#4e6570" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">0</text>
+<text x="386.5" y="186" fill="#4e6570" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">2</text>
+<text x="337" y="239" fill="#4e6570" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">1</text>
+<text x="411.5" y="186" fill="#4e6570" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">3</text>
+<text x="337" y="264" fill="#4e6570" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">2</text>
+<text x="436.5" y="186" fill="#4e6570" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">4</text>
+<text x="337" y="289" fill="#4e6570" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">3</text>
+<text x="461.5" y="186" fill="#4e6570" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">5</text>
+<text x="337" y="314" fill="#4e6570" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">4</text>
+<text x="486.5" y="186" fill="#4e6570" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">6</text>
+<text x="337" y="339" fill="#4e6570" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">5</text>
+<text x="511.5" y="186" fill="#4e6570" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">7</text>
+<text x="337" y="364" fill="#4e6570" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">6</text>
+<text x="536.5" y="186" fill="#4e6570" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">8</text>
+<text x="337" y="389" fill="#4e6570" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">7</text>
+<text x="561.5" y="186" fill="#4e6570" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">9</text>
+<text x="337" y="414" fill="#4e6570" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">8</text>
+<path d="M374 196v225 M349 221h225" stroke="#fffdf7" opacity=".8"/>
+<path d="M399 196v225 M349 246h225" stroke="#fffdf7" opacity=".8"/>
+<path d="M424 196v225 M349 271h225" stroke="#fffdf7" opacity=".8"/>
+<path d="M449 196v225 M349 296h225" stroke="#fffdf7" opacity=".8"/>
+<path d="M474 196v225 M349 321h225" stroke="#fffdf7" opacity=".8"/>
+<path d="M499 196v225 M349 346h225" stroke="#fffdf7" opacity=".8"/>
+<path d="M524 196v225 M349 371h225" stroke="#fffdf7" opacity=".8"/>
+<path d="M549 196v225 M349 396h225" stroke="#fffdf7" opacity=".8"/>
+<text x="349" y="445" fill="#006d67" text-anchor="start" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="16">72 yes   ·   9 no</text>
+<text x="644" y="149" fill="#152f3c" text-anchor="start" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-size="20">Add 31 to the six</text>
+<svg x="644" y="196" width="225" height="225" viewBox="0 0 9 9" preserveAspectRatio="none" shape-rendering="crispEdges">
+<rect width="9" height="9" fill="#e2e7e7"/>
+<path fill="#006d67" d="M0 1h1v1h-1zM0 2h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM0 4h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM8 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM0 7h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM0 8h1v1h-1zM1 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1z"/>
+</svg>
+<text x="656.5" y="186" fill="#4e6570" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">1</text>
+<text x="632" y="214" fill="#4e6570" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">0</text>
+<text x="681.5" y="186" fill="#4e6570" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">2</text>
+<text x="632" y="239" fill="#4e6570" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">1</text>
+<text x="706.5" y="186" fill="#4e6570" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">3</text>
+<text x="632" y="264" fill="#4e6570" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">2</text>
+<text x="731.5" y="186" fill="#4e6570" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">4</text>
+<text x="632" y="289" fill="#4e6570" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">3</text>
+<text x="756.5" y="186" fill="#4e6570" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">5</text>
+<text x="632" y="314" fill="#4e6570" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">4</text>
+<text x="781.5" y="186" fill="#4e6570" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">6</text>
+<text x="632" y="339" fill="#4e6570" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">5</text>
+<text x="806.5" y="186" fill="#4e6570" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">7</text>
+<text x="632" y="364" fill="#4e6570" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">6</text>
+<text x="831.5" y="186" fill="#4e6570" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">8</text>
+<text x="632" y="389" fill="#4e6570" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">7</text>
+<text x="856.5" y="186" fill="#4e6570" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">9</text>
+<text x="632" y="414" fill="#4e6570" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">8</text>
+<path d="M669 196v225 M644 221h225" stroke="#fffdf7" opacity=".8"/>
+<path d="M694 196v225 M644 246h225" stroke="#fffdf7" opacity=".8"/>
+<path d="M719 196v225 M644 271h225" stroke="#fffdf7" opacity=".8"/>
+<path d="M744 196v225 M644 296h225" stroke="#fffdf7" opacity=".8"/>
+<path d="M769 196v225 M644 321h225" stroke="#fffdf7" opacity=".8"/>
+<path d="M794 196v225 M644 346h225" stroke="#fffdf7" opacity=".8"/>
+<path d="M819 196v225 M644 371h225" stroke="#fffdf7" opacity=".8"/>
+<path d="M844 196v225 M644 396h225" stroke="#fffdf7" opacity=".8"/>
+<text x="644" y="445" fill="#006d67" text-anchor="start" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="16">64 yes   ·   17 no</text>
+<text x="54" y="499" fill="#152f3c" text-anchor="start" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-size="20">After 3 doublings</text>
+<svg x="54" y="546" width="225" height="225" viewBox="0 0 9 9" preserveAspectRatio="none" shape-rendering="crispEdges">
+<rect width="9" height="9" fill="#e2e7e7"/>
+<path fill="#624595" d="M0 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM0 7h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM0 8h1v1h-1zM1 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1z"/>
+<path fill="#bb591d" d="M0 1h1v1h-1zM1 2h1v1h-1zM2 3h1v1h-1zM3 4h1v1h-1zM4 5h1v1h-1zM5 6h1v1h-1zM6 7h1v1h-1zM7 8h1v1h-1z"/>
+</svg>
+<text x="66.5" y="536" fill="#4e6570" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">1</text>
+<text x="42" y="564" fill="#4e6570" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">0</text>
+<text x="91.5" y="536" fill="#4e6570" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">2</text>
+<text x="42" y="589" fill="#4e6570" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">1</text>
+<text x="116.5" y="536" fill="#4e6570" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">3</text>
+<text x="42" y="614" fill="#4e6570" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">2</text>
+<text x="141.5" y="536" fill="#4e6570" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">4</text>
+<text x="42" y="639" fill="#4e6570" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">3</text>
+<text x="166.5" y="536" fill="#4e6570" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">5</text>
+<text x="42" y="664" fill="#4e6570" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">4</text>
+<text x="191.5" y="536" fill="#4e6570" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">6</text>
+<text x="42" y="689" fill="#4e6570" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">5</text>
+<text x="216.5" y="536" fill="#4e6570" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">7</text>
+<text x="42" y="714" fill="#4e6570" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">6</text>
+<text x="241.5" y="536" fill="#4e6570" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">8</text>
+<text x="42" y="739" fill="#4e6570" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">7</text>
+<text x="266.5" y="536" fill="#4e6570" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">9</text>
+<text x="42" y="764" fill="#4e6570" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">8</text>
+<path d="M79 546v225 M54 571h225" stroke="#fffdf7" opacity=".8"/>
+<path d="M104 546v225 M54 596h225" stroke="#fffdf7" opacity=".8"/>
+<path d="M129 546v225 M54 621h225" stroke="#fffdf7" opacity=".8"/>
+<path d="M154 546v225 M54 646h225" stroke="#fffdf7" opacity=".8"/>
+<path d="M179 546v225 M54 671h225" stroke="#fffdf7" opacity=".8"/>
+<path d="M204 546v225 M54 696h225" stroke="#fffdf7" opacity=".8"/>
+<path d="M229 546v225 M54 721h225" stroke="#fffdf7" opacity=".8"/>
+<path d="M254 546v225 M54 746h225" stroke="#fffdf7" opacity=".8"/>
+<text x="54" y="795" fill="#624595" text-anchor="start" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="16">28 yes   ·   45 no   ·   8 open</text>
+<text x="349" y="499" fill="#152f3c" text-anchor="start" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-size="20">After 6 doublings</text>
+<svg x="349" y="546" width="225" height="225" viewBox="0 0 9 9" preserveAspectRatio="none" shape-rendering="crispEdges">
+<rect width="9" height="9" fill="#e2e7e7"/>
+<path fill="#624595" d="M0 1h1v1h-1zM0 2h1v1h-1zM1 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM0 4h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM0 7h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM0 8h1v1h-1zM1 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1z"/>
+</svg>
+<text x="361.5" y="536" fill="#4e6570" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">1</text>
+<text x="337" y="564" fill="#4e6570" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">0</text>
+<text x="386.5" y="536" fill="#4e6570" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">2</text>
+<text x="337" y="589" fill="#4e6570" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">1</text>
+<text x="411.5" y="536" fill="#4e6570" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">3</text>
+<text x="337" y="614" fill="#4e6570" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">2</text>
+<text x="436.5" y="536" fill="#4e6570" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">4</text>
+<text x="337" y="639" fill="#4e6570" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">3</text>
+<text x="461.5" y="536" fill="#4e6570" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">5</text>
+<text x="337" y="664" fill="#4e6570" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">4</text>
+<text x="486.5" y="536" fill="#4e6570" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">6</text>
+<text x="337" y="689" fill="#4e6570" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">5</text>
+<text x="511.5" y="536" fill="#4e6570" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">7</text>
+<text x="337" y="714" fill="#4e6570" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">6</text>
+<text x="536.5" y="536" fill="#4e6570" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">8</text>
+<text x="337" y="739" fill="#4e6570" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">7</text>
+<text x="561.5" y="536" fill="#4e6570" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">9</text>
+<text x="337" y="764" fill="#4e6570" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">8</text>
+<path d="M374 546v225 M349 571h225" stroke="#fffdf7" opacity=".8"/>
+<path d="M399 546v225 M349 596h225" stroke="#fffdf7" opacity=".8"/>
+<path d="M424 546v225 M349 621h225" stroke="#fffdf7" opacity=".8"/>
+<path d="M449 546v225 M349 646h225" stroke="#fffdf7" opacity=".8"/>
+<path d="M474 546v225 M349 671h225" stroke="#fffdf7" opacity=".8"/>
+<path d="M499 546v225 M349 696h225" stroke="#fffdf7" opacity=".8"/>
+<path d="M524 546v225 M349 721h225" stroke="#fffdf7" opacity=".8"/>
+<path d="M549 546v225 M349 746h225" stroke="#fffdf7" opacity=".8"/>
+<text x="349" y="795" fill="#624595" text-anchor="start" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="16">36 yes   ·   45 no</text>
+<text x="644" y="499" fill="#152f3c" text-anchor="start" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-size="20">Triple the offset</text>
+<svg x="644" y="546" width="225" height="225" viewBox="0 0 9 9" preserveAspectRatio="none" shape-rendering="crispEdges">
+<rect width="9" height="9" fill="#e2e7e7"/>
+<path fill="#624595" d="M0 0h1v1h-1zM0 1h1v1h-1zM1 1h1v1h-1zM0 2h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM0 4h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM0 7h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM0 8h1v1h-1zM1 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1z"/>
+</svg>
+<text x="656.5" y="536" fill="#4e6570" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">1</text>
+<text x="632" y="564" fill="#4e6570" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">0</text>
+<text x="681.5" y="536" fill="#4e6570" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">2</text>
+<text x="632" y="589" fill="#4e6570" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">1</text>
+<text x="706.5" y="536" fill="#4e6570" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">3</text>
+<text x="632" y="614" fill="#4e6570" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">2</text>
+<text x="731.5" y="536" fill="#4e6570" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">4</text>
+<text x="632" y="639" fill="#4e6570" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">3</text>
+<text x="756.5" y="536" fill="#4e6570" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">5</text>
+<text x="632" y="664" fill="#4e6570" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">4</text>
+<text x="781.5" y="536" fill="#4e6570" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">6</text>
+<text x="632" y="689" fill="#4e6570" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">5</text>
+<text x="806.5" y="536" fill="#4e6570" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">7</text>
+<text x="632" y="714" fill="#4e6570" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">6</text>
+<text x="831.5" y="536" fill="#4e6570" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">8</text>
+<text x="632" y="739" fill="#4e6570" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">7</text>
+<text x="856.5" y="536" fill="#4e6570" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">9</text>
+<text x="632" y="764" fill="#4e6570" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="15">8</text>
+<path d="M669 546v225 M644 571h225" stroke="#fffdf7" opacity=".8"/>
+<path d="M694 546v225 M644 596h225" stroke="#fffdf7" opacity=".8"/>
+<path d="M719 546v225 M644 621h225" stroke="#fffdf7" opacity=".8"/>
+<path d="M744 546v225 M644 646h225" stroke="#fffdf7" opacity=".8"/>
+<path d="M769 546v225 M644 671h225" stroke="#fffdf7" opacity=".8"/>
+<path d="M794 546v225 M644 696h225" stroke="#fffdf7" opacity=".8"/>
+<path d="M819 546v225 M644 721h225" stroke="#fffdf7" opacity=".8"/>
+<path d="M844 546v225 M644 746h225" stroke="#fffdf7" opacity=".8"/>
+<text x="644" y="795" fill="#624595" text-anchor="start" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="16">45 yes   ·   36 no</text>
+<path d="M28 470H882" stroke="#cad4d4"/>
+<text x="54" y="841" fill="#4e6570" text-anchor="start" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="17">Bottom row uses scale 2^(k−1). The final panel keeps six doublings.</text>
+</svg>

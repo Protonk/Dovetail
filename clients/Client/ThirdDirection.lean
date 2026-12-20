@@ -24,3 +24,11 @@ example (n : Nat) :
   have h := shift (1 : Int) 0 0 1 0 1 (2^n)
   unfold gram3 at *
   grind
+
+-- Clear denominators in the ONE comparison for lambda = 50. Units 1/200.
+-- The row lower bound pays 1128 N/(N+5). The column cost is at most
+-- 625, the combined error at most 1, and the target is 500.
+-- This checks the budget, leaving both estimates as mathematical inputs.
+theorem ThirdDirection.margin (N : Nat) :
+    (500 + 625 + 1) * (N+5) < 1128 * N ↔ 2815 < N := by
+  omega
