@@ -85,10 +85,9 @@ def search():
             return
 
 
-def detections():
-    """Repeat the search without assuming a square root of d."""
+def candidates():
+    """Good one-root primes with room for order 16."""
     d = 118081
-    seen = {}
     for q in range(3, 5000, 2):
         if not w.prime(q) or (234446*d) % q == 0 or len(rows(q)) != 1:
             continue
@@ -98,7 +97,13 @@ def detections():
                        for y2 in (cubic(x, d) % q for x in range(q)))
         if size % 16:
             continue
-        split = d % q in squares
+        yield q, size, root, mask, d % q in squares
+
+
+def detections():
+    """Repeat the search without assuming a square root of d."""
+    seen = {}
+    for q, size, root, mask, split in candidates():
         bit = (mask >> 1) & 1
         print(q, "order", size, "theta", root, "bit", bit, "square", split)
         if bit:

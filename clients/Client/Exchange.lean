@@ -29,4 +29,27 @@ theorem loses : ¬ ∃ judge, Correct flip (fun _ => 145 : Fin 16 → Nat) judge
 -- Distinct starting offsets give identical readings if both are kept.
 theorem hidden : (0 : Fin 16) ≠ 3 ∧ ∀ b, bit b 0 = bit b 3 := by decide
 
+-- Compare three marks with x at visit zero and one mark with y at visit one.
+def marks (w : Fin 16) : Bool × Bool × Bool × Bool :=
+  let a := w.val.testBit 0
+  let b := w.val.testBit 1
+  let c := w.val.testBit 2
+  let d := w.val.testBit 3
+  (a ^^ d, c ^^ d, a ^^ b ^^ d, a ^^ b ^^ c ^^ d)
+
+def decode : Bool × Bool × Bool × Bool → Fin 16
+  | (u,v,w,t) =>
+    let b := w ^^ u
+    let c := t ^^ w
+    let d := v ^^ c
+    let a := u ^^ d
+    ⟨(a.toNat + 2*b.toNat + 4*c.toNat + 8*d.toNat) % 16, by omega⟩
+
+theorem two_visits : ∀ k, decode (marks k) = k := by decide
+
+-- Negating a class over b changes its offset by L (label 13).
+theorem first_three : ∀ k : Fin 16,
+    let (u,v,w,t) := marks k
+    marks (k ^^^ 13) = (u,v,w,!t) := by decide
+
 end Client.Exchange

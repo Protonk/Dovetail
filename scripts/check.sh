@@ -45,7 +45,7 @@ trap 'rm -f "$audit/Audit.lean" "$audit/out" "$audit/small"; rmdir "$audit"' EXI
     for n in Attains.project exact_iff Decoder.correct Decoder.extend; do echo "#print axioms Dovetail.JointImage.$n"; done
     for n in mem_survivors detects_perm sole_iff_indispensable detects_prune; do echo "#print axioms Dovetail.VanishingTests.$n"; done
     for n in necessary criterion pair at_visit; do echo "#print axioms Dovetail.Exchange.$n"; done
-    for n in back apart replay loses hidden; do echo "#print axioms Client.Exchange.$n"; done
+    for n in back apart replay loses hidden two_visits first_three; do echo "#print axioms Client.Exchange.$n"; done
     for n in before_implies_after before_iff_of_agreement before_iff_of_reading before_iff_of_injective no_common_of_separated local_of_projection; do
         echo "#print axioms Dovetail.Continuation.$n"
     done

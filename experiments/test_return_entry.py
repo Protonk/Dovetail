@@ -152,12 +152,12 @@ class Returns(TestCase):
 
 class Words(TestCase):
     def test_archive(self):
-        import runpy
+        import exchange_walk as ex
 
         base = Path(__file__).resolve().parents[1]
         out = StringIO()
         with redirect_stdout(out):
-            runpy.run_module("exchange_walk", run_name="__main__")
+            ex.words()
         self.assertEqual(out.getvalue(), (base / "reports/return/words.txt").read_text())
 
     def test_paths(self):
@@ -202,3 +202,81 @@ class Words(TestCase):
         self.assertEqual(ex.read(y, a), ex.read(y, b))
         with self.assertRaises(ValueError):
             ex.reconstruct(x, y, ex.read(y, a[:-1]), 0, x)
+
+
+class Adjacent(TestCase):
+    def test_search(self):
+        import exchange_walk as ex
+        base = Path(__file__).resolve().parents[1]
+        out = StringIO()
+        with redirect_stdout(out):
+            ex.adjacent()
+        self.assertEqual(out.getvalue(), (base / "reports/return/adjacent.txt").read_text())
+
+    def test_two_visits(self):
+        import exchange_walk as ex
+        from twist_directions import kernel
+
+        primes = (613, 1193, 1321, 263)
+        masks = [row(q) for q in primes]
+        self.assertEqual(masks, [9, 12, 11, 15])
+        # Projection to b, then a. An abscissa sees the bit exactly when
+        # the doubled local value is O. The one-visit ambiguity is negation.
+        for origin in (L, L ^ P2):
+            visible = [m for m in masks if not dot(m, origin)]
+            self.assertEqual(kernel(visible), (0, origin))
+        for w in range(16):
+            self.assertEqual(ex.decode(*(dot(m, w) for m in masks)), w)
+        for x, y in product(ex.SECOND, ex.FIRST):
+            for z in ex.SECOND:
+                w = ex.label(re.minus(4, z, x))
+                path = ex.walk(x, y, z, "T")
+                u = ex.label(re.minus(4, path[1], y))
+                changes = [dot(m, w) for m in masks[:3]] + [dot(masks[3], u)]
+                self.assertEqual(ex.recover_start(x, changes), z)
+        # Moving from y independently can change the last bit.
+        self.assertNotEqual(ex.decode(0, 0, 0, 1), 0)
+
+    def test_hidden_references(self):
+        import exchange_walk as ex
+
+        def neg(z):
+            return re.minus(4, ZERO, z)
+
+        for x, y, z in product(ex.SECOND, ex.FIRST, ex.SECOND):
+            path = ex.walk(x, y, z, "RTTTR")
+            alt = ex.walk(neg(x), neg(y), neg(z), "RTTTR")
+            self.assertEqual(alt, tuple(map(neg, path)))
+            self.assertTrue(all(u != v for u, v in zip(path, alt)))
+            self.assertEqual(ex.read(y, path), ex.read(neg(y), alt))
+            self.assertEqual([re.project(u) for u in path], [re.project(v) for v in alt])
+
+    def test_unsigned_action(self):
+        for p, odd, root in [(613, 39, 122), (1193, 77, 371),
+                             (1321, 81, 884), (263, 15, 108)]:
+            # Enumerate every point using a table of square roots, independently
+            # of the character sum. Test all possible anchor readings.
+            roots = {}
+            for y in range(p):
+                roots.setdefault(y*y % p, []).append(y)
+            group = {None} | {(x, y) for x in range(p)
+                              for y in roots.get(cubic(x, D) % p, [])}
+            self.assertEqual(len(group), 16*odd)
+            h = (D*root % p, 0)
+            self.assertEqual({v for v in group if v and v[1] == 0}, {h})
+            doubles = {times_mod(p, 2, v) for v in group}
+            mult = {v: times_mod(p, odd, v) for v in group}
+            self.assertEqual({v for v in group if mult[v] is None},
+                             {times_mod(p, 16, v) for v in group})
+            for v in group:
+                self.assertEqual(times_mod(p, 8, mult[v]), None if v in doubles else h)
+            for origin in (L, L ^ P2):
+                bit = dot(row(p), origin)
+                possible = {v for v in mult.values()
+                            if times_mod(p, 2, v) == (h if bit else None)}
+                self.assertEqual(len(possible), 2)
+                for v in possible:
+                    u = add_mod(p, v, h)
+                    self.assertIn(u, possible)
+                    self.assertNotEqual(v, u)
+                    self.assertEqual((u and u[0]) == (v and v[0]), bool(bit))

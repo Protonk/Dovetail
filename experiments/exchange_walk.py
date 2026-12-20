@@ -4,29 +4,34 @@ At 263 take the abscissa of 15 times a local representative. O is None.
 The two choices for the reading at y are inputs, not identifications of
 its local representative. The experiment works for either.
 """
+import argparse
 from collections import Counter, defaultdict
-from itertools import product
+from itertools import combinations, product
 
-from return_entry import A, B, X4, entries, minus, plus, project
-from twist_directions import dot, rows
+import crossings
+from return_entry import A, B, X4, candidates, entries, minus, plus, project
+from twist_directions import dot, kernel, rows
 
 FIRST, SECOND = [sorted(z for z in entries(4) if project(z) == label)
                  for label in (A, B)]
 ETA = (0, 0, 2, 0)
 
 
-def walk(x, y, z, word):
-    step, total = minus(4, y, x), plus(4, y, x)
-    path = [z]
-    for move in word:
+def instruction(x, y):
+    shift, total = minus(4, y, x), plus(4, y, x)
+
+    def step(z, move):
         if move == "T":
-            z = plus(4, z, step)
-        elif move == "R":
-            z = minus(4, total, z)
-        else:
-            raise ValueError(move)
-        path.append(z)
-    return tuple(path)
+            return plus(4, z, shift)
+        if move == "R":
+            return minus(4, total, z)
+        raise ValueError(move)
+    return step
+
+
+def walk(x, y, z, word):
+    # Comparing tuples of states counts journeys independently of words.
+    return crossings.walk(z, word, instruction(x, y)).states
 
 
 def label(k):
@@ -66,7 +71,43 @@ def groups(x, y, starts, extra, at_y=0):
     return buckets
 
 
-if __name__ == "__main__":
+def adjacent():
+    """Use just the primes from the second scan with 2-part of order 16."""
+    masks = [[], []]
+    print("q  odd_part  root  bits  on_b  on_a")
+    for q, n, root, mask, _ in candidates():
+        if n % 32:
+            print(q, n//16, root, format(mask, "04b")[::-1],
+                  dot(mask, 13), dot(mask, 15))
+            for j, w in enumerate((13, 15)):  # L and P2+L
+                if not dot(mask, w):
+                    masks[j].append((q, mask))
+        if q == 1321:
+            break
+    for subset in masks + [masks[0]+masks[1]]:
+        print([q for q, _ in subset], kernel([m for _, m in subset]))
+        for t in combinations(subset, 4):
+            if len(kernel([m for _, m in t])) == 1:
+                print(t)
+                break
+
+
+def decode(u, v, w, t):
+    """Marks different from the known x at 613,1193,1321 and y at 263."""
+    b, c = w ^ u, t ^ w
+    d = v ^ c
+    a = u ^ d
+    return a + 2*b + 4*c + 8*d
+
+
+def recover_start(x, changed):
+    """Use the four comparisons in the order on p.51, with known references."""
+    w = decode(*changed)
+    z, = (z for z in SECOND if label(minus(4, z, x)) == w)
+    return z
+
+
+def words():
     y = FIRST[0]
     print("starts extra words paths records paths_per_record words_per_path")
     for starts in ([X4], SECOND):
@@ -79,3 +120,12 @@ if __name__ == "__main__":
     for word in product("RT", repeat=4):
         path = walk(X4, y, X4, word + ("T",))
         print("".join(word), " ".join("O" if n is None else str(n) for n in read(y, path)))
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--adjacent", action="store_true", help="try adjacent visits")
+    if parser.parse_args().adjacent:
+        adjacent()
+    else:
+        words()
