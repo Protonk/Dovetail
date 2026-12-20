@@ -12,6 +12,8 @@ Can the same two visits agree at both primes? At 13 there are 490 agreements. At
 
 [Give the instruction first](orthogonality.md#give-the-instruction-first). Can you choose the signs before finding out which triple you got? [Can we keep just four rows?](sign-rows.md)
 
+[Play Which return?](../reports/hints/README.md) Keep the hints from every previous book. [Can I end the book here?](hints.md) tries to stop one visit earlier on the twist by 118081.
+
 [What did the bit at 59 decide?](origins.md) asks when independent fair bits appear in the new argument, what forces equal weights and what changes if we want only one inequality.
 
 [Can we keep seven totals instead of 49 weights?](fourth.md) takes a referee's question on page 22 back through the modular symbols. Grouping the weights too early loses exactly the correction this example needs.

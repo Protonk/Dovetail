@@ -2,6 +2,16 @@
 
 Use [source keys](sources/README.md). @ denotes the one-based PDF page. Replay of an external result opens a passage or exercises a consequence. It does not verify its proof. All curve claims below concern nonsingular integral models over Q.
 
+## Can I end the book here? · 20 December 2026
+
+[Rules and observations](reports/hints/rules.md) · [Inputs](reports/hints/inputs.md) · [First run](reports/hints/first-run.txt) · [Deal](reports/hints/README.md). The twist by 118081, fixed known references and actual class operations through 16 are from [§13](paper/which-ten.md#exchange-the-two-rows) and the entry below. Comparison rows come from [the two visits](paper/which-ten.md#must-i-uncover-a-class). Every completed book supplies its solution. All starts and all words are admissible. Replay with `python3 -B experiments/hints.py`, `python3 -B -m unittest discover -s experiments -p test_hints.py -v` and `lake build Client.PublicHints`.
+
+Status | Inputs, scope and conclusion | Evidence and replay
+---|---|---
+Finite proof and Lean theorem | After the first 263 mark eight starts remain. A deterministic publication on the start and decisions through today, giving at least two possible hints at every public prefix, each admitting either decision, can guarantee at most three consecutive such rounds. Departure comparisons at 613, 1193 and 1321 attain three. Seven fresh answers on a particular path need no such guarantee. | [Proof](teaching/hints.md#how-many-fresh-hints-can-i-promise), [capacity](Dovetail/PublicHints.lean), [three and no_four](clients/Client/PublicHints.lean), [branch checks](experiments/test_hints.py)
+Finite proof and replay | At 1321 the departure and return hints each leave both answers in book one. Under repetition the latter forces every subsequent decision before the last mark. A single initial departure hint lets the author close at the 1321 return from any preannounced book. Without it every first switch from 263 alone fails. The published solution and return mark suffice for the next book. | [Criterion and witnesses](teaching/hints.md#print-one-mark-once), [archive](experiments/hints.py), [criterion and recovery](Dovetail/PublicHints.lean). The enumeration goes through five books. The proof has no length bound.
+Arithmetic consequence of the descent | With earlier decisions and odd 263 marks public, cover the even visits. For every past word and either disputed instruction, adding the image of $P_2+L$ at departure and exchanging just that last instruction negates the returned class. Every reading of that class alone invariant under negation therefore fails. | [Proof](teaching/hints.md#could-we-have-tried-more-primes), [opposite](clients/Client/PublicHints.lean) on labels, [all pairs of references](experiments/test_hints.py). The global coordinates and prime readings are external to Lean.
+
 ## Which square did we leave from? · 20 December 2026
 
 [The five readings and checks](reports/fable-06/README.md) · [Inputs](reports/fable-06/inputs.md) · [First counts](reports/fable-06/first-run.txt). Run `python3 -B experiments/which_square.py` and `python3 -B -m unittest discover -s experiments -p test_which_square.py -v`. These are exact finite comparisons on the twist by 118081, using the descent in §§10–13, [LOCAL2@7] and [PAIRING@2]. No analytic inputs.

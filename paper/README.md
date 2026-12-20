@@ -125,6 +125,7 @@ Run `lake build Dovetail` once from the root. Put an import and a use in your ow
 | [`Dovetail.LocalCosets`](../Dovetail/LocalCosets.lean) | [Double or project the replies](../clients/Client/LocalCosets.lean). At index $n$ the modulus is $2^n$. |
 | [`Dovetail.Continuation`](../Dovetail/Continuation.lean) | [Change when a version is disclosed](../clients/Client/Continuation.lean). The two sets of lifts are inputs. |
 | [`Dovetail.Exchange`](../Dovetail/Exchange.lean) | [Reconstruct a walk](../clients/Client/Exchange.lean) from a single disclosed offset, or decode one from four marks at two visits. The prime readings are inputs. |
+| [`Dovetail.PublicHints`](../Dovetail/PublicHints.lean) | [Bound the number of fresh hints](../clients/Client/PublicHints.lean) that keep both returns possible. [Play the exchange](../reports/hints/README.md) on the four comparison rows. |
 | [`Dovetail.VisibleDimension`](../Dovetail/VisibleDimension.lean) | [Recover a hidden dimension and protect it](../clients/Client/VisibleDimension.lean) under parity and a bound on loss. |
 
 ## Which parts are in Lean?
