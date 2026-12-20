@@ -2117,7 +2117,7 @@
       "title": "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over ℚ",
       "version": "19 December 2026, openai/math da599f2cecbc",
       "url": "https://github.com/openai/math/blob/da599f2cecbc41da346df8a6f7af76ef37f27771/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf#page=2",
-      "passage": "Thms 1.2–3 p.2, Exs 1.4–5 pp.3–5, overview p.7, Definitions 2.3 and 2.5 p.15, Thm 2.8 p.17, Ex 2.11 to Lemma 2.13 p.18, Prop 2.16 pp.19–20, conclusion p.21, Prop 3.1 pp.21–22, §3.3.1 pp.31–36, §3.4.2 p.53, §§4.1,4.4 pp.118,128, Def 5.19 and Prop 5.20 pp.337–338, Ch.6 p.364, §6.3 pp.372,382,389, Prop 7.9 pp.430–431, Lemma 7.13 p.433, Defs 7.27–8 and Thm 7.29 pp.451–452, Cor. 7.32 pp.452,476, §7.6.2 p.481, Def 7.47 p.482, §§7.6.4–7.6.7 pp.483–490, §7.8 pp.498–505, Thms 14.3 pp.828–9, 15.1 pp.872–3, §§15.5–8 pp.880–8 (PDF same)",
+      "passage": "Thms 1.2–3 p.2, Exs 1.4–5 pp.3–5, overview p.7, Definitions 2.3 and 2.5 p.15, Thm 2.8 p.17, Ex 2.11 to Lemma 2.13 p.18, Prop 2.16 pp.19–20, conclusion p.21, Prop 3.1 pp.21–22, §3.3.1 pp.31–36, §3.4.2 p.53, §§4.1,4.4 pp.118,128, §4.6.2.7 pp.190–193, repeated shifts p.217, Def 5.19 and Prop 5.20 pp.337–338, Ch.6 p.364, §6.3 pp.372,382,389, Prop 7.9 pp.430–431, Lemma 7.13 p.433, Defs 7.27–8 and Thm 7.29 pp.451–452, Cor. 7.32 pp.452,476, §7.6.2 p.481, Def 7.47 p.482, §§7.6.4–7.6.7 pp.483–490, §7.8 pp.498–505, Thms 14.3 pp.828–9, 15.1 pp.872–3, §§15.5–8 pp.880–8 (PDF same)",
       "pdf_page": 2,
       "question": "Which inequality would force the quadratic coefficient to vanish?",
       "status": "pdf",
@@ -2469,6 +2469,136 @@
           "pages": 6
         }
       ]
+    },
+    "EUCLID12": {
+      "author": "Euclid",
+      "title": "Elements II.12",
+      "version": "D. E. Joyce, Clark University HTML, 1996 and 2010",
+      "url": "https://mathcs.clarku.edu/~djoyce/java/elements/bookII/propII12.html",
+      "passage": "II.12, construction and proof, unpaginated",
+      "pdf_page": null,
+      "question": "Where does the extra rectangle come from in the obtuse case?",
+      "status": "web",
+      "files": [
+        {
+          "path": "sources/local/EUCLID12.html",
+          "url": "https://mathcs.clarku.edu/~djoyce/java/elements/bookII/propII12.html",
+          "sha256": "922e620110fbd0b838ef1bd7606f3a2d7a8639f00e81efd6b0385dc9aaab40ff",
+          "role": "text"
+        }
+      ]
+    },
+    "EUCLID13": {
+      "author": "Euclid",
+      "title": "Elements II.13",
+      "version": "D. E. Joyce, Clark University HTML, 1996",
+      "url": "https://mathcs.clarku.edu/~djoyce/java/elements/bookII/propII13.html",
+      "passage": "II.13, construction and proof, unpaginated",
+      "pdf_page": null,
+      "question": "Where does the rectangle go in the acute case?",
+      "status": "web",
+      "files": [
+        {
+          "path": "sources/local/EUCLID13.html",
+          "url": "https://mathcs.clarku.edu/~djoyce/java/elements/bookII/propII13.html",
+          "sha256": "47b1fcc48087c839a1914f3ec643795d8a46bbec48ef16908bbef20217afe6a8",
+          "role": "text"
+        }
+      ]
+    },
+    "CHORDS": {
+      "author": "Euclid",
+      "title": "Elements III.35",
+      "version": "D. E. Joyce, Clark University HTML, 1996",
+      "url": "https://mathcs.clarku.edu/~djoyce/java/elements/bookIII/propIII35.html",
+      "passage": "III.35, proof using the perpendiculars and II.5, unpaginated",
+      "pdf_page": null,
+      "question": "Which quantity survives rotating a chord through a fixed point?",
+      "status": "web",
+      "files": [
+        {
+          "path": "sources/local/CHORDS.html",
+          "url": "https://mathcs.clarku.edu/~djoyce/java/elements/bookIII/propIII35.html",
+          "sha256": "e9784827a328469ff5d267f1097b588548c363fde9e6ebdc46c77688ced5aae2",
+          "role": "text"
+        }
+      ]
+    },
+    "TREVISAN": {
+      "author": "Luca Trevisan",
+      "title": "Notes on the Myhill-Nerode Theorem",
+      "version": "Stanford CS103, LN15, 12 May 2014",
+      "url": "https://theory.stanford.edu/~trevisan/cs103-14/lecture15.pdf#page=1",
+      "passage": "§1, Definition 1 and Lemma 2, p.1 (PDF 1)",
+      "pdf_page": 1,
+      "question": "What common continuation distinguishes two earlier states?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/TREVISAN.pdf",
+          "url": "https://theory.stanford.edu/~trevisan/cs103-14/lecture15.pdf",
+          "sha256": "f71af96f4c5533e27f4322f15fcc0f729b2a87709bb6abe211c932ef7dbb24e9",
+          "role": "text",
+          "pages": 4
+        }
+      ]
+    },
+    "COTTER": {
+      "author": "Neil E. Cotter",
+      "title": "Tutorial: AC Power",
+      "version": "University of Utah, Conceptual Tools, Power Electronics, 2005 PDF",
+      "url": "https://ctools.ece.utah.edu/PowerElectronics/ACpwr/PwrAC_Tutor.pdf#page=1",
+      "passage": "Choice of time origin and RMS complex power, unnumbered sheets (PDF 1–2)",
+      "pdf_page": 1,
+      "question": "Which phase is relative to the clock chosen before the calculation?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/COTTER.pdf",
+          "url": "https://ctools.ece.utah.edu/PowerElectronics/ACpwr/PwrAC_Tutor.pdf",
+          "sha256": "04587413518ed2624266112faa15b575991e45b94b4f9791ef8090826d8fa4b3",
+          "role": "text",
+          "pages": 2
+        }
+      ]
+    },
+    "KTRIANGLE": {
+      "author": "W. Kahan",
+      "title": "Miscalculating Area and Angles of a Needle-like Triangle",
+      "version": "Berkeley lecture notes, work in progress, 4 September 2014",
+      "url": "https://people.eecs.berkeley.edu/~wkahan/Triangle.pdf#page=4",
+      "passage": "§5 Table 1 p.4, §§7–8 p.6 (PDF same)",
+      "pdf_page": 4,
+      "question": "When can a computed zero angle hide a positive angle, and when do the data admit two triangles?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/KTRIANGLE.pdf",
+          "url": "https://people.eecs.berkeley.edu/~wkahan/Triangle.pdf",
+          "sha256": "ec50b5238f5cfa7599ccf8e4c0311b4db33427164bf7bf9adc155b43b8057c18",
+          "role": "text",
+          "pages": 23
+        }
+      ]
+    },
+    "BERGN": {
+      "author": "I. D. Berg and I. G. Nikolaev",
+      "title": "Quasilinearization and curvature of Aleksandrov spaces",
+      "version": "Geometriae Dedicata 133 (2008), 195–218, doi:10.1007/s10711-008-9243-3",
+      "url": "https://experts.illinois.edu/en/publications/quasilinearization-and-curvature-of-aleksandrov-spaces/",
+      "passage": "Author institution abstract, unpaginated",
+      "pdf_page": null,
+      "question": "What can replace a dot product of directions based at different points?",
+      "status": "metadata",
+      "files": [
+        {
+          "path": "sources/local/BERGN.json",
+          "url": "https://api.crossref.org/works/10.1007/s10711-008-9243-3",
+          "sha256": "a1a8cebbe4b2837ea1f215df0e7bca9decdd0d2844a8fc8e5bdc782efef86f15",
+          "role": "metadata"
+        }
+      ],
+      "gap": "Illinois abstract consulted online, Crossref record cached. The companion proves the four-point estimate it uses."
     }
   }
 }
