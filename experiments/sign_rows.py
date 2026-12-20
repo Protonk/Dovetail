@@ -64,15 +64,46 @@ def report():
                   verdict(joint), h.millionths(separate, denominator), sep=" | ")
 
 
-def comparisons(depth):
-    """Each tuple gives two old shifts u,v and the new shifts u+v,u-v."""
+def split_terms():
+    """Coefficients of -2G12, +2G13, -2G23 before dividing by 64 squared."""
+    points = dict(triples())[32]
+    axes = [tuple(int(i == j) for i in range(6)) for j in range(6)]
+    return [tuple(sign*h.twice_pair(t, points[i], points[j]) for t in axes)
+            for (i, j), sign in zip(combinations(range(3), 2), (-1, 1, -1))]
+
+
+def split():
+    box = h.height_box(h.gram_line())
+    columns = list(zip(*split_terms()))
+    shared = sum(max(sum(col)*x for x in ends) for col, ends in zip(columns, box))
+    print("32, +-+ | maximum with six shared inputs:", shared)
+    print("input | coefficients | width | increase | new upper numerator")
+    for name, col, (lo, hi) in zip(("U", "V", "W", "U12", "U13", "U23"), columns, box):
+        positive = sum(c for c in col if c > 0)
+        negative = -sum(c for c in col if c < 0)
+        increase = min(positive, negative)*(hi-lo)
+        print(name, col, hi-lo, increase, shared+increase, sep=" | ")
+
+
+def comparisons(depth, *, interchangeable=False):
+    """Yield u, v, u+v, u-v. Reuse a price only if permuting copies preserves it."""
+    if depth < 0:
+        raise ValueError("negative depth")
     n = 2**depth
     for level in range(depth):
         half = 2**level
-        for start in range(0, n, 2*half):
+        if interchangeable:
+            starts = (0,)
+            words = [(1,)*half]
+            if half > 1:
+                words.append((1,)*(half//2) + (-1,)*(half//2))
+        else:
+            starts = range(0, n, 2*half)
+            words = rows(level)
+        for start in starts:
             before, after = (0,)*start, (0,)*(n-start-2*half)
             zero = (0,)*half
-            for w in rows(level):
+            for w in words:
                 yield (before + w + zero + after, before + zero + w + after,
                        before + w + w + after, before + w + tuple(-x for x in w) + after)
 
@@ -103,8 +134,13 @@ def copies():
 
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--copies", action="store_true", help="count shifts and omit a row")
-    if parser.parse_args().copies:
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--copies", action="store_true", help="count shifts and omit a row")
+    modes.add_argument("--split", action="store_true", help="separate just one height at a time")
+    args = parser.parse_args()
+    if args.copies:
         copies()
+    elif args.split:
+        split()
     else:
         report()

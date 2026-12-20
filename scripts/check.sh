@@ -28,6 +28,8 @@ trap 'rm -f "$audit/Audit.lean" "$audit/out" "$audit/small"; rmdir "$audit"' EXI
     for n in eastOnly losesNorth overwrite losesBranch branch; do echo "#print axioms Client.AfterReading.$n"; done
     for n in keeps_integer even midpoint enough; do echo "#print axioms Dovetail.RoundOdd.$n"; done
     for n in at31 losesSide losesNearest walk; do echo "#print axioms Client.RoundOdd.$n"; done
+    for n in size width total terminal affordable; do echo "#print axioms Dovetail.SignRows.$n"; done
+    for n in instruction three repeated; do echo "#print axioms Client.SignRows.$n"; done
     for n in pair upper; do echo "#print axioms Dovetail.GramError.$n"; done
     echo '#print axioms Client.GramError.eight'
     for n in recover six contrast; do echo "#print axioms Dovetail.GramTests.$n"; done

@@ -27,6 +27,74 @@ Both choices pass the same error test on **every** combination. Changing the las
 
 [Björck and Paige](https://epubs.siam.org/doi/10.1137/0613015) [BJPAIGE] study loss of orthogonality in modified Gram–Schmidt. Here the integer rows have been fixed and all subsequent bounds use exact arithmetic. More precision in evaluating a fixed pair cannot turn either interval into a zero. [Horst Simon](https://www.sciencedirect.com/science/article/pii/0024379584900259) [SIMON] justifies a weaker requirement, semiorthogonality, for symmetric Lanczos. We borrow his question. **What is the weakest promise the next computation can use?** We consulted the abstracts for these two comparisons. Neither algorithm supplies our tolerance.
 
+## Give the instruction first
+
+I will take one of the two triples. You must tell me how to add and subtract its points **before** I tell you which triple I took. Can you keep the height of the result within the sum of the three heights?
+
+On Stein's curve put $u=P_1,v=P_2,w=P_4$. The [two triples](rounding.md#a-choice-we-can-leave-open) are
+
+$$
+A_1=59u,\qquad A_2=3u+55v,\qquad
+A_3=-14u-8v+j(u+v+2w),\quad j=31,32.
+$$
+
+Reversing every sign preserves the height. Start with a plus. For each row subtract the budget, keeping the same scale as in the two bills.
+
+$$
+\Delta(\sigma)=
+\frac{h_\Theta(\sigma_1 A_1+\sigma_2 A_2+\sigma_3 A_3)-
+      \sum_i h_\Theta(A_i)}{64^2}.
+$$
+
+| Signs | $10^6\Delta$ at 31 | $10^6\Delta$ at 32 |
+|:---:|---:|---:|
+| $+++$ | $[-19377,-3360]$ | $[4346,20753]$ |
+| $++-$ | $[12914,20832]$ | $[-11141,-2948]$ |
+| $+-+$ | $[-12548,-5595]$ | $[-7065,-7]$ |
+| $+--$ | $[-743,7876]$ | $[-6332,2394]$ |
+
+Cover the last two rows. You can promise me there is an affordable instruction whichever triple I take. You cannot give it to me yet.
+
+Uncover the third row. **Subtract the second point.** I get $73u-32v+62w$ or $74u-31v+64w$. One instruction works for both. The fourth row remains undecided in both columns.
+
+### Where did the seven come from?
+
+At 32 the third row has excess $2(-G_{12}+G_{13}-G_{23})$. If we bound each mixed entry separately and add, rounding outward just once at the end, the upper bound in millionths is **positive 4668**. Where did we spend the difference?
+
+Try just one of the [six heights](rounding.md#why-the-same-six-heights-give-more), $U_{13}=h_\Theta(u+w)$. In the three terms, before dividing by $64^2$, its coefficients are
+
+$$
+0,\qquad 59\cdot64=3776,\qquad -3\cdot64=-192.
+$$
+
+So we want the upper endpoint for $3584\,U_{13}$. Taking the upper endpoint for 3776 copies and the lower for the 192 we subtract would add 192 times the width of its interval.
+
+Collect all six coefficients in the same way.
+
+| $j$ | $U$ | $V$ | $W$ | $U_{12}$ | $U_{13}$ | $U_{23}$ |
+|---:|---:|---:|---:|---:|---:|---:|
+| 31 | 970 | 3772 | $-62$ | $-2892$ | 3472 | $-3410$ |
+| 32 | 969 | 3771 | $-64$ | $-2891$ | 3584 | $-3520$ |
+
+Both rows ask for the **same six endpoints**. Take the high ends for $U,V,U_{13}$, the low ends for the other three. Work in units of $10^{-12}$ before dividing by $64^2$. At 32 the largest numerator is $-30\,789\,620\,120$. Divide by $64^2\cdot10^6$ to get $-7.516997\ldots$ millionths. Let just those 192 copies use the other endpoint. The upper numerator becomes
+
+$$
+-30\,789\,620\,120+192\cdot1\,953\,125\,002
+=344\,210\,380\,264.
+$$
+
+Try [one height at a time](../reports/third-direction/sign-split.txt). Splitting **any one** of the five heights that occur with opposing signs loses this certificate. The sixth occurs only once. Each split enlarges the set we test. It gives us no new point on the curve.
+
+~~~sh
+python3 -B experiments/sign_rows.py
+python3 -B experiments/sign_rows.py --split
+lake build Client.SignRows
+~~~
+
+[Inputs](../reports/third-direction/sign-inputs.md) · [First calculation](../reports/third-direction/sign-first.txt) · [Exact endpoint proof](../clients/Client/SignRows.lean)
+
+Now add down one column of the four **exact** excesses. Every mixed term occurs twice with each sign. The total is zero. So even before doing the arithmetic we knew some row would work in each column. [Give the table a fourth point. How many rows do we need then?](sign-rows.md)
+
 ## What can we leave out on page 128?
 
 Use the [December rank manuscript](reading.md). The printed and PDF page numbers agree. We follow the argument from points towards vanishing. The statements about heights of flags below are conditional on that manuscript.

@@ -15,3 +15,7 @@ The budget includes equality. Test whether a single instruction works for both t
 ## Disjoint copies
 
 Start with one plus. Double a row $w$ to $(w,w)$ and $(w,-w)$, in that order. Test lengths $1,2,4,8,16$. At four columns put zero in the last slot to recover the three-point instructions. Also try a squared Euclidean length on four independent axes with cross terms, and test what happens if one row is removed. For an omitted row $h$ use $5\sum x_i^2-(h\cdot x)^2$. Compare with [the repeated shifts](../../teaching/rectangles.md#what-about-one-cheaper-branch) in [OAIRANK@217]. Count the comparisons as well as the terminal words. A row of signs is a list of instructions. The ability to carry them out on a common set of transports must be checked separately.
+
+## One input at a time
+
+After the [first replay](sign-first.txt) at `ab27840`, inspect the three signed mixed terms for $+-+$ at 32. Keep the same six intervals. For each height allow its occurrences in the three terms to take separate values from that interval. Keep every other height shared. Compare the maximum with the shared maximum and with zero. The coefficients suggested even the smallest nonzero change could lose the strict sign. This tests the particular interval calculation.

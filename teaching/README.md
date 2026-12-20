@@ -10,6 +10,8 @@ Can the same two visits agree at both primes? At 13 there are 490 agreements. At
 
 [When does the third point count?](third.md) Six primes miss a difference at every power of two. [Must we decide between 31 and 32?](rounding.md) Both choices work, only one rounds to nearest, and they reverse the sign of a comparison. [Who needs the angle?](orthogonality.md) follows that comparison into the rank manuscript. [Where does the third point enter the derivative?](three-labels.md) follows the same three directions through the proposed proof.
 
+[Give the instruction first](orthogonality.md#give-the-instruction-first). Can you choose the signs before finding out which triple you got? [Can we keep just four rows?](sign-rows.md)
+
 [What did the bit at 59 decide?](origins.md) asks when independent fair bits appear in the new argument, what forces equal weights and what changes if we want only one inequality.
 
 [Can we keep seven totals instead of 49 weights?](fourth.md) takes a referee's question on page 22 back through the modular symbols. Grouping the weights too early loses exactly the correction this example needs.

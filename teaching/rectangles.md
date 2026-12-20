@@ -203,7 +203,9 @@ Keep a cheaper child at each step, as in the [last step towards the origin](forg
 
 For instance take initial cost zero and $d=s^2$, with $s\ge0$. Suppose every endpoint has displacement at least $\sqrt a D-R$ with $R\ge0$ independent of the word. The chosen endpoint has displacement at most $\sqrt a\,s$. Thus $D-s\le R/\sqrt a$ for $a>0$. This shows why one common bound on all endpoints matters.
 
-Try two lists of prices, $(0,2)$ and $(2,0)$. Each has a child within a budget of one. Neither sign works for both lists. We still need the comparisons along the path we actually take. The manuscript obtains the lifts simultaneously. Whether one can acquire fewer lifts remains open here. The finite selection lemma leaves the internal argument for nonstandard $a$ to the manuscript.
+Try two lists of prices, $(0,2)$ and $(2,0)$. Each has a child within a budget of one. Neither sign works for both lists. We still need the comparisons along the path we actually take.
+
+If we want only a bound, we can [work back from the leaves](../reports/sol-16/README.md#can-we-finish-the-comparison-without-choosing). We can also change which comparisons we request. For four copies, [try just four rows](sign-rows.md). The [list of transports](../reports/third-direction/shift-lifts.md) still has to work together.
 
 ## Which right angle have we established?
 
