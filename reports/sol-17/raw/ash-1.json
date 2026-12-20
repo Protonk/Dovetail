@@ -1,0 +1,67 @@
+{
+  "author": {
+    "utc": "2026-12-20T18:36:26.982826+00:00",
+    "rule": "return",
+    "switch": 0,
+    "root": 12,
+    "word": "RTTR"
+  },
+  "calls": [
+    {
+      "utc": "2026-12-20T18:36:57.617186+00:00",
+      "book": 1,
+      "stage": "early",
+      "call": "?",
+      "note": "Starting 5 with R and starting 0 with T each give opening 0 and return 1321 = 1.\n"
+    },
+    {
+      "utc": "2026-12-20T18:37:00.364418+00:00",
+      "book": 1,
+      "stage": "last",
+      "call": "R",
+      "note": "Opening 263 and closing 263 agree; T changes b and flips 263, while R keeps it. Thus R.\n"
+    },
+    {
+      "utc": "2026-12-20T18:37:03.349157+00:00",
+      "book": 2,
+      "stage": "early",
+      "call": "T",
+      "note": "The first return 1321 = 1 is the present departure mark. This return is 0. T flips 1321, R preserves it.\n"
+    },
+    {
+      "utc": "2026-12-20T18:37:06.084906+00:00",
+      "book": 2,
+      "stage": "last",
+      "call": "T",
+      "note": "Opening 263 = 0 and last 263 = 1, hence T.\n"
+    },
+    {
+      "utc": "2026-12-20T18:37:08.999319+00:00",
+      "book": 3,
+      "stage": "early",
+      "call": "T",
+      "note": "1321 went from previous return 0 to current return 1. Only T does that.\n"
+    },
+    {
+      "utc": "2026-12-20T18:37:11.493375+00:00",
+      "book": 3,
+      "stage": "last",
+      "call": "T",
+      "note": "263 has flipped from 1 to 0.\n"
+    },
+    {
+      "utc": "2026-12-20T18:37:14.173310+00:00",
+      "book": 4,
+      "stage": "early",
+      "call": "R",
+      "note": "1321 at the consecutive returns stays 1, hence R.\n"
+    },
+    {
+      "utc": "2026-12-20T18:37:16.729808+00:00",
+      "book": 4,
+      "stage": "last",
+      "call": "R",
+      "note": "263 remains 0, hence R.\n"
+    }
+  ]
+}

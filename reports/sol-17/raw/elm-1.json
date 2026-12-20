@@ -1,0 +1,67 @@
+{
+  "author": {
+    "utc": "2026-12-20T18:36:26.981871+00:00",
+    "rule": "departure",
+    "switch": 0,
+    "root": 12,
+    "word": "RTTR"
+  },
+  "calls": [
+    {
+      "utc": "2026-12-20T18:36:44.580442+00:00",
+      "book": 1,
+      "stage": "early",
+      "call": "?",
+      "note": "Try starting 6 with R or T. Both give departure 1321=1 and opening 263=0; the return has yet to be printed.\n"
+    },
+    {
+      "utc": "2026-12-20T18:36:47.357511+00:00",
+      "book": 1,
+      "stage": "last",
+      "call": "R",
+      "note": "263 changes precisely under T. Opening and last agree, hence R.\n"
+    },
+    {
+      "utc": "2026-12-20T18:36:50.610118+00:00",
+      "book": 2,
+      "stage": "early",
+      "call": "?",
+      "note": "Start 6, compare RR and RT. The current departure, like the preceding one, has 263=0 and 1321=1, irrespective of the current instruction.\n"
+    },
+    {
+      "utc": "2026-12-20T18:36:53.883032+00:00",
+      "book": 2,
+      "stage": "last",
+      "call": "T",
+      "note": "263 changes from 0 to 1, which only T does.\n"
+    },
+    {
+      "utc": "2026-12-20T18:36:57.109700+00:00",
+      "book": 3,
+      "stage": "early",
+      "call": "?",
+      "note": "Start 6, compare RTR and RTT. Both have the same preceding solution word RT and match all printed marks so far.\n"
+    },
+    {
+      "utc": "2026-12-20T18:36:59.801354+00:00",
+      "book": 3,
+      "stage": "last",
+      "call": "T",
+      "note": "263 changes from 1 to 0, so T.\n"
+    },
+    {
+      "utc": "2026-12-20T18:37:02.704737+00:00",
+      "book": 4,
+      "stage": "early",
+      "call": "?",
+      "note": "Start 6 and compare RTTR and RTTT. Both fit all marks to this point.\n"
+    },
+    {
+      "utc": "2026-12-20T18:37:05.468996+00:00",
+      "book": 4,
+      "stage": "last",
+      "call": "R",
+      "note": "Opening and last 263 agree, hence R.\n"
+    }
+  ]
+}
