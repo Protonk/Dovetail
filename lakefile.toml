@@ -3,7 +3,7 @@ defaultTargets = ["Dovetail", "Client"]
 
 [[lean_lib]]
 name = "Dovetail"
-roots = ["Dovetail.Origin", "Dovetail.CommonEstimate", "Dovetail.Chase", "Dovetail.Finality", "Dovetail.Revision", "Dovetail.Reader", "Dovetail.Recognition", "Dovetail.Signs", "Dovetail.Unsigned",
+roots = ["Dovetail.ThirdDirection", "Dovetail.Origin", "Dovetail.CommonEstimate", "Dovetail.Chase", "Dovetail.Finality", "Dovetail.Revision", "Dovetail.Reader", "Dovetail.Recognition", "Dovetail.Signs", "Dovetail.Unsigned",
     "Dovetail.LocalSigns", "Dovetail.JointImage", "Dovetail.VanishingTests", "Dovetail.Continuation", "Dovetail.ResidualChord", "Dovetail.LocalCosets", "Dovetail.VisibleDimension"]
 
 [[lean_lib]]
