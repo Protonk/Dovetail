@@ -2,6 +2,17 @@
 
 Use [source keys](sources/README.md). @ denotes the one-based PDF page. Replay of an external result opens a passage or exercises a consequence. It does not verify its proof. All curve claims below concern nonsingular integral models over Q.
 
+## May we halve 63? · 20 December 2026
+
+[Inputs and order of trials](reports/third-direction/quarter-inputs.md) · [Chapter](teaching/rounding.md#may-we-halve-63) · [Controls](experiments/test_quarters.py). Run `python3 -B -m unittest discover -s experiments -p test_quarters.py`.
+
+Status | Inputs, scope and conclusion | Evidence and replay
+---|---|---
+Exact consequence of the stage-six enclosure | On 234446.a1, $s>0$ is the distance of $P_4$ from the plane of $P_1,P_2$. For $R/(2s)$ the printed interval for $s^2$ fixes nearest entries 16 and 63 at scales 32 and 128. It permits both sides of 31.5 and equality at scale 64. At scale 3 direct nearest gives 1, halving the rounded scale-6 answer and breaking a tie toward even gives 2. | [Normalization, duplication and logarithm tails](reports/third-direction/calculation.md), [scale replay](reports/third-direction/quarters-first.txt), [follow-up](reports/third-direction/quarters-return.txt). The probes witness limits of an interval test, with no claim of four realizable height matrices. Compare [CRSURVEY@8]–10.
+Exact comparison with the same six heights | The scale-32 point bounds $s^2$ above by a number below $(64/63)^2$. With the old lower bound this fixes the nearest integer and the odd quarter of $32/s$. The nearest quarter is still open on that interval. Strict positivity at all 64 corners for the threshold $(256/253)^2$ then gives $31.50<32/s<31.625$. Nearest at scale 256 is 126. The nearest and odd quarters are 31.50 and 31.75 respectively. | [Proof and change of threshold](teaching/rounding.md#can-the-six-heights-tell-us-the-nearest-quarter), [replay](experiments/quarters.py) via `python3 -B experiments/quarters.py`. Determinant ratios check the corner tests independently. Compare [CLINGER@8]–9 for the use of the original operands.
+Proved comparison | On the quarter grid, keep an exact quarter, otherwise take its adjacent odd numerator. Every comparison with $n+1/2$ for integer $n$ survives, including equality. The elementary proof covers all reals. Lean covers rationals and the two failures of sufficiency. | [Rule and proof](teaching/rounding.md#what-should-we-write-in-quarters), [RoundOdd](Dovetail/RoundOdd.lean), [two uses](clients/Client/RoundOdd.lean), [RLIBM@4]–5. Run `lake build Client.RoundOdd`. The formal proof starts at the grid comparison.
+Exact walk experiment | For $D_b(x)=b^2+9+2bx$, $b=2^{55}$, nearest binary64 on binary64 inputs in $[-3,3]$ is determined by cuts at $-1,2$. For $x=2-2^{-52},2$ nearest first at 54 through 106 significant digits loses the distinction. Odd first at 55 preserves both final answers. Ties at 53 go to even. The shortcut fails on a finer input grid and the odd record alone cannot support a change of baseline. | [Proof](reports/third-direction/walk-rounding.md), [first output](reports/third-direction/walk-rounding-first.txt), [ULP@6]. Run `python3 -B experiments/walk_rounding.py`. Both roundings start from specified rationals, with no omitted tail or assumption about hardware evaluation.
+
 ## Two Opus readings of the companion · 19 December 2026
 
 [Sittings, reader packets and decisions](reports/opus-02/README.md)

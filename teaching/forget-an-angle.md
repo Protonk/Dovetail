@@ -78,6 +78,8 @@ python3 -B experiments/angle.py --overwrite
 
 The [Lean example](../clients/Client/AfterReading.lean) proves the horizontal claim on integer coordinates for any fixed nonzero baseline, and gives counterexamples to both extensions. The real-coordinate argument above includes our two irrational ordinates.
 
+With a nonzero baseline, how much of $D$ must we keep? [Try a long first leg and two almost equal turns](../reports/third-direction/walk-rounding.md).
+
 ## A construction that gets rid of the angle
 
 ![A diameter and a perpendicular chord meeting inside a circle. Beside it, a ray from A cuts a second circle at two possible vertices.](chords.svg)

@@ -81,12 +81,17 @@ def millionths(values, denominator):
     return min(values)*10**6 // denominator, -(-max(values)*10**6 // denominator)
 
 
+def above(t, bound):
+    """Is h(iu+jv+kw) - bound*k^2 positive definite at these six heights?"""
+    return positive([[a-2*UNIT*bound*(i == j == 2) for j, a in enumerate(row)]
+                     for i, row in enumerate(matrix(t, BASIS))])
+
+
 def report(corners):
     assert len(corners) == 64
     for t in corners:
         # For each nonzero (i,j,k), height(iu+jv+kw) > k^2.
-        assert positive([[a-2*UNIT*(i == j == 2) for j, a in enumerate(row)]
-                         for i, row in enumerate(matrix(t, BASIS))])
+        assert above(t, 1)
     upper = max(height(t, (9, 12, 32)) for t in corners)
     assert upper*63**2 < UNIT*32**2*64**2
     print("1 < s^2 <=", upper, "/", UNIT*32**2, "< (64/63)^2")

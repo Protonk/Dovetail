@@ -77,20 +77,91 @@ Here $t=2$. Enclose each square root by integer square tests in units of $10^{-1
 
 At scale one the third row is actually zero. The failure to certify $\delta<1$ there is genuine. All other rows of the table certify it. This finite statement on rational points is independent of the proposed rank result. It supplies no estimate on the heights of translated flags.
 
-## Can we answer without another doubling?
+## May we halve 63?
 
-The last entry at scale 64 is $32/s$. The original bound on $s^2$ went up to $1.037449$, beyond $(64/63)^2$. But $s^2$ is a **minimum**. Any one point of the plane can give us an upper bound.
+Keep just the last coordinate of the last row. At scale $R$ it is $R/(2s)$. We can afford to try one more scale with the [same enclosure](third.md#what-does-the-height-reader-see).
 
-Try the third row we have already seen at scale 32. It gives $9u+12v+32w$. Divide the vector by 32 in the real height space. We get
+| Scale | Coordinate | Nearest integer |
+|---:|---:|---:|
+| 32 | $16/s$ | 16 |
+| 64 | $32/s$ | ? |
+| 128 | $64/s$ | 63 |
+
+To check both filled entries, put $x=32/s$. From $1.022981\le s^2\le1.037449$ we have
 
 $$
-1<s^2=\min_{x,y}h_\Theta(xu+yv+w)
+31\tfrac14 < x < 31\tfrac34 .
+$$
+
+Check that $31.25^2\cdot1.037449<32^2$ and $31.75^2\cdot1.022981>32^2$. Now halve the interval for the first row and double it for the last.
+
+Halving **63** gives $31\tfrac12$. Was $2x$ a little above 63, exactly 63, or a little below?
+
+Try the same shortcut at scales 3 and 6. All we need is $1<s<6/5$, so
+
+$$
+\frac54 < \frac{3}{2s} < \frac32,\qquad
+\frac52 < \frac3s < 3 .
+$$
+
+Round directly at scale 3 and get **1**. Round at scale 6 and get 3. Halve that answer and round again, breaking a tie toward the even integer. We get **2**. The first rounding made the tie. This is a double rounding error.
+
+## What should we write in quarters?
+
+Return to scale 64. Try three values for $x$. Check each by substituting $(32/x)^2$ into the interval for $s^2$. The decimals are exact. Each passes this **one interval** test. We have yet to check the six heights.
+
+| $x$ | Nearest integer | Nearest half | Nearest quarter |
+|---:|---:|---:|---:|
+| 31.49 | 31 | 31.50 | 31.50 |
+| 31.50 | tie | 31.50 | 31.50 |
+| 31.51 | 32 | 31.50 | 31.50 |
+
+Your friend will round the quarter you send to the nearest integer and report any tie. When $x$ falls between two quarters, **which neighbor should you send** so that your friend gets the first column of answers right?
+
+Keep an exact quarter. Otherwise choose the adjacent quarter with **odd numerator** when written over four. Send $125/4$, $126/4$, $127/4$ respectively.
+
+Every boundary between two successive integer answers is
+
+$$
+n+\tfrac12=\frac{4n+2}{4}.
+$$
+
+An exact boundary stays put. Between consecutive quarters the chosen endpoint cannot cross a boundary, and its odd numerator prevents it from landing on one. This proves the rule for every real $x$, including negative values. Once the comparison survives, your friend can apply any agreed rule for ties.
+
+Try scale 3 again. We already know $5/4<3/(2s)<6/4$. Send $5/4$. Your friend gets 1.
+
+This is **rounding to odd**. [Aanjaneya and Nagarakatte, Figs. 3–5](https://www.cs.rutgers.edu/~santosh.nagarakatte/papers/cgo-2023-rlibm.pdf#page=4) [RLIBM@4]–5 explain how Lim and Nagarakatte's RLIBM-All uses two more binary digits for the intermediate result. The four subdivisions above are those two digits.
+
+[`RoundOdd.midpoint`](../Dovetail/RoundOdd.lean) proves the comparison for rational inputs. [`losesSide`](../clients/Client/RoundOdd.lean) checks the first and third rows against the [test for forgetting](forget-an-angle.md#a-test-for-the-next-calculation).
+
+Which quarter can we send for our point? To choose between $125/4$, $126/4$ and $127/4$ we still owe the very comparison that left a hole in the table.
+
+## Can we answer without another doubling?
+
+If both ends of an enclosure lie strictly between the same two rounding boundaries, we can stop. This is the interval test in [Brisebarre, Hanrot, Muller and Zimmermann's account of Ziv's strategy](https://hal.science/hal-04474530v3/document#page=8) [CRSURVEY@8]–10. Away from a boundary, enclosures shrinking to the answer eventually pass. At an exact tie even arbitrarily short intervals can straddle it.
+
+When Clinger's test for reading a decimal number fails, his program calls `(fail f e z)`. It passes the original digits and exponent along with the approximation. Algorithm R checks a candidate against the original input by integer arithmetic. See [Figs. 3–4](https://scholarsbank.uoregon.edu/server/api/core/bitstreams/ba79372c-1283-483a-9915-24e45d1417dd/content#page=8) [CLINGER@8]–9.
+
+What did we keep? We have the six heights and the [scale-32 row](../reports/third-direction/labels.txt) $(-7,-4,16)$. To show $x>31.5$ we need $s^2<(64/63)^2$. The old upper bound $1.037449$ misses. But $s^2$ is a **minimum**. Any one point of the plane can give us an upper bound.
+
+Substitute $Q_1=u+v+2w$ into that row. We get
+
+$$
+-7u-4v+16Q_1=9u+12v+32w .
+$$
+
+Divide by 32 in the real height space and try the resulting vector in the minimum.
+
+$$
+1<s^2=\min_{\lambda,\mu}h_\Theta(\lambda u+\mu v+w)
 \le \frac{h_\Theta(9u+12v+32w)}{32^2}
 \le \frac{1056699089479563}{1024000000000000}
 <\left(\frac{64}{63}\right)^2 .
 $$
 
-The old lower bound $1.022981$ already gives the first inequality. The new upper bound gives $31.5<32/s<32$. **The nearest integer is 32.** The experiment below rechecks both ends from the archived inputs. We leave the rounding questions at scales 4, 16 and 32 open here.
+Keep the old lower bound $1.022981$. Together the bounds give $31.50<x<31.75$. **The nearest integer is 32. Send 31.75.**
+
+Is 31.75 the nearest quarter? Try $31.51$ and $31.63$. Both pass the improved interval test. Both send 31.75. Their nearest quarters are 31.50 and 31.75. [`losesNearest`](../clients/Client/RoundOdd.lean) checks that the new request distinguishes them.
 
 ### Why the same six heights give more
 
@@ -107,17 +178,49 @@ At $(9,12,32)$ the coefficient of $U$ is $81-108-288=-315$. We must choose one v
 
 The [archived line](../reports/third-direction/first.txt) prints $a,b,c,d,e,f$ in units of $10^{-12}$. How can we get the sum heights back? [The calculation](../experiments/gram_height.py) rounded the individual heights outward first. It then formed $b_-$ by rounding $(U_{12,-}-U_+-V_+)/2$ down for printing. So $2b_-+U_++V_+$ is a lower bound on $U_{12}$. Use $2b_++U_-+V_-$ for the upper bound. Do the same for the other two pairs. This inversion depends on how those endpoints were made. Arbitrary valid bounds on a pairing would give us no such permission.
 
-Each recovered interval contains its input. Their product therefore contains the six actual heights. For a fixed choice of rows, both matrices
+Each recovered interval contains its input. Their product therefore contains the six actual heights. At $(9,12,32)$ we need the lower endpoints of $U,V$ and the upper endpoints of the other four heights. This gives the upper bound on the trial point used above.
+
+### Can the six heights tell us the nearest quarter?
+
+The boundary between 31.50 and 31.75 is $31.625=253/8$. To put $x$ below it we need $s^2>(256/253)^2$.
+
+An upper bound took one trial point. For a lower bound we must beat the threshold at **every** point of the plane. Try the form
+
+$$
+h_\Theta(iu+jv+kw)-\left(\frac{256}{253}\right)^2 k^2
+$$
+
+at all $2^6$ corners of the box of heights. At each corner the three leading principal minors of its symmetric matrix are positive. Every matrix in the box is a convex combination of the corner matrices, since its entries are affine in the heights. Thus the form is positive definite throughout. This is [Hladík's vertex test](https://arxiv.org/pdf/1704.05782v2#page=6) [HLADIK@6], Theorem 7.
+
+Take $k=1$ and use the minimizing $i,j$. We have proved the lower bound. **31.63 is out.** As a check, replace $256/253$ by $64/63$. Our trial point makes the form negative at every corner. [No corner passes](../reports/third-direction/quarters-return.txt).
+
+We now know $31.50<x<31.625$. At scale 256 the nearest integer to $4x$ is 126. Divide by four.
+
+* **31.50** is the nearest quarter. Our friend reports a tie.
+* **31.75** is the quarter we send. It lets our friend recover 32 without ever having to break a tie.
+
+Breaking the artificial tie toward even would also give 32 here. The very same rule at scale 3 gave us 2 when we owed 1.
+
+The [other open entries](../reports/third-direction/labels.txt) at scales 4, 16 and 32 concern different coordinates. We leave them open here.
+
+~~~sh
+python3 -B experiments/quarters.py
+lake build Client.RoundOdd
+~~~
+
+[Inputs](../reports/third-direction/quarter-inputs.md) · [First replay](../reports/third-direction/quarters-first.txt) · [Two further tests](../reports/third-direction/quarters-return.txt) · [Exact calculations](../experiments/quarters.py) · [Try the rule on a walk](../reports/third-direction/walk-rounding.md)
+
+### What if we let the six entries vary separately?
+
+Return to the error on all combinations. For a fixed choice of rows, both matrices
 
 $$
 \tfrac{3}{80}I+B,\qquad \tfrac{3}{80}I-B
 $$
 
-are affine in those six inputs. Check the three leading principal minors of each matrix at all $2^6$ corners. They are positive. Every matrix in the box is a convex combination of corner matrices, hence positive definite too. This is [Hladík's vertex test](https://arxiv.org/pdf/1704.05782v2#page=6) [HLADIK@6], Theorem 7. There is no measure on the corners. The same test on the form $h_\Theta(iu+jv+kw)-k^2$ gives the strict lower bound on $s^2$ at its minimizer with $k=1$.
+are affine in those six inputs. At every corner of the same box the three leading principal minors of each matrix are positive. The vertex test applies again.
 
 We chose $3/80$ after seeing the first bounds. **All four triples at scales 32 and 64 pass.** For each of the four, all three mixed entries have certified nonzero signs. Every pair misses exact orthogonality. The estimates cover every combination.
-
-### What would have gone wrong?
 
 Allow the six entries of $B$ to range separately within the [old entry bounds](../experiments/three_labels.py), keeping symmetry. [Rohn's criterion](https://epubs.siam.org/doi/10.1137/S0895479891219216) [ROHN], in the form given in [Hladík, Theorems 1–2](https://arxiv.org/pdf/1704.05782v2#page=2) [HLADIK@2], tests this larger set. For each of the two matrix inequalities, fix the signs of the test vector. Choose the lower endpoint of a matrix entry if the corresponding coordinates have the same sign, the upper if opposite. This minimizes the quadratic form for those signs. Reversing all three signs changes nothing. Four matrices per inequality suffice.
 

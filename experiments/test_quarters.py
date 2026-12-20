@@ -1,21 +1,23 @@
 from contextlib import redirect_stdout
 from fractions import Fraction as F
 from io import StringIO
+from itertools import product
 import unittest
 
 from crossings import UNKNOWN
 import quarters as q
-from shared_heights import ARCHIVE
+import shared_heights as heights
 import walk_rounding as w
 
 
 class Records(unittest.TestCase):
     def test_frozen(self):
-        for program, name in ((q, "quarters"), (w, "walk-rounding")):
+        for program, name in ((q.report, "quarters-first"), (q.follow_up, "quarters-return"),
+                              (w.report, "walk-rounding-first")):
             text = StringIO()
             with redirect_stdout(text):
-                program.report()
-            self.assertEqual(text.getvalue(), (ARCHIVE / (name+"-first.txt")).read_text())
+                program()
+            self.assertEqual(text.getvalue(), (heights.ARCHIVE / (name+".txt")).read_text())
 
     def test_scale_and_midpoint(self):
         first, trial = q.squared_bounds()
@@ -41,6 +43,26 @@ class Records(unittest.TestCase):
             self.assertEqual([q.nearest(x, parts) for x in (a, t, b)], [t]*3)
         self.assertEqual(q.quarter(b), q.quarter(c))
         self.assertNotEqual(q.nearest(b, 4), q.nearest(c, 4))
+
+    def test_direct_and_twice(self):
+        first, _ = q.squared_bounds()
+        self.assertTrue(1 < first[0] <= first[1] < F(6, 5)**2)
+        self.assertEqual(q.last(first, 3), 1)
+        self.assertEqual(q.last(first, 6), 3)
+        self.assertEqual(round(F(q.last(first, 6), 2)), 2)
+
+    def test_return_to_the_heights(self):
+        # Independently compute the minimum on each plane by a determinant ratio.
+        for t in product(*heights.height_box(heights.gram_line())):
+            (a,b,c), (_,d,e), (_,_,f) = heights.matrix(t, heights.BASIS)
+            area = a*d-b*b
+            volume = area*f + 2*b*c*e - a*e*e - d*c*c
+            s2 = F(volume, 2*heights.UNIT*area)
+            self.assertLess(F(256, 253)**2, s2)
+            self.assertLess(s2, F(64, 63)**2)
+            self.assertTrue(heights.above(t, F(256, 253)**2))
+            self.assertFalse(heights.above(t, F(64, 63)**2))
+            self.assertEqual(q.last((s2, s2), 256), 126)
 
     def test_quarters_preserve_ties_and_both_sides(self):
         for d in (1, 3, 4, 8, 100):

@@ -79,5 +79,26 @@ def report():
               nearest(x, 4), quarter(x), sep=" | ")
 
 
+def follow_up():
+    first, trial = squared_bounds()
+    three, six = last(first, 3), last(first, 6)
+    print("Scale 3 directly:", three, "| scale 6:", six,
+          "| halve and round to even:", round(F(six, 2)))
+
+    # Test the two ends of the open interval 63/2 < x < 253/8.
+    corners = list(product(*heights.height_box(heights.gram_line())))
+    def below(cut):
+        bound = (32/cut)**2
+        passed = sum(heights.above(t, bound) for t in corners)
+        print("x <", cut, "| positive definite:", passed, "of", len(corners))
+        return passed == len(corners)
+
+    lo, hi = F(63, 2), F(253, 8)
+    below(lo)  # negative control
+    if below(hi) and trial[1] < (32/lo)**2:
+        print(4*lo, "< 4x <", 4*hi, "| nearest at scale 256:", 4*lo)
+
+
 if __name__ == "__main__":
     report()
+    follow_up()
