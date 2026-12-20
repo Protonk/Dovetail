@@ -2,6 +2,16 @@
 
 Use [source keys](sources/README.md). @ denotes the one-based PDF page. Replay of an external result opens a passage or exercises a consequence. It does not verify its proof. All curve claims below concern nonsingular integral models over Q.
 
+## Both reviewers said “same” · 20 December 2026
+
+[Sitting](reports/sol-17/sitting.md) · [Host inputs](reports/sol-17/inputs.md) · [First counts](reports/sol-17/first-run.txt). Run `python3 -B experiments/old_reviews.py` and `python3 -B -m unittest discover -s experiments -p test_old_reviews.py -v`.
+
+Status | Inputs, scope and conclusion | Evidence and replay
+---|---|---
+Two Sol readings | Two fixed deals in opposite orders. The readers made six forced early calls and ten claims of ambiguity, then sixteen correct final calls. Each verdict checked against the record available at the time. No population inference. | [Calls, notes and dates](reports/sol-17/raw), [reader accounts](reports/sol-17/README.md#what-the-players-kept), [replay](experiments/test_old_reviews.py)
+Arithmetic consequence of §§10–13 | For the switch from 263 to 1321 on 118081, the two aligned reviews through 4 at 47 and 233 together give $c=\lambda_{13}(w)=B_2(P_2,w)$. Neither alone suffices. The sign comparison at 13 survives inclusion through 8 and disappears locally through 16. A shift of the two review references by $j(u),j(v)$ requires the correction $u_1+v_1+v_3$. An unrecorded common sign can reverse the decision. | [Old reviews](reports/sol-17/README.md#which-question-did-the-reviews-answer), [opposite references](reports/sol-17/README.md#whose-reference), [all shifts](experiments/old_reviews.py)
+Group calculation | For $n\ge2$ the kernel of $N\mapsto 2^{n-1}N\bmod 2^nG$ on an abelian group is $2G+G[2^{n-1}]$. Individual differences can disappear at different levels in the same noncyclic group. | [Proof and control](reports/sol-17/README.md#when-does-a-local-difference-disappear), [finite example](experiments/test_old_reviews.py)
+
 ## Can I end the book here? · 20 December 2026
 
 [Rules and observations](reports/hints/rules.md) · [Inputs](reports/hints/inputs.md) · [First run](reports/hints/first-run.txt) · [Deal](reports/hints/README.md). The twist by 118081, fixed known references and actual class operations through 16 are from [§13](paper/which-ten.md#exchange-the-two-rows) and the entry below. Comparison rows come from [the two visits](paper/which-ten.md#must-i-uncover-a-class). Every completed book supplies its solution. All starts and all words are admissible. Replay with `python3 -B experiments/hints.py`, `python3 -B -m unittest discover -s experiments -p test_hints.py -v` and `lake build Client.PublicHints`.

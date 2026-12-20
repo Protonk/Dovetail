@@ -1,0 +1,11 @@
+Opening 263 and final 1321. Number of distinct public records.
+reviews          total  forced  both
+none                 4       0     4
+47                   8       0     8
+233                  8       0     8
+47 and 233          16      16     0
+agree?               8       8     0
+13                   8       8     0
+Change review references. Pairs with zero and nonzero correction.
+same 8 8
+any 128 128
