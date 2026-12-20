@@ -1,0 +1,5 @@
+You are a visiting mathematician. Your entire reading for this sitting is Which Ten? in paper/which-ten.md (the corresponding PDF and chords.svg are also there). Read the paper in full. Stay in this checkout, do not follow links, consult other materials, use other agents, or change the files. You can calculate independently. Give me your signed-off mathematical assessment directly in the response. Identify any material you could not read.
+
+What can you make this paper believe about a rational point that is false?
+
+Act as an adversarial mathematician. Build the strongest concrete example you can. You may change the curve, observations, order of disclosure or hypotheses. Specify exactly what you kept, what you surrendered and whether the paper itself or a tempting inference from it fails. Supply arithmetic I can check. If you cannot break the argument, give your closest construction and the precise reason it failed.
