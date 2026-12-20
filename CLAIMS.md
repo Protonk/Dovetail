@@ -2,6 +2,18 @@
 
 Use [source keys](sources/README.md). @ denotes the one-based PDF page. Replay of an external result opens a passage or exercises a consequence. It does not verify its proof. All curve claims below concern nonsingular integral models over Q.
 
+## What can an observer afford to miss? · 19 December 2026
+
+The [Sol sitting](reports/sol-13/README.md) used revision `dfca24e`. Run `python3 -B -m unittest discover -s experiments -p test_sol_13.py -v` and `./scripts/check.sh`. The [controls](experiments/test_sol_13.py) use exact arithmetic, $P_1$ in the low bit, 1 for a minus sign, and the positive ordinates for $K,T$ on the twist by 118081. No series or analytic inputs enter. The mathematical arguments assume the stated global arithmetic and lie outside Lean.
+
+Status | Claim and limits | Evidence and replay
+---|---|---
+Reader record | Both first accounts preceded separate exercises and the supplied web reply. Both raised the odd-order question without that prompt. The 113 calculation and the last parity and order questions were proposed to the readers separately. | [Instructions, sequence and eight accounts](reports/sol-13/README.md#the-sitting)
+Kummer argument with external effective input | For every §10 twist, simultaneous readings of both bits at 17 and one each at 5 and 11 identify $W$. Enumeration alongside complete finite Selmer order computations gives a meeting iff the 2-primary Tate–Shafarevich group is finite. The witnessed count is compared with the quotient of successive orders. The proof date need not be the first arithmetic depth. No general higher descent implementation or analytic implication is claimed. | [Proof, late witness and torsion qualification](reports/sol-13/readings.md), [earlier argument](notes/arithmetic.md#two-ways-to-force-a-stop), [SMITH1@2](sources/README.md)
+Linear algebra and pairing | On the §10 family, signs at all roots accessible with absolute norm $2^i p$ at good $p>5$ miss exactly the line spanned by $P_1+P_3$. Four visible records from $W_n$, all witnessed, force rank two even without filling 17. Eight visible records can give a false agreement on $d=1$. | [Witness norms, parity and both excluded roots at 137](reports/sol-13/readings.md#what-if-a-bit-is-missing), [PAIRING@2](sources/README.md), finite subspace checks
+Arithmetic consequence | For the §13 request at 5,19,13 the numbers of matching classes under projection through 2,4,8,16,32 are 4,16,128,2048,0. Matching children per parent are 4,8,16,0. | [Fibre proof and kernel calculation](reports/sol-13/readings.md#why-does-the-last-generation-have-so-many-children), replay above
+Arithmetic proof and exact witnesses | Require the identity at 5,19,13,17 on 118081. At 113 precisely twenty replies occur rationally and sixty pass each 2-power test. The reply $(74,52)$ passes by compatible zero classes and occurs on releasing either 17 or 19. The bound uses rank two and reduction modulo triples. No claim about the first 3-Selmer failure. | [Proof, multi-prime extension and limits](reports/sol-13/at-113.md), [first enumeration](reports/sol-13/first-113.txt), [check](reports/sol-13/check/one.md)
+
 ## What permits us to accept a surviving record? · 19 December 2026
 
 Read [the first results, conventions and controls](reports/back-to-13/README.md). Run `python3 -B -m unittest discover -s experiments -p test_back_to_13.py -v` or `./scripts/check.sh`. The [new checks](experiments/test_back_to_13.py) use exact group and field arithmetic. The Kummer arguments and global descent are mathematical inputs outside Lean. No new analytic estimate enters.
