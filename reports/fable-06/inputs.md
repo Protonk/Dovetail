@@ -16,3 +16,7 @@ Use all possible starts and pairs of references. The results about longer paths 
 ## While the fourth question was out
 
 Keep $x,y$ fixed. Test the orbits on the two rows under $T,R$. Does each possible record at 263 through five moves fit exactly one journey in each orbit? Try naming the orbit before the first instruction, using two departure abscissae at 613 and 1193 and the ordinate at 751. The [earlier scan](../return/adjacent.txt) gives the row 1011 there, with 2-part of order 16. Compare with the corresponding marks of $x$ throughout. Cover the ordinate and try all the departure abscissae. Then try a single 263 mark on the next row after the orbit is named.
+
+## After the visitor left
+
+The first reading suggested moving the whole experiment back to §11. On $S_2$ before inclusion, use exactly its three tests at 47, 233 and 31 with multipliers 14, 61 and 9. Check whether they name the square and whether 19 settles the remaining choice on the departure row. Then keep only the local cosets after inclusion into $S_4$ and compare. For each place use the full set of local representatives. This last test concerns local information only.

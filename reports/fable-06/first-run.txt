@@ -1,0 +1,9 @@
+histograms: number of possibilities -> number of distinct records
+starts per square {2: 8}
+starts per 613,1193,751 record {2: 8}
+cover the ordinate at 751 {4: 4}
+journeys per 263 record {8: 8}
+journeys per combined record {1: 64}
+hidden difference, four marks on pp.50-51, first pairs {16: 16}
+hidden difference, four primes at every visit, journeys {4: 256}
+known difference, four primes at every visit, journeys {1: 1024}

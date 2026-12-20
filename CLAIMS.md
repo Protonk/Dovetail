@@ -2,6 +2,16 @@
 
 Use [source keys](sources/README.md). @ denotes the one-based PDF page. Replay of an external result opens a passage or exercises a consequence. It does not verify its proof. All curve claims below concern nonsingular integral models over Q.
 
+## Which square did we leave from? · 20 December 2026
+
+[The five readings and checks](reports/fable-06/README.md) · [Inputs](reports/fable-06/inputs.md) · [First counts](reports/fable-06/first-run.txt). Run `python3 -B experiments/which_square.py` and `python3 -B -m unittest discover -s experiments -p test_which_square.py -v`. These are exact finite comparisons on the twist by 118081, using the descent in §§10–13, [LOCAL2@7] and [PAIRING@2]. No analytic inputs.
+
+Status | Inputs, scope and conclusion | Evidence and replay
+---|---|---
+Arithmetic proof given the descent | For fixed known references and an unknown start above $b$, the two moves preserve one of eight squares. Comparing two abscissae at 613, 1193 and an ordinate at 751 with the departure reference names it. Multipliers are 39, 77, 45. For $2n+1$ moves, $n\ge0$, each possible sequence of abscissae at 263 after multiplication by 15 admits one journey per square. | [Counting and signs](reports/fable-06/README.md#a-first-measurement), [walk](experiments/which_square.py). Negating the start preserves all its abscissae and changes the square.
+Arithmetic proof given the descent | Before inclusion from the test through 4 the readings at 47, 233, 31 with multipliers 14, 61, 9 identify the square. Add the triple at 19 to distinguish the two starts. After inclusion the corresponding four local cosets through 16 are the same for all sixteen starts. | [Calculation](reports/fable-06/README.md#an-earlier-place-to-do-it), [test of every allowed local representative](experiments/test_which_square.py). The map on global classes remains injective.
+Finite theorem | Hide the references, fixed within a journey. Read 613, 1193, 1321, 263 with the p.51 multipliers at every visit, keeping abscissae and $O$. For any positive length, exactly four sequences of classes fit each attainable record. With a known difference $y-x$ there is only one. With hidden references and only the four individual readings on p.51 there are sixteen possible first pairs. | [The two independent signs](reports/fable-06/README.md#how-many-journeys-when-the-difference-is-hidden), [visitor's correction](reports/fable-06/fifth.md), [checks](experiments/test_which_square.py). The observer knows the departure row in all three cases.
+
 ## Which journey did I make? · 20 December 2026
 
 [Order of the trials](reports/return/inputs.md) · [Proof, coordinates and replay](reports/return/README.md) · [BACKWHERE@8], [BACKWHERE@11] for the question. Run `python3 -B -m unittest discover -s experiments -p test_return_entry.py -v` and `lake build Client.Exchange`. Each operation is exact. The global inputs are §§10–13 on $d=118081$, including the signed cover maps, the rational plane and the exponent-four calculation. None of these walks continues the impossible record through 32.

@@ -89,7 +89,7 @@ def validate():
                    "reports/opus-sol-01", "reports/astra-01", "reports/sol-unsigned-01",
                    "reports/sol-unsigned-01/return", "reports/sol-unsigned-02",
                    "reports/which-ten", "reports/direction", "reports/three", "reports/one",
-                   "reports/cancellation", "reports/keep47", "reports/fable-05",
+                   "reports/cancellation", "reports/keep47", "reports/fable-05", "reports/fable-06",
                    "reports/back-to-13", "reports/sol-13", "reports/sol-14", "reports/sol-15", "paper",
                    "reports/sol-16", "reports/opus-02", "reports/third-direction", "reports/return", "teaching"):
         docs.extend(Path(folder).glob("*.md"))

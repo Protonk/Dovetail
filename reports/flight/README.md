@@ -8,7 +8,7 @@ python3 -B reports/flight/flight.py prepare "$work/run"
 python3 -B "$work/run/play.py" 01
 ~~~
 
-For a group, add `--seats 3` to the preparation command for three numbered seats, for example. Each receives the same cards. Keep the working directory for the session. The plan records UTC preparation time and hashes of the source cards, desk, player and roster. The roster records packet hashes. Reader names are optional. Record the actual reading environment, interruptions, extra information and restarts in `run/log.md`.
+For a group, add `--seats 3` to the preparation command for three numbered seats, for example. Each receives the same cards. Keep the working directory for the session. The plan records UTC preparation time and hashes of the source cards, desk, player and roster. The roster records packet hashes. Reader names are optional. Record the actual reading environment, interruptions, extra information and restarts in `run/log.md`. The [facilitator’s log](anthropic.md) also records interruptions during visits.
 
 Give each reader just their player command and these directions.
 
