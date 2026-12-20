@@ -1275,6 +1275,30 @@ $$
 
 Suppose instead that $U$ alone of the three nonzero kernel classes is rational. Every prime in the first two rows would see a non-double. We would need the third row to find the surviving rule. This case is allowed by the linear algebra. We know no example in this family.
 
+<!-- page -->
+
+## Can we strike out a prime?
+
+First choose the list **before** I tell you which two rational classes fill 17. For each proper subspace $R$ of $W$ filling 17 you must have kept a reading that vanishes on $R$.
+
+Strike out 13. Take $R=\ker\lambda_{13}$. It still fills 17. Indeed any lift of a pair at 17 can be corrected by $V$ to make the bit at 13 zero. No other entry vanishes on this $R$. Its dimension is three, so there is just one nonzero linear form killing it.
+
+Strike out any other entry $f$ and do the same. Use whichever of $U,V$ gives 1. We need **all twelve readings** for this task. We could replace a prime by another giving the same reading.
+
+Now I give you one class above $(1,0)$. Within each row, adding $a$ changes its bit and adding $b$ leaves it alone. Six entries remain. I give you a second class above $(0,1)$. Three remain. Each remaining kernel contains the classes I gave you. So the same deletion argument proves necessity at every step. With the two classes in hand we need **exactly three**.
+
+In [`Dovetail.VanishingTests`](https://github.com/Protonk/Dovetail/blob/main/Dovetail/VanishingTests.lean), `survivors` keeps the vanishing readings. To show that one is indispensable, exhibit an allowed input on which it alone survives.
+
+**Count the possible images another way.** A binary space of dimension four has 67 subspaces. By dimension the counts are $1,15,35,15,1$. There are $15\cdot14$ ordered independent pairs and each plane accounts for $3\cdot2$. Count hyperplanes by their unique nonzero equation. In dimensions two and three the totals are $5,16$ by the same argument. Compare [OEIS A006116](https://oeis.org/A006116).
+
+Of the 67, five have zero image at 17. For each of the three lines at 17 the inverse image has dimension three, with sixteen subspaces including the same five. Thus
+$$
+67-5-3(16-5)=29
+$$
+fill 17. We can name them. Take the whole space, the twelve kernels, and the sixteen planes obtained by choosing one of four lifts of each basis vector at 17. In a plane filling 17 those two lifts are unique.
+
+These are possibilities for a linear map. We have no reason to count each as a twist.
+
 **The weaker question.** Could $b_2(d)\ne0$ force at least one of the twelve primes to see only doubles? This asks exactly that $R_d\ne W$, or equivalently that $U,V$ cannot both be rational. On Stein's curve both are rational. An affirmative answer would suffice for the vanishing sought in §9. We have no such implication. Counting the candidates supplies no exclusion.
 
 What does the return of 13 in the third row allow us to say about the points themselves?
@@ -1383,7 +1407,7 @@ At 8 we need $2v=4\bmod 8$. Both $(0,2)$ and $(2,2)$ work. Project either answer
 
 Multiply the third column by $30,15,15,15$ respectively to recover the joint counts. At 8 the kernel is $\{0,\bar U\}$ and the two inputs giving the request are $\bar L,\bar V$. Indeed $j(w)$ gives $(2\lambda_{19}(w),2\lambda_{13}(w))$ in our coordinates. At 16 the last bit is $v\bmod2$, or $B_2(x,U)$ for $x$ the projection to $W$ of the chosen lift through 4.
 
-At 32 **all sixteen** give the identity coset, even on projection to every earlier level.
+At 32 **all sixteen** give the identity coset locally. Project to any earlier level and the local coset is still zero. The element of $\mathcal X$ can survive that projection.
 
 **Could we have kept just the zero class at 8?** It admits precisely $8G$. Multiples of $T$ give all fifteen records there. To discard the rest we need $I\subseteq8G$. We proved this direction by writing each point in terms of $K,T$ modulo doubles three times.
 
@@ -1393,7 +1417,7 @@ On 1281 zero in $S_3$ again admits only $O$ at 13. We would lose seven genuine r
 
 ## How many entries can we make?
 
-Count actual Selmer classes giving our request. The two coordinates above counted their **images** in $\mathcal X$. Each matching image gives a whole fibre. Since the rank is two and there is no rational 2-torsion, that fibre has $4^n$ members through $2^n$. They all work since rational records have odd order.
+Count actual Selmer classes giving our request. The two coordinates counted their **images** in $\mathcal X$. Each matching image gives a whole fibre. Since the rank is two and there is no rational 2-torsion, that fibre has $4^n$ members through $2^n$. They all work since rational records have odd order.
 
 | Through | Matching images | Entries | Continuations per entry |
 |---|---:|---:|---:|
@@ -1469,7 +1493,7 @@ We can check the reply directly. Since $P_2+L=V+T$ has bit 1 at 13, a representa
 
 Neither endpoint lifts once. Its image in $\mathcal X$ has order four since it doubles to $\bar L\ne0$. It cannot itself be a double in the 2-primary group. The difference lifts once but cannot lift twice since its image is $\bar V\ne0$ and four kills this group. This happens at **every** level from 4 on, even after the last impossible reply has disappeared.
 
-**Change the order.** Take $A,B$ to be the sets of continuations through 16 of the first and second rows respectively. Project straight to the test through 4 by $p=p_{4,2}$. Both rows project to zero there, since $2(Y-X)=4X=0$.
+**Change the order.** Take $A,B$ to be the sets of continuations through 16 of the first and second hidden entries respectively. Project straight to the test through 4 by $p=p_{4,2}$. Both rows project to zero there, since $2(Y-X)=4X=0$.
 
 If I tell you the row before you hand me the continuation, you can promise to keep zero through 4. If I tell you afterwards, you cannot. In [`Dovetail.Continuation`](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Continuation.lean) these two sets of earlier entries are `after` and `before`.
 $$
@@ -1507,7 +1531,7 @@ Indeed every class at the higher level has the same image in $\mathcal X$ as the
 
 Doubling eventually kills the 2-part and permutes the odd part. Thus the eventual answer is $I+G_{\mathrm{odd}}$. An unrealized odd-order record can **never** be removed this way. From $m$ on, equality of two consecutive tables implies stability by the formula. Before that, two identical tables can deceive us. We had $H_1=H_2$ and then lost 360 records.
 
-If $H_m/I$ has exponent $2^e>1$, the first equality with $I$ comes exactly at $m+e$. One step earlier the quotient still has a nonzero multiple by $2^{e-1}$. If $H_m=I$ we know only that equality came by $m$.
+If $H_m/I$ has a nonzero odd part, equality with $I$ never comes. If its exponent is $2^e>1$, the first equality with $I$ comes exactly at $m+e$. One step earlier the quotient still has a nonzero multiple by $2^{e-1}$. If $H_m=I$ we know only that equality came by $m$.
 
 Here $m=2$. Modulo $I$, the last two coordinates of $H_2$ run freely over $C_4\times C_8$ and determine the first by parity. Thus $e=3$. The last change comes at $2^{2+3}=32$. We could list all the rational records before lifting. What we have just dated is when we can admit **every Selmer class** and accept a record on the strength of its passing the test.
 

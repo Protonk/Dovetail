@@ -24,8 +24,8 @@ trap 'rm -f "$audit/Audit.lean" "$audit/out" "$audit/small"; rmdir "$audit"' EXI
     echo "import Client"
     for n in product_append transfer product_weighted locate product_add onGenerators; do echo "#print axioms Dovetail.LocalSigns.$n"; done
     for n in Attains.project exact_iff Decoder.correct Decoder.extend; do echo "#print axioms Dovetail.JointImage.$n"; done
-    for n in mem_survivors sole_iff_indispensable detects_prune; do echo "#print axioms Dovetail.VanishingTests.$n"; done
-    for n in before_implies_after before_iff_of_agreement before_iff_of_injective no_common_of_separated local_of_projection; do
+    for n in mem_survivors detects_perm sole_iff_indispensable detects_prune; do echo "#print axioms Dovetail.VanishingTests.$n"; done
+    for n in before_implies_after before_iff_of_agreement before_iff_of_reading before_iff_of_injective no_common_of_separated local_of_projection; do
         echo "#print axioms Dovetail.Continuation.$n"
     done
     for n in above chain; do echo "#print axioms Dovetail.$n"; done

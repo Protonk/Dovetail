@@ -12,6 +12,10 @@ def survivors (tests : List T) (x : X) : List T :=
 def detects (tests : List T) (x : X) : Prop :=
   ∃ t ∈ tests, vanishes t x = true
 
+theorem detects_perm {ts us : List T} (h : ts.Perm us) (x : X) :
+    detects vanishes ts x ↔ detects vanishes us x := by
+  simp only [detects, h.mem_iff]
+
 theorem mem_survivors {tests : List T} {x : X} {t : T} :
     t ∈ survivors vanishes tests x ↔ t ∈ tests ∧ vanishes t x = true :=
   List.mem_filter
@@ -48,7 +52,10 @@ private def tryDrop (xs : List X) (current : List T) (t : T) : List T :=
   then rest else current
 
 /-- Recheck after each deletion. Two interchangeable tests cannot both
-be discarded just because each can be omitted from the original list. -/
+be discarded just because each can be omitted from the original list.
+Greedy deletion preserves detection on the given candidates. The number
+of retained tests can depend on their order. See the two lamp orders in
+Client.VanishingTests. -/
 def prune (xs : List X) (tests : List T) : List T :=
   tests.foldl (tryDrop vanishes xs) tests
 

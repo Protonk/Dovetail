@@ -43,3 +43,39 @@ example {basis : List Vector} (h : basis ∈ casesToCheck) :
   exact detects_prune vanishes tests h
 
 end Client.Plane
+
+-- One broad lamp sees both colours. Either pair of narrow lamps or one
+-- broad lamp suffices. Starting with the broad lamp loses the shorter list.
+namespace Client.Lamps
+open Dovetail.VanishingTests
+
+inductive Colour where
+  | red | blue
+  deriving DecidableEq
+
+inductive Lamp where
+  | red | blue | broad
+  deriving DecidableEq
+
+def lights : Lamp → Colour → Bool
+  | .red, .red => true
+  | .blue, .blue => true
+  | .broad, _ => true
+  | _, _ => false
+
+def observations : List Colour := [.red, .blue]
+def narrowFirst : List Lamp := [.red, .blue, .broad]
+def broadFirst : List Lamp := [.broad, .red, .blue]
+
+theorem short_result : prune lights observations narrowFirst = [.broad] := by decide
+
+theorem long_result : prune lights observations broadFirst = [.red, .blue] := by decide
+
+theorem same (x : Colour) (hx : x ∈ observations) :
+    detects lights [.red, .blue] x ↔ detects lights [.broad] x := by
+  have h : broadFirst.Perm narrowFirst :=
+    (@List.perm_middle Lamp .broad [.red, .blue] []).symm
+  rw [← long_result, ← short_result, detects_prune lights _ hx, detects_prune lights _ hx]
+  exact detects_perm lights h x
+
+end Client.Lamps

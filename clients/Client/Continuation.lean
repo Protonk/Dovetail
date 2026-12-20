@@ -32,6 +32,6 @@ example : publicText (project (second, true)) = publicText first ∧
 -- An ambiguous projection still suffices if the second request uses only text.
 example : before (publicText ∘ project) (wants first) (fun z => z.1.1 = 7) 7 ↔
     after (publicText ∘ project) (wants first) (fun z => z.1.1 = 7) 7 :=
-  before_iff_of_agreement fun _ _ hx _ _ => hx
+  before_iff_of_reading (fun n => n = 7)
 
 end Client.Files

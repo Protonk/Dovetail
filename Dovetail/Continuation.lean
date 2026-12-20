@@ -27,6 +27,12 @@ theorem before_iff_of_agreement
   rintro ⟨⟨x, hx, a⟩, ⟨y, hy, b⟩⟩
   exact ⟨x, hx, a, agree x y hx hy b⟩
 
+/-- A second request that can already be checked on the old entry costs
+nothing. The first request may still distinguish different lifts. -/
+theorem before_iff_of_reading (R : Early → Prop) :
+    before p P (R ∘ p) e ↔ after p P (R ∘ p) e :=
+  before_iff_of_agreement fun _ _ hx hy h => by simpa [hx, hy] using h
+
 theorem before_iff_of_injective (inj : ∀ x y, p x = p y → x = y) :
     before p P Q e ↔ after p P Q e :=
   before_iff_of_agreement fun x y hx hy h => (inj y x (hy.trans hx.symm)) ▸ h
