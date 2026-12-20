@@ -24,6 +24,8 @@ trap 'rm -f "$audit/Audit.lean" "$audit/out" "$audit/small"; rmdir "$audit"' EXI
     echo "import Client"
     for n in pair upper; do echo "#print axioms Dovetail.GramError.$n"; done
     echo '#print axioms Client.GramError.eight'
+    for n in recover six contrast; do echo "#print axioms Dovetail.GramTests.$n"; done
+    for n in both defect onLine; do echo "#print axioms Client.GramTests.$n"; done
     for n in reaches depth shift; do echo "#print axioms Dovetail.ThirdDirection.$n"; done
     echo '#print axioms ThirdDirection.margin'
     for n in uniform adjacent; do echo "#print axioms Dovetail.Origin.$n"; done
