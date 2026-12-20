@@ -1,0 +1,11 @@
+p 13 order 8 odd multiplier 1 A B K (10, 3) (2, 12) None
+[None, (10, 3), (3, 11), (2, 12), (4, 0), (2, 1), (3, 2), (10, 10)]
+4G and 2R+4G [None, (4, 0)] [(3, 11), (3, 2)]
+2mA 2mB (3, 11) (3, 2)
+mDelta3 mDelta4 mX4 m(X4+4K) (4, 0) None (4, 0) (4, 0)
+p 47 order 56 odd multiplier 7 A B K (25, 33) (30, 27) (16, 11)
+2mA 2mB (42, 15) (42, 32)
+mDelta3 mDelta4 mX4 m(X4+4K) (39, 0) None (39, 0) (39, 0)
+p 113 order 120 odd multiplier 15 A B K (67, 100) (33, 85) (93, 20)
+2mA 2mB (44, 15) (44, 15)
+mDelta3 mDelta4 mX4 m(X4+4K) None None (70, 0) None

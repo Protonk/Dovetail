@@ -2,6 +2,15 @@
 
 Use [source keys](sources/README.md). @ denotes the one-based PDF page. Replay of an external result opens a passage or exercises a consequence. It does not verify its proof. All curve claims below concern nonsingular integral models over Q.
 
+## Can I keep what I wrote down? · 19 December 2026
+
+The [sittings and proposal](reports/sol-14/README.md) used the Markdown paper at `07cae3e`. Run `python3 -B -m unittest discover -s experiments -p test_continue_13.py -v` and `./scripts/check.sh`. The [replay](experiments/test_continue_13.py) uses the primed equation, $d=118081$, the signed covers of pp.31 and 41 and the positive ordinate for K. It checks exact finite arithmetic without an analytic estimate. Global labels and the descent are inputs.
+
+Status | Claim and limits | Evidence and replay
+---|---|---
+Reader record | Each whole Sol sitting earned 1 on the [chosen question](reports/sol-14/question.md). One first account nevertheless named the wrong through-4 input while recovering the right count. A later request for the actual cosets resolved the disagreement. No cause or general rate is inferred. | [First accounts, entries, later calculations and sole reading materials](reports/sol-14/README.md), [independent book reading](reports/sol-14/landfall.md)
+Exact local calculations and Kummer argument | The order-two point at 13 is in the zero coset through 4. Its two matching inputs through 8 project to the unique input $(0,0)$ through 4. On the three places in §13 the classes $2X_3$ and $Y_3-X_3$ give the same request. Each lifts through 16 but no one class continues both. At 113 multiplication by 15 distinguishes them. Adding the 16-Kummer class of $4K$ to $X_4$ removes the local disagreement while the projection is still wrong. | [Trial proof](reports/sol-14/trial.md), [control](reports/sol-14/README.md#a-limit-on-what-113-decides), [first calculation](reports/sol-14/calculation.txt), [PAIRING@2](sources/README.md)
+
 ## What can an observer afford to miss? · 19 December 2026
 
 The [Sol sitting](reports/sol-13/README.md) used revision `dfca24e`. Run `python3 -B -m unittest discover -s experiments -p test_sol_13.py -v` and `./scripts/check.sh`. The [controls](experiments/test_sol_13.py) use exact arithmetic, $P_1$ in the low bit, 1 for a minus sign, and the positive ordinates for $K,T$ on the twist by 118081. No series or analytic inputs enter. The mathematical arguments assume the stated global arithmetic and lie outside Lean.
