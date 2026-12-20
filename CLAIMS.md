@@ -2,6 +2,13 @@
 
 Use [source keys](sources/README.md). @ denotes the one-based PDF page. Replay of an external result opens a passage or exercises a consequence. It does not verify its proof. All curve claims below concern nonsingular integral models over Q.
 
+## What can I do with a minimum? · 19 December 2026
+
+Status | Inputs, scope and conclusion | Evidence and replay
+---|---|---
+Exact examples from one Sol sitting | At the two reflected endpoints of squared radius 37 a conditional eastward instruction gives 49 or 63. In the RMS voltage frame below, $S=V\bar I$, $V=120$, $I=3\pm4j$. With commands $\pm4j$ both rows have minimum 9 and arithmetic mean 41. Neither command attains 41 or guarantees 9 from the meter reading alone. No rounding, sampling or omitted tail. | [Accounts and arguments](reports/sol-16/README.md), [inputs and order](reports/sol-16/sitting.md), [checks](experiments/test_angle_choices.py). Run `python3 -B -m unittest discover -s experiments -p test_angle_choices.py`.
+Finite integer theorem in Lean | Fix depth $a$ and increment $d$. At every earlier prefix suppose each common lower bound $k$ for its two children gives a lower bound $k-d$ for their parent. If every leaf costs at least $L$, then $L\le C(\varnothing)+ad$. The sibling sum condition below suffices. Costs 9 and 74 with parent 25 and increment 16 refute necessity. | [Backward proof](reports/sol-16/README.md#can-we-finish-the-comparison-without-choosing), [`Diagonals.backwards`](Dovetail/Diagonals.lean), [`Client.Diagonals.fromLeaves`](clients/Client/Diagonals.lean). Run `lake build Client.Diagonals`. The bound supplies no word. Compare [OAIRANK@217] for the external use of simultaneous lifts.
+
 ## When can I forget an angle? · 19 December 2026
 
 Status | Inputs, scope and conclusion | Evidence and replay

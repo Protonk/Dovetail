@@ -33,6 +33,23 @@ theorem terminal (cost : Dovetail.Signs.History → Int) (a : Nat) (d L : Int)
   obtain ⟨len, bound⟩ := path cost a d step
   exact Int.le_trans (all _ len) bound
 
+-- The same consequence from the same hypotheses, with no choice of sign.
+theorem fromLeaves (cost : Dovetail.Signs.History → Int) (a : Nat) (d L : Int)
+    (step : ∀ l : Dovetail.Signs.History, l.length < a →
+      cost (true :: l) + cost (false :: l) ≤ 2 * (cost l + d))
+    (all : ∀ l : Dovetail.Signs.History, l.length = a → L ≤ cost l) :
+    L ≤ cost [] + (a:Int)*d := by
+  refine backwards cost a d L ?_ all
+  intro h len k left right
+  have bound := step h len
+  omega
+
+-- At cost 25 and increment 16 the local rule can hold even if
+-- the sum exceeds 82. Only the two lower bounds enter the rule.
+example : (∀ k : Int, k ≤ 9 → k ≤ 74 → k-16 ≤ 25) ∧
+    9 + 74 > 2*(25+16) := by
+  exact ⟨fun _ _ _ => by omega, by decide⟩
+
 -- Swapping the two prices preserves both averages. No one branch works
 -- for both price lists when the limit is one.
 example : ¬ ∃ b : Bool, (if b then 0 else 2) ≤ 1 ∧ (if b then 2 else 0) ≤ 1 := by decide

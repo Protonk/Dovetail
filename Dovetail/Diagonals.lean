@@ -85,4 +85,21 @@ theorem path (cost : History → Int) (a : Nat) (d : Int)
     have h := next _ pair
     exact ⟨trivial, by omega⟩
 
+/-- Pull any common lower bound on two children back to their parent
+at a cost of d. The result makes no comparison between the children
+and returns no word. -/
+theorem backwards (cost : History → Int) (a : Nat) (d L : Int)
+    (pull : ∀ h : History, h.length < a → ∀ k : Int,
+      k ≤ cost (true :: h) → k ≤ cost (false :: h) → k-d ≤ cost h)
+    (leaves : ∀ h : History, h.length = a → L ≤ cost h) :
+    L ≤ cost [] + (a:Int)*d := by
+  induction a generalizing L with
+  | zero => simpa using leaves [] rfl
+  | succ n ih =>
+    have cut (h : History) (len : h.length = n) : L-d ≤ cost h :=
+      pull h (by omega) L (leaves _ (by simp [len])) (leaves _ (by simp [len]))
+    have bound := ih (L-d) (fun h hl => pull h (by omega)) cut
+    rw [Int.natCast_succ, Int.add_mul, Int.one_mul]
+    omega
+
 end Dovetail.Diagonals

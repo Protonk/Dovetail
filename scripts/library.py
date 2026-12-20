@@ -91,7 +91,7 @@ def validate():
                    "reports/which-ten", "reports/direction", "reports/three", "reports/one",
                    "reports/cancellation", "reports/keep47", "reports/fable-05",
                    "reports/back-to-13", "reports/sol-13", "reports/sol-14", "reports/sol-15", "paper",
-                   "reports/third-direction", "teaching"):
+                   "reports/sol-16", "reports/third-direction", "teaching"):
         docs.extend(Path(folder).glob("*.md"))
     # The unedited visitor responses refer to the contents of isolated checkouts.
     docs.extend(p for p in Path("reports/opus-01").glob("*.md") if not re.search(r'-\d+\.md$', p.name))
