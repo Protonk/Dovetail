@@ -1,0 +1,8 @@
+0 3 offset 9 rounded offset 9 after shift 13
+0 -3 offset 9 rounded offset 9 after shift 7
+36028797018963968 3 offset 108086391056891913 rounded offset 0 after shift 13
+36028797018963968 -3 offset -108086391056891895 rounded offset -144115188075855872 after shift 7
+72057594037927936 3 offset 216172782113783817 rounded offset 0 after shift 13
+72057594037927936 -3 offset -216172782113783799 rounded offset 0 after shift 7
+c 1/1073741824 deficit 1/2305843009213693952 cosine rounded 1.0 half 1/2147483648
+c 1/536870912 deficit 1/576460752303423488 cosine rounded 1.0 half 1/1073741824

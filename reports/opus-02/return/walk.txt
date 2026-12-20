@@ -1,0 +1,7 @@
+Stay in the same reader role. I'd like to test two requests before deciding what to do with them.
+
+Try moving the existing sentences about the inputs and outputs from line 38 to the opening question. Defer the references to prices, the signed directions and 1/32. Working from the two rows of the drawing, what can you now work out about Q, g and B? Where precisely would you still want the author to stop? Check whether the sentence you proposed about needing a right angle could mislead you about what the proof establishes.
+
+You called keeping c/2 instead of a rounded cosine “the same move” as keeping x instead of D. Try to break that conclusion with your own example. Tell me the strongest version you would stand by, or withdraw it.
+
+Use only the packet and this conversation. No edits, outside links or agents. Reply directly in about 400 words. No need to reread the packet in full.
