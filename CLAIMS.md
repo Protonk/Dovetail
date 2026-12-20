@@ -2,6 +2,12 @@
 
 Use [source keys](sources/README.md). @ denotes the one-based PDF page. Replay of an external result opens a passage or exercises a consequence. It does not verify its proof. All curve claims below concern nonsingular integral models over Q.
 
+## What does a fourth coefficient cost? · 19 December 2026
+
+Status | Inputs, scope and conclusion | Evidence and replay
+---|---|---
+Exact arithmetic on the archived ordinary series | On 234446.a1, group the 49 weights at denominator 343 by residue modulo 7. Collapsing the exponents prematurely gives 14 modulo 49 for degree four. The dot product of the seven lift moments with the binomial derivative is 1 modulo 7 and restores 21 modulo 49. Single-unit inputs show why totals alone cannot give the fourth coefficient for arbitrary weights. | [Precision, hypotheses, sign, tails and interpretation](teaching/fourth.md), [test](experiments/test_fourth_reading.py). Run `python3 -B experiments/fourth_reading.py`. The two ordinary orders use [IWASAWA@20] and [IWASAWA@22], independently of the new rank result.
+
 ## Must the origins have equal weights? · 19 December 2026
 
 Status | Inputs, scope and conclusion | Evidence and replay

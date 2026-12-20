@@ -1,0 +1,5 @@
+Your first report is preserved. I restored the full tracked checkout of 6c736d1, paper unchanged. Please adjudicate ONLY your page 22 objection in a short final answer. Read the linked notes/charles.md (especially its opening table and “From integers to coefficients”) and, if useful, reports/fable-01/{first,second}-run.txt, experiments/charles.py and experiments/test_charles.py. No external links, other agents, file changes or general re-audit.
+
+Defense: the fourth coefficients meant there are [T^4]L_5 ≡ 1 mod 5 at denominator 25 and [T^4]L_7 ≡ 21 mod 49 at denominator 343. The first 7-run does not suffice. For 4<p, integrality and binomial congruence control all finer lifts. Neither inference uses the complex coefficient or infers a precision requirement solely from the anomalous factor. The paper itself omitted both residues.
+
+Given the cited arithmetic inputs as stated, is this a mathematical gap, a failure to present the certificate, or something else? Test the single most vulnerable step and say what remains. Please keep this narrow (under 450 words) and finish without rerunning the larger computations.

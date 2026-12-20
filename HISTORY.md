@@ -4,6 +4,8 @@ For current work use [the question](README.md) and [the open file](RETURN.md). T
 
 **19 December, after the release.** [What we knew at the time](teaching/independent.md) preserves both the local revision preceding the release PR and the later revision before we learned of it. We began [teaching from the examples](teaching/README.md). The new rank and finiteness results enter as explicit hypotheses. [Two termination arguments](teaching/computing.md) explain what they would change about the original wager.
 
+[Two Opus visits](reports/opus-01/README.md) began on the original paper before we learned of the release. The referee tested the descent and challenged the missing fourth coefficients on p.22. The constructor changed the curve in the opening question and the host changed the five primes. Both first readings and both answers to the subsequent challenges are preserved.
+
 Earlier question | What it contributed to the last revision | What to keep separate
 ---|---|---
 [What does agreement buy?](notes/first.md) | [Witnesses](notes/small.md), [conditions for stopping](notes/readings.md) and [the first calculations](notes/first-run.txt) | The [leading term, prime product and independence questions](notes/audit.md) have different targets.
