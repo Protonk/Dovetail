@@ -2,6 +2,12 @@
 
 Use [source keys](sources/README.md). @ denotes the one-based PDF page. Replay of an external result opens a passage or exercises a consequence. It does not verify its proof. All curve claims below concern nonsingular integral models over Q.
 
+## Can the same drawing supply the copies? · 19 December 2026
+
+Status | Inputs, scope and conclusion | Evidence and replay
+---|---|---
+Exact finite check for a proposed change in the order of the examples | For the 4 and 3 drawing with cosine $1/2$ or zero, normalize both sides to unit vectors before copying. With $n$ copies on each side and coordinates bounded by one, the all-ones cost per slot in the equal-pair model at $1/2$ first exceeds three at $n=3$. The matched model keeps the same first mixed term and costs at most $3/2$ per slot. At cosine zero both cost one per slot on the all-ones vector. These are particular quadratic forms. | [Inputs](reports/opus-02/copies-inputs.txt), [first run](reports/opus-02/copies-first.txt), [formulas for the upper bounds](teaching/rectangles.md#a-failure-at-33). Run `python3 -B experiments/test_drawn_copies.py` for exact rationals and all nonempty signed supports through $n=3$. No rounding or tails.
+
 ## What can I do with a minimum? · 19 December 2026
 
 Status | Inputs, scope and conclusion | Evidence and replay
