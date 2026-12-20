@@ -16,6 +16,7 @@ import Client.VanishingTests
 import Client.Continuation
 import Client.Exchange
 import Client.PublicHints
+import Client.JointMoves
 import Dovetail.Reader
 import Dovetail.Recognition
 import Dovetail.Revision

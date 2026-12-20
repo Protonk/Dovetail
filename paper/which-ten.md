@@ -1716,6 +1716,162 @@ For instance $0000$ gives $x$ and $0001$ gives $x+\iota_{1,4}(L)=-x$. Those are 
 
 <!-- page -->
 
+## What can we forget together?
+
+Before I make a single move, two reviewers will compare my departure with $X$. One works at 47 and the other at 233. Each will write **same** or **different**. Both would like the freedom to replace $X$ by $X+j(P_1)$ and forget whether they did it.
+
+Let them do it together. Can we let either do it alone?
+
+Keep $x=X_4$ and $y$ fixed and known. I cover my start. At the first visit to the other row I give you the mark at 263. At the return I give you the mark at 1321. **Which instruction brought me back?** You must answer before the next visit. If I gave you 1321 at departure too, p.51 would settle it.
+
+Write $w=\sum w_iP_i$ for my departure offset. I start through 16 at
+$$
+x+\iota_{1,4}(w)=\iota_{2,4}(X+j(w)).
+$$
+So the reviewers can compare $X+j(w)$ with $X$ **before inclusion**. Multiply both local representatives through 4 as on pp.28–29 and compare the resulting points. At 47 we need the ordinates. At the two visits through 16 use just the abscissae as on p.51, with a separate mark for $O$. Write 0 for same and 1 for different. Put $e=0$ for $R$ and $e=1$ for $T$. Add modulo two.
+
+| When | Where | Multiply by | Compare with | Difference |
+|---|---:|---:|---|---|
+| Review | 47 | 14 | $X$ | $A=w_1$ |
+| Review | 233 | 61 | $X$ | $B=w_1+w_3$ |
+| Opening | 263 | 15 | $y$ | $s=w_1+w_2+w_3+w_4$ |
+| Return | 1321 | 81 | $x$ | $r=w_1+w_2+w_4+e$ |
+
+The first move preserves the offset. On the way back we add $eP_2$. Thus $s+r=w_3+e$. The two old reviews give $A+B=w_3$.
+
+Why employ the reviewers so early? At either prime a difference $2N$ through 4 becomes $8N$ modulo $16G_p$ by inclusion. The group orders are 56 and 244. In each group $8G_p=16G_p$. Waiting until the walk begins loses both local comparisons.
+
+**Take the card $0000$**, in the order $A,B,s,r$. With the original references the answer is $R$. For example I could have started at offset zero.
+
+Change both references by $j(P_1)$. For a fixed start both reviews reverse. Their sum survives. So if you receive $0000$ the answer is still $R$. This time I could have started at $P_1+P_2$.
+
+**Let just 47 change.** Depart at $P_1+P_3$ and return by $T$. The first reviewer sees $1+1$, the second sees $1+1$. The opening and return also read zero. The very same card now fits $T$. Let just 233 change instead and try $P_2+P_3$.
+
+**What must the reviewers hand you?** If they make the change together they need only say whether their reviews agree. They can discard both reviews as soon as they have made that comparison. Neither review in isolation would do, even with both references fixed at $X$. Try the same two changes of departure above, covering one review at a time.
+
+<!-- page -->
+
+## Which moves may go unreported?
+
+Before I choose my start, announce a nonempty list of pairs $(u,v)$ in $W\times W$. The reviewers privately select a pair. They compare my departure with $X+j(u)$ at 47 and $X+j(v)$ at 233. They publish only their two comparisons. Every listed pair is possible with **every** start and either return. You know the list and receive the four marks on p.52.
+
+[Ash and Elm](https://github.com/Protonk/Dovetail/blob/main/reports/sol-17/README.md#whose-reference) tried changing the references and reading the difference at 13. With the walk references still fixed, write
+$$
+A=w_1+u_1,\qquad B=w_1+w_3+v_1+v_3,\qquad
+q(u,v)=u_1+v_1+v_3 .
+$$
+Then
+$$
+e=A+B+s+r+q(u,v).
+$$
+
+**The card determines the return instruction for every play if and only if $q$ is constant on the list.** Either constant will do. If the list allows us to stay put, the constant has to be zero.
+
+Why couldn't the card itself tell you which correction to make? Pick **any** card and **any** pair on the list. Solve in this order.
+$$
+\begin{aligned}
+w_1&=A+u_1, & w_3&=A+B+q(u,v),\\
+w_4&=0\text{ or }1, & w_2&=s+w_1+w_3+w_4,\\
+e&=s+r+w_3 .
+\end{aligned}
+$$
+Both starts work. These are all the possibilities for that pair. Take two pairs with different corrections and you can demand rival accounts of **every** card. Even with all four marks in hand you have no way of striking out a single pair before the solution.
+
+Thus 256 pairs give just two tables of answers. Each serves 128 pairs, since adding $P_1$ to the first shift alone interchanges the tables.
+
+**Let me make a hundred returns first.** The reviews concerned my original departure. You have all the earlier openings at 263 and I told you each instruction afterwards. Today is the first time you get 1321 at a return. Only $w_2$ has changed along the way. Both old reviews still apply. Run the known word backwards from either proposed start today, changing $w_2$ at each $T$. This restores the original start. It restores exactly the same earlier openings in both accounts since each $T$ switches $s$ and each $R$ keeps it.
+
+**Now I disclose today's instruction.** You learn $w_3=s+r+e$. You can dispense with both reviews for every later return read this way along the same walk. You also learn $q$.
+
+What could another hundred returns teach you about **which pair** they chose? Every listed pair with that $q$ still has its two starts. Follow the same instructions from all of them. They have the same $w_3$ and the same $s$. These give the same $r$ at the return and $s+e$ at the next opening. Repeat as often as you like.
+
+Try `criterion` and `opposite` in [`Dovetail.JointMoves`](https://github.com/Protonk/Dovetail/blob/main/Dovetail/JointMoves.lean). The [four-bit example](https://github.com/Protonk/Dovetail/blob/main/clients/Client/JointMoves.lean) constructs the accounts in `realize` and recovers the input in `restore`.
+
+<!-- page -->
+
+## Who moves first?
+
+Choose the shifts for the card $0000$. The reviewer at 47 chooses a row and the reviewer at 233 a column. The entry is the only return compatible with that card and that pair. Label $P_1,P_2,P_3,P_4$ by $1,2,4,8$ and add labels bit by bit modulo two. Adding 2 to either label leaves the entry alone. Each cell therefore stands for four pairs.
+
+![Returns for the card 0000. Rows and columns are sorted by whether the review changes.](board.svg){width=100%}
+
+**Give each reviewer a list.** If any row can be used with any column, hold a column fixed. All permitted rows must give the same change at 47. Hold a row fixed and get the same restriction at 233. Conversely these restrictions suffice. Each of the four blocks gives eight choices apiece, or 64 pairs. These are the four maximal rectangles. If staying put must be possible, only the upper left one qualifies. For a card with odd sum exchange $R$ and $T$ throughout.
+
+**Let 47 go first.** Keep the option of staying put. Any of the sixteen shifts will do. Tell 233 just whether the shift changes the first comparison. Make the same change at 233. There are eight ways to do this for each first move. We may now allow all 128 pairs in the two $R$ blocks. If the second reviewer has only the message to go on, it must distinguish the two kinds of first move. Otherwise the same response would have to work for both.
+
+**When may we print?** Let the reviewers add 1 apiece. After both changes they may forget whether they moved. If we can go to press halfway through, the list includes $(1,0)$ as well as $(0,0)$. Either instruction fits. A promise to finish tomorrow cannot settle today's card.
+
+Try the [experiment](https://github.com/Protonk/Dovetail/blob/main/experiments/joint_moves.py). Add `1,0` to the list, then change the card. Ask for witnesses each time.
+
+~~~sh
+python3 -B experiments/joint_moves.py --allow 0,0 1,1 --marks 0000 --play
+~~~
+
+**Send the review itself.** Let 47 compare with $X$ and privately send $A=w_1$ to 233. Use $X+j(AP_1)$ there. Now $B=w_1+w_3+A=w_3$. Erase $A$ and the choice of reference. You need only $B,s,r$. Even $q$ can go.
+
+What became of p.53? The pair $(0,P_1)$ is possible only when $w_1=1$. On every three-bit card choose $w_1,w_4$ freely, set $w_3=B$ and solve for $w_2$ as before. Try `--pass-review --marks 000`. Both values of the erased message still fit.
+
+<!-- page -->
+
+## Which squares can we reach?
+
+Let both reviewers use the **same** shift $u$. Now $q(u,u)=u_3$. Why does this one bit divide the sixteen references just where it does?
+
+Put $k=\iota_{1,4}(w)$. Follow $T$ around [Fable's square](https://github.com/Protonk/Dovetail/blob/main/reports/fable-06/README.md#a-first-measurement), starting at the upper left.
+$$
+\begin{array}{ccc}
+x+k &\longrightarrow& y+k \\
+\uparrow && \downarrow \\
+y+k+\eta &\longleftarrow& x+k+\eta
+\end{array}
+$$
+Reflection exchanges the ends of each horizontal edge. Neither instruction ever leaves the square. The two filled corners over $b$ differ by $\eta$, so $w$ and $w+P_2$ name the same square. Label it by the one with $w_2=0$. The old reference $X+j(w)$ names this square by inclusion.
+
+![The eight squares. Dashed links change the reference by a rational class.](squares.svg){width=100%}
+
+**Allow a different operation.** Change the reference through 4 by $j(P_1)$ or $j(P_4)$. These are the dashed links. Both come from rational points by pp.29 and 34, and together they exhaust the rational directions. We can now get from square 0 to any square on the left. We cannot get to square 4.
+
+Indeed the displacements within a group are exactly
+$$
+R_d+\langle P_2\rangle=\langle P_1,P_4,P_2\rangle
+=\ker B_2(P_2,\cdot)=\ker\lambda_{13}.
+$$
+Use $B_2(P_2,w)=w_3$ from p.34 and $\lambda_{47}+\lambda_{233}=\lambda_{13}$ from p.45. A common change preserves the answer precisely when the old and new reference squares can be joined by rational moves.
+
+**Let the reviewers separate.** Give 47 the shift 1 and 233 the shift 0. They stay on the same side and only the first review reverses. Give them 1 and 4. They land on different sides and both reviews reverse. Compare the two cells on p.54.
+
+**Let them stay together.** Could they forget the sign of their common reference? Since $2X=j(L)$, passing to $-X$ adds $j(L)$. Its label is 13, on the right. Take departure offset 15 and return by $T$. Both reviewers using $-X$ say **same**. The card is $0000$ again.
+
+<!-- page -->
+
+## What if we have to keep 47 fixed?
+
+Remove the horizontal dashed links on p.55. The vertical ones survive. A rational shift keeping 47 has $u_1=0$, so only $0,P_4$ remain. Square 0 can reach 8. It can no longer reach 1.
+
+Can another pairing tell these squares apart? To read $B_2(z,\cdot)$ on a square without specifying a departure corner we need $B_2(z,P_2)=0$. **Give me the corner too.** Take $w_2=0$ on both squares. Even then every $z$ gives the same answer on 0 and 1, since $P_1$ is in the radical. Keep the old comparison at 47 as well as the one at 13 and you can name the vertical pair. Their two bits are $w_1,w_3$.
+
+**How much was special to this curve?** Take a finite dimensional space $W$ over $\mathbb F_2$ with an alternating form $F$. Allow shifts in a subspace $C$ of its radical. Let the two departure corners differ by $t$ outside the radical. Compare offsets $w,w'$ and read $F(t,\cdot)$.
+$$
+\begin{array}{ll}
+\text{Same square} & w-w'\in\langle t\rangle,\\
+\text{Joined by allowed shifts} & w-w'\in C+\langle t\rangle,\\
+\text{Same reading} & w-w'\in\ker F(t,\cdot).
+\end{array}
+$$
+Alternation gives $F(t,t)=0$. The radical condition gives $F(t,C)=0$. Hence the last space contains the preceding one. Since $t$ is outside the radical, the last space has dimension $\dim W-1$ and the preceding one has dimension $\dim C+1$. Each reading gives one coset of the larger space. Count the cosets of the smaller space inside it. For **each** reading the number of separate groups of squares is
+$$
+2^{\dim W-\dim C-2}.
+$$
+On p.55 the exponent was zero. Keeping 47 fixed made it one. On the quotient by $R_d$ in the first example, the line through $P_2$ is its own perpendicular. How much of the argument survives if the line is smaller than its perpendicular?
+
+**Try four dimensions after dividing out the radical.** Take two pairs $e_1,f_1$ and $e_2,f_2$, with $F(e_i,f_i)=1$ and all cross pairings zero. Take $t=e_1$ and $C=0$. The test $F(e_1,\cdot)$ still separates the eight squares into two fours. There is no link even between 0 and $e_2$. Two more bits are necessary to name one of four. Pairing with $e_2,f_2$ supplies them by reading the $f_2,e_2$ coefficients. Try `missed` and `repair` in the [example](https://github.com/Protonk/Dovetail/blob/main/clients/Client/JointMoves.lean).
+
+**When can we still make the comparison at 13?** Back on 118081 compare the common reference $X+j(u)$ with $X$. Through 4 their local representatives differ by $2N$ modulo quadruples, for $N$ representing $u$. Double both representatives. This is well defined since $G_{13}$ is cyclic of order eight. The difference $4N$ is $(4,0)$ if $u_3=1$ and $O$ otherwise.
+
+By p.45 the doubled representative for $X$ is $(3,-2)$. The other is $(3,-2)$ or $(3,2)$. We need the relative sign. Inclusion through 8 keeps it. Through 16 both give $(4,0)$. We can still recover $X+j(u)$ from its full global image by injectivity as on p.47. The local reply at 13 has already lost the distinction.
+
+<!-- page -->
+
 ## What permits us to stop?
 
 Take any elliptic curve over $\mathbb Q$ and any fixed finite list of good odd primes. Form $G,I,H_n$ as at the start of §13. Suppose the rational points we have in hand generate a group $J$ of records. Then
@@ -1831,7 +1987,7 @@ D\in R_d\quad\Longleftrightarrow\quad r=2
 $$
 If $D$ is rational the two directions span $W_n$, so $2^{n-1}$ already kills the primary group. Conversely finiteness gives $R_d=W_m$ eventually. The plane cannot have shrunk. If $D$ were missing, the rank would be one and its nonzero image in $\mathcal X[2]$ would be divisible by every power of two. We have no example of that alternative.
 
-**Try $d=249=3\cdot83$.** Both primes are inert in the cubic. Check these points on the primed equation and read their classes with the four bits on p.53.
+**Try $d=249=3\cdot83$.** Both primes are inert in the cubic. Check these points on the primed equation and read their classes with the four bits on p.58.
 
 | $(X',Y')$ | Four bits | Class | Restricted triple |
 |---|:---:|---|:---:|

@@ -1,0 +1,16 @@
+Pairs of shifts: 256
+(accounts, decisions) per pair and card: {(2, 1): 4096}
+Pairs per distinct table of decisions: [128, 128]
+Allowed shifts                R only  T only    both
+stay or both add 1                 8       8       0
+stay or 47 adds 1                  0       0      16
+stay or 233 adds 1                 0       0      16
+stay or both negate                0       0      16
+independent unchanged bits         8       8       0
+match the first change             8       8       0
+any pair                           0       0      16
+Joined squares: 0 1 8 9    readings at 13: 0 0 0 0
+Joined squares: 4 5 12 13    readings at 13: 1 1 1 1
+Dimension four, tests (1,) labels per record: [4, 4]
+Dimension four, tests (1, 4) labels per record: [2, 2, 2, 2]
+Dimension four, tests (1, 4, 8) labels per record: [1, 1, 1, 1, 1, 1, 1, 1]

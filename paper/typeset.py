@@ -10,7 +10,7 @@ from textwrap import indent
 
 ROOT = Path(__file__).resolve().parent
 SOURCE = ROOT / "which-ten.md"
-FIGURE = ROOT / "chords.svg"
+FIGURES = ("chords", "squares", "board")
 
 # Same article dimensions, title, links and typefaces as Toromi's lifetime paper.
 HEADER = r"""
@@ -43,7 +43,9 @@ def article(source):
     front = "\n".join(f"{key}: {json.dumps(value, ensure_ascii=False)}"
                       for key, value in fields.items())
     front += "\nabstract: |\n" + indent(abstract.removeprefix("## Abstract\n\n"), "  ")
-    pages = text.replace("(chords.svg)", "(chords.pdf)").split("<!-- page -->")
+    for name in FIGURES:
+        text = text.replace(f"({name}.svg)", f"({name}.pdf)")
+    pages = text.split("<!-- page -->")
     # Fence only the LaTeX delimiters so Pandoc still typesets both Markdown tables.
     pages[0] = ("~~~{=latex}\n\\begin{opening}\n~~~\n\n" + pages[0]
                 + "\n~~~{=latex}\n\\end{opening}\n~~~\n")
@@ -56,8 +58,9 @@ def build(work):
     if "DEJAVU_FONT_DIR" in env:
         for style in ("", "-Bold", "-Oblique", "-BoldOblique"):
             shutil.copy(Path(env["DEJAVU_FONT_DIR"]) / f"DejaVuSansMono{style}.ttf", work)
-    subprocess.run(["rsvg-convert", "--format=pdf", "-o", "chords.pdf", FIGURE],
-                   cwd=work, env=env, check=True)
+    for name in FIGURES:
+        subprocess.run(["rsvg-convert", "--format=pdf", "-o", f"{name}.pdf",
+                        ROOT / f"{name}.svg"], cwd=work, env=env, check=True)
     source, pages = article(SOURCE.read_text(encoding="utf-8"))
     subprocess.run([
         "pandoc", "--from=markdown+tex_math_dollars", "--to=latex", "--standalone",
