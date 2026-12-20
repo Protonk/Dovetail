@@ -10,6 +10,7 @@ The supplied [alphaXiv PDF](https://www.alphaxiv.org/abs/2612.birch-and-swinnert
 | Joint image and congruences, requested p.4 | [OAIRANK@3] Example 1.4 *Restricting to two curves*, last paragraph on p.3, translation and two bounds p.4 |
 | Two graphs of Frobenius, requested Example 1.4 | [OAIRANK@5] Example 1.5 and the evaluation map just below it |
 | The inequality used here | [OAIRANK@17] Theorem 2.8, [OAIRANK@21] proof of 1.2 and start of Proposition 3.1 |
+| [The price of uniform shifts](origins.md) | [OAIRANK@15] Definitions 2.3, 2.5, [OAIRANK@18] Example 2.11 to Lemma 2.13, [OAIRANK@19] Proposition 2.16 pp.19–20 |
 | Return at one prime and comparison at a second | [OAIRANK@828] Ch.14 *Local conditions for recovering a point*, Theorem 14.3 pp.828–829 |
 | Rationality and independence | [OAIRANK@873] Ch.15 *Construction of independent rational points*, Theorem 15.1, §§15.5–8 pp.880–888, proof of 1.3 p.888 |
 | The analytic companion cited as [36] in the rank paper | [OAIRH@3] Corollary 1.4 and [OAIRH@981] Theorem 12.3 |

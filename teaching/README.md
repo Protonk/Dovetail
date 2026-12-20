@@ -6,6 +6,8 @@ Can the same two visits agree at both primes? At 13 there are 490 agreements. At
 
 [Work through the first chapter](first.md) · [Open the offline experiment](visits.html) · [Read the paper](../paper/which-ten.md)
 
+[What did the bit at 59 decide?](origins.md) asks when independent fair bits appear in the new argument, what forces equal weights and what changes if we want only one inequality.
+
 1. **What we had.** [Two dated snapshots](independent.md) preserve the argument before the public PR and before we learned of it. On Stein's curve our independent rank proof gives four. The analytic tests left two or four. The twist by 118081 already had a proof of both values at two.
 2. **How to use the collection.** The paper keeps its own argument. Each new chapter starts with a question, gives a calculation, and puts the reusable operation and its limits beside the first use. [The ledger](../CLAIMS.md) carries hypotheses and replays. The [reading room](reading.md) pins the external results separately. Removing an external implication leaves a stated problem.
 3. **What would settle the derivative?** [Three directions at two primes](vanishing.md) already suffice for the proposed forward inequality. The reverse construction and the finiteness theorem play no part in that inference. [Joint restrictions](joint.md) gives a plane calculation, two actual Frobenius graphs and the quantifier comparison with Chapters 14 and 15.

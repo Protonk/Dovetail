@@ -2,6 +2,13 @@
 
 Use [source keys](sources/README.md). @ denotes the one-based PDF page. Replay of an external result opens a passage or exercises a consequence. It does not verify its proof. All curve claims below concern nonsingular integral models over Q.
 
+## Must the origins have equal weights? · 19 December 2026
+
+Status | Inputs, scope and conclusion | Evidence and replay
+---|---|---
+Argument here using the definition of admissible laws [OAIRANK@15] | For $m$ distinct trace-zero primes, a single finite positive rule cancelling the adjacent products almost everywhere for every such law and odd bounded observable needs at least $2^m$ distinct origins. Equal weights on the subset sums suffice. One prescribed geometric law has no such lower bound from this proof. | [Proof and limitations](teaching/origins.md), [Lean parity argument](Dovetail/Origin.lean), [control](clients/Client/Origin.lean). Run `python3 -B experiments/origins.py` and `python3 -B -m unittest discover -s experiments -p test_origins.py`.
+Conditional analytic comparison | Given the uniform bound over all real origins and the fixed-origin estimates in [OAIRANK@19]–20, integrate the bounded antiperiodic remainder at fixed scale. Letting interval length grow first permits the inequality without the exact finite average in [OAIRANK@18]. The cut and velocity measures remain. | [Boundary calculation](teaching/origins.md#does-the-rank-inequality-need-the-exact-identity), [role of the threshold](teaching/vanishing.md).
+
 ## What forces the quadratic coefficient to vanish? · 19 December 2026
 
 The [independent copies](teaching/independent.md) preserve the earlier obligations. [Source versions and verification scope](teaching/reading.md) apply to the following entries only. The December implications are external hypotheses. The local build neither imports their proofs nor runs their comparator.

@@ -2117,7 +2117,7 @@
       "title": "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over ℚ",
       "version": "19 December 2026, openai/math da599f2cecbc",
       "url": "https://github.com/openai/math/blob/da599f2cecbc41da346df8a6f7af76ef37f27771/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf#page=2",
-      "passage": "Thms 1.2–3 p.2, Exs 1.4–5 pp.3–5, Thm 2.8 p.17, conclusion p.21, Thms 14.3 pp.828–9, 15.1 p.873, conclusion p.888 (PDF same)",
+      "passage": "Thms 1.2–3 p.2, Exs 1.4–5 pp.3–5, Definitions 2.3 and 2.5 p.15, Thm 2.8 p.17, Ex 2.11 to Lemma 2.13 p.18, Prop 2.16 pp.19–20, conclusion p.21, Thms 14.3 pp.828–9, 15.1 pp.872–3, §§15.5–8 pp.880–8 (PDF same)",
       "pdf_page": 2,
       "question": "Which inequality would force the quadratic coefficient to vanish?",
       "status": "pdf",
