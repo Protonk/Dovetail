@@ -28,6 +28,15 @@ def separate(a, b):
             for x, y in [lost.pair(i, j)]]
 
 
+def overwrite():
+    """The origin stays fixed. Return to the tip of the second vector
+    by cancelling the first, and ask for one more step."""
+    for angle, sign in ((60, 1), (120, -1)):
+        path = walk((0, 0, 0), [(4, 0, 0), (sign*F(3, 2), 0, F(3, 2)),
+                                (-4, 0, 0), (1, 0, 0)], move)
+        yield angle, tuple(squared(path[i]) for i in (2, 3, 4))
+
+
 def length_text(value):
     a, b = value
     if b == 0:
@@ -113,5 +122,11 @@ if __name__ == "__main__":
     parser.add_argument("--step", nargs=2, type=F, default=(1, 0), metavar=("EAST", "NORTH"),
                         help="rational components of the third step")
     parser.add_argument("--branch", type=F, default=4, help="extra current in j A relative to V")
+    parser.add_argument("--overwrite", action="store_true", help="cancel the first leg, then step east")
     args = parser.parse_args()
-    report(*args.step, args.branch)
+    if args.overwrite:
+        print("Turn / squared distance / four west / one east")
+        for angle, readings in overwrite():
+            print(angle, *map(length_text, readings))
+    else:
+        report(*args.step, args.branch)

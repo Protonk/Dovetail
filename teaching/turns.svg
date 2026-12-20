@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="990" height="354" viewBox="0 0 990 354">
+<title id="title">One angle, three questions</title>
+<desc id="desc">A parallelogram with sides four and three has two diagonals. Two reflected walks end equally far from their origin. Extend them both east and the distances remain equal. Extend both north and they differ.</desc>
+<style>
+ text {font-family: Helvetica,Arial,sans-serif; fill:#142f3d; font-size:17px}
+ .head {font-weight:700;font-size:21px}
+ .note {fill:#41606b;font-size:16px}
+ .ink {fill:none;stroke:#142f3d;stroke-width:3}
+ .dash {stroke:#71868c;stroke-dasharray:5 5;stroke-width:1.7;fill:none}
+ .up,.down {fill:none;stroke-width:3.2}
+ .up {stroke:#007164}
+ .down {stroke:#9d4426}
+ .new {fill:none;stroke:#533f85;stroke-width:4;stroke-linejoin:round}
+ .origin {fill:#142f3d}
+</style>
+<rect width="990" height="354" fill="#fffdf7"/>
+<path d="M330 20V334 M660 20V334" stroke="#d4dcd8"/>
+<text class="head" x="23" y="36">Both diagonals</text>
+<text class="head" x="353" y="36">One more step east</text>
+<text class="head" x="683" y="36">One more step north</text>
+<g transform="translate(33 239)">
+  <path d="M0 0H192L264 -124.708H72Z" fill="#eef3ed" stroke="#142f3d" stroke-width="2.6"/>
+  <path class="up" d="M0 0L264 -124.708"/>
+  <path class="down" d="M192 0L72 -124.708"/>
+  <path d="M192 0H271 M230 0A38 38 0 0 0 211 -32.909" class="dash"/>
+  <text x="84" y="24">4</text><text x="12" y="-62">3</text>
+  <text x="232" y="-22">60°</text>
+  <text x="-18" y="23">X₁</text><text x="52" y="-135">X₂</text>
+  <text x="181" y="24">X₃</text><text x="260" y="-135">X₄</text>
+  <circle class="origin" r="4"/><circle class="origin" cx="192" r="4"/>
+  <circle class="origin" cx="72" cy="-124.708" r="4"/><circle class="origin" cx="264" cy="-124.708" r="4"/>
+</g>
+<g id="walk" transform="translate(366 181)">
+  <path d="M0 0H136" class="ink"/>
+  <path d="M136 0H244" class="dash"/>
+  <path d="M136 0L187 -88.335" class="up"/><path d="M136 0L187 88.335" class="down"/>
+  <circle class="origin" r="4"/><circle class="origin" cx="136" r="4"/>
+  <text x="-7" y="23">O</text>
+  <text x="85" y="-6">4</text>
+  <circle cx="187" cy="-88.335" r="4.5" fill="#007164"/><circle cx="187" cy="88.335" r="4.5" fill="#9d4426"/>
+</g>
+<g transform="translate(366 181)">
+  <path class="dash" d="M221 -88.335L0 0L221 88.335"/>
+  <path class="new" d="M187 -88.335h34m-8 -6l8 6l-8 6 M187 88.335h34m-8 -6l8 6l-8 6"/>
+  <text x="231" y="-82">7</text><text x="231" y="94">7</text>
+</g>
+<use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#walk" x="330"/>
+<g transform="translate(696 181)">
+  <path class="dash" d="M187 -122.335L0 0L187 54.335"/>
+  <path class="new" d="M187 -88.335v-34m-6 8l6 -8l6 8 M187 88.335v-34m-6 8l6 -8l6 8"/>
+  <text x="201" y="-96">longer</text><text x="201" y="76">shorter</text>
+</g>
+<text class="note" x="23" y="327">The two changes cancel.</text>
+<text class="note" x="353" y="327">The endpoints remain reflections.</text>
+<text class="note" x="683" y="327">Both arrows point the same way.</text>
+</svg>

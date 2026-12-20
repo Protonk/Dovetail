@@ -45,6 +45,10 @@ class Readings(unittest.TestCase):
             self.assertEqual(a.squared((d, 4, 0)), (25, 0))
             self.assertGreater(48, d*d)
 
+    def test_overwrite(self):
+        self.assertEqual(list(a.overwrite()), [(60, ((37, 0), (9, 0), (13, 0))),
+                                                (120, ((13, 0), (9, 0), (7, 0)))])
+
     def test_loss_before_inverse_cosine(self):
         def cosine(c):
             return 1-c*c/2

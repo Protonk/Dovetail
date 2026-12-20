@@ -2,6 +2,14 @@
 
 Use [source keys](sources/README.md). @ denotes the one-based PDF page. Replay of an external result opens a passage or exercises a consequence. It does not verify its proof. All curve claims below concern nonsingular integral models over Q.
 
+## When can I forget an angle? · 19 December 2026
+
+Status | Inputs, scope and conclusion | Evidence and replay
+---|---|---
+Proof over real coordinates, integer instances and general rules in Lean | Given a fixed nonzero baseline and second length, the final squared distance suffices for all extensions along the baseline. The mirror ambiguity for a step $(a,b)$ costs $4bY$. Overwriting at a zero baseline can lose even a horizontal continuation. For any family of requests, agreement on each record plus a representative selector suffices for replay. | [Walk and two failures](teaching/forget-an-angle.md), [AfterReading](Dovetail/AfterReading.lean), [client](clients/Client/AfterReading.lean). Run `lake build Client.AfterReading` and `python3 -B experiments/angle.py --overwrite`. The overwrite control followed the [first two walks](reports/third-direction/turns-first.txt).
+Geometry and exact precision control | At every interior point of a circle the chord product is fixed [CHORDS]. The two triangle solutions have the same sine [KTRIANGLE@6]. For the separate example with sides $1,1,2^{-30}$, exact cosine rounded once to nearest binary64 loses a positive angle. No transcendental approximation or omitted series tail. | [Construction and signs](teaching/forget-an-angle.md#two-reasons-an-angle-may-be-missing), [controls](experiments/test_angle.py), compare [KTRIANGLE@4]. Run `python3 -B -m unittest discover -s experiments -p test_angle.py`.
+Exact single-frequency example | With RMS phasors, positive time exponent, currents into loads and $S=V\bar I$, a common phase cancels from complex power. The same first power and magnitude squared allow total current squares 9 and 73 under one extra branch. The incorrect 41 mixes frames. Even complex power leaves the lab time origin unresolved. | [Inputs](reports/third-direction/angle-inputs.md), [derivation and change of origin](teaching/phase.md), [COTTER@1]–[COTTER@2]. Compare `python3 -B experiments/angle.py --branch 4` with `--branch 0`.
+
 ## Who needs the angle? · 19 December 2026
 
 Status | Inputs, scope and conclusion | Evidence and replay

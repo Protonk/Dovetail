@@ -26,6 +26,11 @@ theorem losesNorth : ¬ Enough (@sq 4 9) north :=
   distinguish (x:=⟨(4,3),by decide⟩) (y:=⟨(4,-3),by decide⟩)
     (q:=1) (by decide) (by decide)
 
+-- Cancel the eastward baseline. The nonzero hypothesis on u mattered.
+theorem overwrite : ¬ Enough (@sq 0 9) (@east 0 9) :=
+  distinguish (x:=⟨(3,0),by decide⟩) (y:=⟨(-3,0),by decide⟩)
+    (q:=1) (by decide) (by decide)
+
 -- Two currents in the voltage frame, at fixed real part three.
 def meter (i : Int) := (360, 9+i*i)
 def load (i k : Int) := 9 + (i+k)^2
