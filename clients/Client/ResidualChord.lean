@@ -11,7 +11,7 @@ example : point (line 6) (other stein (line 6) 3) = (38,207) := by decide
 example : disc stein (line 6) = disc stein (line (-5)) := by decide
 example : point (line (-5)) (other stein (line (-5)) (-8)) = (27,-145) := by decide
 
--- Retaining only the gap would allow the first displacement on the second line.
+-- The same gap does not make 3 a residual displacement on the second line.
 example : residual stein (line 6) 3 = 0 ∧ residual stein (line (-5)) 3 ≠ 0 := by decide
 
 -- On a new curve, use a rational point and a slope to certify both intersections.

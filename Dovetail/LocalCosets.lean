@@ -29,7 +29,7 @@ theorem times_double (n : Nat) (z : G) :
   | zero => rfl
   | succ k ih => exact congrArg (fun u => u+u) ih
 
-/-- Project. The point stays the same and the set of permitted replies grows. -/
+/-- Project from level n+1 to n. Each allowed point stays allowed. -/
 theorem forget (h : Allows (n+1) x y) : Allows n x y := by
   obtain ⟨z, hz⟩ := h
   exact ⟨z+z, by rw [times_double, hz]⟩

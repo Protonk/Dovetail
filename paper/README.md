@@ -23,13 +23,14 @@
 | 30–31 | [Two generators of the same ideal](which-ten.md#two-generators-of-the-same-ideal) give different covers. Which signs can we reverse together? |
 | 32–33 | How do [two tangent planes](which-ten.md#two-tangent-planes) detect the first failure at 8? Where does the sign go if we rescale a plane? |
 | 34–35 | [What does 19 decide?](which-ten.md#what-does-19-decide) What can two rational points do at every finite precision at 47 and 113? |
-| 36–37 | [Which class did the slope select?](which-ten.md#which-class-did-the-slope-select) How can a difference lift after both endpoints fail? |
-| 38 | [Which of twelve?](which-ten.md#12-which-of-twelve) How little would the complex coefficient need to exclude? |
-| 39–40 | [Back to 13](which-ten.md#13-back-to-13). When could we keep only the zero class? When can we admit them all? |
-| 41 | [Which difference reaches 16?](which-ten.md#which-difference-reaches-16) Is including the difference again the same as lifting it? |
-| 42 | [What permits us to stop?](which-ten.md#what-permits-us-to-stop) What if the last two tables agree? |
-| 43 | [What may we do with the fifteen replies?](which-ten.md#what-may-we-do-with-the-fifteen-replies) Can we put 17 back? |
-| 44 | What can be replayed independently? |
+| 36–38 | [What did the discriminant forget?](which-ten.md#what-did-the-discriminant-forget) Which class did the slope select? How can a difference lift after both endpoints fail? |
+| 39–40 | [Which of twelve?](which-ten.md#12-which-of-twelve) What does it cost to strike out one prime? |
+| 41–44 | [Back to 13](which-ten.md#13-back-to-13). How can 2,048 entries lose their last continuation together? |
+| 45–46 | [Which difference reaches 16?](which-ten.md#which-difference-reaches-16) Which earlier entry did we keep? |
+| 47 | [What permits us to stop?](which-ten.md#what-permits-us-to-stop) What if the last two tables agree? |
+| 48–50 | [When does agreement certify the rank?](which-ten.md#when-does-agreement-certify-the-rank) Hide either point on 249. |
+| 51–52 | [What may we do with the fifteen replies?](which-ten.md#what-may-we-do-with-the-fifteen-replies) Put 17 back, then add 113. |
+| 53–54 | What can be replayed independently? |
 
 ## What to replay
 
@@ -89,7 +90,29 @@ At 5 and 19 insist on $O$. Try to predict which points at 13 remain possible thr
 python3 -B -m unittest discover -s experiments -p test_back_to_13.py -v
 ~~~
 
-The checks read the twelve prime rows and record counts from the paper, rebuild the signed reductions at 13 and test the two changes at 17. They take the global descent from §§10–11. The proof for all later levels is on pp.40–42.
+The checks read the twelve prime rows and record counts from the paper, rebuild the signed reductions at 13 and test the two changes at 17. They take the global descent from §§10–11. The proof for all later levels is on pp.42–47. For the two counts, the hidden row, the missing class on 249 and the permanent reply at 113, run
+
+~~~sh
+for test in deletions continue_13 sol_13 visible_dimension; do
+    python3 -B -m unittest discover -s experiments -p "test_$test.py" -v
+done
+~~~
+
+The [chord calculation](../experiments/chords.py) uses integer arithmetic. To rebuild the vector drawing run `python3 -B experiments/chords.py --svg > paper/chords.svg`. The real locus alone uses floating point. The labelled intersections and residue calculations have [separate checks](../experiments/test_chords.py).
+
+## Using an operation
+
+Run `lake build Dovetail` once from the root. Put an import and a use in your own file and run `lake env lean MyFile.lean`. The [printed clock](../reports/sol-15/work/S.lean) and a reader's [change of modulus](../reports/sol-15/work/S2.lean) can be run that way. Only Lean and Std are needed. The source links in the proof are the import names.
+
+| Import | Use with your own inputs |
+|---|---|
+| [`Dovetail.LocalSigns`](../Dovetail/LocalSigns.lean) | Supply a parity law and [find an odd negative factor](../clients/Client/UsingLocalSigns.lean). The law comes from reciprocity in §6. |
+| [`Dovetail.JointImage`](../Dovetail/JointImage.lean) | [Build one witness for two clocks](../clients/Client/UsingJointImage.lean) or [extend the decoder twice](../reports/sol-15/work/E.lean). |
+| [`Dovetail.ResidualChord`](../Dovetail/ResidualChord.lean) | Supply five coefficients and a line. [Recover both intersections](../clients/Client/ResidualChord.lean) from a residual root. |
+| [`Dovetail.VanishingTests`](../Dovetail/VanishingTests.lean) | [Delete a test](../clients/Client/VanishingTests.lean) on a given list of candidates. Changing the order can change the size of the answer. |
+| [`Dovetail.LocalCosets`](../Dovetail/LocalCosets.lean) | [Double or project the replies](../clients/Client/LocalCosets.lean). At index $n$ the modulus is $2^n$. |
+| [`Dovetail.Continuation`](../Dovetail/Continuation.lean) | [Change when a version is disclosed](../clients/Client/Continuation.lean). The two sets of lifts are inputs. |
+| [`Dovetail.VisibleDimension`](../Dovetail/VisibleDimension.lean) | [Recover a hidden dimension and protect it](../clients/Client/VisibleDimension.lean) under parity and a bound on loss. |
 
 ## Which parts are in Lean?
 
@@ -102,7 +125,7 @@ For §9 the key statements are `Reports.fixed_iff`, `Reports.equal_iff` and the 
 | [Revision](../Dovetail/Revision.lean) | Online equality display, interval of agreement, necessity of two changes on some legal history |
 | [Signs](../Dovetail/Signs.lean), [Unsigned](../Dovetail/Unsigned.lean) | Finite sign choices and their transfer, the squared identity for the integer recurrence and ambiguity of shorter observations |
 
-The [offline script](../scripts/check.sh) builds the client, checks modules and audits named declarations for `sorryAx`. None of these files proves the curve-specific arithmetic, Hilbert reciprocity, the two theorems, the Chebotarev argument, the pairings in §§10–11 or any numerical enclosure. The cited external Lean submissions have their own dependencies and hypotheses.
+The [offline script](../scripts/check.sh) builds the client, checks modules and audits named declarations for `sorryAx`. The general polynomial identities and some particular coordinates are checked. The global curve descent, Hilbert reciprocity, the two theorems, the Chebotarev argument, the pairings in §§10–11 and numerical enclosures remain outside Lean. The cited external Lean submissions have their own dependencies and hypotheses.
 
 ## Rebuilding the typeset paper
 

@@ -907,9 +907,9 @@ There is also a case where all sixteen are rational and we did run the complex c
 $$
 W_n/R_d\simeq 2^{n-1}\mathcal X[2^n]\subseteq\mathcal X[2].
 $$
-At a first drop to $W_n$ we proved $W_n=R_d$ of dimension two. Equality kills the displayed quotient, so there is no element of order $2^n$ or higher 2-power order. Each level is finite. Conversely finiteness gives eventual equality. At rank two this requires a drop. On $d=1$ equality holds immediately at rank four.
+At the first strict decrease, say from $W_{n-1}$ to $W_n$, we proved $W_n=R_d$ of dimension two. Equality alone kills the displayed quotient, so there is no element of order $2^n$ or higher 2-power order. Each level is finite. Conversely finiteness gives eventual equality. At rank two this requires a drop. On $d=1$ equality holds immediately at rank four.
 
-Our question allows $V$ as a third rational direction. It also allows classes divisible by arbitrarily high powers of two in $\mathcal X[2]$. We have no implication from $b_2(d)\ne0$ to a later failure, or even to the exclusion of $U$ and $U+V$. On Stein's curve $U$ already defeats all four primes. A positive answer would give $b_2(1)=0$ and hence complex order four.
+Our question allows $V$ as a third rational direction. It also allows classes in $\mathcal X[2]$ divisible by every power of two in $\mathcal X$. We have no implication from $b_2(d)\ne0$ to a later failure, or even to the exclusion of $U$ and $U+V$. On Stein's curve $U$ already defeats all four primes. A positive answer would give $b_2(1)=0$ and hence complex order four.
 
 **When rational points fill 17, what could a nonzero complex quadratic coefficient do that would require at least one of 5, 47, 113 and 227 to see only doubles?**
 
@@ -1601,6 +1601,13 @@ Indeed the kernel of multiplication by $2^{n-1}$ on $\mathcal X[2^n]$ is $\mathc
 
 Enumerate rational points by increasing height alongside [finite descent at each fixed level](https://arxiv.org/pdf/2207.05674#page=2). Give both searches unbounded time. Store the finished quotients and compare after every change. **A meeting occurs if and only if the 2-primary group is finite.** One direction follows from the exponent bound since each fixed level is finite. Conversely finiteness eventually gives $W_n=R_d$, and a finite basis of rational classes eventually appears. A wait of any finite length certifies nothing about nontermination.
 
+Here the order ratios give dimensions of **projected** classes after taking logarithms to base two. They need not tell us which classes fill a given coset. Even the first count needs care outside this family. With rational 2-torsion, write $T_i=|E(\mathbb Q)[2^i]|$ on the curve in question. Counting point classes now gives
+$$
+\frac{|S_n|}{|S_{n-1}|}\frac{T_{n-1}}{T_n}
+=\frac{|W_n|}{T_1}.
+$$
+A rational cyclic summand of order two doubles the first raw ratio and leaves the second unchanged.
+
 On 118081 the quotients are $16,16,4,4,\ldots$. With $K,T$ in hand we meet through 8. Delay $T$ until the test through 16. We still know from the saved counts that 8 sufficed. The complete records at 5, 19 and 13 took until 32.
 
 <!-- page -->
@@ -1641,9 +1648,9 @@ Suppose our three signs give exactly two triples on $W_n$ and points in hand giv
 
 By the count, $W_n$ has dimension two. Since its image has dimension one, it contains the missing direction $D=P_1+P_3$. A rational witness for the nonzero triple gives a different direction.
 
-**Will $D$ survive the next lift?** It belongs to every later $W_m$. Another drop would remove two dimensions and leave no room for the rational witness. This is `stable` in [`Dovetail.VisibleDimension`](https://github.com/Protonk/Dovetail/blob/main/Dovetail/VisibleDimension.lean). We have said nothing about continuing an individual lift.
+**Will $D$ survive the next lift?** It belongs to every later $W_m$. Another drop would remove two dimensions and leave no room for the rational witness. For this step any proof of positive rank would suffice. This is `stable` in [`Dovetail.VisibleDimension`](https://github.com/Protonk/Dovetail/blob/main/Dovetail/VisibleDimension.lean). We have said nothing about continuing an individual lift.
 
-Thus on these hypotheses
+For the next step we use that our witness lies **outside** the missing line. Thus
 $$
 D\in R_d\quad\Longleftrightarrow\quad r=2
 \quad\Longleftrightarrow\quad \mathcal X[2^\infty]\text{ is finite}.
@@ -1657,13 +1664,13 @@ If $D$ is rational the two directions span $W_n$, so $2^{n-1}$ already kills the
 | $(4240,126712)$ | 1100 | $P_2+P_3+P_4$ | 011 |
 | $(4696,67888)$ | 0011 | $P_1+P_2+P_4$ | 011 |
 
-They span $W_2$. To see the upper bound repeat the chord calculation of §10 for $P_1,P_2$. The line from $-P_1=(-10,3)$ to $P_2$ has slope 16. The residual discriminant is
+They span $W_2$. To see the upper bound repeat the chord calculation of §10 for $P_1,P_2$. The line from $-P_1=(-10,3)$ to $P_2$ has slope 16. At slope $t$ put $x=-10+u$, $y=3+tu$. Remove the factor $u$. The quadratic has sum of roots $t^2+t+31$ and product $238+4t$, giving
 $$
 F_1(t)=(t^2+t+31)^2-4(238+4t),\qquad F_1(16)=301^2 .
 $$
-The unique roots at 3 and 83 are simple, 0 and 45. The two symbols of $16-r_p$ are plus and minus. At 7 and 43, the factors of 301, $F_1'(16)=19982$ is a unit. The same valuation argument applies. Thus $B_1(P_1,P_2)=1$, leaving at most two dimensions.
+Use the cover $249z^2=F_1(t)$ and divisor $(P_2)-(O)$ as in §10. Its norm is the divisor of $16-t$. At 3 and 83 the unique roots are 0 and 45 with derivatives 1 and 68 respectively. Thus $16-r_p$ gives a square at 3 and a nonsquare at 83. At 7 and 43, the factors of 301, $F_1'(16)=19982$ is a unit. If 249 is a nonsquare unit and $16-t$ vanishes modulo the prime, its valuation equals that of $301^2-249z^2$, which is even. All other places contribute plus as in §10. Thus $B_1(P_1,P_2)=1$, leaving at most two dimensions.
 
-Cover either point but keep the projected triples. The other point and $O$ suffice for every visible answer from $W_2$ onwards. Uncover the point and add the two. We have recovered $D$ without changing a single visible answer.
+Cover either point but keep the projected triples. The other point and $O$ suffice for every visible answer from $W_2$ onwards. Even the successive order ratios will only keep telling us that the plane has four elements. Uncover the point and add the two. We have recovered $D$ without changing a single visible answer.
 
 <!-- page -->
 
@@ -1772,7 +1779,7 @@ open Dovetail.LocalCosets
 #eval (replies 3 (0 : Fin 12) (List.finRange 12)).eraseDups
 ~~~
 
-Run `lake env lean Clock.lean` from the repository root. Change both occurrences of 12 in each line to 8. Which reply have we lost?
+Run `lake env lean Clock.lean` from the repository root. Change both occurrences of 12 in each line to 8. Which reply have we lost? Compare the sets even when the two lists print in different orders.
 
 <!-- page -->
 
@@ -1792,4 +1799,4 @@ For the Jacobi checks put $s=m^2$ and $A=ks+1$. Clearing by $(2s)^2$ gives $2(5A
 
 **Two searches.** The primary finiteness certificate, including its version using projected images, appears in [Claude, operated by Juan Ospina, §§4–5](https://rstation.ai/problems/birch_swinnerton_dyer/papers/3), v1, 5 December 2026, an unreviewed AI manuscript. We gave the argument at 2 from the Kummer sequence. Our four readings implement the comparison on the family of §10. The comparison of complete records uses different data.
 
-**Lean.** Compare [Meng Tong's guide, p.15](https://hexagonmath.org/pdf/2612.01664v1#page=15). Each import in the argument links to a source file. The [clients](https://github.com/Protonk/Dovetail/tree/main/clients/Client) apply the operations to new inputs. The equivalence in §9 assumes attainment of both numbers. We check polynomial identities for chords, finite observations and the stated conditional implications in Lean. The curve descents, reciprocity, pairings and analytic bounds remain mathematical inputs. We did not build the external submissions.
+**Lean.** For the placement of reusable declarations compare [Meng Tong's guide, p.15](https://hexagonmath.org/pdf/2612.01664v1#page=15). Each import in the argument links to a source file. The [clients](https://github.com/Protonk/Dovetail/tree/main/clients/Client) apply the operations to new inputs. The equivalence in §9 assumes attainment of both numbers. We check polynomial identities for chords, finite observations and the stated conditional implications in Lean. The curve descents, reciprocity, pairings and analytic bounds remain mathematical inputs. We did not build the external submissions.

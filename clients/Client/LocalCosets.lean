@@ -25,4 +25,9 @@ example : Allows 3 ((2 : G) + 2) 4 := by
 -- A clock hand observed modulo 8 can be observed modulo 4 at the same time.
 example (x y : Fin 24) (h : Allows 3 x y) : Allows 2 x y := forget h
 
+-- The point 4 is available in both cosets on a 12-hour clock.
+-- One must double 8 to get 4. Doubling 4 gives 8 instead.
+example : Allows 3 ((0 : Fin 12) + 0) 4 :=
+  double_iff.mpr ⟨8, ⟨2, by decide⟩, by decide⟩
+
 end Client.Replies

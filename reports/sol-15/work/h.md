@@ -1,0 +1,5 @@
+The theorem hiddenOddFlip compiled on its first run using lake env lean. Arbitrary first/second lists and multiplicities (including zero) are accepted. The proof uses product_append at the combined hypothesis, transfer for equality of the two products, locate to get a named contributor, and product_weighted to change its premise into the negative second repetition product. No helper lemmas or annotations were needed.
+
+The example uses a list of two negative sites, early with multiplicity two and late with multiplicity one. The first list is a single negative signal. decide verifies both aggregate hypotheses and that the contributor search skips early, and #eval prints some (Flip.late).
+
+No API friction arose. The bridge theorem orientation is convenient for backward proof after apply locate. A direct convenience composition could save three lines but the given primitives communicate the reasoning adequately. The find? result is particularly useful and stronger than just a membership statement.

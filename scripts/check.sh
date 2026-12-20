@@ -8,7 +8,7 @@ import pathlib, re, sys
 print("Python", sys.version.split()[0], "reference", pathlib.Path(".python-version").read_text().strip())
 if sys.version_info < (3, 9) or not __debug__:
     sys.exit("requires Python 3.9+ with assertions")
-for folder in ("Dovetail", "clients"):
+for folder in ("Dovetail", "clients", "reports/sol-15/work"):
     for p in pathlib.Path(folder).rglob("*.lean"):
         if re.search(r'\b(sorry|sorryAx|admit|axioms?|native_decide|native_compute|implemented_by|unsafe)\b', p.read_text()):
             sys.exit("unchecked Lean declaration or placeholder in "+str(p))
@@ -22,7 +22,7 @@ audit=$(mktemp -d)
 trap 'rm -f "$audit/Audit.lean" "$audit/out" "$audit/small"; rmdir "$audit"' EXIT
 {
     echo "import Client"
-    for n in mem_candidates unique_of_loss_one stable; do echo "#print axioms Dovetail.VisibleDimension.$n"; done
+    for n in mem_candidates unique_of_loss_one bounds of_reading stable; do echo "#print axioms Dovetail.VisibleDimension.$n"; done
     for n in mem_replies times_double forget double_iff exact_of_killed; do echo "#print axioms Dovetail.LocalCosets.$n"; done
     for n in factor other_other same_residual gap_sq root_of_gap intersections; do echo "#print axioms Dovetail.ResidualChord.$n"; done
     for n in product_append transfer product_weighted locate product_add onGenerators; do echo "#print axioms Dovetail.LocalSigns.$n"; done
@@ -60,6 +60,8 @@ trap 'rm -f "$audit/Audit.lean" "$audit/out" "$audit/small"; rmdir "$audit"' EXI
 lake env lean "$audit/Audit.lean" > "$audit/out" || { cat "$audit/out"; exit 1; }
 cat "$audit/out"
 if grep -q 'sorryAx' "$audit/out"; then exit 1; fi
+# Replay the new users' programs. S.lean is the example printed in the paper.
+for example in reports/sol-15/work/*.lean; do lake env lean "$example"; done
 python3 -m unittest discover -s experiments -v
 for name in walk curves reader controls; do python3 "experiments/$name.py"; done
 for name in small companions four five dated389; do

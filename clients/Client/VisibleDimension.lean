@@ -26,4 +26,12 @@ example : (∀ i, disappears (i+1) ≤ disappears i ∧
   · intro i; cases i <;> simp [disappears]
   · decide
 
+-- A different problem. Starting from seven, see four, and lose at most one.
+example (d : Nat → Nat) (start : d 0 = 7)
+    (step : ∀ i, d (i+1) ≤ d i ∧ d (i+1) % 2 = d i % 2) (n : Nat)
+    (h : 4 ≤ d n ∧ d n ≤ 4 + 1) : d n = 5 := by
+  have hc := of_reading step h
+  rw [start] at hc
+  exact unique_of_loss_one hc (by decide)
+
 end Client.Visibility
