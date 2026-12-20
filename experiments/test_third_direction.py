@@ -1,12 +1,15 @@
 from contextlib import redirect_stdout
 from fractions import Fraction as F
 from io import StringIO
+from itertools import product
+from math import ceil
 from pathlib import Path
 import unittest
 
 from crossings import UNKNOWN
 import gram_height as gh
 import third_direction as td
+import three_labels as labels
 from third_sheet import DEST, picture
 import which_ten as w
 
@@ -103,3 +106,43 @@ class ThirdDirection(unittest.TestCase):
             td.paths(odd=2)
         with self.assertRaises(ValueError):
             td.rational(td.Triple(td.P1),2)
+
+    def test_joint_estimate(self):
+        root = Path(__file__).resolve().parents[1]/'reports/third-direction'
+        for name,fn in [('labels',labels.report),('candidates',labels.keep_both)]:
+            out = StringIO()
+            with redirect_stdout(out):
+                fn()
+            self.assertEqual(out.getvalue(),(root/(name+'.txt')).read_text())
+        self.assertIs(labels.nearest(labels.scalar(F(1,2))),UNKNOWN)
+        self.assertEqual(list(labels.candidates(((labels.scalar(F(-1,2)),),),1)),
+                         [((-1,),),((0,),)])
+        g = gh.enclose(6)
+        rows = labels.frame(g,2)
+        self.assertEqual(labels.rounded(rows,8),((7,0,0),(0,7,0),(-2,-1,4)))
+        e8 = labels.entries(g,2,labels.rounded(rows,8),8)
+        self.assertEqual([[max(map(abs,e.units(6))) for e in row] for row in e8],
+                         [[87007,49632,32471],[49632,30315,6232],[32471,6232,34515]])
+        for j,count in enumerate((1,1,2,1,2,2,2)):
+            scale = 2**j
+            all_rows = tuple(labels.candidates(rows,scale))
+            self.assertEqual(len(all_rows),count)
+            self.assertEqual(labels.error(g,2,labels.rounded(rows,scale),scale) is UNKNOWN,
+                             count > 1)
+            for a in all_rows:
+                bound = labels.error(g,2,a,scale)
+                self.assertEqual(bound < 1,j > 0)
+                if j == 6:
+                    self.assertLessEqual(ceil(bound*10**6),47361)
+                # Evaluate sample combinations independently in the old basis.
+                for v in product((-1,0,1),repeat=3):
+                    x,y,z = (sum(c*d for c,d in zip(v,col)) for col in zip(*a))
+                    x,y,z = x+z,y+z,2*z
+                    h = sum((i.scale(q) for i,q in zip((g.a,g.b,g.c,g.d,g.e,g.f),
+                              (x*x,2*x*y,2*x*z,y*y,2*y*z,z*z))),labels.scalar(0))
+                    target = sum(i*i for i in v)*scale**2
+                    self.assertGreaterEqual(h.lo,(1-bound)*target)
+                    self.assertLessEqual(h.hi,(1+bound)*target)
+        # Equal, individually plausible rows lose the signed difference.
+        copied = ((7,0,0),(0,7,0),(7,0,0))
+        self.assertGreaterEqual(labels.error(g,2,copied,8),1)

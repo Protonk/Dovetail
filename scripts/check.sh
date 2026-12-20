@@ -22,6 +22,8 @@ audit=$(mktemp -d)
 trap 'rm -f "$audit/Audit.lean" "$audit/out" "$audit/small"; rmdir "$audit"' EXIT
 {
     echo "import Client"
+    for n in pair upper; do echo "#print axioms Dovetail.GramError.$n"; done
+    echo '#print axioms Client.GramError.eight'
     for n in reaches depth shift; do echo "#print axioms Dovetail.ThirdDirection.$n"; done
     echo '#print axioms ThirdDirection.margin'
     for n in uniform adjacent; do echo "#print axioms Dovetail.Origin.$n"; done
