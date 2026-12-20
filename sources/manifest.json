@@ -1241,9 +1241,9 @@
       "title": "The arithmetical complexity of the Birch–Swinnerton-Dyer conjecture: exact placements, finite certificates, and a Π₁ reduction of the refined formula modulo finiteness of Ш[p^∞]",
       "version": "rStation paper 3 v1, 5 Dec 2026, AI-generated",
       "url": "https://rstation.ai/problems/birch_swinnerton_dyer/papers/3",
-      "passage": "§2.2(g), §§3–4,7–10 and report",
+      "passage": "§2.2(g), §§3–10, in particular Thm 5.1, projected variant and Cor 5.2, and report",
       "pdf_page": null,
-      "question": "What goes wrong at derivative zero?",
+      "question": "Which meeting certifies primary finiteness? What goes wrong at derivative zero?",
       "status": "web",
       "files": [
         {

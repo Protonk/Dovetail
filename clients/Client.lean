@@ -1,3 +1,4 @@
+import Client.LocalCosets
 import Client.ResidualChord
 import Client.UsingLocalSigns
 import Client.UsingJointImage
