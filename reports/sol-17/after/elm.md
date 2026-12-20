@@ -1,0 +1,27 @@
+# A single review at 13
+
+Yes. Section 12 supplies the row at 13, 0010, in the P1,P2,P3,P4 basis. I checked it directly on the original short-coordinate curve h(X)=X^3-3X^2-1264X+18496. Modulo 13 its sole root is 2; the four differences X-2 for X=-40,-36,-32,-28 are 10,1,5,9 modulo 13. The squares among them are 10,1,9. Thus just P3 is a non-double. The twist preserves the row by the local identification in §10. I independently counted the twist's affine points modulo 13 using d=118081=2 mod 13 and Y'^2=d^3 h(X'/d): they are (2,±1),(3,±2),(10,±3),(4,0), plus O. Section 13 gives a generator R=(10,3), 2R=(3,-2), 4R=Q=(4,0).
+
+The original reference is a lift Z through 4 of L, and the departure is Z+j(w). At 13 their local representative difference is 2c R modulo 4G. Since L is a non-double at 13, the reference's local representative is kR with k odd. The legitimate old observation is the full doubled point, independent of changing the representative by 4R. It reads 2kR on Z and 2kR+4cR on departure. The comparison bit is exactly c. If c=1 these are opposite points (3,±2), and comparing abscissae loses the entire bit. This is a counterexample to the tempting idea that any old coordinate observation suffices. Keeping the full points or just their equality bit suffices with the same reference. It combines with the original opening and the T-parity of earlier solutions to give every new 1321 departure mark; subtract that from the actual new closing mark to identify the current instruction.
+
+Following this pair by inclusion rather than by lifting:
+
+| Level | Reference coset | Departure coset | Information from both local cosets |
+|---|---|---|---|
+| 2 (projection of old lifts) | odd | odd | no c from their difference |
+| 4 | kR+4G | (k+2c)R+4G | c |
+| 8 | 2kR | (2k+4c)R | c from equality of full points; abscissae equal |
+| 16 | 4kR=Q | 4kR+8cR=Q | none |
+| 32 and later | O | O | none |
+
+Here as everywhere in the packet, an old review of the original departure is an archived comparison of two inclusions' preimages, not an automatically available later measurement. The two lifts of L through 4 cannot be lifted by projection through 8 on this twist (§11). That is different from including them through 8,16,32 as above. Their difference j(P3) can be followed under inclusion. The initial 2-Selmer class w itself can have an old non-double reading c, but that is not the projection of the pair of lifts, which is L in both accounts.
+
+To break reconstruction after inclusion through 16, take offsets 0 and 6 with c=0 and c=1 (6=P2+P3). Their opening 263=0 in both cases. Keep the past word, and choose opposite returns at the first switched ending; the departure 1321 marks differ by one and the last 1321 marks coincide. At 13 the two original included local cosets are Q, at 47 and 233 the corresponding local cosets likewise agree. Neither their full point at 13 nor a higher precision finite-field coordinate can supply the old bit. This counterexample concerns the specified observations, not access to the original class or to global inverse-inclusion operations. An original signed 1321 departure reading would also remove the ambiguity.
+
+## Reading the worked chapter
+
+The switch example and opposite-class argument check out. For labels 0 and 15 the common visit has equal odd 263 readings; past steps cannot distinguish them. Exchanging the final return changes the difference 15 to 13, precisely L. The new reading then compares equal abscissae of opposite classes even if the earlier word was arbitrary. The finite-hint bound also makes sense: keep the word all-R fixed, and every guaranteed fresh ambiguous hint branches into two represented possibilities on that same word. There is no external randomness in the publication rule, so eight starts with the given first opening cannot yield sixteen histories. This assumption is important and explicitly stated.
+
+One teaching clarification would help me: under Two reviews the text asks the reader to put a departure review and a return review together, but leaves the answer to inference. Their XOR identifies the first return, and this is different from the old reviews at 47 and 233 which identify c and need the switched ending to identify a return. It would be helpful to say that the two-review records have different timing and content. The chapter currently ends before discussing the separate old-review problem. I also initially had to distinguish the arithmetic b (a class through 8) from the bit b in the label, and the symbol R (a reflection) from a generator at 13; the worked chapter explicitly marks the first distinction.
+
+I found no mathematical error in the worked chapter. A question left by the old-review exercise is whether the author can generalize its observation criterion to all old local tests simultaneously and use the 2-adic exponent of each local group to decide the first inclusion level at which they disappear. At a cyclic local group with 2-primary order 2^s, the old pair difference at level 4 is 2N and after n-2 inclusions is 2^{n-1}N modulo 2^nG. Hence the old row remains visible from full coset differences through 2^n exactly for n<=s, assuming c is a nonzero available row. This gives a candidate general rule. It depends on knowing cyclicity and observing full coset equality. The 13 ordinate example supplies the needed negative control if the comparison is only on abscissae. I have not generalized it to local groups with two independent 2-torsion points.

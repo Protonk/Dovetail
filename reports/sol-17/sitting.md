@@ -36,3 +36,12 @@ The third packet adds [the arithmetic question](../hints/return.md), [§11 of th
 > Try the arithmetic assignment in return.md. Feel free to disprove the proposed rule, find a cheaper one, or question a premise. Tell us what you can establish, what took work to understand or remains unclear, and any question you would carry forward.
 
 [Elm](arithmetic/elm.md) asked for a single old comparison. [Ash](arithmetic/ash.md) asked which references the two reviews actually used.
+
+## One return each
+
+We saved both arithmetic accounts in `134a6d4` before giving either reader the [worked chapter](../../teaching/hints.md). For this last round we made the full Markdown of [the paper](../../paper/which-ten.md) available to both. Neither received the other's suggestion or our host calculation.
+
+* [Elm](after/elm.md) received “Can a single old local comparison supply c? If you find one, follow exactly what becomes of that observation at the successive levels, and try to break it.”
+* [Ash](after/ash.md) received “What exactly has to agree about the two reviewers' references for their accounts to be usable in this game? Can either reviewer forget anything about which reference they chose? Keep the game fixed and try to break your answer.”
+
+Each then read the chapter and was invited to flag a specific mathematical or teaching issue and a remaining question. The independent replies remain as written, including Ash's first attempted shift and its correction.
