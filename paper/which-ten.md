@@ -142,6 +142,8 @@ These characters are homomorphisms. See [Cremona, §§2.1–2.2](https://johncre
 
 At 13 the opening request has $X=7$ and $X-\theta_{13}=5$, a nonsquare. With $O$ twice we therefore need a minus sign at 17. The following theorem makes that necessary and sufficient.
 
+At the exceptional abscissa try $(7,3)$ at 13. We get $X=2$, so the ordinary difference would give zero. Use $h'(2)=10\bmod13$. Since $6^2\equiv10$, the sign is plus. In [`Dovetail.LocalSigns`](https://github.com/Protonk/Dovetail/blob/main/Dovetail/LocalSigns.lean), `product` records minus as true. Two minuses cancel.
+
 **Theorem 1.** A record $(Q_p)_{p\in I}$ in the product of the four reduced groups is attained by one rational point of $E$ if and only if
 $$
 \prod_{p\in I}s_p(Q_p)=1.
@@ -241,6 +243,10 @@ $$
 
 Each permitted record occurs exactly once in these ranges. This is uniqueness of the four indices for the record. Adding a multiple of $180V$ gives further rational points with the same record. The number of records is $24\cdot10\cdot180=43200$. Every three replies can be completed since each sign occurs equally often at the remaining prime. This proves Theorem 1.
 
+**Which points must the correction work on?** Ask for a prescribed record at the first three places. We have constructed one point $M$ for it. To complete the record at 13 we need only correct $M$. Even if someone else hands us a different point with the same first three replies, we may put it aside and start from $M$.
+
+In [`Dovetail.JointImage`](https://github.com/Protonk/Dovetail/blob/main/Dovetail/JointImage.lean) the operation `Decoder.extend` takes the old recipe and the new correction. Its two proofs have different jobs. Check the restriction on **every** point. Check the correction just on the points the recipe constructs. The [client](https://github.com/Protonk/Dovetail/blob/main/clients/Client/UsingJointImage.lean) does this for clocks with six and four positions.
+
 **Where was the opening tour?** At all four primes $54V$ and $2R$ agree. At 13 the step is $(6,8)$. Thus the opening uses every third step in a cycle of length ten.
 
 There are three counts here. Keeping just one sign at 17 gives **8 sign patterns**. Restoring the second bit there gives **16 classes** in $R_I(E)$. Restoring the points gives $16\cdot6\cdot5\cdot9\cdot10$ **records**. The choice of root 12 matters precisely because it reads $B$ and forgets $A$.
@@ -249,7 +255,7 @@ There are three counts here. Keeping just one sign at 17 gives **8 sign patterns
 
 ## How many directions can the cubic allow?
 
-The same calculation starts a 2-descent. We finish it independently of Theorem 1. A reader interested only in the twists can go straight to §5.
+The same calculation starts a 2-descent. We finish it independently of Theorem 1.
 
 The [Kummer map](https://arxiv.org/pdf/2001.02263#page=3) embeds $E(\mathbb Q)/2E(\mathbb Q)$ in $K^\times/K^{\times2}$ by sending a point to the square class of $X-b$, with $O$ sent to 1. A [2-Selmer class](https://arxiv.org/pdf/2001.02263#page=9) is a square class of square norm which comes from a point over every completion, possibly a different point at each. Over $\mathbb Q_p$ use the product of the fields above $p$. We can avoid $O$ and the roots by adding doubles locally, since every local group is infinite with finite 2-torsion. Thus §2 gives even valuations for Selmer classes too, and §3 gives the same restriction on the signs of their local points.
 
@@ -429,7 +435,7 @@ For a rational point $P$ reducing to a double at 17, the preceding page gives $\
 
 ## Which fourteen?
 
-**A second proof of exclusion.** The product of the four signs is a character of $E(\mathbb Q)/2E(\mathbb Q)$. We now know that $P_1,\ldots,P_4$ form a basis there. The product is $+1$ on each, so it is $+1$ everywhere. Reciprocity gave this answer without a rank bound and will follow the sign to a twist. The descent lets us try **any** further prime by testing four points.
+**A second proof of exclusion.** The product of the four signs is a character of $E(\mathbb Q)/2E(\mathbb Q)$. We now know that $P_1,\ldots,P_4$ form a basis there. If $P=\sum i_jP_j+2N$, the unknown $N$ contributes its sign twice. The product is $+1$ on each $P_j$, hence everywhere. Even generation modulo doubles suffices (`onGenerators` in [`Dovetail.LocalSigns`](https://github.com/Protonk/Dovetail/blob/main/Dovetail/LocalSigns.lean)). Reciprocity gave this answer without a rank bound and will follow the sign to a twist. The descent lets us try **any** further prime by testing four points.
 
 Take 19. The root $t=4$ gives $b=6$ there. Use the rule of §1 with $\theta_{19}=6$. In the following table each column of signs on $P_1,\ldots,P_4$ is written horizontally, with a minus sign written as 1.
 
@@ -528,7 +534,7 @@ All five groups are cyclic. This can be checked by exhibiting an element whose m
 | 41 | $q$ | $P_4$ | $P_4$ |
 | 2 | $q$ | $P_2$ | $P_3$ |
 
-The odd primary parts are full. The last line supplies the kernel of reduction modulo 2 on $C_2^3\times C_4$. The binary columns give image sizes 16 and 8. Hence every triple occurs in either experiment. With 467 all 492 completions occur, giving 22,730,400 records. With 487 there are 246 per triple, giving 11,365,200. All proper projections agree after identifying the cyclic groups. Which Frobenius data distinguish the two columns? We return to this in §8.
+The odd primary parts are full. The last line supplies the kernel of reduction modulo 2 on $C_2^3\times C_4$. The binary columns give image sizes 16 and 8. Why does every triple occur even in the smaller image? Its equation is $x_1+x_2+x_3+x_4=0$. Whichever place we leave out, solve for its bit. The same size would not suffice. The equation $x_1+x_2+x_3=0$ would already prevent half the triples at the first three places. With 467 all 492 completions occur, giving 22,730,400 records. With 487 there are 246 per triple, giving 11,365,200. All proper projections agree after identifying the cyclic groups. Which Frobenius data distinguish the two columns? We return to this in §8.
 
 <!-- page -->
 
@@ -544,6 +550,8 @@ $$
 h(u)\equiv c^2\bmod p^3,\qquad u\equiv X_p\bmod p .
 $$
 The derivative is a unit at a simple root. Choose the least $k\ge40$ satisfying all these congruences by the Chinese remainder theorem. The cutoff keeps the original forty trials reproducible and $h(u)>0$. Those trials fixed $O$ at 5 and 11, either opening reply at 17, and any reply at 13. Among them only $(7,3)$ at 13 requires a lift. Then $c=13$, $h'(2)\equiv10\bmod13$ and $u\equiv873\bmod2197$.
+
+Why go to $p^3$? At a root, congruence modulo $p^2$ would say only that $p^2$ divides $h(u)$. There are $p$ lifts of that abscissa modulo $p^3$. Changing it by $ip^2$ changes $h(u)/p^2$ by $i h'(u)$ modulo $p$. Thus we could still get **any** residue, including zero. We need the particular unit $(c/p)^2$.
 
 Put $F=m^6h(u)$ and $J=F/c^2$. The integer $F$ is 1 modulo $m$. At ordinary targets $F\equiv m^6Y_p^2\bmod p$. At each root the lift gives $J\equiv m^6\bmod p$ after division by $c^2$, since $v_p(c)=1$. Thus $J$ is a positive integer coprime to every prime in $S$.
 
@@ -582,9 +590,9 @@ Apply reciprocity to $\alpha=u-b$ and $\beta$. The norm $h(u)$ is positive. All 
 $$
 \left(\frac{(5u^2+113u-5238)/2}{q}\right)^{v_q(J)} .
 $$
-All other places over $q$ contribute 1. Multiply to obtain the formula, inverting denominators modulo $J$ and using 1 for the empty product. In §5 take $w=c/m^3$. The local identifications give abscissa $u$ and the required signs. A negative product forces a negative factor at a prime occurring to odd order in $J$. It is good for $E$ and bad for the twist. We check the conductor and analytic assertions next.
+All other places over $q$ contribute 1. Multiply to obtain the formula, inverting denominators modulo $J$ and using 1 for the empty product. In §5 take $w=c/m^3$. The local identifications give abscissa $u$ and the required signs. A negative product forces a negative factor at a prime occurring to odd order in $J$. It is good for $E$ and bad for the twist. Given the factors of $J$, `locate` in [`Dovetail.LocalSigns`](https://github.com/Protonk/Dovetail/blob/main/Dovetail/LocalSigns.lean) returns a witness from the signed list via `find?`.
 
-**A square that must come out.** At the root over 13, leaving $13^2$ in the denominator preserves the twisting square class. It makes the Jacobi symbol zero because $5u^2+113u-5238$ vanishes modulo 13. The lift and division in §5 remove exactly that factor. Lifting only modulo $13^2$ is insufficient too. The value $u=1211$ gives $h(u)/169\equiv8\bmod13$, a nonsquare.
+**A square that must come out.** At the root over 13, leaving $13^2$ in the Jacobi denominator preserves the twisting square class. It makes the Jacobi symbol zero because $5u^2+113u-5238$ vanishes modulo 13. The lift and division in §5 remove exactly that factor. Lifting only modulo $13^2$ is insufficient too. The value $u=1211$ gives $h(u)/169\equiv8\bmod13$, a nonsquare.
 
 **A prime one can see.** In the first experiment take just the seven required primes and the forbidden opening record. Then $m=154734360$, $k=162$, $j=41$. The prime 137 divides $J$ exactly once. There $u\equiv63$ and $h(63)\equiv0$. Which prime is this in our earlier table? We need $b\equiv63$. The three values $t=32,43,63$ give $b=63,131,83$ respectively. Thus we need $\mathfrak p_{137,32}$, one of the two primes the restricted norm search misses. Here $\beta\equiv40$ is a nonsquare. The other excluded prime, at $t=43$, gives $\beta\equiv9$, a square. The class group sign alone cannot tell us the sign of the multiplier.
 
@@ -604,7 +612,7 @@ To force $d>1$ even for a permitted record, take $z=h(0)\prod_{p\in S}p$. The in
 
 **A sequence.** Fix one forbidden record. At step $n$ include in $S$ all primes through $n$ and all prime divisors of earlier squarefree parameters. These finite operations terminate, for instance by trial division. Every new parameter is nontrivial and supported away from all the preceding ones. The twists are pairwise distinct, have constant $j$-invariant and disjoint new ramification. Every fixed local reply eventually agrees with $E$. The record occurs on every member of the sequence and fails on the limit.
 
-A deterministic reader restricted to those replies cannot certify the exclusion on $E$ at any finite stop. Include all its queries up to that date in $S$. The twist then reproduces even an adaptive conversation. The argument does not cover a reader given the rational coefficients, a conductor or intervals for $L''$.
+A deterministic reader restricted to those replies cannot certify the exclusion on $E$ at any finite stop. Include all its queries up to that date in $S$. The twist gives the same first answer. The reader therefore makes the same second request. Induct up to the stop, using the same twist throughout ([`Dovetail.Reader`](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Reader.lean), `finiteUse` and `noYes`). The argument does not cover a reader given the rational coefficients, a conductor or intervals for $L''$.
 
 **Give back the conductor.** Fix $N=234446$. Suppose $a_p$ agrees through 14653 and at 117223, including both bad coefficients. By modularity compare normalized integral newforms of weight two at the same squarefree level. [Sturm's refined bound, Theorem 9.21](https://wstein.org/books/modform/stein-modform.pdf#page=188) divides the usual prime bound by $2^{\#I_0}$ when the coefficients at $I_0\subseteq\{p:p\mid N\}$ agree exactly. Taking both gives $2\cdot3\cdot117224/(12\cdot4)=14653$. Apply the congruence modulo every prime to get equality.
 
@@ -661,7 +669,7 @@ The second term disappears in $M/(g-1)M$. The first induces the unique identific
 
 By [Mazur–Rubin, Lemma 2.2(ii), p.5](https://arxiv.org/pdf/0904.3709#page=5), evaluation at Frobenius gives the local Kummer quotient. Good reduction identifies this with the quotient of the finite group by doubles since multiplication by two is invertible on the reduction kernel. Compare their [application on p.13](https://arxiv.org/pdf/0904.3709#page=13).
 
-Full image excludes rational 2-torsion, so $\dim V$ equals the rank. In dimension at least three choose three independent functionals and distinct realizing primes. In dimension at most two no three can be independent. This proves the corollary. On our curve the irreducible cubic and nonsquare discriminant verify the hypothesis. In §4 the joint action on the halves of the four points reads the fourth column at Frobenius by exactly this rule. At 487 it gives the sum of the first three columns. At 467 it gives a fourth independent functional. The two group orders alone leave that question open.
+Full image excludes rational 2-torsion, so $\dim V$ equals the rank. In dimension at least three extend three independent classes to a basis. Choose their three coordinate functionals and distinct realizing primes. Now to request $(i,j,k)$ add those three classes with coefficients $i,j,k$. The same sum must answer all three questions (`joint` in [`Dovetail.JointImage`](https://github.com/Protonk/Dovetail/blob/main/Dovetail/JointImage.lean)). In dimension at most two no three can be independent. This proves the corollary. On our curve the irreducible cubic and nonsquare discriminant verify the hypothesis. In §4 the joint action on the halves of the four points reads the fourth column at Frobenius by exactly this rule. At 487 it gives the sum of the first three columns. At 467 it gives a fourth independent functional. The two group orders alone leave that question open.
 
 <!-- page -->
 
@@ -683,12 +691,14 @@ Thus a nonzero difference forces rank zero by the low-order theorem. The convers
 
 Our two columns of ten have equal length because each is a coset of the same subgroup. We have no formula relating that equality to a Taylor coefficient. Nor have we proved either comparison with $\max_S |R_S(C)|$ for all curves.
 
-**Finding the rank.** [Wiles's Remark 4](https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf#page=2) discusses finding generators under a stronger hypothesis. For the rank alone one can run [two searches](https://github.com/Protonk/Dovetail/blob/main/notes/arithmetic.md) on the input equation.
+**Finding the rank.** [Wiles's Remark 4](https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf#page=2) discusses finding generators under a stronger hypothesis. For the rank alone one can run [two searches](https://github.com/Protonk/Dovetail/blob/main/notes/arithmetic.md) on the input equation. Compare [Claude, operated by Juan Ospina, §4](https://rstation.ai/problems/birch_swinnerton_dyer/papers/3) on the two inequalities.
 
 * Enumerate rational points and good odd primes. Keep the largest dimension of simultaneous classes generated so far, less $t_C$, with a floor of zero. Compute $t_C$ by rational root testing. The proposition and finite generation ensure eventual attainment of $r$.
 * Enclose all Taylor coefficients of the completion in turn, revisiting each at increasing precision. Keep the least index certified nonzero, initially infinity. Modularity and effective tails ensure eventual attainment of $\rho$.
 
 Run both searches together. At a meeting at $k$ we only know $\rho\le k\le r$. Under the rank conjecture we may stop at first equality. Otherwise one search can still change, and if $\rho>r$ they never meet. Under these search hypotheses the conjecture is equivalent to [permanent agreement from some date on each input](https://github.com/Protonk/Dovetail/blob/main/notes/finality.md).
+
+Why permanent? Suppose both entries stay at $k$. Each true value must eventually be entered. Hence both are $k$. Conversely if both true values equal $k$, take the later of their two dates of attainment. Soundness and accumulation prevent either report from ever leaving $k$. Neither search has to announce that date. In [`Dovetail.Finality`](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Finality.lean) supply the three hypotheses to `Reports.equal_iff`. To test a proposed date for the pair, even if the values differ, use `Reports.fixed_iff`.
 
 <!-- page -->
 
@@ -808,6 +818,8 @@ Their bits at 17, 5 and 11 identify their classes as $U+V,U$. Thus $B_1(P,Q)=B_1
 $$
 u^2-(t^2+t-2)u+29t-63=0 .
 $$
+To see the quadratic, substitute $x=1+u,\ y=-15+tu$. The right side minus the left is $u$ times this polynomial. Remove that factor even if $u=0$ is a repeated root (`factor` in [`Dovetail.ResidualChord`](https://github.com/Protonk/Dovetail/blob/main/Dovetail/ResidualChord.lean)).
+
 Its discriminant is $F(t)=t^4+2t^3-3t^2-120t+256$. The line to $Q$ has slope 6 and $F(6)=34^2$. For each $p\mid d$ let $r_p$ be the unique root of $F$ modulo $p$. We claim
 $$
 (-1)^{B_1(U,V)}=\prod_{p\mid d}\left(\frac{6-r_p}{p}\right).
@@ -893,9 +905,9 @@ There is also a case where all sixteen are rational and we did run the complex c
 $$
 W_n/R_d\simeq 2^{n-1}\mathcal X[2^n]\subseteq\mathcal X[2].
 $$
-Once $W_n=R_d$, the rank is two and $\mathcal X$ has no element of order $2^n$ or higher 2-power order. Each fixed torsion level is finite. Conversely finiteness kills the quotient eventually and rank two gives the decrease.
+At the first strict decrease the proposition gives $W_n=R_d$ of dimension two. Equality kills the displayed quotient, so there is no element of order $2^n$ or higher 2-power order. Each torsion level is finite. Conversely finiteness gives eventual equality. Rank two then forces a decrease. On $d=1$ equality holds from the start at rank four.
 
-Our question allows $V$ as a third rational direction. It also allows classes in $\mathcal X[2]$ divisible by arbitrarily high powers of two. We have no implication from $b_2(d)\ne0$ to a later failure, or even to the exclusion of $U$ and $U+V$. On Stein's curve $U$ already defeats all four primes. A positive answer would give $b_2(1)=0$ and hence complex order four.
+Our question allows $V$ as a third rational direction. It also allows infinitely divisible classes in $\mathcal X[2]$. We have no implication from $b_2(d)\ne0$ to a later failure, or even to the exclusion of $U$ and $U+V$. On Stein's curve $U$ already defeats all four primes. A positive answer would give $b_2(1)=0$ and hence complex order four.
 
 **When rational points fill 17, what could a nonzero complex quadratic coefficient do that would require at least one of 5, 47, 113 and 227 to see only doubles?**
 
@@ -1185,6 +1197,22 @@ The determinant 1155 is odd. The odd parts have coprime orders $7\cdot47^{a-1}$ 
 
 <!-- page -->
 
+## What did the discriminant forget?
+
+Use the original equation. Through $-P=(1,-15)$ draw first the line to $(4,3)$ and then the line to $P_4=(-7,25)$. Their slopes are 6 and $-5$.
+
+![The remaining intersections have abscissas 4 and 38 above, −7 and 27 below.](chords.svg){width=100%}
+
+Cover the right endpoint of either interval. At slope $t$, if one displacement is $u=x-1$, the other is $t^2+t-2-u$. For slope 6 we start with $u=3$ and get 37. For slope $-5$ we start with $-8$ and get 26. Add 1 to recover the abscissas. In [`Dovetail.ResidualChord`](https://github.com/Protonk/Dovetail/blob/main/Dovetail/ResidualChord.lean) use `other`, then `point` for both coordinates. The [client](https://github.com/Protonk/Dovetail/blob/main/clients/Client/ResidualChord.lean) also tries the reverse inference in characteristic two.
+
+The discriminant is the **square of the horizontal separation**. Both separations are 34. Sliding the lower interval eleven units to the right gives the upper one.
+
+Now ask for the sign at 19. Use $4x-6$ as in §3. On the lower interval the residues are 4 and 7, both squares. On the upper they are 10 and 13, both nonsquares. We could have tested just one endpoint on either line. The two residual points sum to $P$ and $s_{19}(P)=+1$ since $4-6\equiv17=6^2\bmod19$.
+
+Why should this change of sign on the original curve tell us anything about a tangent plane on the cover?
+
+<!-- page -->
+
 ## Which class did the slope select?
 
 The rank proof needed just one nonzero entry. Can we name the two possible $w$ for slope 6 **before** using the rank? We can. Compare [Vogt, Exercise II.2.19(d)](https://swc-math.github.io/aws/2020/2020VogtProblems.pdf#page=29).
@@ -1285,7 +1313,9 @@ Strike out 13. Take $R=\ker\lambda_{13}$. It still fills 17. Indeed any lift of 
 
 Strike out any other entry $f$ and do the same. Use whichever of $U,V$ gives 1. We need **all twelve readings** for this task. We could replace a prime by another giving the same reading.
 
-Now I give you one class above $(1,0)$. Within each row, adding $a$ changes its bit and adding $b$ leaves it alone. Six entries remain. I give you a second class above $(0,1)$. Three remain. Each remaining kernel contains the classes I gave you. So the same deletion argument proves necessity at every step. With the two classes in hand we need **exactly three**.
+Now I name one rational class above $(1,0)$. Within each row, adding $a$ changes its bit and adding $b$ leaves it alone. Six entries remain. I give you a second class above $(0,1)$. Three remain. Each remaining kernel contains the classes I gave you. So the same deletion argument proves necessity at every step. With the two classes in hand we need **exactly three**.
+
+What if instead I tell you that some nonzero class in the kernel at 17 is rational? This eliminates every plane filling 17. It saves us **no readings**. Each of our twelve hyperplanes meets the kernel in a line. Name the class $U$ and only the third row remains. Every one of those four kernels contains $U$.
 
 In [`Dovetail.VanishingTests`](https://github.com/Protonk/Dovetail/blob/main/Dovetail/VanishingTests.lean), `survivors` keeps the vanishing readings. To show that one is indispensable, exhibit an allowed input on which it alone survives.
 
@@ -1297,7 +1327,7 @@ $$
 $$
 fill 17. We can name them. Take the whole space, the twelve kernels, and the sixteen planes obtained by choosing one of four lifts of each basis vector at 17. In a plane filling 17 those two lifts are unique.
 
-These are possibilities for a linear map. We have no reason to count each as a twist.
+We counted possible subspaces. We have no realization theorem for them on twists.
 
 **The weaker question.** Could $b_2(d)\ne0$ force at least one of the twelve primes to see only doubles? This asks exactly that $R_d\ne W$, or equivalently that $U,V$ cannot both be rational. On Stein's curve both are rational. An affirmative answer would suffice for the vanishing sought in §9. We have no such implication. Counting the candidates supplies no exclusion.
 
@@ -1499,6 +1529,8 @@ If I tell you the row before you hand me the continuation, you can promise to ke
 $$
 p(A)\cap p(B)=\{0\},\qquad p(A\cap B)=\varnothing .
 $$
+
+Can you dispense with knowing the order? It suffices that the second request be checkable on the earlier entry alone. Choose a lift meeting the first request. If any lift of this entry meets the second, so does the one in your hand. Use `before_iff_of_reading`. You need no uniqueness of lifts.
 
 <!-- page -->
 

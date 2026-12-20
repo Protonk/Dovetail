@@ -22,6 +22,7 @@ audit=$(mktemp -d)
 trap 'rm -f "$audit/Audit.lean" "$audit/out" "$audit/small"; rmdir "$audit"' EXIT
 {
     echo "import Client"
+    for n in factor other_other same_residual gap_sq root_of_gap intersections; do echo "#print axioms Dovetail.ResidualChord.$n"; done
     for n in product_append transfer product_weighted locate product_add onGenerators; do echo "#print axioms Dovetail.LocalSigns.$n"; done
     for n in Attains.project exact_iff Decoder.correct Decoder.extend; do echo "#print axioms Dovetail.JointImage.$n"; done
     for n in mem_survivors detects_perm sole_iff_indispensable detects_prune; do echo "#print axioms Dovetail.VanishingTests.$n"; done

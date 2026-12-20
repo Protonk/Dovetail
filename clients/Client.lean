@@ -1,3 +1,4 @@
+import Client.ResidualChord
 import Client.UsingLocalSigns
 import Client.UsingJointImage
 import Client.VanishingTests

@@ -62,6 +62,7 @@ def main():
     sections = [section(p) for p in parts]
     with tempfile.TemporaryDirectory() as work:
         tmp = Path(work)/"paper.typ"
+        (Path(work)/"chords.svg").write_bytes((ROOT/"chords.svg").read_bytes())
         tmp.write_text(STYLE+"\n#pagebreak()\n".join(sections))
         pdf = PdfReader(BytesIO(typst.compile(str(tmp))))
     writer = PdfWriter(clone_from=pdf)
