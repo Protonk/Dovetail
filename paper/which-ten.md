@@ -2,6 +2,8 @@
 
 *Simultaneous reduction of rational points on an elliptic curve and its quadratic twists*
 
+Adam (<adam@adampunk.com>)
+
 At 5 and 11 I want the point at infinity. At 13 I want $(5,10)$. At 17 may I have $(7,7)$? What if I ask for $(8,2)$ instead?
 
 All four replies must belong to **one rational point** of

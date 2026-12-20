@@ -129,4 +129,6 @@ The [offline script](../scripts/check.sh) builds the client, checks modules and 
 
 ## Rebuilding the typeset paper
 
-The Markdown is the source. The PDF build is optional and separate from the offline checks. With Pandoc 3.12.1 on the path and Python 3.12 with `typst==0.15.2`, `reportlab==4.4.9` and `pypdf==6.10.0` installed, run `python3 paper/typeset.py`. Typst lays out Pandoc's equations and tables. ReportLab draws the running heads and folios. The PDF metadata can include the build time.
+Run `python3 paper/typeset.py` from the repository root. The optional PDF build uses Python 3.9+, Pandoc 3.12.1, XeLaTeX (TeX Live 2026), `rsvg-convert` and Poppler’s `pdffonts` and `pdfinfo`. If TeX cannot find the four DejaVu Sans Mono faces, set `DEJAVU_FONT_DIR` to the directory containing the TrueType files.
+
+The [Markdown](which-ten.md) supplies the title, subtitle, linked byline and page breaks. The build follows [Toromi’s article format](https://github.com/Protonk/toromi/blob/main/paper/build-lifetime.sh). It checks the page count against the manuscript and rejects missing characters, overflowing boxes and unembedded fonts before replacing the PDF.
