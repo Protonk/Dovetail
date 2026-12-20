@@ -2111,6 +2111,231 @@
           "pages": 19
         }
       ]
+    },
+    "OAIRANK": {
+      "author": "OpenAI",
+      "title": "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over ℚ",
+      "version": "19 December 2026, openai/math da599f2cecbc",
+      "url": "https://github.com/openai/math/blob/da599f2cecbc41da346df8a6f7af76ef37f27771/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf#page=2",
+      "passage": "Thms 1.2–3 p.2, Exs 1.4–5 pp.3–5, Thm 2.8 p.17, conclusion p.21, Thms 14.3 pp.828–9, 15.1 p.873, conclusion p.888 (PDF same)",
+      "pdf_page": 2,
+      "question": "Which inequality would force the quadratic coefficient to vanish?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/OAIRANK.pdf",
+          "url": "https://raw.githubusercontent.com/openai/math/da599f2cecbc41da346df8a6f7af76ef37f27771/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf",
+          "sha256": "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465",
+          "role": "text",
+          "pages": 896
+        },
+        {
+          "path": "sources/local/OAIRANK.tex",
+          "url": "https://raw.githubusercontent.com/openai/math/da599f2cecbc41da346df8a6f7af76ef37f27771/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/build/main.tex",
+          "sha256": "aa26ec0068ed70e5c10946955c071b14e724c1193859699f76f7aa595c60e756",
+          "role": "source"
+        }
+      ]
+    },
+    "OAISHA": {
+      "author": "OpenAI",
+      "title": "Finiteness of Tate–Shafarevich groups of abelian varieties over number fields",
+      "version": "19 December 2026, openai/math da599f2cecbc",
+      "url": "https://github.com/openai/math/blob/da599f2cecbc41da346df8a6f7af76ef37f27771/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf#page=1",
+      "passage": "Theorem 1.1 and first reduction, printed p.1 (PDF 1)",
+      "pdf_page": 1,
+      "question": "What extra hypothesis in the descent search would finiteness supply?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/OAISHA.pdf",
+          "url": "https://raw.githubusercontent.com/openai/math/da599f2cecbc41da346df8a6f7af76ef37f27771/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf",
+          "sha256": "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee",
+          "role": "text",
+          "pages": 606
+        },
+        {
+          "path": "sources/local/OAISHA.tex",
+          "url": "https://raw.githubusercontent.com/openai/math/da599f2cecbc41da346df8a6f7af76ef37f27771/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/build/main.tex",
+          "sha256": "214b3e25ee3dc8a41ee104ddaf2df62ea3df59bf48789fcce0d62b93640d99f1",
+          "role": "source"
+        }
+      ]
+    },
+    "OAIRH": {
+      "author": "OpenAI",
+      "title": "The Riemann hypothesis for elliptic curves over ℚ and their symmetric powers",
+      "version": "19 December 2026, openai/math da599f2cecbc",
+      "url": "https://github.com/openai/math/blob/da599f2cecbc41da346df8a6f7af76ef37f27771/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf#page=3",
+      "passage": "Theorem 1.1 p.1, Corollary 1.4 p.3, Theorem 12.3 p.981 (PDF same)",
+      "pdf_page": 3,
+      "question": "Which uniform bound and weighted count enter the mean in the rank paper?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/OAIRH.pdf",
+          "url": "https://raw.githubusercontent.com/openai/math/da599f2cecbc41da346df8a6f7af76ef37f27771/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf",
+          "sha256": "295c550cb8050dfc14c0258b193fe875fe3b8213bd3c93cbdebc8d090cd56b6d",
+          "role": "text",
+          "pages": 988
+        },
+        {
+          "path": "sources/local/OAIRH.tex",
+          "url": "https://raw.githubusercontent.com/openai/math/da599f2cecbc41da346df8a6f7af76ef37f27771/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/build/main.tex",
+          "sha256": "54f32184eb39b15c5a567d847c6425fc6e8799ba484889baf247d7a4fd237830",
+          "role": "source"
+        }
+      ]
+    },
+    "OAITATE": {
+      "author": "OpenAI",
+      "title": "The Tate conjecture for divisors in positive characteristic",
+      "version": "19 December 2026, openai/math da599f2cecbc",
+      "url": "https://github.com/openai/math/blob/da599f2cecbc41da346df8a6f7af76ef37f27771/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf#page=1",
+      "passage": "Main theorem and Theorem 1.1, printed p.1 (PDF 1)",
+      "pdf_page": 1,
+      "question": "How far does the formalization guide extend the positive-characteristic claim?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/OAITATE.pdf",
+          "url": "https://raw.githubusercontent.com/openai/math/da599f2cecbc41da346df8a6f7af76ef37f27771/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf",
+          "sha256": "554975cf84b7c4b76d1f65b3b6efff0ea379d4cdd36c28679829feac8d5cc831",
+          "role": "text",
+          "pages": 79
+        },
+        {
+          "path": "sources/local/OAITATE.tex",
+          "url": "https://raw.githubusercontent.com/openai/math/da599f2cecbc41da346df8a6f7af76ef37f27771/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/build/main.tex",
+          "sha256": "d73acd897ea2c02ebd181b69b0e86de4b694e69177f11aa0cf679962bb369115",
+          "role": "source"
+        },
+        {
+          "path": "sources/local/OAITATE-coefficients.tex",
+          "url": "https://raw.githubusercontent.com/openai/math/da599f2cecbc41da346df8a6f7af76ef37f27771/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/build/figures/coefficients.tex",
+          "sha256": "39468885210b136556af41cf9f9f41f07d3432f7830815197c9ea4f879b25df2",
+          "role": "source"
+        },
+        {
+          "path": "sources/local/OAITATE-exchange.tex",
+          "url": "https://raw.githubusercontent.com/openai/math/da599f2cecbc41da346df8a6f7af76ef37f27771/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/build/figures/exchange.tex",
+          "sha256": "a6a199709ad88cb939595d0204712fd4e085930accd7f58bdee94751c0e8f979",
+          "role": "source"
+        },
+        {
+          "path": "sources/local/OAITATE-lines.tex",
+          "url": "https://raw.githubusercontent.com/openai/math/da599f2cecbc41da346df8a6f7af76ef37f27771/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/build/figures/lines.tex",
+          "sha256": "a6a157d302c27cf36fb40910eab103dc7197501692715bc89620be7320d6fd06",
+          "role": "source"
+        },
+        {
+          "path": "sources/local/OAITATE-pencil.tex",
+          "url": "https://raw.githubusercontent.com/openai/math/da599f2cecbc41da346df8a6f7af76ef37f27771/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/build/figures/pencil.tex",
+          "sha256": "d392ba6c9b2500d17cab2eb1fee4ac72bcfc2ce3bb5baaa08c55fb0f181a3d54",
+          "role": "source"
+        },
+        {
+          "path": "sources/local/OAITATE-shifts.tex",
+          "url": "https://raw.githubusercontent.com/openai/math/da599f2cecbc41da346df8a6f7af76ef37f27771/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/build/figures/shifts.tex",
+          "sha256": "d144816325ff9c09103396d44da9662790b8920ea938211c6209273a6ab4c404",
+          "role": "source"
+        },
+        {
+          "path": "sources/local/OAITATE-thickening.tex",
+          "url": "https://raw.githubusercontent.com/openai/math/da599f2cecbc41da346df8a6f7af76ef37f27771/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/build/figures/thickening.tex",
+          "sha256": "66cb20792b197eaf381d056fba9e026ad31eed2b96121ff24cad958f3c7af01e",
+          "role": "source"
+        }
+      ]
+    },
+    "OAI386": {
+      "author": "OpenAI",
+      "title": "The Birch and Swinnerton-Dyer rank conjecture and Tate–Shafarevich groups",
+      "version": "openai/math da599f2cecbc41da346df8a6f7af76ef37f27771",
+      "url": "https://github.com/openai/math/blob/da599f2cecbc41da346df8a6f7af76ef37f27771/lean/docs/386.md",
+      "passage": "Guide, WeakBSD.lean:96, EllipticRank.Statement:41, upper:10, RADCOM:11–26, ShaAV:107, ShaFiniteness:113, comparator statements and configurations",
+      "question": "What statement does each external Lean declaration export?",
+      "status": "web",
+      "files": [
+        {
+          "path": "sources/local/OAI386.md",
+          "url": "https://raw.githubusercontent.com/openai/math/da599f2cecbc41da346df8a6f7af76ef37f27771/lean/docs/386.md",
+          "sha256": "2d6e6fe95f241c2d83931a2876414ea16c4591387ae9d7dce5d4e761b4cf97cd",
+          "role": "source"
+        },
+        {
+          "path": "sources/local/OAI386.lean",
+          "url": "https://raw.githubusercontent.com/openai/math/da599f2cecbc41da346df8a6f7af76ef37f27771/lean/OAI/NumberTheory/BSD/WeakBSD.lean",
+          "sha256": "5811142e01e75762654579e9268875bf8c4f06e97064222ae2f2393696d1c52b",
+          "role": "source"
+        },
+        {
+          "path": "sources/local/OAIUpperStatement.lean",
+          "url": "https://raw.githubusercontent.com/openai/math/da599f2cecbc41da346df8a6f7af76ef37f27771/lean/OAI/NumberTheory/EllipticRank/Statement.lean",
+          "sha256": "83dd246201b517431cc5ccf7befb0819096b7b8d3c2b6086232919d7beaf93c5",
+          "role": "source"
+        },
+        {
+          "path": "sources/local/OAIUpper.lean",
+          "url": "https://raw.githubusercontent.com/openai/math/da599f2cecbc41da346df8a6f7af76ef37f27771/lean/OAI/NumberTheory/EllipticRank.lean",
+          "sha256": "3d7bbb8414d29948381947adcc1b5b4f4134092f1c8c6bd355092fc75ef24e09",
+          "role": "source"
+        },
+        {
+          "path": "sources/local/OAIRadcom.lean",
+          "url": "https://raw.githubusercontent.com/openai/math/da599f2cecbc41da346df8a6f7af76ef37f27771/lean/OAI/NumberTheory/BSD/RADCOM.lean",
+          "sha256": "13383e390c0b3b263882a6a22c0d9e472a77eaff14cdf4dd767fd78c7fa70a56",
+          "role": "source"
+        },
+        {
+          "path": "sources/local/OAIShaAV.lean",
+          "url": "https://raw.githubusercontent.com/openai/math/da599f2cecbc41da346df8a6f7af76ef37f27771/lean/OAI/NumberTheory/ShaAV/Comparator.lean",
+          "sha256": "794af5b05671cadd8a48309f7f113b8a630108b940ba3def44d99ba26e244ab0",
+          "role": "source"
+        },
+        {
+          "path": "sources/local/OAIShaQ.lean",
+          "url": "https://raw.githubusercontent.com/openai/math/da599f2cecbc41da346df8a6f7af76ef37f27771/lean/OAI/NumberTheory/ShaFiniteness/Comparator.lean",
+          "sha256": "d371af39e95979b925e85264811b14fb99735cc0ffb20f67a80ea7e070df1d18",
+          "role": "source"
+        },
+        {
+          "path": "sources/local/OAIChallengeBSD.lean",
+          "url": "https://raw.githubusercontent.com/openai/math/da599f2cecbc41da346df8a6f7af76ef37f27771/lean/ComparatorChallenges/BSD.lean",
+          "sha256": "425a08acce69b71b7892d93baa139fe2692015faf332540e750c0bddeb7059fa",
+          "role": "source"
+        },
+        {
+          "path": "sources/local/OAIChallengeBSD.json",
+          "url": "https://raw.githubusercontent.com/openai/math/da599f2cecbc41da346df8a6f7af76ef37f27771/lean/ComparatorChallenges/BSD.json",
+          "sha256": "33ee4265f5cc16df1f120261e716c74be20fb401dcd6b4a581efe71f9085c674",
+          "role": "source"
+        },
+        {
+          "path": "sources/local/OAIChallengeShaFiniteness.lean",
+          "url": "https://raw.githubusercontent.com/openai/math/da599f2cecbc41da346df8a6f7af76ef37f27771/lean/ComparatorChallenges/ShaFiniteness.lean",
+          "sha256": "e511005b54da30a731ab3f9dbc87cd0835af782647cca68248d6ed8ad4cb2c4a",
+          "role": "source"
+        },
+        {
+          "path": "sources/local/OAIChallengeShaFiniteness.json",
+          "url": "https://raw.githubusercontent.com/openai/math/da599f2cecbc41da346df8a6f7af76ef37f27771/lean/ComparatorChallenges/ShaFiniteness.json",
+          "sha256": "00e4b0b7166d8676d1cab1da23fb716b2c949791add4202d6fd3b7147942b8dc",
+          "role": "source"
+        },
+        {
+          "path": "sources/local/OAIChallengeShaAV.lean",
+          "url": "https://raw.githubusercontent.com/openai/math/da599f2cecbc41da346df8a6f7af76ef37f27771/lean/ComparatorChallenges/ShaAV.lean",
+          "sha256": "7100674c66288b7d557be6e7ed76075b287cc9e868f5e56efe324654c67a4cf0",
+          "role": "source"
+        },
+        {
+          "path": "sources/local/OAIChallengeShaAV.json",
+          "url": "https://raw.githubusercontent.com/openai/math/da599f2cecbc41da346df8a6f7af76ef37f27771/lean/ComparatorChallenges/ShaAV.json",
+          "sha256": "743ee73b21512d916a469bda918024397e61d96405389e330ac115956351c66f",
+          "role": "source"
+        }
+      ]
     }
   }
 }
