@@ -27,3 +27,7 @@ All 21 primes tried below 500 have group order indivisible by 16. Keep that sear
 ## After checking the third move
 
 The two possible third moves coincide from every class over $b$. Drop the requirement to repeat a fixed instruction, keeping $x,y$ fixed. Start at any of the sixteen classes over $b$. Keep only the projections to the two rows and the abscissa at 263 after each move, with a separate value for $O$. Run all sixteen four-letter words in translation and reflection. Count words, sequences of actual classes and records separately. Take one more step, then try to reconstruct the full class sequence from the resulting record and one known class. Try the same reconstruction with that class covered. For longer walks require a proof.
+
+## After counting the eight remaining journeys
+
+Can extra abscissae replace the one uncovered class? Among the primes already recorded in `next.txt`, use those with 2-part of order exactly 16. Keep the same fixed known anchors $x,y$ and their local marks. Multiply a representative by the odd part of the local group order. Determine which of the sixteen offsets each abscissa can separate at a visit over $a$, at one over $b$, then at the first two visits together. Track the obstruction at a single visit even if other unlabelled signs are available. Keep $O$ distinct.

@@ -148,3 +148,57 @@ class Returns(TestCase):
             # A switch on the last step has no effect on the actual point.
             self.assertEqual(reflect(t[2]), t[3])
             self.assertEqual(translate(r[2]), r[3])
+
+
+class Words(TestCase):
+    def test_archive(self):
+        import runpy
+
+        base = Path(__file__).resolve().parents[1]
+        out = StringIO()
+        with redirect_stdout(out):
+            runpy.run_module("exchange_walk", run_name="__main__")
+        self.assertEqual(out.getvalue(), (base / "reports/return/words.txt").read_text())
+
+    def test_paths(self):
+        import exchange_walk as ex
+
+        self.assertEqual({ex.label(re.minus(4, z, re.X4)) for z in ex.SECOND},
+                         set(range(16)))
+        self.assertEqual(ex.label(ex.ETA), P2)
+        for x, y in product(ex.SECOND, ex.FIRST):
+            # Keep x,y fixed even when the start is hidden.
+            prefixes = ex.groups(x, y, ex.SECOND, "")
+            paths = ex.groups(x, y, ex.SECOND, "T")
+            self.assertEqual(paths, ex.groups(x, y, ex.SECOND, "R"))
+            self.assertEqual((len(prefixes), len(paths)), (4, 8))
+            for record, bucket in paths.items():
+                self.assertEqual(len(bucket), 8)
+                self.assertEqual(set(bucket.values()), {4})
+                self.assertEqual(len({path[0] for path in bucket}), 8)
+                for path in bucket:
+                    self.assertIn(path[:-1], prefixes[record[:-1]])
+                    # Both calibrations of the first row decode the same visits.
+                    other = ex.read(y, path, 1)
+                    self.assertNotEqual(record, other)
+                    for j, known in enumerate(path):
+                        self.assertEqual(ex.reconstruct(x, y, record, j, known), path)
+                        self.assertEqual(ex.reconstruct(x, y, other, j, known), path)
+            for bucket in prefixes.values():
+                self.assertEqual(len(bucket), 16)
+                self.assertEqual(len({path[0] for path in bucket}), 8)
+
+    def test_one_start(self):
+        import exchange_walk as ex
+
+        x, y = re.X4, ex.FIRST[0]
+        for extra, counts in (("", [2, 2]), ("T", [1]*4)):
+            buckets = ex.groups(x, y, [x], extra)
+            self.assertEqual(sorted(len(b) for b in buckets.values()), counts)
+        # Two hidden starts, same record, distinct visits even after extra steps.
+        other = next(z for z in ex.SECOND if ex.label(re.minus(4, z, x)) == 3)
+        a, b = [ex.walk(x, y, z, "TTRTR") for z in (x, other)]
+        self.assertTrue(all(u != v for u, v in zip(a, b)))
+        self.assertEqual(ex.read(y, a), ex.read(y, b))
+        with self.assertRaises(ValueError):
+            ex.reconstruct(x, y, ex.read(y, a[:-1]), 0, x)
