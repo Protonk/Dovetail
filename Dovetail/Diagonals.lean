@@ -1,4 +1,4 @@
-import Std
+import Dovetail.Signs
 
 /-! Costs from squared distances. Clear denominators before using integer
 readings. An equality of diagonal sums still permits a mixed term. -/
@@ -56,5 +56,33 @@ theorem telescope (p : Nat → Int) (b e : Int) (start : p 0 = b)
     have h := step n
     simp only [Int.natCast_succ, Int.add_mul, Int.one_mul] at *
     omega
+
+open Signs
+
+/-- Pick the cheaper diagonal, preferring true on ties. -/
+def cheaper (cost : History → Int) (l : History) : Bool :=
+  decide (cost (true :: l) ≤ cost (false :: l))
+
+/-- The same cost function on the entire finite tree. The initial
+cost need not vanish. Every step may use the entire preceding history. -/
+theorem path (cost : History → Int) (a : Nat) (d : Int)
+    (step : ∀ l : History, l.length < a →
+      cost (true :: l) + cost (false :: l) ≤ 2 * (cost l + d)) :
+    let l := Signs.run (cheaper cost) a
+    l.length = a ∧ cost l ≤ cost [] + (a:Int)*d := by
+  induction a with
+  | zero => simp [Signs.run]
+  | succ n ih =>
+    obtain ⟨hlen, hcost⟩ := ih fun l hl => step l (by omega)
+    have pair := step (Signs.run (cheaper cost) n) (by omega)
+    simp only [Signs.run, List.length_cons, hlen, Int.natCast_succ, Int.add_mul, Int.one_mul]
+    have next (l : History) (h : cost (true :: l) + cost (false :: l) ≤ 2*(cost l+d)) :
+        cost (cheaper cost l :: l) ≤ cost l+d := by
+      unfold cheaper
+      by_cases q : cost (true :: l) ≤ cost (false :: l)
+      · rw [decide_eq_true q]; omega
+      · rw [decide_eq_false q]; omega
+    have h := next _ pair
+    exact ⟨trivial, by omega⟩
 
 end Dovetail.Diagonals

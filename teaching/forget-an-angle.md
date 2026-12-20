@@ -51,6 +51,14 @@ python3 -B experiments/angle.py --step 0 1
 
 The program retains both paths. It compares distances at each pair of visits, then asks the same extra question of both witnesses using [`after`](../experiments/crossings). The second run loses exactly the crossing at $(2,2)$.
 
+## Use the angle, then lose it
+
+This time you are standing at the tip of the walk. You must take one more unit step, either north or south, ending as close as possible to the origin. Then your friend will draw a circle centered at the origin through your final position.
+
+Now the sense of the turn matters **during** the work. After a positive turn take the south step. After a negative turn take the north step. In either case send the squared radius $38-3\sqrt3$. Your friend can finish the circle. Even knowing the original lengths, the rule and that you followed it, they cannot recover your choice from that number.
+
+Throw away the sign before taking the step and you can still quote the minimum. You might be standing at the wrong point. Throw it away after the step and you can no longer tell your friend where to put a mark on the circle to show where you stood.
+
 ## Is it safe to overwrite the answer?
 
 Keep every step after the turn on the east–west line. Compare turns of **60 and 120 degrees**, both towards the north. Take four steps west, write the new squared distance over the old one, then take one step east.
@@ -116,4 +124,4 @@ One common continuation with two answers disproves permission. This is the idea 
 
 For a positive answer, give a rule on the saved record. Or provide a way to build **any** representative of that record and prove all representatives answer alike. Agreement proves uniqueness. Finding a representative can still cost work. To overwrite after each move, prove that updating the record gives the record of the updated state. Induction then covers every finite walk. These are separate statements in [`Dovetail.AfterReading`](../Dovetail/AfterReading.lean).
 
-[Try the same question with two alternating currents](phase.md) · [First run](../reports/third-direction/turns-first.txt) · [Source](../experiments/angle.py)
+[Try the same question with two alternating currents](phase.md) · [What if we can choose the cheaper diagonal?](rectangles.md#what-about-one-cheaper-branch) · [First run](../reports/third-direction/turns-first.txt) · [Source](../experiments/angle.py)

@@ -74,6 +74,8 @@ $$
 
 to replace the bill by $vz^2\operatorname{tr}C$. **This is the first calculation I found on this route where erasing the mixed entries of the chosen shifts would leave a gap.**
 
+There is an earlier problem of the same shape. [The rectangle on page 192](rectangles.md) compares changes in log variances. The two diagonal squares there can add to the right total while the marked diagonal still has the wrong cost. The directions in that calculation and the chosen point shifts here are different mathematical inputs.
+
 For a single specified $C$ the exact condition for this replacement is just
 
 $$

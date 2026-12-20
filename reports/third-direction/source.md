@@ -63,6 +63,8 @@ $$
 
 For a nonzero $t$, we may forget this angle **exactly when the two indicated sums of squared distances agree**. With positions $x,y,z,w$ on a line the difference factors as $2t(x-y)(z-w)$. In particular at $1,-1,1,-1$ the price is 24 for perpendicular directions and $97/4$ for $t=1/32$. Put the first two positions at the same place and the price becomes independent of $t$.
 
+For positions in Euclidean space the multiplier of $t$ is twice the dot product of the two directed edges. In [the manuscript's four-point comparison](../../teaching/rectangles.md#what-the-midpoint-buys-on-page-192) the same expression saturates its upper bound. The multiplier can be determined even though the cost of a single diagonal remains unknown.
+
 [`GramTests.contrast`](../../Dovetail/GramTests.lean) and [`onLine`](../../clients/Client/GramTests.lean) clear the factor of two in the unordered sum. [`paired`](../../experiments/shared_heights.py) evaluates all sixteen entries directly. Run `python3 -B experiments/shared_heights.py --compare`. This is a second way to ask [who needs the angle](../../teaching/orthogonality.md). We have not identified the formal double sum with a particular trace in §7.6.2.
 
 ## Start at the zero

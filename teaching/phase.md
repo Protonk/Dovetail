@@ -96,4 +96,4 @@ Go back to the lab. With $(V,I)=(72+96j,5)$ the instantaneous power at time zero
 
 We can tell someone the waveform relative to a current peak. To place the whole waveform on the lab clock we still need the alignment. In this example, specifying the time of a current peak modulo half a cycle suffices.
 
-[Who needs the angle in the rank argument?](orthogonality.md) · [Frozen inputs](../reports/third-direction/angle-inputs.md) · [Both original runs](../reports/third-direction/turns-first.txt)
+[The two diagonals in the rank manuscript](rectangles.md) · [Frozen inputs](../reports/third-direction/angle-inputs.md) · [Both original runs](../reports/third-direction/turns-first.txt)

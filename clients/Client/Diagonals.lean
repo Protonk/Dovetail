@@ -24,4 +24,17 @@ example : gap 16 9 37 13 = 0 ∧ gap 16 9 25 25 = 0 ∧ 37 - (16+9 : Int) ≠ 0 
 -- in the cost per occupied coordinate at 2n occupied coordinates.
 example : 32 + (2*32-1) ≤ 3*32 ∧ 32 + (2*33-1) > 3*32 := by decide
 
+-- A common terminal lower bound applies in particular to the path we picked.
+theorem terminal (cost : Dovetail.Signs.History → Int) (a : Nat) (d L : Int)
+    (step : ∀ l : Dovetail.Signs.History, l.length < a →
+      cost (true :: l) + cost (false :: l) ≤ 2 * (cost l + d))
+    (all : ∀ l : Dovetail.Signs.History, l.length = a → L ≤ cost l) :
+    L ≤ cost [] + (a:Int)*d := by
+  obtain ⟨len, bound⟩ := path cost a d step
+  exact Int.le_trans (all _ len) bound
+
+-- Swapping the two prices preserves both averages. No one branch works
+-- for both price lists when the limit is one.
+example : ¬ ∃ b : Bool, (if b then 0 else 2) ≤ 1 ∧ (if b then 2 else 0) ≤ 1 := by decide
+
 end Client.Diagonals

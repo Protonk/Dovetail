@@ -6,7 +6,7 @@ Can the same two visits agree at both primes? At 13 there are 490 agreements. At
 
 [Work through the first chapter](first.md) · [Open the offline experiment](visits.html) · [Read the paper](../paper/which-ten.md)
 
-[When can I forget an angle?](forget-an-angle.md) One number lets a friend continue a walk east. Overwriting it at the wrong moment loses even that freedom. [Whose zero is it?](phase.md) asks how two correct branch currents can add to the wrong total.
+[When can I forget an angle?](forget-an-angle.md) One number lets a friend continue a walk east. Overwriting it at the wrong moment loses even that freedom. [Whose zero is it?](phase.md) asks how two correct branch currents can add to the wrong total. [How many copies does it take to straighten a parallelogram?](rectangles.md) takes the same walk into §4.6.2.7 of the rank manuscript.
 
 [When does the third point count?](third.md) Six primes miss a difference at every power of two. [Must we decide between 31 and 32?](rounding.md) Both choices work, only one rounds to nearest, and they reverse the sign of a comparison. [Who needs the angle?](orthogonality.md) follows that comparison into the rank manuscript. [Where does the third point enter the derivative?](three-labels.md) follows the same three directions through the proposed proof.
 
@@ -31,6 +31,7 @@ python3 -B experiments/three_labels.py
 python3 -B experiments/shared_heights.py --compare
 python3 -B experiments/angle.py --step 0 1
 python3 -B experiments/angle.py --overwrite
+python3 -B experiments/angle_blocks.py
 ~~~
 
 All uses of the December release in these chapters are conditional. The external formalization has not been built or independently verified here.
