@@ -37,7 +37,7 @@ At depth $k$ the reader receives the ordered triple of classes modulo $2^k$ time
 |227|218|218|109|
 |31|36|36|18|
 
-In a group of order three, doubling twice is the identity. This explains what happened at 17. At each of the first six primes $2P_4$ has odd order, so every power of two is invertible on its cyclic subgroup. For **every** $n\ge1$ all six readers agree with $T$ forever. All six still see different points if we let them read the points themselves. Each order in the middle column has an odd divisor greater than one.
+In a group of order three, doubling twice is the identity. This explains what happened at 17. At each of the first six primes $2P_4$ has odd order, so every power of two is invertible on its cyclic subgroup. For **every** $n\ge1$ all six readers agree with $T$ forever. All six still see different points if we let them read the points themselves. At each prime the order of $P_4$ has an odd divisor greater than one.
 
 At 31, $Q_1$ reduces to the point at infinity. Every quadruple is killed by nine since the group has order 36. But $9(2P_4)=(12,25)$ there. Adding this prime catches $T_1$. It misses $T_2$ forever, because $4P_4$ has order nine. The [test](../experiments/test_third_direction.py) tries the good odd primes in order through 31.
 
@@ -45,7 +45,7 @@ Changing the finite list can only delay the same difficulty. Take $n$ at least t
 
 ### The global test
 
-Over $\mathbb Q$ doubling is injective. At 3 the group has order seven and reduction preserves rational 2-torsion. Also $P_4$ has no rational half, as one sees by enumerating doubles at 17. Consequently
+At 3 the group has order seven and reduction preserves rational 2-torsion. Thus doubling over $\mathbb Q$ has trivial kernel. Also $P_4$ has no rational half, as one sees by enumerating doubles at 17. Consequently
 
 $$
 Q_n\equiv Q\pmod{2^k E(\mathbb Q)}
@@ -87,14 +87,27 @@ $$
 
 An enclosure touching the boundary is left undecided. With $1<s^2<4$ this test answers yes exactly when $k\le n$. The height and quotient pictures coincide.
 
+Hold $n=k=1$ fixed. We are asking whether $s^2>1$. Vary the number of doublings in the [height calculation](../reports/third-direction/calculation.md#what-has-been-certified). The point $Q_1$ stays fixed.
+
+| Height doublings | Enclosure of $s^2$ |
+|---:|---:|
+| 3 | $[0.586638,1.538946]$ |
+| 4 | $[0.916261,1.147991]$ |
+| 5 | $[1.001378,1.059260]$ |
+| 6 | $[1.022981,1.037449]$ |
+
+The fifth doubling settles this cell and every other cell with $k=n$. Now move one column right without another doubling. The question becomes $s^2>4$.
+
 ![Six grids. Over Q the yes cells are k at most n. The six primes miss every difference from n equals one. Adding 31 catches that row. Rounding has eight uncertain cells after three doublings. After six it matches the global grid. Tripling the displacement adds one diagonal.](third.svg)
 
 **Break the coincidence.** Use $Q+3\cdot 2^n P_4$. Multiplication by three is invertible in every quotient by $2^k$, preserving every agreement in the top row. The squared distance is nine times as large. Now $4<9s^2<16$, so the bottom right test answers yes through $k=n+1$. The last coordinate has disappeared at the first level that distinguishes the global classes.
 
+Did we need six doublings for that panel? Multiply both endpoints of the **first** interval in the table by nine.
+
 ~~~sh
 python3 -B experiments/third_direction.py --pair 1 1 --stage 3
 python3 -B experiments/third_direction.py --pair 1 1 --stage 6
-python3 -B experiments/third_direction.py --pair 1 2 --odd 3
+python3 -B experiments/third_direction.py --pair 1 2 --odd 3 --stage 3
 ~~~
 
 To take an apparent agreement apart, run `cd experiments` and open Python.

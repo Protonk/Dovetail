@@ -107,6 +107,23 @@ class ThirdDirection(unittest.TestCase):
         with self.assertRaises(ValueError):
             td.rational(td.Triple(td.P1),2)
 
+    def test_same_stage_two_offsets(self):
+        # Keep each height enclosure fixed while changing the integer offset.
+        lines = []
+        for m in range(7):
+            for odd in (1, 3):
+                grid = td.sheets(stage=m, odd=odd)[2]
+                for n, row in enumerate(grid.rows):
+                    last_zero = n + 1 if odd == 3 else n
+                    for k, answer in enumerate(row, 1):
+                        if m < 3 or (m < 5 and odd == 1 and k == n):
+                            self.assertIs(answer, UNKNOWN)
+                        else:
+                            self.assertIs(answer, k <= last_zero)
+                lines.append(f"{m} {odd} {grid.count()} {grid.count(False)} {grid.count(UNKNOWN)}")
+        archive = Path(__file__).resolve().parents[1] / "reports/opus-02/stage-first.txt"
+        self.assertEqual(lines, archive.read_text().splitlines())
+
     def test_joint_estimate(self):
         root = Path(__file__).resolve().parents[1]/'reports/third-direction'
         for name,fn in [('labels',labels.report),('candidates',labels.keep_both)]:

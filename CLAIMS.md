@@ -2,10 +2,14 @@
 
 Use [source keys](sources/README.md). @ denotes the one-based PDF page. Replay of an external result opens a passage or exercises a consequence. It does not verify its proof. All curve claims below concern nonsingular integral models over Q.
 
-## Can the same drawing supply the copies? · 19 December 2026
+## Two Opus readings of the companion · 19 December 2026
+
+[Sittings, reader packets and decisions](reports/opus-02/README.md)
 
 Status | Inputs, scope and conclusion | Evidence and replay
 ---|---|---
+Exact precision control | For $x=\pm3/2$ and baseline $u$, $D=u^2+9+2ux$ loses the sign exactly at $u=0$. At $u=2^{56}$ both exact values round to $u^2$ in one nearest binary64 rounding. At $2^{55}$ the lower value rounds to the preceding float. Moving the baseline to one gives squares 13 and 7. | [Inputs](reports/opus-02/precision-inputs.txt), [first run](reports/opus-02/precision-first.txt), [reader](reports/opus-02/return/walk.md). Run `python3 -B -m unittest discover -s experiments -p test_angle.py`. No intermediate rounding or inverse trigonometric approximation.
+Finite replay of a height enclosure | At $n=0,\ldots,8$, $k=1,\ldots,9$, height stages 0 through 6, the first stage deciding all 81 rounding cells is 5 for $2^nP_4$ and 3 for $3\cdot2^nP_4$ with the recorded interval procedure. The former retains eight open cells at stages 3 and 4. | [Question](reports/opus-02/return/bills.md), [inputs](reports/opus-02/stage-inputs.txt), [counts](reports/opus-02/stage-first.txt), [height normalization and tails](reports/third-direction/calculation.md). Run `python3 -B -m unittest discover -s experiments -p test_third_direction.py`. These dates apply to this procedure.
 Exact finite check for a proposed change in the order of the examples | For the 4 and 3 drawing with cosine $1/2$ or zero, normalize both sides to unit vectors before copying. With $n$ copies on each side and coordinates bounded by one, the all-ones cost per slot in the equal-pair model at $1/2$ first exceeds three at $n=3$. The matched model keeps the same first mixed term and costs at most $3/2$ per slot. At cosine zero both cost one per slot on the all-ones vector. These are particular quadratic forms. | [Inputs](reports/opus-02/copies-inputs.txt), [first run](reports/opus-02/copies-first.txt), [formulas for the upper bounds](teaching/rectangles.md#a-failure-at-33). Run `python3 -B experiments/test_drawn_copies.py` for exact rationals and all nonempty signed supports through $n=3$. No rounding or tails.
 
 ## What can I do with a minimum? · 19 December 2026

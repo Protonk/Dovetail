@@ -11,33 +11,35 @@ Ask for the two diagonal squares, in order. Here are two replies.
 | 60° | 37 | 13 | 50 | 24 |
 | 90° | 25 | 25 | 50 | 0 |
 
-In §4.6.2.7 of the [rank manuscript](reading.md) the authors start with a rectangle of parameters. How much of that rectangle survives when we measure the outputs?
+In §4.6.2.7 of the [rank manuscript](reading.md) the authors vary two sets of log variances on a grid [OAIRANK@190]–[OAIRANK@191]. The **inputs** form a rectangle. The four **outputs** are points of a metric space. We can subtract squared distances. The metric gives us no subtraction of points. How much of the rectangle survives?
 
 ## Which angle did we measure?
 
-Our [four signed directions](../reports/third-direction/source.md#when-is-a-row-total-enough) left us with a sum of four prices. Put $d_{ij}=d(X_i,X_j)$ and take the prices to be squared distances. Write
+Put $d_{ij}=d(X_i,X_j)$. In the drawing $X_1=0,\ X_2=v,\ X_3=u,\ X_4=u+v$. Subtract the diagonal squares.
 
 $$
-Q=d_{14}^2+d_{23}^2-d_{13}^2-d_{24}^2.
+d_{14}^2-d_{23}^2=\|u+v\|^2-\|u-v\|^2=4\langle u,v\rangle .
 $$
 
-In that example the change in the bill when the inner product goes from zero to $t$ is $tQ$. In Euclidean space, expanding the squares gives
+The difference drops from 24 to zero as the slant disappears.
+
+Now keep the sum of the diagonal squares and subtract the two horizontal squares. In **both** rows we get
+
+$$
+Q=d_{14}^2+d_{23}^2-d_{13}^2-d_{24}^2=50-16-16=18.
+$$
+
+Which two edges did we just compare? For any four points in Euclidean space, expanding the squares gives
 
 $$
 Q=2\langle X_2-X_1,X_4-X_3\rangle .
 $$
 
-For two nonzero edges, $Q=0$ really does say that **those two edges** are perpendicular. If one collapses the charge vanishes without an angle being defined.
-
-In the drawing $X_1=0,\ X_2=v,\ X_3=u,\ X_4=u+v$. The two edges read by $Q$ are both $v$. They are parallel. We find $Q=50-16-16=18$ in **both** rows. The reading has reached its largest possible value for sides of length three. The $1/32$ from our [earlier example](orthogonality.md) would change this bill by $18/32$.
-
-What measures the slant between $u$ and $v$? Subtract the diagonal squares instead. That gives $4\langle u,v\rangle$. In the first row the result is 24. In the second it is zero. We can know one of these inner products exactly while knowing very little about the other.
+When both edges have positive length, $Q=0$ says they are perpendicular. A collapsed edge gives zero without an angle. In the drawing both edges are $v$. Their inner product stays at nine even when $u$ and $v$ become perpendicular.
 
 ## What the midpoint buys on page 192
 
-The manuscript varies two sets of log variances on a grid [OAIRANK@190]–[OAIRANK@191]. The **inputs** form a rectangle. The four **outputs** are points of a metric space. No subtraction of points is available. In particular we cannot begin by drawing a right angle between two output edges.
-
-Here is the metric calculation on its own. We state it with exact distances. Below we specify what the manuscript has to control in applying it.
+Now use just the distances, taken to be exact for this calculation.
 
 * Let $V_1=d_{12}$ and $V_2=d_{34}$ be the vertical lengths. Both horizontal distances $d_{13}$ and $d_{24}$ are $L$.
 * Let $M,N$ be the midpoints of the vertical sides. The substantial extra input is $d(M,N)=L$. The manuscript derives this on the mesh using the same horizontal comparison after the midpoint update.
@@ -58,9 +60,11 @@ $$
 V_1^2+V_2^2\le Q\le 2V_1V_2.
 $$
 
-Subtract to get $(V_1-V_2)^2\le0$. The lengths agree and $Q=2V_1^2$. [`Diagonals.vertical`](../Dovetail/Diagonals.lean) and [`Client.Diagonals.rectangle`](../clients/Client/Diagonals.lean) check this last inference and the corresponding price after clearing denominators.
+Subtract to get $(V_1-V_2)^2\le0$. The lengths agree and $Q=2V_1^2$. **Try the 60° row.** Its midpoints are $v/2$ and $u+v/2$, four units apart. It passes the same test as the 90° row.
 
 Remove the midpoint condition. In the plane take $X_1=(0,0)$, $X_2=(0,3)$, $X_3=(4,0)$ and $X_4=(0,7)$. Both horizontal distances are four. The vertical lengths are $3$ and $\sqrt{65}$. The midpoints are only $\sqrt8$ apart. No contradiction.
+
+In the [four signed directions](../reports/third-direction/source.md#when-is-a-row-total-enough), changing the inner product of the two unit directions from zero to $t$ changes the weighted sum by $tQ$. At $t=1/32$ the change is $18/32$ in either drawing. [`Client.Diagonals.rectangle`](../clients/Client/Diagonals.lean) uses [`Diagonals.vertical`](../Dovetail/Diagonals.lean) to check the formula after clearing denominators.
 
 ### Where four-point Cauchy–Schwarz comes from
 
@@ -89,7 +93,15 @@ B(x,y)&=F(x+y)-F(x)-F(y).
 \end{aligned}
 $$
 
-A block's support consists of its nonzero coordinates. When the two supports are disjoint, the manuscript first obtains $g=0$ for a single horizontal coordinate and extends it by splitting supports [OAIRANK@192]. In our drawing $g=0$ in both rows. The individual mixed term $B$ is 12 in one row and zero in the other. **As soon as we ask for one diagonal the old answer is incomplete.**
+Read the two rows again. Put $F(x)=16$, $F(y)=9$ and take $F(x+y),F(x-y)$ from the two diagonal columns in order. Then
+
+$$
+g=25-\tfrac12(d_{14}^2+d_{23}^2)=9-Q/2=0,\qquad B=d_{14}^2-25.
+$$
+
+So $B=37-25=12$ in the first row and $B=25-25=0$ in the second.
+
+A block's support consists of its nonzero coordinates. For disjoint supports the manuscript first obtains $g=0$ for a single horizontal coordinate and extends it by splitting supports [OAIRANK@192]. What more would force $B$ to be small?
 
 ### Four comparisons replace a sign calculation
 
@@ -167,13 +179,15 @@ Every axis costs one. Every pair of distinct axes has $B=2\rho$. For $k$ occupie
 * **Keep the budget.** Set $\rho=1/n$. Now the worst cost per slot is $3-1/n$. The mixed term of one pair, $2/n$, is never zero. The dependence on $1/n$ in the general estimate is genuine. Here the form changes with $n$.
 * **Let each copy recognize its partner.** Replace the cost by $\sum_i x_i^2+2\rho\sum_{i=1}^n x_i x_{n+i}$, keeping $\rho=1/32$. The inequality $2|ab|\le a^2+b^2$ gives a cost per slot at most $33/32$. Each matched pair keeps $B=1/16$ forever. There are only $n$ such pairs among the $n^2$. The unrestricted permutation symmetry has gone.
 
-In that last example the mean is $1/(16n)$. It can become as small as we please while the first matched pair keeps the full $1/16$.
+At $n=1$ the first and last forms agree everywhere. **Try $n=2$.** Put $x_1,x_2,y_1,y_2$ on the four unit axes in that order. Keep $x_1$ and replace $y_1$ by $y_2$. Does $B$ change?
+
+In the first form all four pairs contribute $1/16$. In the last only two do. We can still add the entries, but the sum is $1/8$ instead of $1/4$. In general the last form gives a mean of $1/(16n)$ while the first matched pair keeps the full $1/16$.
 
 ~~~sh
 python3 -B experiments/angle_blocks.py
 ~~~
 
-The first two families coincide at 32. The first and third have identical readings on the first matched pair at every size. [Compare the three columns](../reports/third-direction/copies-first.txt) before deciding which promise you could afford to leave out. These are finite quadratic forms, with no claim that they are realized by the manuscript's flags.
+The first two families coincide at 32. [Compare their next rows](../reports/third-direction/copies-first.txt). These are finite quadratic forms, with no claim that they are realized by the manuscript's flags.
 
 ## What about one cheaper branch?
 

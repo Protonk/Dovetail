@@ -58,6 +58,29 @@ class Readings(unittest.TestCase):
         self.assertEqual(float(cosine(c)), 1)
         self.assertLess(float(cosine(F(1, 2**26))), 1)
 
+    def test_exact_loss_and_one_rounding(self):
+        # The same two turns followed by a common shift to baseline one.
+        # Round the exact squared distance just once.
+        def records(u):
+            return tuple(u*u + 9 + u*t for t in (3, -3))
+
+        self.assertEqual(records(0), (9, 9))
+        self.assertEqual(records(1), (13, 7))
+        for exponent in (55, 56):
+            u = 2**exponent
+            high, low = records(u)
+            self.assertEqual(high-low, 6*u)
+            # The spacing below u^2 is half the spacing above it.
+            gap = 2**(2*exponent-53)
+            self.assertLess(high-u*u, gap)
+            self.assertEqual(float(high), u*u)
+            self.assertEqual(2*(u*u-low) < gap, exponent == 56)
+            self.assertEqual(float(low), u*u if exponent == 56 else u*u-gap)
+
+        sides = (F(1, 2**30), F(1, 2**29))
+        self.assertEqual({float(1-c*c/2) for c in sides}, {1.0})
+        self.assertEqual({float(c/2) for c in sides}, {F(1, 2**31), F(1, 2**30)})
+
     def test_two_clocks(self):
         self.assertEqual(a.mul((120, 0), a.UNIT), a.VOLTAGE)
         extra = a.div(a.VOLTAGE, (0, -30))
@@ -105,6 +128,10 @@ class Repetition(unittest.TestCase):
         self.assertNotEqual(u, v)
 
     def test_size_and_symmetry(self):
+        # The first off-diagonal entry in the table of cross pairs.
+        x1, y2 = (1, 0, 0, 0), (0, 0, 0, 1)
+        self.assertEqual(b.mixed(b.dense(F(1, 32)), x1, y2), F(1, 16))
+        self.assertEqual(b.mixed(b.matched(F(1, 32)), x1, y2), 0)
         for n in b.SIZES:
             single, both, cost = b.copies(b.dense(F(1, n)), n)
             self.assertEqual(single, F(2, n))
