@@ -2,6 +2,13 @@
 
 Use [source keys](sources/README.md). @ denotes the one-based PDF page. Replay of an external result opens a passage or exercises a consequence. It does not verify its proof. All curve claims below concern nonsingular integral models over Q.
 
+## What can two visits tell us? · 19 December 2026
+
+Status | Inputs, scope and conclusion | Evidence and replay
+---|---|---
+Finite group laws and counting | Original model and four points from page one. With the specified D, H, 70 visits and shifts 0, 1, 2 the two projections give 490 and 350 crossings each time. Their intersections give 70, 0, 70. Dropping the ordinate at 19 does not fix the middle case. The two 142-letter words have equal marginal edge multisets but 71 and 140 joint states. | [Proof and reproducible inputs](teaching/first.md), [adapter](experiments/stein_walks.py). Run `python3 -B experiments/sheets.py`.
+Finite enumeration | All 16 classes, asking for doubles at 17, then 5 or 19, then 13. Both traces have sizes 16, 4, 2, 1. At visit two, asking 5 leaves 2 and 1. Asking 19 reverses that. Missing readings remain distinct from a known infinity point. | [Recover and continue the pairs](teaching/visits.html), [operations](experiments/crossings/__init__.py). Run `python3 -B -m unittest discover -s experiments -p test_sheets.py`.
+
 ## What transports to 118081? · 19 December 2026
 
 Status | Inputs, scope and conclusion | Evidence and replay
