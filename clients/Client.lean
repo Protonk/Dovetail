@@ -1,3 +1,5 @@
+import Client.Diagonals
+import Client.AfterReading
 import Client.GramError
 import Client.GramTests
 import Client.ThirdDirection

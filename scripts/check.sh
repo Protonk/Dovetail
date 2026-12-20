@@ -22,6 +22,10 @@ audit=$(mktemp -d)
 trap 'rm -f "$audit/Audit.lean" "$audit/out" "$audit/small"; rmdir "$audit"' EXIT
 {
     echo "import Client"
+    for n in balance additiveError vertical telescope; do echo "#print axioms Dovetail.Diagonals.$n"; done
+    echo '#print axioms Client.Diagonals.rectangle'
+    for n in sufficient distinguish replay run; do echo "#print axioms Dovetail.AfterReading.$n"; done
+    for n in eastOnly losesNorth losesBranch branch; do echo "#print axioms Client.AfterReading.$n"; done
     for n in pair upper; do echo "#print axioms Dovetail.GramError.$n"; done
     echo '#print axioms Client.GramError.eight'
     for n in recover six contrast; do echo "#print axioms Dovetail.GramTests.$n"; done

@@ -1,0 +1,28 @@
+Parallelogram: sum of diagonal squares 50
+Turn / saved squared distance / after (1, 0)
++60 37 49
+-60 37 49
+Distinguished visit pairs: []
+Chord 2 8 product 16 sum 10
+Chord 4 4 product 16 sum 8
+Small triangle: gap below one 1/2305843009213693952 below half a spacing True
+Extra branch, V frame (0, 4) clock (-16/5, 12/5)
+Z sign / clock current / relative current / complex power / total |I|^2
+1 (5, 0) (3, -4) (360, 480) 9
+-1 (-7/5, 24/5) (3, 4) (360, -480) 73
+Wrong, mixed frames: 41
+At time zero, watts before and after a common quarter turn: 720 0
+Parallelogram: sum of diagonal squares 50
+Turn / saved squared distance / after (0, 1)
++60 37 38 + 3 sqrt(3)
+-60 37 38 - 3 sqrt(3)
+Distinguished visit pairs: [(2, 2)]
+Chord 2 8 product 16 sum 10
+Chord 4 4 product 16 sum 8
+Small triangle: gap below one 1/2305843009213693952 below half a spacing True
+Extra branch, V frame (0, 4) clock (-16/5, 12/5)
+Z sign / clock current / relative current / complex power / total |I|^2
+1 (5, 0) (3, -4) (360, 480) 9
+-1 (-7/5, 24/5) (3, 4) (360, -480) 73
+Wrong, mixed frames: 41
+At time zero, watts before and after a common quarter turn: 720 0
