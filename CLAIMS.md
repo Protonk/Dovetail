@@ -2,6 +2,13 @@
 
 Use [source keys](sources/README.md). @ denotes the one-based PDF page. Replay of an external result opens a passage or exercises a consequence. It does not verify its proof. All curve claims below concern nonsingular integral models over Q.
 
+## Can a sixth prime be necessary? · 19 December 2026
+
+Status | Inputs, scope and conclusion | Evidence and replay
+---|---|---
+Group argument | For homomorphisms from an abelian group $M$ to finitely many finite abelian groups, every inclusion-minimal impossible record on $k$ sites satisfies $k-1\le\dim(M/\ell M)$ for each prime $\ell$ dividing its order modulo the joint image. A torsion summand matters already for two copies of the identity on $C_2$. | [Proof by deleting one site](reports/opus-01/five.md#can-a-sixth-prime-be-necessary)
+Worked arithmetic, assuming the rank proof of §3 | On Stein's curve the bound five is attained. At $23,61,67,113,191$ every four-place projection is full. Of $3,800,520,000$ records one third occur, one ninth come from the original four points and all pass the power-of-two tests of §13. The primes were selected by search. | [Exact identities, two searches and five witnesses](reports/opus-01/five.md), [checks](experiments/test_five_replies.py). Run `python3 -B -m unittest discover -s experiments -p test_five_replies.py`.
+
 ## Which entry can I promise to keep? · 19 December 2026
 
 [Five paper inputs, first accounts, programs and later answers](reports/sol-15/README.md) · [Use the operations](paper/README.md#using-an-operation) · [Source comparison](notes/which-ten-sources.md#two-meanings-of-a-meeting)
