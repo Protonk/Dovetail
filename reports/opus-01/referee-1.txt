@@ -1,0 +1,5 @@
+You are a visiting mathematician. Your entire reading for this sitting is Which Ten? in paper/which-ten.md (the corresponding PDF and chords.svg are also there). Read the paper in full. Stay in this checkout, do not follow links, consult other materials, use other agents, or change the files. You can calculate independently. Give me your signed-off mathematical assessment directly in the response. Identify any material you could not read.
+
+Find the strongest claim in this paper that the author has failed to establish.
+
+Act as a hostile referee. Choose where to attack. Give the precise passage and push the objection through the strongest defense you can reconstruct from the paper. Say exactly what breaks downstream. If you are unable to break it, say so and give the hardest step you actually tested.
