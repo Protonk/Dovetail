@@ -1,0 +1,10 @@
+# What can the next calculation still ask?
+
+19 December 2026, Pacific time. Starting point `8fb8ee4`. These examples follow the [four signed directions](source.md#when-is-a-row-total-enough). The parameters below were selected by hand after reading the arguments, before running a table. The choices deliberately include collisions.
+
+* Go four units east, then three at a signed turn from east. Keep the squared length of the sum. Continue by one east or by one north. Test both signs of 60 degrees. Also intersect the ray at 30 degrees with a circle of radius 5 centered eight units along the baseline.
+* Rotate a chord about a point three units from the center of a circle of radius five. Compare a diameter and a perpendicular chord. For a separate precision control take sides $1,1,2^{-30}$ and round the cosine of the included angle to nearest binary64.
+* Use single-frequency RMS phasors, positive time exponent and currents into the loads. Fix $V=72+96j$ in one frame and $Z=(24/5)(3\pm4j)$ in ohms. Test a parallel branch of impedance $-30j$. Compare real powers, voltage-relative currents, and squared current magnitudes after addition. Deliberately mix the two frames once.
+* In the [rank manuscript](../../teaching/reading.md), look at §4.6.2.7 pp.190–193 and the repeated shifts on p.217 (PDF same). Use $F(x)$, squared displacement, $B(x,y)=F(x+y)-F(x)-F(y)$ and $2g(x,y)=-B(x,y)-B(x,-y)$ for disjoint blocks. Test elimination of $B$ with and without permutation symmetry and a common linear bound. At $n=1,2,4,8,16,32,33$ allow $2n$ slots of absolute value at most one. Use $F(x)=(1-\rho)\sum x_i^2+\rho(\sum x_i)^2$ for $\rho=1/n$ or $1/32$, and a control coupling only matched pairs. Test the budget $3$ times support size. These finite forms need not arise from flags.
+
+Keep the first exact output before comparing with other implementations. Use exact fractions or polynomial identities for all decisions. Diagrams may round coordinates for display. Neither curve equation, analytic precision nor any height tail is changed.
