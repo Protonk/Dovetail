@@ -10,6 +10,8 @@ The supplied [alphaXiv PDF](https://www.alphaxiv.org/abs/2612.birch-and-swinnert
 | Joint image and congruences, requested p.4 | [OAIRANK@3] Example 1.4 *Restricting to two curves*, last paragraph on p.3, translation and two bounds p.4 |
 | Two graphs of Frobenius, requested Example 1.4 | [OAIRANK@5] Example 1.5 and the evaluation map just below it |
 | The inequality used here | [OAIRANK@17] Theorem 2.8, [OAIRANK@21] proof of 1.2 and start of Proposition 3.1 |
+| What a chosen family supplies | [OAIRANK@32] Def. 3.10, Lemma 3.11, [OAIRANK@36] equation (3.5), [OAIRANK@118] §4.1 and [the formal inputs](../reports/third-direction/source.md) |
+| From a dimension to the two estimates | [OAIRANK@338] Prop. 5.20, [OAIRANK@382] interpolation, [OAIRANK@430] Prop. 7.9, [OAIRANK@452] Thm 7.29, [OAIRANK@482] Def. 7.47, §§7.6.4–7.6.7, [OAIRANK@498] §7.8 through p.505. [Read with three directions](three-labels.md). |
 | [The price of uniform shifts](origins.md) | [OAIRANK@15] Definitions 2.3, 2.5, [OAIRANK@18] Example 2.11 to Lemma 2.13, [OAIRANK@19] Proposition 2.16 pp.19–20 |
 | Return at one prime and comparison at a second | [OAIRANK@828] Ch.14 *Local conditions for recovering a point*, Theorem 14.3 pp.828–829 |
 | Rationality and independence | [OAIRANK@873] Ch.15 *Construction of independent rational points*, Theorem 15.1, §§15.5–8 pp.880–888, proof of 1.3 p.888 |
