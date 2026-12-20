@@ -24,7 +24,7 @@ $$
 
 Each of the three rounding errors is at most a half. The normalized Gram entries therefore differ from the identity by at most $2C_\Gamma/R+(C_\Gamma/R)^2$. On p.36 this $R$ grows faster than every fixed power of the manuscript’s precision parameter. This proves the required approximation for **each fixed triple**. The manuscript supplies the scales and the common field. We only needed a basis of our span.
 
-We can even leave some choices open. The [scale 64 calculation](rounding.md) bounds the height error for every integer combination of three chosen points. Either 31 or 32 works as the last coefficient.
+We can even leave some choices open. The [scale 64 calculation](rounding.md) bounds the height error for every integer combination of three chosen points. Either 31 or 32 works as the last coefficient for a relative tolerance of $3/80$. Only 32 is nearest. The two choices give opposite signs for the inner product of the second and third directions.
 
 Could we bound this error in the same way for all $T_n$ at once? Normal coordinates of lattice points are multiples of $|t|s$, where $s$ is the distance of $P_4$ from the first plane. A target halfway between adjacent planes is at distance at least $|t|s/2$ from every lattice point. Even the best covering radius grows without bound. For the specific unit normal, take $|t|s>2R$. Its scaled target is then nearer to the plane at zero than to any other layer. Rounding the third coordinate gives zero, and the normalized vector misses the unit normal by at least one. In fact, *every* vector in the rescaled lattice misses it by at least one, by looking just at its normal coordinate. This is an obstruction to uniformity of **this approximation with these lattices**. One can always start with $u,v,P_4$ when given those witnesses.
 
@@ -42,6 +42,8 @@ The printed $r_{\rm alg}$ means the actual rank throughout Proposition 3.1. Repl
 I found no later request in the forward argument to express an arbitrary rational point in our generators. The local arguments above remove the need for surjectivity at the places identified. **The specialization of the printed proof remains conditional.** I traced dependencies across Chapters 3–7 and have not verified every estimate. [The Lean route](../reports/third-direction/source.md) supplies separate evidence about the actual quantifiers.
 
 ## How does three become a lower bound?
+
+In §7.6.2 [OAIRANK@481] the proof replaces $v\operatorname{tr}(CP^\top P)$ by $vz^2\operatorname{tr}C$. [Who needs the angle?](orthogonality.md) asks what justifies that replacement. A scalar center needs only the total of the squared lengths to price the insertion there. Its competitors can change the column matrix. At fixed trace, any surviving defect in $P^\top P=z^2I$ strictly lowers the reduced minimum. The next calculation uses the value of that minimum.
 
 Here is a scalar calculation inside the much larger argument. Write $H$ for the parameter called $h_*$ in §7.6.5. It is distinct from the height scale used in rounding. Definition 7.47 [OAIRANK@482] minimizes
 
@@ -90,4 +92,4 @@ $$
 
 Finally import the mean calculation of §2.5 [OAIRANK@21] for those same laws. If the analytic order were at most two, late means would be below $5/2$. The estimates force every layout above it. This is the [one-threshold argument](../Dovetail/CommonEstimate.lean). The order is at least three, so $L''(E,1)=2c_2=0$.
 
-**Remove the imports.** We keep the exact point, quotient, height and rounding calculations and the two scalar identities. We still lack the simultaneous estimates and the identification of their score with the analytic order in the mean. Our [original unresolved interval](vanishing.md#remove-the-displayed-implication) remains unresolved. The specialization above needs neither the fourth direction nor a proof that no fourth direction exists.
+**Remove the imports.** We keep the exact point, quotient, height and rounding calculations, the [bound on the change of minimum](orthogonality.md#what-is-the-price-of-being-nearly-right) and the two scalar identities. We still lack the simultaneous estimates and the identification of their score with the analytic order in the mean. Our [original unresolved interval](vanishing.md#remove-the-displayed-implication) remains unresolved. The specialization above needs neither the fourth direction nor a proof that no fourth direction exists.

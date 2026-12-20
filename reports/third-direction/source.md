@@ -25,6 +25,46 @@ $$
 
 For the second inequality multiply the bound for the difference of the two lengths by their sum, at most $3R\|v\|$. The labels have already been chosen when $v$ is supplied. The estimate is relative and uniform over nonzero $v$. [`labels_height`](https://github.com/openai/math/blob/da599f2cecbc41da346df8a6f7af76ef37f27771/lean/OAI/NumberTheory/RankCircuits/Freeze/Label.lean#L128-L142) changes resolution and normalizes. Our [finite control](../../teaching/rounding.md) keeps the same order of quantifiers and uses a directly computed error matrix. It neither reproduces the internal scales nor requires equality of numerical height conventions.
 
+## One direction or all combinations?
+
+Start at [`labels_height` and `labels_height_single`](https://github.com/openai/math/blob/da599f2cecbc41da346df8a6f7af76ef37f27771/lean/OAI/NumberTheory/RankCircuits/Freeze/Label.lean#L128-L152). The first estimate is on a combination with internal integer coefficients. The second sets all but one coefficient to zero. [`watch_mark_ticket`](https://github.com/openai/math/blob/da599f2cecbc41da346df8a6f7af76ef37f27771/lean/OAI/NumberTheory/RankCircuits/Freeze/Watch.lean#L105-L111) takes just the upper bound in that second estimate for each index. No mixed entry is read at this call.
+
+Now follow the first estimate instead. [`Kiwi.gram`](https://github.com/openai/math/blob/da599f2cecbc41da346df8a6f7af76ef37f27771/lean/OAI/NumberTheory/RankCircuits/MW/Breeze/Kiwi.lean#L74-L97) applies it to a standard integer vector $a$. The resulting [`Palette.gram` field](https://github.com/openai/math/blob/da599f2cecbc41da346df8a6f7af76ef37f27771/lean/OAI/NumberTheory/RankCircuits/MW/Palette/Basic.lean#L23-L30) promises, for **every** such vector,
+
+$$
+\operatorname{st} q\left(\sum_i a_i y_i\right)=\rho\sum_i a_i^2.
+$$
+
+Here $q$ is the scaled quadratic form of this construction. The displayed equality only records a standard part. It could not by itself give back the relative estimate for arbitrary internal coefficients. [`Palette.scale` and `charge`](https://github.com/openai/math/blob/da599f2cecbc41da346df8a6f7af76ef37f27771/lean/OAI/NumberTheory/RankCircuits/MW/Palette/Ink.lean#L105-L134) clear an allowed denominator and apply the field to the resulting integer vector.
+
+[`Order.r_st` and `t_st`](https://github.com/openai/math/blob/da599f2cecbc41da346df8a6f7af76ef37f27771/lean/OAI/NumberTheory/RankCircuits/MW/Palette/Orders.lean#L105-L111) place the two uses side by side. For a list of allowed vectors $z_i$ the first asks for the charge at $z_i$, the second at $z_i-z_j$. The list itself may already contain combinations. Take signed axes to see what extra information a difference can require.
+
+### When is a row total enough?
+
+[`Order.center`](https://github.com/openai/math/blob/da599f2cecbc41da346df8a6f7af76ef37f27771/lean/OAI/NumberTheory/RankCircuits/MW/Palette/Orders.lean#L146-L170) pairs each index with its mirror of equal weight. The parallelogram identity eliminates the mixed term in the sum over that pair. But [`Order.Paired`](https://github.com/openai/math/blob/da599f2cecbc41da346df8a6f7af76ef37f27771/lean/OAI/NumberTheory/RankCircuits/MW/Palette/Orders.lean#L56-L63) also uses the individual entries multiplied by squared distances between flags. [`pair_st`](https://github.com/openai/math/blob/da599f2cecbc41da346df8a6f7af76ef37f27771/lean/OAI/NumberTheory/RankCircuits/MW/Palette/Orders.lean#L124-L127) is used [inside the double sum](https://github.com/openai/math/blob/da599f2cecbc41da346df8a6f7af76ef37f27771/lean/OAI/NumberTheory/RankCircuits/MW/Palette/Fill.lean#L38-L60) before taking the standard part of the total. In `Actual` the term is subtracted.
+
+Try the four directions $u,-u,v,-v$ in that order, all weights one. Give $u,v$ unit length and inner product $t$. The following finite test varies the Gram matrix in the price formula. At $t=0$ it uses the prescribed Euclidean masses. For $t\ne0$ we are asking what would be lost by checking only the totals. We make no assertion that the perturbed data satisfy the hypotheses for an `Order`.
+
+$$
+D(t)=
+\begin{pmatrix}
+0&4&2-2t&2+2t\\
+4&0&2+2t&2-2t\\
+2-2t&2+2t&0&4\\
+2+2t&2-2t&4&0
+\end{pmatrix}.
+$$
+
+Every row sums to eight. Write $p_{ij}$ for the squared distances between the four positions used to price the entries. In the ordered sum $S(t)=\sum_{ij}D_{ij}(t)p_{ij}/4$ each unordered pair occurs twice. Hence
+
+$$
+S(t)-S(0)=t(p_{14}+p_{23}-p_{13}-p_{24}).
+$$
+
+For a nonzero $t$, we may forget this angle **exactly when the two indicated sums of squared distances agree**. With positions $x,y,z,w$ on a line the difference factors as $2t(x-y)(z-w)$. In particular at $1,-1,1,-1$ the price is 24 for perpendicular directions and $97/4$ for $t=1/32$. Put the first two positions at the same place and the price becomes independent of $t$.
+
+[`GramTests.contrast`](../../Dovetail/GramTests.lean) and [`onLine`](../../clients/Client/GramTests.lean) clear the factor of two in the unordered sum. [`paired`](../../experiments/shared_heights.py) evaluates all sixteen entries directly. Run `python3 -B experiments/shared_heights.py --compare`. This is a second way to ask [who needs the angle](../../teaching/orthogonality.md). We have not identified the formal double sum with a particular trace in §7.6.2.
+
 ## Start at the zero
 
 If the order at one is $a$, locally $L(1+x)=x^a g(1+x)$ with $g(1)\ne0$. Then
@@ -39,6 +79,6 @@ So an eventual strict lower bound of $5/2$ suffices. [`HW.Radial`](https://githu
 
 Follow [`arithmetic_of_window`](https://github.com/openai/math/blob/da599f2cecbc41da346df8a6f7af76ef37f27771/lean/OAI/NumberTheory/RankCircuits/Analytic/HW.lean#L16-L49). For $r$ and the lower bound, [`exists_env`](https://github.com/openai/math/blob/da599f2cecbc41da346df8a6f7af76ef37f27771/lean/OAI/NumberTheory/RankCircuits/Analytic/HW/Model.lean#L83-L100) passes to a short equation and uses `Module.le_rank_iff` to obtain **some** independent family. This is where the route from an abstract rank inequality may change our witnesses. To work with the particular triple start at the earlier `Existence.positive` instead.
 
-The analytic step needs tests on a cofinite set of primes within a prescribed cofinite set. [`CellLong`](https://github.com/openai/math/blob/da599f2cecbc41da346df8a6f7af76ef37f27771/lean/OAI/NumberTheory/RankCircuits/Window/Cell/Tests.lean#L113-L144) asks for each $c<r$ for a bound $c'\ge c$ and exponent before the large scale and the allowed palettes. The tracks in `LayoutBound` precede all finite lists of positions, masses and signs. [`CellTests.radial`](https://github.com/openai/math/blob/da599f2cecbc41da346df8a6f7af76ef37f27771/lean/OAI/NumberTheory/RankCircuits/Window/End/Large.lean#L91-L106) and [`continued_scores`](https://github.com/openai/math/blob/da599f2cecbc41da346df8a6f7af76ef37f27771/lean/OAI/NumberTheory/RankCircuits/Analytic/HW/Continue.lean#L110-L126) make the last transfer. [`Down.arithmetic`](https://github.com/openai/math/blob/da599f2cecbc41da346df8a6f7af76ef37f27771/lean/OAI/NumberTheory/EllipticRank/Down/Test.lean#L23-L47) plugs the environment theorem and the test construction into this argument with further inputs.
+The analytic step needs tests on a cofinite set of primes within a prescribed cofinite set. [`CellLong`](https://github.com/openai/math/blob/da599f2cecbc41da346df8a6f7af76ef37f27771/lean/OAI/NumberTheory/RankCircuits/Window/Cell/Tests.lean#L113-L144) asks for each $c<r$ for a bound $c'\ge c$ and exponent before the large scale and the allowed palettes. The tracks in `LayoutBound` precede all finite lists of positions, masses and signs. [`CellTests.radial`](https://github.com/openai/math/blob/da599f2cecbc41da346df8a6f7af76ef37f27771/lean/OAI/NumberTheory/RankCircuits/Window/End/Large.lean#L91-L106) and [`continued_scores`](https://github.com/openai/math/blob/da599f2cecbc41da346df8a6f7af76ef37f27771/lean/OAI/NumberTheory/RankCircuits/Analytic/HW/Continue.lean#L110-L126) make the last transfer. [`Down.arithmetic`](https://github.com/openai/math/blob/da599f2cecbc41da346df8a6f7af76ef37f27771/lean/OAI/NumberTheory/EllipticRank/Down/Test.lean#L23-L43) plugs the environment theorem and the test construction into this argument with further inputs.
 
 This locates a route from any specified dimension to the radial inequality. The statements of [Proposition 3.1 and Theorem 2.8](../../teaching/three-labels.md#one-value-of-the-penalty-suffices) are about a different score. We have not identified a declaration proving those exact printed statements for a prescribed subgroup. In particular the choice $\lambda=50$ belongs to our calculation with the printed inequalities.

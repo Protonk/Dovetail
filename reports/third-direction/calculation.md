@@ -83,3 +83,5 @@ for w in (q, chord(q,z), chord(q,chord(z,z))):
 ~~~
 
 The new arithmetic concerns heights alone. No Euler sum, root number, analytic tail or coefficient enclosure has changed.
+
+The [follow-up calculation](../../teaching/rounding.md#can-we-answer-without-another-doubling) reuses the printed Gram line at stage six. Keeping the repeated occurrences of each height together sharpens the upper bound on $s^2$ enough to decide the last coordinate at scale 64. The [original enclosures](first.txt) and [undecided entries](labels.txt) remain available.

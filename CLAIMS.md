@@ -2,6 +2,14 @@
 
 Use [source keys](sources/README.md). @ denotes the one-based PDF page. Replay of an external result opens a passage or exercises a consequence. It does not verify its proof. All curve claims below concern nonsingular integral models over Q.
 
+## Who needs the angle? · 19 December 2026
+
+Status | Inputs, scope and conclusion | Evidence and replay
+---|---|---
+Exact finite enclosure on 234446.a1 | Given the stage-six height bounds and the endpoint recipe below, $31.5<32/s<32$. For each retained triple at scales 32 and 64 all three pairings are nonzero. The normalized squared-length error on every nonzero combination is strictly below $3/80$ relative to the squared coefficient norm. An independent-entry box fails that test for 31. Rounding at 4, 16 and 32 remains open here. | [Frozen calculation](reports/third-direction/joint-inputs.md), [first results](reports/third-direction/joint-first.txt), [endpoints and proofs](teaching/rounding.md#can-we-answer-without-another-doubling), [HLADIK@2], [HLADIK@6]. Run `python3 -B experiments/shared_heights.py`. [Controls](experiments/test_shared_heights.py) include the old box before printing.
+Reusable algebra in Lean | For a ternary quadratic form on integers, absolute error at most $m$ at the three axes and their three sums bounds the error everywhere by $4m$ times the squared coefficient norm. For the four signed directions, the change in the pair sum is the inner product times a difference of distance sums. Row totals alone miss it. | [GramTests](Dovetail/GramTests.lean), [client](clients/Client/GramTests.lean), [formal source and four-point model](reports/third-direction/source.md#when-is-a-row-total-enough). Run `lake build Client.GramTests` and `python3 -B experiments/shared_heights.py --compare`. The algebra uses cleared denominators. No flag data are constructed.
+Real-variable proof here, conditional application | For $b,\lambda>0$ and positive semidefinite $A=I+T$ of trace $r$, the minimum of $F_A$ drops below $L(rb)$ iff $T\ne0$. The drop is at most $q^2\operatorname{tr}(T^2)/\lambda$ with $q$ fixed by the scalar minimum. This permits a fourth-order error for bounded $vc$ as $z$ tends to zero. At the thin boundary $vc z^2$ can stay fixed. | [Proof and counterexample](teaching/orthogonality.md#can-we-just-keep-the-trace-at-a-scalar-center). Open `./scripts/read OAIRANK 481`, pp.481–484 and p.488. Identification with flag heights uses [OAIRANK@452] Cor. 7.32. Neither that result nor the external Lean development was verified here.
+
 ## Where does the third point enter? · 19 December 2026
 
 Status | Inputs, scope and conclusion | Evidence and replay

@@ -111,6 +111,6 @@ print(volume_sheet().rows[2])        # T_1, stages 0 through 6
 
 The last line asks whether the volume is zero. The first three intervals cannot decide. The remaining four exclude zero. The dependent triple, in row zero, has a symbolic certificate at every stage.
 
-Try [rounding all three vectors](rounding.md). One coordinate stays undecided between 31 and 32. Can we certify the estimate without deciding it?
+Try [rounding all three vectors](rounding.md). The first test leaves one coordinate undecided between 31 and 32. Can we certify the estimate before deciding it? Can we then decide it from the very same six heights?
 
 This experiment fixes a scale and varies the generators. The [argument in Chapters 3–7](three-labels.md) fixes the generators first. What permits that reversal, and how does one extra direction ever reach a complex derivative?
