@@ -6,6 +6,7 @@ import re
 import shutil
 import subprocess
 import tempfile
+from textwrap import indent
 
 ROOT = Path(__file__).resolve().parent
 SOURCE = ROOT / "which-ten.md"
@@ -18,10 +19,18 @@ HEADER = r"""
 \makeatletter
 \renewcommand{\@maketitle}{%
   \begin{center}
-    {\LARGE\@title\par}\vspace{.5em}
+    {\LARGE\@title\par}\vspace{.25em}
     {\normalfont\normalsize\@author\par}
-  \end{center}\vspace{.5em}}
+  \end{center}}
 \makeatother
+\renewenvironment{abstract}
+  {\small\setlength{\parskip}{2pt}\noindent\textbf{\abstractname.}\enspace\ignorespaces}
+  {\par\medskip}
+\newenvironment{opening}
+  {\small\setlength{\parskip}{2pt}\setlength{\LTpre}{4pt}\setlength{\LTpost}{4pt}
+   \renewcommand{\arraystretch}{.92}
+   \setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+  {\par}
 """
 MONO = ("Scale=0.85,BoldFont=DejaVuSansMono-Bold.ttf,"
         "ItalicFont=DejaVuSansMono-Oblique.ttf,BoldItalicFont=DejaVuSansMono-BoldOblique.ttf")
@@ -29,10 +38,15 @@ MONO = ("Scale=0.85,BoldFont=DejaVuSansMono-Bold.ttf,"
 
 def article(source):
     title, subtitle, author, text = source.split("\n\n", 3)
+    abstract, text = text.split("\n\n---\n\n", 1)
     fields = {"title": title.removeprefix("# "), "subtitle": subtitle, "author": author}
     front = "\n".join(f"{key}: {json.dumps(value, ensure_ascii=False)}"
                       for key, value in fields.items())
+    front += "\nabstract: |\n" + indent(abstract.removeprefix("## Abstract\n\n"), "  ")
     pages = text.replace("(chords.svg)", "(chords.pdf)").split("<!-- page -->")
+    # Fence only the LaTeX delimiters so Pandoc still typesets both Markdown tables.
+    pages[0] = ("~~~{=latex}\n\\begin{opening}\n~~~\n\n" + pages[0]
+                + "\n~~~{=latex}\n\\end{opening}\n~~~\n")
     return "---\n" + front + "\n---\n\n" + "\n\\clearpage\n".join(pages), len(pages)
 
 

@@ -4,6 +4,18 @@
 
 Adam (<adam@adampunk.com>)
 
+## Abstract
+
+On the elliptic curve $y^2+xy=x^3-x^2-79x+289$, prescribe the reduction of a rational point modulo 5, 11 and 17. Which of the twenty points modulo 13 can occur? Exactly ten. A product of four local signs tells us which ten. We prove the restriction by reciprocity and construct a rational point for every permitted record without first determining the rank.
+
+For a family of quadratic twists, we compare the observations available from rational points with those permitted by successive descents. We exhibit four local measurements for which the two lists eventually agree if and only if the 2-primary part of the Tate–Shafarevich group is finite.
+
+How long can an impossible request survive? On the twist by 118081, descent through 8 already identifies which of the sixteen 2-Selmer classes come from rational points. Yet 2,048 classes in the 16-Selmer group still accommodate a request for the point at infinity modulo 5 and 19 and the point $(4,0)$ modulo 13. At 32 none do. Fifteen multiples of one rational point supply every surviving record.
+
+Adding two more primes gives an impossible request that survives every power of two.
+
+---
+
 At 5 and 11 I want the point at infinity. At 13 I want $(5,10)$. At 17 may I have $(7,7)$? What if I ask for $(8,2)$ instead?
 
 All four replies must belong to **one rational point** of
