@@ -14,18 +14,20 @@ for folder in ("Dovetail", "clients"):
             sys.exit("unchecked Lean declaration or placeholder in "+str(p))
 PY
 lake build Client
-lake env leanchecker Dovetail.Chase
-lake env leanchecker Dovetail.Finality
-lake env leanchecker Dovetail.Reader
-lake env leanchecker Dovetail.Recognition
-lake env leanchecker Dovetail.Revision
-lake env leanchecker Dovetail.Signs
-lake env leanchecker Dovetail.Unsigned
-lake env leanchecker Client
+for file in Dovetail/*.lean clients/Client/*.lean clients/Client.lean; do
+    mod=${file#clients/}
+    lake env leanchecker "$(printf '%s' "${mod%.lean}" | tr / .)"
+done
 audit=$(mktemp -d)
 trap 'rm -f "$audit/Audit.lean" "$audit/out" "$audit/small"; rmdir "$audit"' EXIT
 {
     echo "import Client"
+    for n in product_append transfer product_weighted locate product_add onGenerators; do echo "#print axioms Dovetail.LocalSigns.$n"; done
+    for n in Attains.project exact_iff Decoder.correct Decoder.extend; do echo "#print axioms Dovetail.JointImage.$n"; done
+    for n in mem_survivors sole_iff_indispensable detects_prune; do echo "#print axioms Dovetail.VanishingTests.$n"; done
+    for n in before_implies_after before_iff_of_agreement before_iff_of_injective no_common_of_separated local_of_projection; do
+        echo "#print axioms Dovetail.Continuation.$n"
+    done
     for n in above chain; do echo "#print axioms Dovetail.$n"; done
     for n in noCross fromContact meeting crossing synchronize fromSafe toContact chase approximate fixed_iff protect equal_iff; do
         echo "#print axioms Dovetail.Reports.$n"

@@ -1307,9 +1307,9 @@ Here are the sizes of the three projections and of the simultaneous image. The l
 | Through 32 and later | 5 | 3 | 1 | 15 | $O$ |
 | Rational | 5 | 3 | 1 | 15 | $O$ |
 
-In the first two rows all eight replies at 13 occur if we release the other places. The four we gain are $(2,\pm1),(10,\pm3)$. From the third row on every combination of the three projections occurs.
+In the first two rows all eight replies at 13 occur if we release the other places. The other four are $(2,\pm1),(10,\pm3)$. From the third row on every combination of the three projections occurs.
 
-**Start with the bottom row.** At 13 both $K,T$ reduce to $O$. Their denominators on p.27 contain 13 and the numerators do not. Since they span modulo doubles, the rational image at 13 equals its double. Three doublings kill the entire group there.
+**Start with the bottom row.** At 13 both $K,T$ reduce to $O$. Their denominators on p.27 contain 13 and the numerators do not. Write any rational point as $iK+jT+2N$ since $K,T$ span modulo doubles. At 13 we see just $2N$. Do the same to $N$, then to the point left over. Our reply is eight times a point in a group of order eight.
 
 At 5 the rational image lies in the doubles, of order five. At 19 it has order three by §11. And $T$ alone gives $((2,2),(4,16),O)$ of respective orders $5,3,1$. Thus $I$ is exactly the odd part of $G$. We know all fifteen records before doing any further lifting.
 
@@ -1327,15 +1327,43 @@ $$
 $$
 We can choose any representative in $S_n$. Two choices differ by the Kummer class of a rational point. To get $H_n$ take **every point of every coset** in the image.
 
-**Through 2.** The three bits sum to zero by p.38. The last two are independent, so four cosets of size 120 pass. For instance $(2,1)$ at 13 is a non-double. Asking for it obliges us to take a non-double at exactly one of the other two places.
+**Through 2.** The three bits sum to zero by §12. The last two are independent, so four cosets of size 120 pass. For instance $(2,1)$ at 13 is a non-double. Asking for it obliges us to take a non-double at exactly one of the other two places.
 
 **Through 4.** Read just the last two places.
 $$
 \mathcal X[4]\longrightarrow G_{19}/4G_{19}\times G_{13}/4G_{13}\simeq C_4\times C_4 .
 $$
-This is onto modulo doubles since $W_2=W$. Its cokernel equals its double and is killed by four, so vanishes. By §11 both sides have order sixteen. Use these two coordinates $u,v$ on $\mathcal X[4]$, choosing a generator of each local 2-part. At 5 the bit is still their sum modulo two. Nothing has been excluded since the first test.
+This is onto modulo doubles since $W_2=W$. Its cokernel equals its double and is killed by four, so vanishes. By §11 both sides have order sixteen. Use these two coordinates $u,v$ on $\mathcal X[4]$, with the generator at 13 chosen below. At 5 the bit is still their sum modulo two. Nothing has been excluded since the first test.
 
-**How to go on.** For $1\le a\le n$ use the [maps of Kummer sequences](https://arxiv.org/pdf/2103.08530#page=2). Write $\iota_{a,n}\colon S_a\to S_n$ for inclusion on torsion and $p_{n,a}$ for the reverse map induced by multiplication by $2^{n-a}$. If $2^a J=N$ for a local representative $N$, the same $J$ gives $2^n J=2^{n-a}N$.
+**Choose the generator.** Use the signed covers $D_0,D_1$ on p.31. At 13 the multiplier is 2. With $s=t^2+t-2$ and $a=(2t+1)s-58$ the same chord gives
+$$
+Y'=d\left(a(4+2s-4x)/z-(2+4t)dz\right),\qquad x=X'/(4d).
+$$
+Both minors are units. Here are the two points and their doubles.
+
+| Cover | $v$ | Minor | $(t,z)$ | $(X',Y')$ | Twice |
+|---|---|---:|---|---|---|
+| $D_0$ | $(1,0,8,11)$ | 4 | $(12,11)$ | $(10,3)$ | $(3,-2)$ |
+| $D_1$ | $(1,5,7,9)$ | 8 | $(1,4)$ | $(2,-1)$ | $(3,2)$ |
+
+Take $R=(10,3)$ from the first line. Further doubling gives $4R=Q=(4,0)$ and $8R=O$. Hence $R$ generates $G_{13}$. Write out two of the cosets through 4.
+$$
+\begin{aligned}
+4G_{13}&=\{O,(4,0)\},\\
+2R+4G_{13}&=\{(3,-2),(3,2)\}.
+\end{aligned}
+$$
+Which coset contains $Q$? The first. Which must we double to get $Q$? The second. Doubling the first gives $O$ twice.
+
+Thus with $O$ at 5 and 19 and $Q$ at 13, the sole matching pair through 4 is $(0,0)$. The point of order two belongs to the **zero** class. The two points representing the class of order two both have order four.
+
+<!-- page -->
+
+## Can we take zero with us?
+
+Enter zero in $S_2$. It gives us the requested record. Now include this entry in $S_3$. We have just seen why we lose the reply at 13.
+
+For $1\le a\le n$ use the [maps of Kummer sequences](https://arxiv.org/pdf/2103.08530#page=2). Write $\iota_{a,n}\colon S_a\to S_n$ for inclusion on torsion and $p_{n,a}$ for the reverse map induced by multiplication by $2^{n-a}$. If $2^a J=N$ for a local representative $N$, the same $J$ gives $2^n J=2^{n-a}N$.
 
 | Map | Local coset | Image in $\mathcal X$ |
 |---|---|---|
@@ -1351,13 +1379,41 @@ Since four kills $\mathcal X[2^\infty]$, inclusion from level 4 accounts for eve
 | 16 | $(0,0,4v\bmod 8)$ | 2 | 8 |
 | 32 and later | $(0,0,0)$ | 1 | 0 |
 
+At 8 we need $2v=4\bmod 8$. Both $(0,2)$ and $(2,2)$ work. Project either answer to the test through 4. On $\mathcal X$ this doubles the pair in $C_4\times C_4$. We get $(0,0)$ both times. Including that pair again would leave us at $(0,0)$.
+
 Multiply the third column by $30,15,15,15$ respectively to recover the joint counts. At 8 the kernel is $\{0,\bar U\}$ and the two inputs giving the request are $\bar L,\bar V$. Indeed $j(w)$ gives $(2\lambda_{19}(w),2\lambda_{13}(w))$ in our coordinates. At 16 the last bit is $v\bmod2$, or $B_2(x,U)$ for $x$ the projection to $W$ of the chosen lift through 4.
 
 At 32 **all sixteen** give the identity coset, even on projection to every earlier level.
 
-**Could we have kept just the zero class at 8?** It admits precisely $8G$. Multiples of $T$ give all fifteen records there. To discard the rest we need $I\subseteq8G$. On p.39 we used the descent for this direction, starting with the fact that $K,T$ span modulo doubles.
+**Could we have kept just the zero class at 8?** It admits precisely $8G$. Multiples of $T$ give all fifteen records there. To discard the rest we need $I\subseteq8G$. We proved this direction by writing each point in terms of $K,T$ modulo doubles three times.
 
-On 1281 the zero class again admits only $O$ at 13. We would lose seven genuine replies.
+On 1281 zero in $S_3$ again admits only $O$ at 13. We would lose seven genuine replies. The fibre above zero in $\mathcal X[8]$ contains all the rational Kummer classes and already supplies all eight replies.
+
+<!-- page -->
+
+## How many entries can we make?
+
+Count actual Selmer classes giving our request. The two coordinates above counted their **images** in $\mathcal X$. Each matching image gives a whole fibre. Since the rank is two and there is no rational 2-torsion, that fibre has $4^n$ members through $2^n$. They all work since rational records have odd order.
+
+| Through | Matching images | Entries | Continuations per entry |
+|---|---:|---:|---:|
+| 2  | 1 | 4 | 4 |
+| 4  | 1 | 16 | 8 |
+| 8  | 2 | 128 | 16 |
+| 16 | 8 | 2048 | 0 |
+| 32 | 0 | 0 |  |
+
+**Can we divide one row by the preceding one?** Only if every old entry has the same number of continuations. First check that each matching image has a preimage under doubling in the next row, until 32.
+
+* Through 2 the matching image is zero. Through 4 it is again zero.
+* Both matches through 8 double to the match through 4.
+* Through 16 take any $u$ and either odd $v$. Doubling gives $(0,2)$ or $(2,2)$, four times each.
+
+Having lifted the image, take any representative of the lift. Its projection may miss the old entry. The discrepancy is now a rational Kummer class. Subtract the class of the same rational point at the higher level. This repairs the projection without changing any requested coset. There are four ways to do this per lifted image, since reduction of the rational classes modulo $2^{n+1}$ to classes modulo $2^n$ has kernel of size four.
+
+Thus every one of the 128 entries through 8 has sixteen continuations. All 2048 entries through 16 fail at once.
+
+**What did knowing the rational classes buy us?** Through 8 we already had $W_3=R_d$. Project any of those 128 entries all the way back to $W$. It gives a rational class. Yet none of the 128 comes from a rational point. Such a point would have to give $Q$ at 13.
 
 <!-- page -->
 
@@ -1368,18 +1424,7 @@ $$
 Y-X=j(P_2+L),\qquad -Y-X=j(P_2).
 $$
 
-Add two lines to the calculation on p.31. At 13 the multiplier is 2. With $s=t^2+t-2$ and $a=(2t+1)s-58$ the same chord gives
-$$
-Y'=d\left(a(4+2s-4x)/z-(2+4t)dz\right),\qquad x=X'/(4d).
-$$
-Both minors are units. Here are the two points and their doubles.
-
-| Cover | $v$ | Minor | $(t,z)$ | $(X',Y')$ | Twice |
-|---|---|---:|---|---|---|
-| $D_0$ | $(1,0,8,11)$ | 4 | $(12,11)$ | $(10,3)$ | $(3,-2)$ |
-| $D_1$ | $(1,5,7,9)$ | 8 | $(1,4)$ | $(2,-1)$ | $(3,2)$ |
-
-Put $X_n=\iota_{2,n}X$, $Y_n=\iota_{2,n}Y$ and $\Delta_n=Y_n-X_n$. From 8 on, both give the identity coset at 5 and 19. Indeed doubling kills the 2-part at 5 and $L$ is a double at 19, where the 2-part has order four. At 13 we now read actual points.
+Put $X_n=\iota_{2,n}X$, $Y_n=\iota_{2,n}Y$ and $\Delta_n=Y_n-X_n$. From 8 on, $X_n,Y_n$ give the identity coset at 5 and 19. Indeed doubling kills the 2-part at 5 and $L$ is a double at 19, where the 2-part has order four. At 13 we now read actual points.
 
 | Through | $X_n$ | $Y_n$ | $\Delta_n$ |
 |---|---|---|---|
@@ -1389,7 +1434,32 @@ Put $X_n=\iota_{2,n}X$, $Y_n=\iota_{2,n}Y$ and $\Delta_n=Y_n-X_n$. From 8 on, bo
 
 **Read across.** At 8 the difference gives our request. Had we kept 47 instead, replacing $Y$ by $-Y$, we would get $O$. Indeed $\lambda_{13}+\lambda_{47}=\lambda_{233}$ on $W$. Between lifts agreeing at 233, keeping 47 keeps the doubled point at 13.
 
-**Read down.** Each row starts afresh by inclusion. To continue $\Delta_3$ we need a class projecting to it. Choose any $Z\in S_2$ above $P_2+L$, possible since $W_2=W$. For every $n\ge2$
+**Cover the first column.** I have entered one of two classes through 8.
+
+| My entry | At 5 | At 19 | At 13 |
+|---|---|---|---|
+| $\Delta_3$ | $O$ | $O$ | $(4,0)$ |
+| $2X_3$ | $O$ | $O$ | $(4,0)$ |
+
+At 13, $Y_3$ gives the negative of the point given by $X_3$. Subtracting the first point from its negative or doubling the first gives $Q$.
+
+Give me the same three replies through 16. Hand me $X_4$. At 13 it gives $4R=Q$. At 5 and 19 doubling the identity cosets still allows $O$. It works whichever row I used.
+
+Now **continue my entry**. Can you still hand me $X_4$?
+
+<!-- page -->
+
+## Which entry did we keep?
+
+Look at 113. We can disprove equality of classes at a place where I made no request. The group has order $8\cdot15$. Two representatives of one coset through 8 differ by $8N$. Multiplying by 15 kills that difference. Let $N_X,N_Y$ represent $X,Y$ there through 4. We computed on p.31
+$$
+30N_X=30N_Y=(44,15).
+$$
+Uncover the column. On the first row read $15(2N_Y-2N_X)=O$. On the second read $15(4N_X)=2(44,15)=(70,0)$. No one class can continue both rows. Its projection has only one reading at 113.
+
+Which row did $X_4$ continue? Project it. Multiplication by two on the included torsion gives $p_{4,3}X_4=2X_3$, the second row.
+
+**Keep the first row.** To continue $\Delta_3$ we need a class projecting to it. Choose any $Z\in S_2$ above $P_2+L$, possible since $W_2=W$. For every $n\ge2$
 $$
 p_{n+1,n}(\iota_{2,n+1} Z)=\iota_{1,n}(P_2+L)=\Delta_n .
 $$
@@ -1399,11 +1469,18 @@ We can check the reply directly. Since $P_2+L=V+T$ has bit 1 at 13, a representa
 
 Neither endpoint lifts once. Its image in $\mathcal X$ has order four since it doubles to $\bar L\ne0$. It cannot itself be a double in the 2-primary group. The difference lifts once but cannot lift twice since its image is $\bar V\ne0$ and four kills this group. This happens at **every** level from 4 on, even after the last impossible reply has disappeared.
 
+**Change the order.** Take $A,B$ to be the sets of continuations through 16 of the first and second rows respectively. Project straight to the test through 4 by $p=p_{4,2}$. Both rows project to zero there, since $2(Y-X)=4X=0$.
+
+If I tell you the row before you hand me the continuation, you can promise to keep zero through 4. If I tell you afterwards, you cannot. In [`Dovetail.Continuation`](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Continuation.lean) these two sets of earlier entries are `after` and `before`.
+$$
+p(A)\cap p(B)=\{0\},\qquad p(A\cap B)=\varnothing .
+$$
+
 <!-- page -->
 
 ## What permits us to stop?
 
-Take any elliptic curve over $\mathbb Q$ and any fixed finite list of good odd primes. Form $G,I,H_n$ as on p.39. Suppose the rational points we have in hand generate a group $J$ of records. Then
+Take any elliptic curve over $\mathbb Q$ and any fixed finite list of good odd primes. Form $G,I,H_n$ as at the start of §13. Suppose the rational points we have in hand generate a group $J$ of records. Then
 $$
 J\subseteq I\subseteq H_n .
 $$
@@ -1432,7 +1509,7 @@ Doubling eventually kills the 2-part and permutes the odd part. Thus the eventua
 
 If $H_m/I$ has exponent $2^e>1$, the first equality with $I$ comes exactly at $m+e$. One step earlier the quotient still has a nonzero multiple by $2^{e-1}$. If $H_m=I$ we know only that equality came by $m$.
 
-Here $m=2$. Modulo $I$, the last two coordinates of $H_2$ run freely over $C_4\times C_8$ and determine the first by parity. Thus $e=3$. The last change comes at $2^{2+3}=32$. We could list all the rational records on p.39. What we have just dated is when we can admit **every Selmer class** and accept a record on the strength of its passing the test.
+Here $m=2$. Modulo $I$, the last two coordinates of $H_2$ run freely over $C_4\times C_8$ and determine the first by parity. Thus $e=3$. The last change comes at $2^{2+3}=32$. We could list all the rational records before lifting. What we have just dated is when we can admit **every Selmer class** and accept a record on the strength of its passing the test.
 
 <!-- page -->
 

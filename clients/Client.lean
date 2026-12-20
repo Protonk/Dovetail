@@ -1,3 +1,7 @@
+import Client.UsingLocalSigns
+import Client.UsingJointImage
+import Client.VanishingTests
+import Client.Continuation
 import Dovetail.Reader
 import Dovetail.Recognition
 import Dovetail.Revision
