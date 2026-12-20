@@ -1,0 +1,10 @@
+179 order 160 theta 167 bit 0 square False
+263 order 240 theta 108 bit 1 square False
+613 order 624 theta 122 bit 0 square True
+751 order 720 theta 156 bit 0 square True
+769 order 768 theta 574 bit 1 square False
+811 order 832 theta 153 bit 0 square True
+883 order 880 theta 640 bit 1 square False
+1193 order 1232 theta 371 bit 0 square True
+1321 order 1296 theta 884 bit 1 square True
+{False: 263, True: 1321}

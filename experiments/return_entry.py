@@ -4,10 +4,11 @@ The coordinates K,T,Z,X use the paper's Kummer sequences and descent.
 Z is any lift of the label P_2 through four. See reports/return.
 No choice of representatives of the actual covers is computed here.
 """
+import argparse
 from itertools import product
 
 import which_ten as w
-from twist_directions import cubic
+from twist_directions import cubic, rows
 
 
 def plus(n, x, y):
@@ -45,11 +46,13 @@ def carry(e, fixed=X4):
     return minus(4, fixed, include(e))
 
 
-def exchange(u, v):
-    """Two fixed moves from u to v. Return their iterates starting at u."""
+def exchange(u, v, start=None):
+    """Two moves taking u to v. Keep the moves fixed when varying the start."""
     step = minus(4, v, u)
     total = plus(4, u, v)
-    add, reflect = [u], [u]
+    if start is None:
+        start = u
+    add, reflect = [start], [start]
     for _ in range(4):
         add.append(plus(4, add[-1], step))
         reflect.append(minus(4, total, reflect[-1]))
@@ -82,7 +85,30 @@ def search():
             return
 
 
-if __name__ == "__main__":
+def detections():
+    """Repeat the search without assuming a square root of d."""
+    d = 118081
+    seen = {}
+    for q in range(3, 5000, 2):
+        if not w.prime(q) or (234446*d) % q == 0 or len(rows(q)) != 1:
+            continue
+        ((root, mask),) = rows(q)
+        squares = {x*x % q for x in range(q)}
+        size = 1 + sum(1 if y2 == 0 else 2 if y2 in squares else 0
+                       for y2 in (cubic(x, d) % q for x in range(q)))
+        if size % 16:
+            continue
+        split = d % q in squares
+        bit = (mask >> 1) & 1
+        print(q, "order", size, "theta", root, "bit", bit, "square", split)
+        if bit:
+            seen.setdefault(split, q)
+            if len(seen) == 2:
+                break
+    print(seen)
+
+
+def first():
     early, late = set(entries(3)), set(entries(4))
     carried = {carry(e) for e in early}
     print("through 8, through 16, carried, matching carried",
@@ -105,3 +131,12 @@ if __name__ == "__main__":
     print("q, sqrt(d), order, N, 8N, size of 16G, 8N in 16G")
     for case in search():
         print(*case)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--next", action="store_true", help="allow nonsquare d")
+    if parser.parse_args().next:
+        detections()
+    else:
+        first()

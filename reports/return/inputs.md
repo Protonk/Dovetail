@@ -19,3 +19,11 @@ Use $S_n$ for the test through $2^n$. Test the following separately.
 * The predicted difference after two additions is $\iota_{1,4}(P_2)$. Check the places already used. Search in increasing order among good odd primes below 500 where $d$ is a square and $h$ has just one root. Use the smaller square root of $d$. Test $8N$ modulo $16G_q$ on the transported $P_2$. Save the first detection. No minimality claim among other places.
 
 The finite group calculation takes the Kummer sequence, absence of rational 2-torsion, the two rational generators modulo doubles and the two coordinates on $\mathcal X[4]$ from the paper. No estimates or analytic inputs. Keep the two calculations independent of the global identification of any chosen lifts.
+
+## After the first run
+
+All 21 primes tried below 500 have group order indivisible by 16. Keep that search. Now try good odd primes below 5000 where $h$ has one root. Count points by summing the quadratic character of the twist cubic. Test divisibility of the order by 16 and the bit on $P_2$ first. Record the first success for each square class of $d$ and check by addition. A nonsquare requires a local representative on the twist with the prescribed bit. It cannot use the coordinate change with a square root in the ground field.
+
+## After checking the third move
+
+The two possible third moves coincide from every class over $b$. Drop the requirement to repeat a fixed instruction, keeping $x,y$ fixed. Start at any of the sixteen classes over $b$. Keep only the projections to the two rows and the abscissa at 263 after each move, with a separate value for $O$. Run all sixteen four-letter words in translation and reflection. Count words, sequences of actual classes and records separately. Take one more step, then try to reconstruct the full class sequence from the resulting record and one known class. Try the same reconstruction with that class covered. For longer walks require a proof.
