@@ -1,6 +1,6 @@
 {
   "retrieved": "2026-12-18",
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "sources": {
     "MANIN": {
       "author": "Ju. I. Manin",
@@ -2599,6 +2599,82 @@
         }
       ],
       "gap": "Illinois abstract consulted online, Crossref record cached. The companion proves the four-point estimate it uses."
+    },
+    "CRSURVEY": {
+      "author": "Nicolas Brisebarre, Guillaume Hanrot, Jean-Michel Muller and Paul Zimmermann",
+      "title": "Correctly-rounded evaluation of a function: why, how, and at what cost?",
+      "version": "HAL-04474530v3, 18 February 2025",
+      "url": "https://hal.science/hal-04474530v3/document#page=8",
+      "passage": "§4.1 pp.7–8 and Definition 4.3 n.7 p.9 (PDF 8–10)",
+      "pdf_page": 8,
+      "question": "When will a shrinking enclosure settle a rounding, and what happens at equality?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/CRSURVEY.pdf",
+          "url": "https://hal.science/hal-04474530v3/document",
+          "sha256": "5ebe8826164bc89e4dcf14c1f6f9a9805f1eff3f09795258082168d1d713634f",
+          "role": "text",
+          "pages": 35
+        }
+      ]
+    },
+    "RLIBM": {
+      "author": "Mridul Aanjaneya and Santosh Nagarakatte",
+      "title": "Fast Polynomial Evaluation for Correctly Rounded Elementary Functions using the RLIBM Approach",
+      "version": "CGO 2023, 95–107, doi:10.1145/3579990.3580022",
+      "url": "https://www.cs.rutgers.edu/~santosh.nagarakatte/papers/cgo-2023-rlibm.pdf#page=4",
+      "passage": "§2.2, Figs. 3–5, pp.98–99 (PDF 4–5)",
+      "pdf_page": 4,
+      "question": "Which comparisons does rounding to odd preserve for the next rounding?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/RLIBM.pdf",
+          "url": "https://www.cs.rutgers.edu/~santosh.nagarakatte/papers/cgo-2023-rlibm.pdf",
+          "sha256": "623fce9a8b5fb019ee2d0c36e82dc312f4a47528090897c5e2a7bb10a2fb430f",
+          "role": "text",
+          "pages": 13
+        }
+      ]
+    },
+    "CLINGER": {
+      "author": "William D. Clinger",
+      "title": "How to Read Floating Point Numbers Accurately",
+      "version": "University of Oregon CIS-TR-90-01, 5 June 1990",
+      "url": "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/ba79372c-1283-483a-9915-24e45d1417dd/content#page=9",
+      "passage": "Figs. 3–4, unnumbered sheets (PDF 8–9). PLDI 1990, doi:10.1145/93548.93557, pp.97–98 (PDF 6–7)",
+      "pdf_page": 9,
+      "question": "What does the fallback retain from the first attempt?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/CLINGER.pdf",
+          "url": "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/ba79372c-1283-483a-9915-24e45d1417dd/content",
+          "sha256": "30e03e5c0bafeb57182e196a34b854ca9bc28481ae262c6dca47d9e695bd33a9",
+          "role": "text",
+          "pages": 13
+        }
+      ]
+    },
+    "ULP": {
+      "author": "Jean-Michel Muller",
+      "title": "On the definition of ulp(x)",
+      "version": "INRIA RR-5504, February 2005, HAL inria-00070503",
+      "url": "https://dci.dci-gitlab.cines.fr/webextranet/_downloads/3dcece7eb6f5e034991e8d171c994c5b/muller.ulp.pdf#page=6",
+      "passage": "§1 p.3 (PDF 6). LIP RR 2005-09, §1 p.1 (PDF 3)",
+      "pdf_page": 6,
+      "question": "How far is a power of two from each of its two neighbors?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/ULP.pdf",
+          "url": "https://dci.dci-gitlab.cines.fr/webextranet/_downloads/3dcece7eb6f5e034991e8d171c994c5b/muller.ulp.pdf",
+          "sha256": "8be54a4bc552b7d334ac215beb8b223634ea6b8109f85af583bba81bd45d31e1",
+          "role": "text",
+          "pages": 20
+        }
+      ]
     }
   }
 }

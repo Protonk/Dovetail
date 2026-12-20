@@ -1,0 +1,17 @@
+Interval s^2 in 1022981/1000000 1037449/1000000
+scale | last coordinate to nearest
+32 | 16
+64 | ?
+128 | 63
+256 | ?
+With the trial point s^2 in 1022981/1000000 1056699089479563/1024000000000000
+scale | last coordinate to nearest
+32 | 16
+64 | 32
+128 | 63
+256 | ?
+x | first | trial | integer | half | quarter | odd quarter
+3149/100 | True | False | 31 | 63/2 | 63/2 | 125/4
+63/2 | True | False | tie | 63/2 | 63/2 | 63/2
+3151/100 | True | True | 32 | 63/2 | 63/2 | 127/4
+3163/100 | True | True | 32 | 63/2 | 127/4 | 127/4

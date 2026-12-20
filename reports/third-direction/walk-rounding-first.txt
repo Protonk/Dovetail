@@ -1,0 +1,16 @@
+exact minus M: -7 0 9
+first operation | offsets from M | final offsets from A in full gaps
+106 round | 0 0 0 | 0 0 0
+107 round | 0 0 16 | 0 0 1
+54 to_odd | 0 0 0 | 0 0 0
+55 to_odd | -72057594037927936 0 72057594037927936 | 0 0 1
+x | direct offset from A in baseline units | by input
+-3 | -4 | -4
+-4503599627370497/4503599627370496 | -4 | -4
+-1 | 0 | 0
+9007199254740991/4503599627370496 | 0 | 0
+2 | 8 | 8
+3 | 8 | 8
+x | odd at 55 minus A | square after moving to baseline one
+1 | 72057594037927936 | 12
+3/2 | 72057594037927936 | 13
