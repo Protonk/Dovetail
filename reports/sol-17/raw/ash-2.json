@@ -1,0 +1,67 @@
+{
+  "author": {
+    "utc": "2026-12-20T18:36:26.983055+00:00",
+    "rule": "departure",
+    "switch": 0,
+    "root": 7,
+    "word": "TRTT"
+  },
+  "calls": [
+    {
+      "utc": "2026-12-20T18:38:02.224114+00:00",
+      "book": 1,
+      "stage": "early",
+      "call": "?",
+      "note": "Start 4 fits the opening 263=1 and departure 1321=0. Both 4 R and 4 T give those initial marks.\n"
+    },
+    {
+      "utc": "2026-12-20T18:38:04.807829+00:00",
+      "book": 1,
+      "stage": "last",
+      "call": "T",
+      "note": "Opening 263 changes from 1 to 0; T.\n"
+    },
+    {
+      "utc": "2026-12-20T18:38:07.745507+00:00",
+      "book": 2,
+      "stage": "early",
+      "call": "?",
+      "note": "4 TR and 4 TT both fit all past marks and solution, including the current departure. The second letter cannot affect any mark printed so far.\n"
+    },
+    {
+      "utc": "2026-12-20T18:38:10.305347+00:00",
+      "book": 2,
+      "stage": "last",
+      "call": "R",
+      "note": "263 unchanged, hence R.\n"
+    },
+    {
+      "utc": "2026-12-20T18:38:13.409789+00:00",
+      "book": 3,
+      "stage": "early",
+      "call": "?",
+      "note": "Start 4 and histories TRR, TRT agree on every visible mark. The hint belongs to departure, so either next instruction fits.\n"
+    },
+    {
+      "utc": "2026-12-20T18:38:16.249528+00:00",
+      "book": 3,
+      "stage": "last",
+      "call": "T",
+      "note": "263 changes from 0 to 1, hence T.\n"
+    },
+    {
+      "utc": "2026-12-20T18:38:19.218738+00:00",
+      "book": 4,
+      "stage": "early",
+      "call": "?",
+      "note": "4 TRTR and 4 TRTT are the two rival extensions, with identical printed departure marks.\n"
+    },
+    {
+      "utc": "2026-12-20T18:38:21.724879+00:00",
+      "book": 4,
+      "stage": "last",
+      "call": "T",
+      "note": "Opening 263=1 and last 263=0, hence T.\n"
+    }
+  ]
+}

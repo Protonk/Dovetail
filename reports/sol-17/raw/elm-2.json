@@ -1,0 +1,67 @@
+{
+  "author": {
+    "utc": "2026-12-20T18:36:26.982208+00:00",
+    "rule": "return",
+    "switch": 0,
+    "root": 7,
+    "word": "TRTT"
+  },
+  "calls": [
+    {
+      "utc": "2026-12-20T18:37:56.748534+00:00",
+      "book": 1,
+      "stage": "early",
+      "call": "?",
+      "note": "Start 2 with R or start 4 with T. Both openings have 263=1 and both returns have 1321=1.\n"
+    },
+    {
+      "utc": "2026-12-20T18:38:00.227972+00:00",
+      "book": 1,
+      "stage": "last",
+      "call": "T",
+      "note": "The last 263 differs from the opening 263, hence T. Together with the return hint 1321, this also fixes c=1, since 1321 xor 263=c at a single label, and c is invariant.\n"
+    },
+    {
+      "utc": "2026-12-20T18:38:04.214706+00:00",
+      "book": 2,
+      "stage": "early",
+      "call": "R",
+      "note": "The preceding return hint was 1321=1. That is also the current departure value. The current return hint agrees, proving R. Equivalently c=1 from the preceding book implies the current departure 1321=0 xor 1=1.\n"
+    },
+    {
+      "utc": "2026-12-20T18:38:07.149146+00:00",
+      "book": 2,
+      "stage": "last",
+      "call": "R",
+      "note": "The two 263 marks agree, independently proving R.\n"
+    },
+    {
+      "utc": "2026-12-20T18:38:10.305345+00:00",
+      "book": 3,
+      "stage": "early",
+      "call": "T",
+      "note": "The preceding return 1321=1 is the current departure 1321, and the new return 1321=0. T is the sole instruction flipping this value.\n"
+    },
+    {
+      "utc": "2026-12-20T18:38:13.270386+00:00",
+      "book": 3,
+      "stage": "last",
+      "call": "T",
+      "note": "The last 263 differs from the opening, also proving T.\n"
+    },
+    {
+      "utc": "2026-12-20T18:38:16.164540+00:00",
+      "book": 4,
+      "stage": "early",
+      "call": "T",
+      "note": "The 1321 reading changes from the preceding return 0 to the present return 1, hence T.\n"
+    },
+    {
+      "utc": "2026-12-20T18:38:19.218485+00:00",
+      "book": 4,
+      "stage": "last",
+      "call": "T",
+      "note": "263 changes from 1 to 0, confirming T.\n"
+    }
+  ]
+}
