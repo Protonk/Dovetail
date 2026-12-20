@@ -2,6 +2,8 @@
 
 For current work use [the question](README.md) and [the open file](RETURN.md). The entries below are dated records of earlier intentions. They may give instructions or counts superseded by later work. This map and the linked material travel with a plain copy.
 
+**19 December, after the release.** [What we knew at the time](teaching/independent.md) preserves both the local revision preceding the release PR and the later revision before we learned of it. We began [teaching from the examples](teaching/README.md). The new rank and finiteness results enter as explicit hypotheses. [Two termination arguments](teaching/computing.md) explain what they would change about the original wager.
+
 Earlier question | What it contributed to the last revision | What to keep separate
 ---|---|---
 [What does agreement buy?](notes/first.md) | [Witnesses](notes/small.md), [conditions for stopping](notes/readings.md) and [the first calculations](notes/first-run.txt) | The [leading term, prime product and independence questions](notes/audit.md) have different targets.

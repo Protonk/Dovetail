@@ -1,0 +1,23 @@
+# Two walks and one witness
+
+**First report · 19 December 2026**
+
+Can the same two visits agree at both primes? At 13 there are 490 agreements. At 19 there are 350. Moving one start by $H$ wipes out every common witness. Moving it once more brings 70 back.
+
+[Work through the first chapter](first.md) · [Open the offline experiment](visits.html) · [Read the paper](../paper/which-ten.md)
+
+1. **What we had.** [Two dated snapshots](independent.md) preserve the argument before the public PR and before we learned of it. On Stein's curve our independent rank proof gives four. The analytic tests left two or four. The twist by 118081 already had a proof of both values at two.
+2. **How to use the collection.** The paper keeps its own argument. Each new chapter starts with a question, gives a calculation, and puts the reusable operation and its limits beside the first use. [The ledger](../CLAIMS.md) carries hypotheses and replays. The [reading room](reading.md) pins the external results separately. Removing an external implication leaves a stated problem.
+3. **What would settle the derivative?** [Three directions at two primes](vanishing.md) already suffice for the proposed forward inequality. The reverse construction and the finiteness theorem play no part in that inference. [Joint restrictions](joint.md) gives a plane calculation, two actual Frobenius graphs and the quantifier comparison with Chapters 14 and 15.
+4. **What runs now?** [The small library](../experiments/crossings) retains visits, unknown readings and witnesses. [The three calculations](first.md) produce 70, 0, 70 joint agreements, 71 versus 140 joint states, and equal-sized pairs that answer the same next question differently. [The two searches](computing.md) explain how either proposed route would defeat the original undecidability wager.
+5. **What comes next?** On 118081, keep the individual lifts in [the chase](../paper/which-ten.md#how-many-entries-can-we-make) and compare projection with inclusion. Then try a signed pair of [modular-symbol paths](../notes/paths.md) and the [Flight readers](../reports/flight/first.md). For each use, keep the actual map and the information available at the time of the request. A new mathematical observation belongs in its own adapter. The renderer needs only cells.
+
+Run in a local copy with Python 3.9 or later. Open `teaching/visits.html` from disk for the selectable crossings. No server or installation is needed.
+
+~~~sh
+python3 -B experiments/sheets.py
+python3 -B experiments/sheets.py --pair 2 40 0
+python3 -B experiments/frobenius.py
+~~~
+
+All uses of the December release in these chapters are conditional. The external formalization has not been built or independently verified here.

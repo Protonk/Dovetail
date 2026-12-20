@@ -1,8 +1,10 @@
 # Dovetail
 
-Dovetail is a paper and a Lean proof library about the Birch and Swinnerton-Dyer conjecture. One search raises a lower bound on the rank of an elliptic curve. Another lowers an upper bound on the order of vanishing of its $L$-function at $s=1$. **When can we certify the date of their last revision?**
+Dovetail teaches the Birch and Swinnerton-Dyer rank problem through a paper, experiments and a Lean library. One search raises a lower bound on the rank of an elliptic curve. Another lowers an upper bound on the order of vanishing of its $L$-function at $s=1$. **When can we certify the date of their last revision?**
 
 [Read the paper (PDF)](paper/which-ten.pdf) · [Use the library](paper/README.md#using-an-operation) · [Try the five cards](onboarding/README.md)
+
+Start with [two walks](teaching/first.md). At 13 they agree 490 times. At 19 they agree 350 times. Can you find one pair of visits that works at both? [Chapters and experiments](teaching/README.md)
 
 ## The paper
 
@@ -20,7 +22,7 @@ The library uses Lean and Std. The paper supplies the arithmetic arguments for t
 
 Alice has found four independent rational points. Bob has certified a nonzero fourth derivative. Both write four on Tuesday. What could they learn on Friday that would prove Tuesday was the last change? [The two dates](notes/finality.md)
 
-The [Clay problem](https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf#page=2) asks whether rank and order agree for every elliptic curve over the rationals. On [389a1](notes/389.md) we can certify both at two. On [Stein’s curve](notes/strip.md) the rank is four. The order could still be two or four. The general question remains open here.
+The [Clay problem](https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf#page=2) asks whether rank and order agree for every elliptic curve over the rationals. Our [independent investigation](teaching/independent.md) gives rank four on Stein’s curve and leaves order two or four. [Why would the second derivative vanish?](teaching/vanishing.md) isolates exactly what the proposed [December proof](teaching/reading.md) would supply, pending independent verification.
 
 ## Reproduce
 

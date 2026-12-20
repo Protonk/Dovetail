@@ -1,5 +1,6 @@
 import unittest
 from collections import Counter
+from itertools import product
 from xml.etree import ElementTree as ET
 
 from crossings import UNKNOWN, after, compare, cross, fork, forget, walk
@@ -14,6 +15,24 @@ def step(x, delta):
 
 
 class Sheets(unittest.TestCase):
+    def test_three_directions(self):
+        self.assertEqual(len(curve.points(3)), 7)
+        for places, basis, expected in (((17, 5), (0, 1, 3), 8),
+                                        ((17, 5), (0, 1, 2), 4),
+                                        ((17, 5, 11), (0, 1, 2, 3), 16)):
+            # Represent a coset by the entire subset of the local group.
+            def measure(p, v):
+                z = read(p)(v)
+                return frozenset(curve.add(p, z, curve.add(p, t, t)) for t in curve.points(p))
+
+            seen = set()
+            for bits in product((0, 1), repeat=len(basis)):
+                v = [0]*4
+                for k, b in zip(basis, bits):
+                    v[k] = b
+                seen.add(tuple(measure(p, tuple(v)) for p in places))
+            self.assertEqual(len(seen), expected)
+
     def test_two_graphs(self):
         self.assertEqual(frobenius.count(13), (20, 160, -6, 10))
         self.assertEqual(frobenius.count(19), (28, 336, -8, 26))

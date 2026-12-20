@@ -2,6 +2,17 @@
 
 Use [source keys](sources/README.md). @ denotes the one-based PDF page. Replay of an external result opens a passage or exercises a consequence. It does not verify its proof. All curve claims below concern nonsingular integral models over Q.
 
+## What forces the quadratic coefficient to vanish? · 19 December 2026
+
+The [independent copies](teaching/independent.md) preserve the earlier obligations. [Source versions and verification scope](teaching/reading.md) apply to the following entries only. The December implications are external hypotheses. The local build neither imports their proofs nor runs their comparator.
+
+Status | Inputs, scope and conclusion | Evidence and replay
+---|---|---
+Independent finite calculation | On 234446.a1 the quotient readings at 17 and 5 distinguish eight combinations of $P_1,P_2,P_4$ and only four of $P_1,P_2,P_3$. With no rational 2-torsion this certifies three directions. At 13 and 19 direct enumeration over quadratic fields gives the first two Frobenius traces $(-6,10)$ and $(-8,26)$. | [Rows](teaching/vanishing.md), [graph calculation](teaching/joint.md), [checks](experiments/test_sheets.py). Run `python3 -B experiments/frobenius.py` and the sheet tests below.
+Conditional Lean | For any common family of choices, eventual uniform lower tests and arbitrarily late failure of the same threshold at the proposed upper value give the bound. A single threshold and the coefficient-order rule suffice for one zero. Moving exceptional choices defeat pointwise cutoffs. | [CommonEstimate](Dovetail/CommonEstimate.lean), [client](clients/Client/CommonEstimate.lean). Run `lake build Client.CommonEstimate`.
+Conditional use of [OAIRANK@2] Thm 1.2 | Three independent points force $L''(E,1)=0$. Four plus the existing positive quartic bound give exact order four. Without the external comparison the old sign, tails and unresolved enclosure remain unchanged. The two threshold hypotheses are explained using [OAIRANK@17], [OAIRANK@21] and [OAIRH@3]. | [Dependency map](teaching/vanishing.md), [original enclosure](notes/strip.md), [earlier quartic](notes/four.md). Open `./scripts/read OAIRANK 21`.
+Conditional algorithms on nonsingular rational elliptic inputs | Given effective, sound and exhaustive searches, both directions [OAIRANK@2] suffice for first equality to certify rank and eventually occur. Effective fixed descent and 2-primary finiteness, implied by [OAISHA@1], give a separate route. Neither is a cost bound or a result on independence from a formal theory. | [Argument and negative controls](teaching/computing.md), [two directions in Lean](Dovetail/Chase.lean). Run `python3 -B experiments/dated389.py`.
+
 ## What can two visits tell us? · 19 December 2026
 
 Status | Inputs, scope and conclusion | Evidence and replay
