@@ -2117,7 +2117,7 @@
       "title": "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over ℚ",
       "version": "19 December 2026, openai/math da599f2cecbc",
       "url": "https://github.com/openai/math/blob/da599f2cecbc41da346df8a6f7af76ef37f27771/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf#page=2",
-      "passage": "Thms 1.2–3 p.2, Exs 1.4–5 pp.3–5, Definitions 2.3 and 2.5 p.15, Thm 2.8 p.17, Ex 2.11 to Lemma 2.13 p.18, Prop 2.16 pp.19–20, conclusion p.21, Prop 3.1 pp.21–22, §3.3.1 pp.31–36, §3.4.2 p.53, §§4.1,4.4 pp.118,128, Prop 5.20 p.338, §6.3 pp.372,382,389, Prop 7.9 pp.430–431, Lemma 7.13 p.433, Defs 7.27–8 and Thm 7.29 pp.451–452, Def 7.47 p.482, §§7.6.4–7.6.7 pp.483–490, §7.8 pp.498–505, Thms 14.3 pp.828–9, 15.1 pp.872–3, §§15.5–8 pp.880–8 (PDF same)",
+      "passage": "Thms 1.2–3 p.2, Exs 1.4–5 pp.3–5, overview p.7, Definitions 2.3 and 2.5 p.15, Thm 2.8 p.17, Ex 2.11 to Lemma 2.13 p.18, Prop 2.16 pp.19–20, conclusion p.21, Prop 3.1 pp.21–22, §3.3.1 pp.31–36, §3.4.2 p.53, §§4.1,4.4 pp.118,128, Def 5.19 and Prop 5.20 pp.337–338, Ch.6 p.364, §6.3 pp.372,382,389, Prop 7.9 pp.430–431, Lemma 7.13 p.433, Defs 7.27–8 and Thm 7.29 pp.451–452, Cor. 7.32 pp.452,476, §7.6.2 p.481, Def 7.47 p.482, §§7.6.4–7.6.7 pp.483–490, §7.8 pp.498–505, Thms 14.3 pp.828–9, 15.1 pp.872–3, §§15.5–8 pp.880–8 (PDF same)",
       "pdf_page": 2,
       "question": "Which inequality would force the quadratic coefficient to vanish?",
       "status": "pdf",
@@ -2334,6 +2334,139 @@
           "url": "https://raw.githubusercontent.com/openai/math/da599f2cecbc41da346df8a6f7af76ef37f27771/lean/ComparatorChallenges/ShaAV.json",
           "sha256": "743ee73b21512d916a469bda918024397e61d96405389e330ac115956351c66f",
           "role": "source"
+        }
+      ]
+    },
+    "CFTW": {
+      "author": "Peter G. Casazza, Matthew Fickus, Janet C. Tremain and Eric Weber",
+      "title": "The Kadison-Singer Problem in Mathematics and Engineering: A Detailed Account",
+      "version": "arXiv:math/0510024v2, 27 February 2006",
+      "url": "https://arxiv.org/pdf/math/0510024v2#page=16",
+      "passage": "§4 p.16 (PDF 16), definition before Conjecture 4.1",
+      "pdf_page": 16,
+      "question": "What would a bound on the squared length of every combination promise?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/CFTW.pdf",
+          "url": "https://arxiv.org/pdf/math/0510024v2",
+          "sha256": "aea8fd32483b7b0c4e83a0d8797e330d43a14fa7a6f52e6499a14a155eef9d8a",
+          "role": "text",
+          "pages": 67
+        }
+      ]
+    },
+    "STOLFI": {
+      "author": "Jorge Stolfi and Luiz Henrique de Figueiredo",
+      "title": "An Introduction to Affine Arithmetic",
+      "version": "TEMA Tend. Mat. Apl. Comput. 4(3), 2003, 297–312",
+      "url": "https://tema.sbmac.org.br/tema/article/download/352/291/787#page=4",
+      "passage": "§§3.1–2 pp.300–301 (PDF 4–5)",
+      "pdf_page": 4,
+      "question": "What is lost by assigning a fresh uncertainty to the same height?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/STOLFI.pdf",
+          "url": "https://tema.sbmac.org.br/tema/article/download/352/291/787",
+          "sha256": "d23b97102eadbf0b9dd9a6b932c0686f6a87c0aa0687217e0797a319312910f5",
+          "role": "text",
+          "pages": 16
+        }
+      ]
+    },
+    "ROHN": {
+      "author": "Jiří Rohn",
+      "title": "Positive Definiteness and Stability of Interval Matrices",
+      "version": "SIAM J. Matrix Anal. Appl. 15, 1994, 175–184",
+      "url": "https://epubs.siam.org/doi/10.1137/S0895479891219216",
+      "passage": "Abstract (unpaginated), formula in [HLADIK] Thms 1–2",
+      "pdf_page": null,
+      "question": "Which sign choices test a symmetric interval matrix?",
+      "status": "metadata",
+      "files": [
+        {
+          "path": "sources/local/ROHN.json",
+          "url": "https://api.crossref.org/works/10.1137/S0895479891219216",
+          "sha256": "777d9b2b75dd0cda1fd71aa4ccf38e9fe6d528597094e19eb7a8c142bf102715",
+          "role": "metadata"
+        }
+      ],
+      "gap": "Abstract and Crossref record only. See Hladík p.2 for the characterization."
+    },
+    "HLADIK": {
+      "author": "Milan Hladík",
+      "title": "Positive Semidefiniteness and Positive Definiteness of a Linear Parametric Interval Matrix",
+      "version": "arXiv:1704.05782v2, 31 August 2017",
+      "url": "https://arxiv.org/pdf/1704.05782v2#page=4",
+      "passage": "Thms 1–2 p.2, Thm 3 p.4, Thm 7 p.6 (PDF same)",
+      "pdf_page": 4,
+      "question": "Which matrices suffice when several entries depend affinely on the same inputs?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/HLADIK.pdf",
+          "url": "https://arxiv.org/pdf/1704.05782v2",
+          "sha256": "034cfb1e6eacf70c22f7237118a5e735c61b84f2f2e3e99cc424fb8a32df2c3c",
+          "role": "text",
+          "pages": 12
+        }
+      ]
+    },
+    "BJPAIGE": {
+      "author": "Åke Björck and Christopher C. Paige",
+      "title": "Loss and Recapture of Orthogonality in the Modified Gram–Schmidt Algorithm",
+      "version": "SIAM J. Matrix Anal. Appl. 13(1), 1992, 176–190",
+      "url": "https://epubs.siam.org/doi/10.1137/0613015",
+      "passage": "Publisher abstract (unpaginated)",
+      "pdf_page": null,
+      "question": "Did the loss occur in forming the directions?",
+      "status": "metadata",
+      "files": [
+        {
+          "path": "sources/local/BJPAIGE.json",
+          "url": "https://api.crossref.org/works/10.1137/0613015",
+          "sha256": "0ab06a87eb1cdc122de26a274a8793cb795af1c36910415da7d8518020ad1452",
+          "role": "metadata"
+        }
+      ],
+      "gap": "Abstract and Crossref record only. No full text or numbered passage checked."
+    },
+    "SIMON": {
+      "author": "Horst D. Simon",
+      "title": "Analysis of the symmetric Lanczos algorithm with reorthogonalization methods",
+      "version": "Linear Algebra Appl. 61, 1984, 101–131",
+      "url": "https://www.sciencedirect.com/science/article/pii/0024379584900259",
+      "passage": "Publisher abstract (unpaginated)",
+      "pdf_page": null,
+      "question": "What accuracy does the next computation actually require?",
+      "status": "metadata",
+      "files": [
+        {
+          "path": "sources/local/SIMON.json",
+          "url": "https://api.crossref.org/works/10.1016/0024-3795(84)90025-9",
+          "sha256": "88904be92d2861325de357db18cf3732d89164aacb646cceaa462c04d8c45bdf",
+          "role": "metadata"
+        }
+      ],
+      "gap": "Publisher abstract consulted online. Crossref bibliographic record only in the cache."
+    },
+    "KCOONEN": {
+      "author": "W. Kahan and Jerome T. Coonen",
+      "title": "The Near Orthogonality of Syntax, Semantics, and Diagnostics in Numerical Programming Environments",
+      "version": "In J. K. Reid (ed.), The Relationship Between Numerical Computation and Programming Languages, North-Holland, 1982, Arithmazium scan",
+      "url": "https://www.arithmazium.org/classroom/lib/Kahan_Coonen_The_Near_Orthogonality_of_Syntax_Semantics_and_Dignostics.pdf#page=2",
+      "passage": "pp.104–105 (PDF 2, two pages per opening)",
+      "pdf_page": 2,
+      "question": "How do we separate choosing a result from reporting what we know about it?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/KCOONEN.pdf",
+          "url": "https://www.arithmazium.org/classroom/lib/Kahan_Coonen_The_Near_Orthogonality_of_Syntax_Semantics_and_Dignostics.pdf",
+          "sha256": "71752a99e1691b8505cac37543e10bf22e3886929768fc5ef5d3141b213402fb",
+          "role": "text",
+          "pages": 6
         }
       ]
     }
