@@ -35,7 +35,9 @@ class Footnotes(unittest.TestCase):
             self.assertTrue(check['UNFINISHED'].search(bad))
 
     def test_module_link(self):
-        for module in ('Reflection', 'Four', 'Exclusions', 'Anchors', 'Transport'):
+        for module in check['MODULES']:
+            if module == 'Connections':
+                continue
             wrong = self.guide.replace(f'{module}.v#L', 'Connections.v#L')
             self.assertNotEqual(wrong, self.guide)
             with self.assertRaises(ValueError):

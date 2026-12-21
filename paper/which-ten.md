@@ -2825,6 +2825,138 @@ What if the questions must be fixed in advance? Four suffice. Use the origin and
 
 <!-- page -->
 
+## Can you change the journey before you count?
+
+Let the speaker say whatever they please. I want to find out which movements were made. I can have the resulting points put through a machine. It will compare two numbers of decimal digits for me. I never see the numbers.
+
+Keep $R=P_3-3P_2$, $S=-5P_1-10P_3$ and call the movement $U=J=84S$. With $D=2R$, take the full canonical logarithmic $x$-height $H$ and set
+$$
+ c=H(D),\qquad g(P)=\frac{H(P+D)-H(P-D)}2=2\langle P,D\rangle.
+$$
+Then $g$ adds and $g(R)=c$. Start from two rational points $A,B$ with the promise $g(B-2A)=nc$ for some hidden integer $n$. For instance take $B=2A+nR$. At either departure one may stay or move. The apparatus has the genuine final points $A'=A+\epsilon U$, $B'=B+\eta U$ for bits $\epsilon,\eta$. Have it form
+$$
+ X=B'-2A',\qquad g(X)=nc+ku,\qquad k=\eta-2\epsilon,\qquad u=g(U).
+$$
+Doubling the first point before subtracting matters. Subtract it just once and we cannot distinguish two stays from two moves. With the doubling, the choices $(0,0),(0,1),(1,0),(1,1)$ give $k=0,1,-2,-1$ respectively. The measurement costs us access to the actual points. Five local replies alone do not supply them.
+
+**Try it.** For a reduced abscissa $(a:b)$ count the decimal digits of $\max(|a|,|b|)$, taking $(1:0)$ at infinity. At any integer $j$ compare the count at $X-jR$ with the next one at $X-(j+1)R$. Call an increase *up*. Introduce the rational point $W=U+133R$ and write
+$$
+ v=g(W)=u+133c,\qquad m=n-133k,\qquad g(X)=mc+kv .
+$$
+The integer 133 is the nearest integer to $-u/c$. The readings fall strictly to $m$ and rise strictly thereafter. Take $A=O$, $B=nR$. With $n=-133,k=-1$ we get $X=-W$. With $n=-266,k=-2$ we get $X=-2W$. Both walks turn at zero. The entire sequence of replies is the same.
+
+**Change the departure.** Have the apparatus start at $8X$ and keep the step $-R$. Now the turn is at $M=8m+k$. The two answers become $-1$ and $-2$. Reduce $M+2$ modulo eight to the least nonnegative remainder, then subtract two.[^retune_recover] The result is $k$. Move at the first departure if it is negative, at the second if it is odd.[^retune_movements_recover] We even recover $n=(M-k)/8+133k$.
+
+[^retune_recover]: For every integer $n$ and movement coefficient $-2\le k\le1$, the centre $M=8(n-133k)+k$ recovers $k$ as $(M+2)\bmod8-2$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#retune_recover)
+
+[^retune_movements_recover]: For bits $\epsilon,\eta\in\{0,1\}$ and any integer transport $n$, the centre for $k=\eta-2\epsilon$ recovers the ordered pair $(\epsilon,\eta)$ by the sign and parity of the decoded coefficient. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#retune_movements_recover)
+
+<!-- page -->
+
+## Will a digit go the wrong way?
+
+Why eight? At the point $W$ the signed reading $v$ comes close to an eighth of $c$. The [calculation](https://github.com/Protonk/Dovetail/blob/main/experiments/tuning.py) gives
+$$
+ 126.479254<c<126.483894,\qquad -8.410<8v-c<-1.035 .
+$$
+Expand $g(8W-R)$ first in the heights of $P_1,P_2,P_3,P_1+P_2,P_1+P_3,P_2+P_3$. Their coefficients in order are
+$$
+ (-13440,-9456,-43472,20160,-6720,27564).
+$$
+For each use nine doublings with full-height tail at most $8/4^9$. Enclose each logarithm with 70 leading bits, 21 odd terms and a geometric bound on the positive tail. Round the half heights out to 15 decimal places before doubling.
+
+Put $P=8X-MR$. The unknown transport drops out because
+$$
+ g(P)=8(mc+kv)-(8m+k)c=k(8v-c)=p,\quad\text{say}.
+$$
+Since $H(R)=c/4$, the height at $M+t$ and its next change are
+$$
+ H(P-tR)=H(P)+ct^2/4-pt/2,\qquad c(2t+1)/4-p/2.
+$$
+The odd integer $2t+1$ cannot vanish. The change has its sign and magnitude at least $c/4-|p|/2>23.09$. With one copy, take $P=X-mR$ instead. Then $p=kv$ and $c/4-|p|/2\ge c/4-v>15$.
+
+**The price of counting.** Let $h(P)=\log\max(|a|,|b|)$ with natural logarithms. The [quartics and two Bézout rows](https://github.com/Protonk/Dovetail/blob/main/reports/third-direction/calculation.md#a-bound-valid-at-every-step) give
+$$
+ -\log C_0\le h(2P)-4h(P)\le\log9579,\qquad C_0=12364186100.
+$$
+For the upper bound take just the two quartic sums of absolute coefficients. Divide successive differences by powers of four and sum. Thus $H-h$ lies between $-\log C_0/3$ and $\log9579/3$. The digit count times $\log10$ exceeds $h$ by at most $\log10$. Hence the absolute error in any difference of these scaled counts relative to the height difference is at most
+$$
+ e=\log(C_0\cdot9579)/3+\log10<13.105 .
+$$
+Every adjacent comparison survives.[^tuned_minimum]
+
+**Find the turn.** Ask at zero. If up, ask at $-1,-2,-4,\ldots$ until down. If down, ask at $1,2,4,\ldots$ until up. Bisect the bracket. The first up starts at the bottom. This search halts for every integer $n$ under our promises.
+
+[^tuned_minimum]: Let $T=nc+ku$, $v=u+133c$ and $k=\eta-2\epsilon$ for bits $\epsilon,\eta$ and integer $n$. If $c>126$, $|8v-c|<9$ and the errors in all reported differences on $a+cj^2/4-4Tj$ are at most 14 in magnitude, the unique strict local minimum on the integers is $M=8(n-133k)+k$ and decodes to those bits. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#tuned_minimum)
+
+<!-- page -->
+
+## Which part did you multiply by eight?
+
+Read the five changes from site $-3$ to site 2. Try to recover the movements from each of the two columns. Each row starts with $A=O$, $B=nR$ and $n=133k$, so $X=kW$. Write D for down and U for up.
+
+| $X$ | $n$ | $X-jR$ | $8X-jR$ | First up from $8X$ |
+|---|---:|:---:|:---:|---:|
+| $-W$ | $-133$ | DDDUU | DDUUU | $-1$ |
+| $-2W$ | $-266$ | DDDUU | DUUUU | $-2$ |
+| $O$ | $0$ | DDDUU | DDDUU | $0$ |
+| $W$ | $133$ | DDDUU | DDDDU | $1$ |
+
+~~~sh
+python3 -B experiments/tuning.py demo
+~~~
+
+The [replay](https://github.com/Protonk/Dovetail/blob/main/experiments/tuning.py) computes each change by enclosing a height difference on the curve. For $q$ copies it uses
+$$
+ 4[H(qX-jR)-H(qX-iR)]=(j-i)g((i+j)R-2qX).
+$$
+Expand both sides by the height law. This calculation uses neither a prediction of the turn nor the decimal expansions of the abscissas. For $X=-W$, $q=8$, try comparing sites $-2$ and 0. The error allowance leaves this comparison unresolved. They are equally far from the turn. We never need it.
+
+**Try to spoil the experiment.** Multiply each point of the old walk by eight. You still start at $8X$, but your step is now $-8R$. For $X=-W$ and $X=-2W$ you cannot distinguish the two histories even if you may compare *any* two digit counts on the same walk.[^both_scaled_order]
+
+Indeed, the same calibration gives $14<v<16$, so $e<v$ and $v+e<c/4$. Before scaling, the difference between heights at $j$ and $i$ for $i<j$ is
+$$
+ (j-i)\big(c(i+j)/4-kv/2\big).
+$$
+If $i+j\ne0$ its sign is that of $i+j$ and its magnitude is at least $c/4-v$. If $i+j=0$, then $j-i\ge2$. The difference is positive for either of these two codes and at least $v$. Multiplying both departure and step multiplies every height difference by 64 while the error allowance stays put. All signs survive. Both walks give the same ordering as before.
+
+The changed walk reveals which movements took place. It cannot tell us that following those instructions on every arrival would prevent a tie.
+
+[^both_scaled_order]: Let $0\le e<v$ and $v+e<c/4$. For any real $s\ge1$, two rulers $K+sc t^2/4+svt/2$ and $K'+sc t^2/4+svt$ at integer sites have identical complete order of reported readings, provided the errors in all differences of each set of reports have magnitude at most $e$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#both_scaled_order)
+
+<!-- page -->
+
+## Can you hear where the count turned?
+
+Keep the step $-R$ and start at $8X$. I send you four successive changes.
+
+$$
+ \text{down}\qquad\text{down}\qquad\text{up}\qquad\text{up}
+$$
+
+The third change begins at the bottom. Which movements did I make?
+
+In any of the four cases I could have begun the recording two steps before the turn. I owe you something about where I pressed record. Instead of numbering the whole walk, count off the sites in a repeating cycle $0,1,2,3$. I tell you that the recording began on beat 1.
+
+Two down steps bring you to beat 3. Since $M=8m+k$, the turn has the beat of $k$. The only possibility is $k=-1$. Both moved. You can no longer tell which $m$ it was. Try changing $n$ by one and taking a fresh recording two steps before the new turn.
+
+**Would six beats do as well?** Put $n=-265$, $k=-2$. The turn is at 6. Put $n=0$, $k=0$. The turn is at zero. Begin at sites 4 and $-2$ respectively. The four changes agree. Both start on beat 4 of a six-beat cycle. The four-beat starts are 0 and 2.
+
+~~~sh
+python3 -B experiments/tuning.py play -265 1 0 --start 4 --stop 8 --phase
+python3 -B experiments/tuning.py play 0 0 0 --start -2 --stop 2 --phase
+~~~
+
+For any positive period $d$, the beat of the turn determines the movements for every possible transport exactly when four divides $d$.[^turn_phase] If it does, recover the beat modulo four. Otherwise $d$ or $2d$ is two modulo four. Call that multiple $z$. It equals either $8h+2$ or $8h+6$. In the first case $8h$ and $-2$ differ by $z$. In the second $8(h+1)-2$ and 0 differ by $z$. Either pair gives two possible turns with distinct codes on the same beat. Every such turn is realized by taking $n=m+133k$ and $B=2A+nR$.
+
+**Then why take eight copies?** For a turn at $qm+k$, four copies would suffice for the integer calculation.[^retune_general_residue] At three, $3\cdot0+1=3\cdot1-2$. Try four on the actual walk with $k=-2$. At $4m+k$ we get $p=-2(4v-c)$. The next height change is $c/4-p/2=4v-3c/4<-30$ since $v<16$ and $c>126$. Even the digit count still goes down. Four beats suffice to report the turn. Four copies fail to put it there.
+
+[^turn_phase]: For any positive integer $d$, the residue of $8m+k$ modulo $d$ determines $k$ for every integer $m$ and $-2\le k\le1$ exactly when $4$ divides $d$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#turn_phase)
+
+[^retune_general_residue]: If $q\ge4$ is an integer, then $M=q m+k$ recovers every coefficient $k$ from $-2$ through $1$ as $(M+2)\bmod q-2$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#retune_general_residue)
+
+<!-- page -->
+
 ## Verification and provenance
 
 **Draft of 21 December 2026.** The [Dovetail working files](https://github.com/Protonk/Dovetail) include inputs and corrections. With Python 3.9+ replay the finite arithmetic, descent and interval calculations.

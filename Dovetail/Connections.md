@@ -323,6 +323,94 @@ python3 -B experiments/carry.py
 
 The [exercise](../paper/how-deep.md#26-can-both-of-your-measurements-be-wrong) uses exact synthetic rulers to let you see both individual errors. It also computes interval bounds from the curve. The artificial values $c=126$ and $u=-133c+14$ serve only the first calculation. Moving the midpoint to one spoils the cancellation.
 
+## What can a listener recover?
+
+[Move the marks](../paper/start-at-the-other-end.md#22-move-the-marks-by-half-a-step) · [Count digits](../paper/how-deep.md#28-can-the-bottom-survive-the-rounding) · [Keep a beat](../paper/which-ten.md#can-you-hear-where-the-count-turned) · [Listen.v](../clients/Listen.v) · [Public comparison strips](../experiments/README.md#listen-to-the-turn)
+
+Take a list of real reports $r_j$. At each edge put $r_{j+1}$ on the diagonal and $r_j$ off it. Add whatever row and column offsets you please, even new ones at each edge. The contrast is twice the change in the reports. This operation can be performed on two measured counts without access to an exact height.
+
+The client applies that identity to a list whose differences approximate the height differences for $8X-jR$. The theorem `heard_turn` identifies a negative contrast followed by a positive one with the unique turn. Under the supplied curvature, transport and difference-error hypotheses it recovers both movement bits and the code from the phase. In `phase_from_clip`, add the number of down steps to the phase of the first site. The replay can substitute the signs of certified count changes directly. A listener never has to reconstruct the quadratic or any entry of a table.
+
+Try one clip starting at site 4 and another at $-2$. Both read down, down, up, up. Keep the start modulo six. Then keep it modulo four. The code in `six_beats_collide` uses $n=-265,k=-2$ and $n=0,k=0$. An absolute label discloses more still. Which part of the answer would you lose by cutting both clips at the turn?
+
+## diagonal_contrast_invariant
+
+[Statement and proof in Rocq](Exchange.v#L8) · [two tables](../paper/start-at-the-other-end.md#20-keep-the-instrument-and-change-the-walk)
+
+Sum the diagonal entries and subtract the other two. Every row and column enters once with either sign. The tables $25,1,1,25$ and $35,2,3,18$ both give 48.
+
+## diagonal_residual_sharp
+
+[Statement and proof in Rocq](Exchange.v#L14)
+
+If the largest remaining magnitude is $e$, the contrast has magnitude at most $4e$. The proof gives four actual adjustments attaining the lower bound. With all readings centred in this way the remaining table still has entries of magnitude 12 in the example.
+
+## shifted_quadratic_contrast
+
+[Statement and proof in Rocq](Exchange.v#L54)
+
+At the four choices of signs the sites are $x+r,x-r,x-r,x+r$. For a quadratic the contrast measures $4r$ times the slope at $x$. Move the midpoint on the even quadratic $1+6t^2$. With radius one the contrasts at 0, 1 and 2 are 0, 48 and 96.
+
+## matched_contrast_drift
+
+[Statement and proof in Rocq](Exchange.v#L62) · [two radii](../paper/start-at-the-other-end.md#21-will-the-error-follow-us)
+
+Subtract the contrasts at two distinct radii about the same midpoint. A constant additive contrast error disappears. A difference in those errors remains divided by four times the radius difference. In the [replay](../experiments/tuning.py), 56 and 104 return 12, while 56 and 112 return 14.
+
+## site_threshold
+
+[Statement and proof in Rocq](Tuning.v#L18)
+
+Visit each site twice and reuse its reported reading. The diagonal contrast has the correct strict sign for every pair of site errors of magnitude at most $e$ precisely for a gap larger than $2e$ in magnitude. At equality opposite errors can tie the sites. This budget is per site. The decimal experiment below bounds the error in a difference directly.
+
+## digit_adjacent
+
+[Statement and proof in Rocq](DigitOrder.v#L57) · [counting](../paper/how-deep.md#27-keep-the-ruler-move-the-walk)
+
+In coordinates centred at the predicted turn, two distinct integer indices $i<j$ with $i+j\ne0$ have ideal gap $(j-i)(c(i+j)/4-p/2)$. If $|p|/2+e<c/4$, its sign survives every allowed difference error. Adjacent indices always qualify.
+
+## digit_order
+
+[Statement and proof in Rocq](DigitOrder.v#L87) · [neighbours](../paper/how-deep.md#29-both-neighbours-are-higher)
+
+At $i+j=0$ the smaller index is at most $-1$, so $j-i\ge2$. The additional bound $e<|p|$ decides the remaining comparisons. For $p=0$ the same error budget can support either order, as in `zero_symmetric_control`. The lemma `tune_residue` uses the additional transport promise $n\equiv1\pmod3$ to separate the codes at a known turn with the sign test.
+
+## both_scaled_order
+
+[Statement and proof in Rocq](Both.v#L7) · [two kinds of multiplication](../paper/which-ten.md#which-part-did-you-multiply-by-eight)
+
+For $X=-W,-2W$ the two walks $X-jR$ have identical order on all integer sites, even for widely spaced comparisons. Multiplying every point by eight multiplies each ideal height difference by 64. The same absolute difference allowance still works. The theorem allows any real scale of the two quadratics at least one.
+
+## tuned_minimum
+
+[Statement and proof in Rocq](Tuning.v#L77) · [the error allowance](../paper/which-ten.md#will-a-digit-go-the-wrong-way)
+
+Starting at $8X$ **with the old step** gives the ideal height $a+cj^2/4-4Tj$. Translate by $8(n-133k)+k$. The new linear parameter in [digit_adjacent](#digit_adjacent) is $p=k(8v-c)$. Its absolute half is less than nine. The standard error budget of 14 here covers the [calculated bound](../CLAIMS.md#tuning-the-walk--21-december-2026) of 13.105. The theorem assumes the quadratic law and inequalities. The rational calibration supplies them separately.
+
+## retune_recover
+
+[Statement and proof in Rocq](Retune.v#L10) · [the changed departure](../paper/which-ten.md#can-you-change-the-journey-before-you-count)
+
+For an absolute turn $M$, subtract two from the least nonnegative remainder of $M+2$ modulo eight. The result must be one of $-2,-1,0,1$. The other four residues allow rejection. The lemma `retune_unique` also recovers the hidden transport.
+
+## retune_movements_recover
+
+[Statement and proof in Rocq](Retune.v#L40)
+
+The first bit equals one when the recovered code is negative. The second is its residue modulo two. Try $M=-2$ and $M=-1$.
+
+## retune_general_residue
+
+[Statement and proof in Rocq](Retune.v#L51)
+
+A code from $-2$ through 1 can be read from $qm+k$ with any integer $q\ge4$. At three the codes 1 and $-2$ can coincide. This is an implication about integers. A different number of copies requires a fresh proof of the location of the turn.
+
+## turn_phase
+
+[Statement and proof in Rocq](Retune.v#L82) · [the clip](../paper/which-ten.md#can-you-hear-where-the-count-turned)
+
+For a repeating label of period $d>0$, all possible turns with a given label have the same code exactly when $4$ divides $d$, with the condition required for every label. Otherwise some multiple of $d$ is two modulo four. The proof constructs a collision of codes zero and $-2$. With period four every phase is used, so the absolute label's spare residues can no longer detect a bad report.
+
 ## Use the proofs
 
 Use Rocq 9.3.0 with its standard library. In a local file import the module and try a new interval.
@@ -347,8 +435,13 @@ From Dovetail Require Import Exclusions Anchors Transport.
 Require Import Carry.
 Check carry_collision.
 Check carry_separation.
+From Dovetail Require Import Exchange DigitOrder Both Retune Tuning.
+Require Import Listen.
+Check heard_turn.
+Eval compute in (retune_movements (-2)%Z).
+Eval compute in (phase_decode (1+2)%Z).
 ~~~
 
-Run `./scripts/connections --use myfile.v` from the root. The script compiles in a temporary directory. The clients [ThreeVisits](../clients/ThreeVisits.v), [HalfStep](../clients/HalfStep.v) and [Carry](../clients/Carry.v) are checked even without your file. The integer results are closed under the global context. The real results use the standard library's classical Dedekind reals. The audit reports dependent functional extensionality and `sig_forall_dec`. No experiment uses a decision procedure for equality of real numbers.
+Run `./scripts/connections --use myfile.v` from the root. The script compiles in a temporary directory. The clients [ThreeVisits](../clients/ThreeVisits.v), [HalfStep](../clients/HalfStep.v), [Carry](../clients/Carry.v) and [Listen](../clients/Listen.v) are checked even without your file. The integer results are closed under the global context. The real results use the standard library's classical Dedekind reals. The audit reports dependent functional extensionality and `sig_forall_dec`. No experiment uses a decision procedure for equality of real numbers.
 
 For Lean run `lake build Client.Connections`. [Import the operations](Connections.lean) or change [the offer and the requested measurement](../clients/Client/Connections.lean). Lean uses exact integer units. The two systems check separate proofs. We compare the operations by hand and on common examples. Neither kernel verifies the translation into the other or the English. The source of the local periods, the height law, the numerical bounds and the analytic gap equation remains visible in the [ledger](../CLAIMS.md).

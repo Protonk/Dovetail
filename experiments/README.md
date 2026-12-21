@@ -4,6 +4,7 @@ Run these from the repository root with Python 3.9 or later. Each command prints
 
 | Question | Command | Work with the answer |
 |---|---|---|
+| Can you hear where the count turned? | `python3 -B experiments/tuning.py demo` | [Give the reader a strip](#listen-to-the-turn) and keep only the opening beat. |
 | Can I name the square without knowing the step? | `python3 -B experiments/three_visits.py 35` | [Try shifting the offer or dropping arrivals](../Dovetail/Connections.md#boundary). |
 | Did the promised height occur? | `python3 -B experiments/one_height.py --between 161900 161964 --last 5` | Try 6 doublings, then [a second interval](../reports/sol-20/README.md#after-the-readings). |
 | Can I hide the departure? | `python3 -B experiments/one_height.py --departure` | [Give back every height](../paper/how-deep.md#19-where-did-i-start). |
@@ -32,3 +33,67 @@ python3 -B -m unittest discover -s experiments -p test_sheets.py -v
 ~~~
 
 [Proofs and Lean examples](../paper/README.md#using-an-operation) · [Other replays](../paper/README.md#what-to-replay) · [Full offline check](../README.md#reproduce)
+
+## Listen to the turn
+
+[Which Ten?](../paper/which-ten.md#can-you-hear-where-the-count-turned) · [Rocq client](../clients/Listen.v) · [The tests](test_tuning.py)
+
+Run the two players separately. Give the reader **only the JSON on standard output**. The private inputs to §16's experiment are $n,\epsilon,\eta$. The two commands produce the same four changes, starting on different beats.
+
+~~~sh
+python3 -B experiments/tuning.py play -265 1 0 --start 4 --stop 8 --phase
+python3 -B experiments/tuning.py play 0 0 0 --start -2 --stop 2 --phase
+~~~
+
+~~~json
+{"copies": 8, "phase": 0, "changes": ["down", "down", "up", "up"]}
+~~~
+
+Pipe either command to `python3 -B experiments/tuning.py read`. For the first strip the reply is
+
+~~~json
+{"status": "settled", "turn_phase": 2, "choices": [[1, 0]]}
+~~~
+
+The first departure moved and the second stayed. The other strip gives two stays. A player can prepare clips offline. The reader works on ordinary integers and needs no curve calculation.
+
+To implement the eight-copy reader, add the number of initial downs to the opening beat and reduce modulo four. Use the least nonnegative residue, even for a negative site. For example, site $-2$ has beat 2. The last column gives the opening beat for **down, down, up, up**.
+
+| Beat at the turn | $k$ | First | Second | Opening beat for this clip |
+|---:|---:|---|---|---:|
+| 0 | 0 | stay | stay | 2 |
+| 1 | 1 | stay | move | 3 |
+| 2 | $-2$ | move | stay | 0 |
+| 3 | $-1$ | move | move | 1 |
+
+With an absolute turn $M$, first check that its residue modulo eight is one of $0,1,6,7$. The absolute position also gives $n=(M-k)/8+133k$. With only a beat, every integer $n$ remains possible for the recovered code if the cut can be anywhere.
+
+### What to keep
+
+* A site is a signed integer $j$. An event compares site $j$ with $j+1$ on $qX-jR$ with $q$ given by `copies`. Up means the next decimal count is larger. Start and stop are both visited. There are `stop-start` events. Keep one event per comparison, in order, including every repetition.
+* By default the first site is `start`, a decimal **string** with an optional minus sign and no leading zeros. Keep it lossless. Alternatively, on the eight-copy walk, `--phase` supplies only `phase` in $0,1,2,3$ at the **first site**. Add one per event modulo four. Preserve the meaning of up and down, the direction of time and the opening phase when cutting a clip. No particular tempo, tuning, pitch or waveform is assumed.
+* The turn is the site **between** the last down and the first up, so its label is the opening label plus the number of downs. A settled eight-copy strip returns the absolute `turn` as a string or `turn_phase` as a number. Each pair in `choices` is in first, second order, with 1 for move and 0 for stay. The reader consumes exactly the three public fields. Keep private parameters, filenames and captions out of a blind comparison.
+* An all-up or all-down strip is `open`. Extend it on the indicated side. An up followed by a down or an impossible absolute turn gives `conflict`. Malformed input raises an error. A turn at site 2 is impossible with eight copies. Its phase 2 by itself is quite possible, for example at site $-2$. Every phase can occur. A settled answer presupposes honest inputs and an intact strip.
+* Use `--copies 1` without `--phase` for the control. A complete turn alone leaves four choices and status `ambiguous`. In [§29](../paper/how-deep.md#29-both-neighbours-are-higher) the extra promise $n\equiv1\bmod3$ and a separate comparison of right neighbour against left can distinguish them. Supply these only when available, e.g. `read --residue-one --across up`. An observer without those disclosures must keep the ambiguity.
+
+### What the player computes
+
+The [player](tuning.py) uses the original curve and $X=nR+(\eta-2\epsilon)U$. It certifies each comparison separately from the rational height enclosures. It never looks up a predicted turn. The [proof](../Dovetail/Connections.md#tuned_minimum) also permits an initial perpendicular component. The [ledger](../CLAIMS.md#tuning-the-walk--21-december-2026) fixes signs, precision and tail. No claim about a physical sensor follows from a choice of sounds.
+
+~~~sh
+python3 -B experiments/tuning.py demo
+python3 -B experiments/tuning.py bounds
+python3 -B experiments/tuning.py signal
+python3 -B -m unittest discover -s experiments -p test_tuning.py -v
+~~~
+
+The `signal` command instead gives [four readings](../paper/start-at-the-other-end.md#20-keep-the-instrument-and-change-the-walk) per experiment on the exact synthetic signal $12p$. Every rational is a string such as `"1/2"` or `"7"`. Each record has `centre`, `radius`, `kind`, a two-by-two `table` in row order and `contrast`. In order $a,b,c,d$ the contrast is $a-b-c+d$. The diagonal sites are on the right. Compare `exact` with `offsets` (row and column shifts), `common` (add two on the diagonal, subtract two off it), `site` (add $t^2$ at site $t$) and `opposed` (add three on the left, subtract three on the right).
+
+For a direct count with no use of height estimates, [digit_counts.cpp](digit_counts.cpp) needs a C++17 compiler and GMP with its C++ bindings. From the root, with GMP on the compiler's search path, run
+
+~~~sh
+c++ -std=c++17 -O2 experiments/digit_counts.cpp -lgmpxx -lgmp -o /tmp/dovetail-digits
+/tmp/dovetail-digits
+~~~
+
+This optional calculation checks the four printed triples in [§29](../paper/how-deep.md#29-both-neighbours-are-higher) and the two short walks starting at $R$ and $8R$. The large eight-copy examples for nonzero codes use certified comparisons. Their actual decimal lengths were never needed.

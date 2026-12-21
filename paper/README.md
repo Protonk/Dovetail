@@ -6,7 +6,11 @@
 
 Begin with [two dials](../Dovetail/Connections.md), or give two readers [one page each](../reports/sol-20/README.md). The traveller takes the same signed step at every visit. Ask what one arrival can tell us about three heights. To try the converse, print pp.18–21 of *How Deep?* separately. Keep pp.20–21 until the reader has settled what they know about the departure.
 
-Each numbered note leads to its [Rocq statement](../Dovetail/Connections.md). Run `./scripts/connections` to check them and the clients [ThreeVisits](../clients/ThreeVisits.v), [HalfStep](../clients/HalfStep.v) and [Carry](../clients/Carry.v). The exact English is kept beside each theorem. A changed sentence requires a fresh comparison of its hypotheses and conclusion with the formal statement. The check enforces the pairing and the text. It cannot do that reading for us.
+Each numbered note leads to its [Rocq statement](../Dovetail/Connections.md). Run `./scripts/connections` to check them and the clients [ThreeVisits](../clients/ThreeVisits.v), [HalfStep](../clients/HalfStep.v), [Carry](../clients/Carry.v) and [Listen](../clients/Listen.v). The exact English is kept beside each theorem. A changed sentence requires a fresh comparison of its hypotheses and conclusion with the formal statement. The check enforces the pairing and the text. It cannot do that reading for us.
+
+## Listen to the turn
+
+Try [four changes](which-ten.md#can-you-hear-where-the-count-turned) on p.91, [three neighbouring counts](how-deep.md#29-both-neighbours-are-higher) on p.30 or [two marks](start-at-the-other-end.md#22-move-the-marks-by-half-a-step) on p.23. Which label would you keep if you had to cut the recording? The [replay](../experiments/README.md#listen-to-the-turn) gives the reader only comparisons and an opening label. [Listen](../Dovetail/Connections.md#what-can-a-listener-recover) checks which movements follow under the arithmetic promises.
 
 ## Half a step
 

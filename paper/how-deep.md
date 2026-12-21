@@ -843,6 +843,102 @@ The reader needs the genuine transport and residue promises, and a certified bou
 
 <!-- page -->
 
+## 27. Keep the ruler. Move the walk.
+
+At the two final departures of §26 take
+$$
+ X=B'-2A',\qquad W=U+133R,\qquad
+ k=\eta-2\epsilon,\qquad m=n-133k .
+$$
+The transport promise gives $g(X)=nc+ku=mc+kv$, where $v=g(W)=u+133c$. Set aside the promise about $n$ modulo three for now.
+
+The new journey begins at $X$ and takes steps of $-R$. For any two signed integers I can have the apparatus compare the numbers of decimal digits at those sites. At site $j$ it forms $X-jR$. For reduced abscissa $a/b$ with $b>0$, it counts the digits of $\max(|a|,b)$. At $O$ take that number to be one. Tell me *higher*, *lower* or *equal*. I receive neither the rational coordinates nor the counts.
+
+This costs extra access to the final departures. Someone has to be able to form their difference with the prescribed weights and obtain the translated rational points. The finite local replies from §25 do not supply these numbers.
+
+For $P=X-mR$ the height law with $D=2R$ gives $2\langle P,R\rangle=kv/2$. Writing $K=H(P)$, we get
+$$
+ F(m+t)=H(X-(m+t)R)=K+ct^2/4-kvt/2.
+$$
+Will the lowest digit count occur at the integer $m$?
+
+**One tuning.** Try a ruler from [*There and Back Again*, §6.5](https://github.com/Protonk/landfall/blob/0ae637a90ae33828bc557e74b4085e2343cd1427/papers/there-and-back-again/THERE-AND-BACK-AGAIN.md#rounded-lap). Walk by musical fifths, multiplying by $3/2$ and halving on reaching or passing 2. Round down to a sixteenth and depart again from there. Starting at 1 the numerators are
+$$
+ 16,\ 24,\ 18,\ 27,\ 20,\ 30,\ 22,\ 16.
+$$
+Keep the first seven marks. The rank of a landing counts marks strictly below it. On move four we wrap from $27/16$ to $20/16$, going from rank five to rank two. Credit the wrap and we have travelled $(7+2-5)/7=4/7$ of a turn.
+
+Keep those marks and restore the exact fifth. The same fourth move now lands at $81/64$. The mark $20/16=80/64$ counts too. We have travelled $5/7$ of a turn.
+
+Here we will use the same decimal marks at every departure. How far can one of our readings stray? In §8 the absolute coefficient sums of the two quartics themselves are at most 9579. With $C=12364186100$ from the two Bézout rows we can use different constants on the two sides,
+$$
+ -\log C\le h_x(2P)-4h_x(P)\le\log9579.
+$$
+Set $h_x(O)=0$. Divide successive differences by powers of four and sum. For every rational $P$,
+$$
+ -\tfrac13\log C\le H(P)-h_x(P)\le\tfrac13\log9579 .
+$$
+
+<!-- page -->
+
+## 28. Can the bottom survive the rounding?
+
+Write $d_j$ for the number of decimal digits at site $j$. For every positive integer $M$ of $d$ digits, $10^{d-1}\le M<10^d$. The error $d\log10-\log M$ lies in $(0,\log10]$. Take the length of this interval once and the length of the height error interval once. For any two sites
+$$
+ \left|(d_j-d_i)\log10-(F(j)-F(i))\right|
+ <\frac{\log(C\cdot9579)}{3}+\log10<13.105 .
+$$
+This is an absolute error in a difference of full heights in natural logarithm units. It is independent of the sizes of the points. We can compare the scaled counts without computing the logarithm.
+
+**One more saving.** In §23 the lower bound for $v$ was only $10.858567$. That is smaller than the error we just allowed. We enclosed $u$ and $c$ separately. Some of the same six heights occur in both. Collect their coefficients in $u+133c$ before using the intervals. In the order of §18 we get
+$$
+ (-1680,-1176,-5432,2520,-840,3444).
+$$
+For instance $H(P_2)$ occurs with coefficient $-7560$ in $u$ and $48$ in $c$. The lower bound for $u$ used the high endpoint for this height, while the lower bound for $c$ used the low one. The height can have only one value. Its combined coefficient is $-7560+133\cdot48=-1176$, so use the high endpoint once with that weight.
+
+With the very same eight doublings we now find $13.326340<v<17.010912$. Using the bound for $c$ in §23 gives $c/4-v>14.6$.
+
+~~~sh
+python3 -B experiments/tuning.py bounds
+~~~
+
+Set $p=kv$. At the two sites $m+i,m+j$, with $i<j$, the height difference factors as
+$$
+ (j-i)\left(\tfrac c4(i+j)-\tfrac p2\right).
+$$
+Since $k$ is one of $-2,-1,0,1$, every nonsymmetric pair has height difference of magnitude at least $c/4-v$. Its sign is the sign of $i+j$. Even after the digit comparison error, the sign survives. Adjacent indices never sum to zero. The counts therefore strictly descend to $m$ and strictly ascend afterwards.[^digit_adjacent]
+
+At zero ask whether the next reading is higher or lower. A lower reading tells you to go right until the first upward step. An upward step tells you to look left until you find a downward step. Either search locates $m$, however far away it lies. What needed the improved lower bound for $v$? We have used only the upper one so far.
+
+[^digit_adjacent]: For a ruler $K+ct^2/4-pt/2$ at integer sites, suppose the errors in all differences of reported readings have magnitude at most $e\ge0$. If $|p|/2+e<c/4$, the reports strictly decrease up to zero and strictly increase thereafter. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#digit_adjacent)
+
+<!-- page -->
+
+## 29. Both neighbours are higher
+
+Once you have the bottom, compare the two readings one step away on either side. For the symmetric pair $m+i,m-i$ with $i>0$, the signed height difference is $-ip$ taking the right reading less the left. If $k\ne0$ its magnitude is at least $v>13.105$, so its sign also survives. If $k=0$ the heights tie. The error bound alone leaves the digit order unresolved.
+
+All comparisons for nonzero $k$ are now determined by $m$ and the sign of $k$.[^digit_order] The two negative coefficients $-1,-2$ give the same complete order on the signed integer sites whenever their centres coincide. No further comparison of this kind can tell them apart.
+
+**Give back the promise $n\equiv1\pmod3$.** Use $n=m+133k$. Since $133\equiv1\pmod3$ the bottom tells you $k\equiv1-m\pmod3$. If that residue is zero the code is 0. If it is two the code is $-1$. Otherwise the code is either $-2$ or 1. Only here do we need the extra comparison. These two have opposite signs.
+
+Try the following translated points. Each has $m=0$. Cover the left column and compare the two neighbours of zero.
+
+| Point $X$ | Digits at $-1$ | Digits at zero | Digits at 1 |
+|---|---:|---:|---:|
+| $W$ | 617282 | 617265 | 617275 |
+| $-2W$ | 2469063 | 2469056 | 2469076 |
+| $-W$ | 617275 | 617265 | 617282 |
+| $O$ | 14 | 1 | 14 |
+
+In the first two cases $n=133,-266$ respectively. Both meet the promise modulo three. In the first row the right neighbour is lower, so $k=1$. In the second it is higher, so $k=-2$. The third row violates the promise. Its comparisons would have led us to the same answer as in the second row. In the last row the neighbours are negatives and their abscissas agree.
+
+These are [direct counts on rational points](https://github.com/Protonk/Dovetail/blob/main/experiments/digit_counts.cpp). A reader receiving the actual lengths could separate the second and third rows at once. Our reader gets only the comparisons. Each recovered code identifies the two movement bits by the four-entry list in §23.
+
+[^digit_order]: For the same integer ruler and difference errors with $|p|/2+e<c/4$, if also $e<|p|$, then for every pair of integers $i<j$ the report at $i$ is smaller exactly when $i+j>0$ or both $i+j=0$ and $p<0$. No two distinct reports are equal. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#digit_order)
+
+<!-- page -->
+
 ## What to keep with the paper
 
 **Give someone one page.** For the drawing give the first page with its grid. For the envelope give §14 with [`depth.py`](https://github.com/Protonk/Dovetail/blob/main/experiments/depth.py). Ask the reader to set you a question whose answer they can test. [Tess and Rowan](https://github.com/Protonk/Dovetail/blob/main/reports/sol-19/README.md) asked the questions in §§1 and 15. Rowan pointed out that a copy of our table giving the index of $K,4T$ would defeat the exercise even if we covered the answer for $K,T$.

@@ -653,6 +653,96 @@ The hypothesis about the two anchor readings is an extra input. The compatibilit
 
 <!-- page -->
 
+## 20. Keep the instrument and change the walk
+
+Begin again with the fifth gap of $12p$, namely $g(t)=1+6t^2$. Choose a centre $x$ and a distance $r>0$. Two readers each choose a sign. The first takes the departure $x+\sigma r$. The second keeps it or reflects it in $x$. Record the gap at $x+\sigma\tau r$ for all four choices.
+
+Start with $x=1,r=1$. Take rows in order $\sigma=+1,-1$ and columns in order $\tau=+1,-1$. On the left are the expected readings. On the right we have added 3 to row one, subtracted 5 from row two, added 7 to column one and subtracted 2 from column two.
+$$
+ \begin{pmatrix}25&1\\1&25\end{pmatrix}
+ \qquad\qquad
+ \begin{pmatrix}35&2\\3&18\end{pmatrix}.
+$$
+Now hide the first table. Could we make every entry of the second table zero by adjusting just the four zeros of the instruments?
+
+For entries $a,b,c,d$ in row order keep the diagonal contrast $D=a-b-c+d$. Each of the four adjustments contributes twice, with opposite signs.[^diagonal_contrast_invariant] Both tables therefore give 48. If every entry had magnitude less than 12 their contrast would have magnitude less than 48.
+
+**Can we get down to 12?** Write $k=D/4$. Add row constants $0,a-c-2k$ and column constants $k-a,-k-b$. The remaining entries are $k,-k,-k,k$. Thus $|D|/4$ is exactly the smallest possible maximum magnitude.[^diagonal_residual_sharp] For our faulty table try row constants $0,8$ and column constants $-23,-14$.
+
+Repeat the experiment with $x=0$. The contrast is zero although our signal has third gap 12. For any quadratic $g(t)=A+Bt+Ct^2$ the reversals at centre $x$ give[^shifted_quadratic_contrast]
+$$
+ D=2[g(x+r)-g(x-r)]=4r(B+2Cx).
+$$
+At centre zero we measure $B$ after dividing by $4r$. When reflection gives $B=0$, move the centre. For our fifth gap $C=C_2/2$, so at any $x\ne0$ we recover $C_2=D/(4rx)=12$. At centre two and distance one the contrast is 96. We can leave every faulty zero where it was.
+
+[^diagonal_contrast_invariant]: Adding arbitrary row and column offsets to a two-by-two table preserves its diagonal contrast $a-b-c+d$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#diagonal_contrast_invariant)
+
+[^diagonal_residual_sharp]: For any real two-by-two table with diagonal contrast $D$, row and column offsets can bring every entry to magnitude at most $e$ exactly when $|D|/4\le e$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#diagonal_residual_sharp)
+
+[^shifted_quadratic_contrast]: For a quadratic ruler $a+bt+ct^2$, the diagonal contrast of the four readings at $x+\sigma\tau r$ for all four sign choices is $4r(b+2cx)$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#shifted_quadratic_contrast)
+
+<!-- page -->
+
+## 21. Will the error follow us?
+
+Suppose the instrument also has an error $w(t)$ at the place where we take a reading. Reaching the same position by two reversals brings back the same error. The measured contrast contains the additional term
+$$
+ 2[w(x+r)-w(x-r)].
+$$
+We doubled the signed change. We doubled this error too. At centre one, distance one, try $w(t)=t^2$. Its contribution is 8 and the inferred third gap is 14.
+
+**Take a second walk.** Keep the centre one and use radii 1 and 2. Suppose the diagonal contrasts read 56 and 104. If we can certify that the two contrasts have the same additive error, subtract and divide by four times the radius difference. We recover $B+2Cx=12$.
+
+Try it again with the error tied to position.
+
+| Error | Radius 1 | Radius 2 | Inferred $B+2Cx$ |
+|---|---:|---:|---:|
+| None | 48 | 96 | 12 |
+| Add 2 on the diagonal, subtract 2 elsewhere | 56 | 104 | 12 |
+| Add $t^2$ at every site | 56 | 112 | 14 |
+
+At radius one the last two errors give tables with entries $27,-1,-1,27$ and $29,1,1,29$. Adding 2 to both rows of the first makes them identical. At radius two the second error contributes 16 to the contrast. The reported values are perfectly consistent with a different quadratic. Even infinitely many such readings cannot distinguish $1+6t^2$ with this error from $1+7t^2$ with none.
+
+Write $E_r,E_s$ for the two contrast errors. If we can bound their discrepancy by $\delta$, subtracting and dividing by $4(r-s)$ for $r\ne s$ gives a radius $\delta/(4|r-s|)$ about the inferred $B+2Cx$.[^matched_contrast_drift] What could supply that bound?
+
+**Take the analytic signal of §13.** Reflection gives $B=0$. Put $x=r=1$, measuring at 0 and 2. Since $D=4rx C_2$, the independent enclosure gives $|D|<1.208\cdot10^{-267}$. This includes zero with the same precision and omitted tail as before. Enlarging $|rx|$ scales this uncertainty along with the contrast.
+
+Suppose instead we could certify an absolute error at most $e$ per entry after row and column offsets, uniformly at the new sites. The observed contrast $\widehat D$ would determine $C_2$ to within $e/|rx|$ of $\widehat D/(4rx)$ for $rx\ne0$. A reading with $|\widehat D|>4e$ would then prove nonvanishing. The calculation in §13 gives us no such reading.
+
+[^matched_contrast_drift]: With two distinct radii $r,s$, if their reported diagonal contrasts equal $4rM+E_r$ and $4sM+E_s$, subtracting and dividing by $4(r-s)$ returns $M$ within $|E_r-E_s|/(4|r-s|)$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#matched_contrast_drift)
+
+<!-- page -->
+
+## 22. Move the marks by half a step
+
+Draw two marks one unit apart on a strip. Lay the strip on the ruler $g(t)=1+6t^2$, with the midpoint at zero. Read both marks, then reverse their order. Record the readings in two opposite rows, with the right mark on the diagonal. The diagonal contrast is zero even though the ruler is curved.
+
+Slide the strip half a unit to the right. At sites 0 and 1 the readings are 1 and 7. The right reading is greater. The contrast is 12. Give each site its own unknown error of magnitude at most $e$, used on both visits. Allow arbitrary row and column offsets too.
+
+At $e=3$ I can add 3 to the reading at 0 and subtract 3 at 1. Both readings then equal 4 before the offsets, and the contrast vanishes. Four cells have bought no improvement in this error tolerance over the two original readings.
+
+Keep the same budget $e=3$ and slide the strip another half unit. The sites are now $1/2$ and $3/2$, with readings $5/2$ and $29/2$. The change is 12, so every permitted pair of errors leaves a change of at least 6. The opposite rows give a reported contrast of at least 12 regardless of the offsets.
+
+~~~sh
+python3 -B experiments/tuning.py signal
+~~~
+
+For a left reading $a$, a right reading $b$ and respective errors $h,k$, the table before offsets gives
+$$
+ \begin{pmatrix}b+k&a+h\\a+h&b+k\end{pmatrix}
+ \qquad\Longrightarrow\qquad
+ 2(b-a+k-h).
+$$
+Thus a strict comparison survives every permitted adjustment exactly when $|b-a|>2e$.[^site_threshold] Otherwise choose $h=(b-a)/2$ and $k=-h$ for a tie. For any quadratic $g(t)=A+Bt+Ct^2$, these unit-spaced marks with midpoint $x$ give $b-a=B+2Cx$. The orientation of the marks has to remain known as the strip slides.
+
+Try the strip on a list of consecutive counts. Put the next count on the diagonal and the previous count off it. Keep just the sign of each contrast. If a negative sign is followed by a positive sign, which count is smaller than both its neighbours?
+
+Take $14,1,14$. The two contrasts are $-26$ and 26. Now add 100 to the first row of the first table and subtract 300 from the second column of the next table. The shared site carries different offsets on different visits. Can you still locate the smaller count? What happens if you interchange the two columns of just the first table?
+
+[^site_threshold]: Put $b$ on the diagonal and $a$ off it. With arbitrary row and column offsets and one error of magnitude at most $e\ge0$ per site, reused at both visits, the contrast always has the strict sign of $b-a$ exactly when $|b-a|>2e$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#site_threshold)
+
+<!-- page -->
+
 ## What to keep with the sheets
 
 **For the hand calculation.** The [first replay](https://github.com/Protonk/Dovetail/blob/main/paper/other-end-first.txt) includes the twelve rational visits reduced at four primes and the four finite signals. In the [program](https://github.com/Protonk/Dovetail/blob/main/experiments/other_end.py), `pair` takes a list of positions and weights, a pass and a position. The two answers are fractions. Try the shifted signal on page five. First ask for the two changes beginning at zero. Then give both observers the earlier position too.
