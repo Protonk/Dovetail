@@ -1,0 +1,46 @@
+47: 2(T-K) reduces to (0, 25), contribution through 4 (39, 0)
+233: 2(T-K) reduces to (103, 124), contribution through 4 (48, 0)
+Temporary reference. Writer from both reference marks at 233.
+ 0   A=0 B=0   47 47
+ 1   A=1 B=1   47 47
+ 2   A=0 B=0   47 47
+ 3   A=1 B=1   47 47
+ 4   A=0 B=1   233 233
+ 5   A=1 B=0   233 233
+ 6   A=0 B=1   233 233
+ 7   A=1 B=0   233 233
+ 8   A=0 B=0   47 47
+ 9   A=1 B=1   47 47
+10   A=0 B=0   47 47
+11   A=1 B=1   47 47
+12   A=0 B=1   233 233
+13   A=1 B=0   233 233
+14   A=0 B=1   233 233
+15   A=1 B=0   233 233
+Chooser sees    anonymous  can ask 47    signed  can ask 47
+no input                1          0          1          0
+47 alone                1          0          1          0
+233 alone               1          0          3          2
+13 alone                2          1          3          2
+both                    4          3          9          8
+start                 256        255       2401       2400
+Anonymous rules with at least one invitation on which 47 can conclude
+   agree 255
+   differ 0
+   either 0
+Signed rules with at least one invitation on which 47 can conclude
+   agree 1245
+   differ 1245
+   either 1440
+One-bit exchanges with a guarantee and a request to 47: 6 of 64
+Distinct writer rules: 3
+Possible messages on A=0,1: [(0, 1), (1, 0)]
+Actual start 0, 47 sees 0, 233 sees 0.
+47 sends 0 privately. 233 asks 47 to write.
+Open first    47's view       possible starts             comparisons
+request       before request  (0, 2, 4, 6, 8, 10, 12, 14) either
+request       after  request  (0, 2, 8, 10)               agree
+review        before request  (0, 2, 8, 10)               agree
+review        after  request  (0, 2, 8, 10)               agree
+Reader sees m,A,s,r: 0 0 0 0
+Return: R

@@ -18,6 +18,7 @@ import Client.Exchange
 import Client.PublicHints
 import Client.JointMoves
 import Client.Anonymous
+import Client.Request
 import Dovetail.Reader
 import Dovetail.Recognition
 import Dovetail.Revision

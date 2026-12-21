@@ -1,0 +1,17 @@
+0010 ask 47 on 0 : agree
+0010 ask 47 on 1 : differ
+1010 ask 47 on 0 : agree, differ
+1010 ask 47 on 1 : agree, differ
+0101 ask 47 on 0 : either
+0101 ask 47 on 1 : either
+1101 ask 47 on 0 : either
+1101 ask 47 on 1 : either
+0101 with one root (prime, root, order): [(379, 168, 370), (431, 309, 422), (587, 433, 570), (601, 185, 646), (809, 665, 840)]
+1321: multiply by 324, possible marks [None, (826, 0)]
+Start 0, A=0. Reviewer 47 writes.
+47 sees the instruction (0, 4, 10, 14) either
+47 also sees s=0 (0, 10) agree
+809: multiply by 210, possible marks [(492, 659), (492, 150)]
+Start 0, A=0. Reviewer 47 writes.
+47 sees the instruction (0, 4, 10, 14) either
+47 also sees s=0 (0, 10) agree
