@@ -209,6 +209,120 @@ python3 -B experiments/gaps.py 15/2 0 25/2
 
 Supply exact integer, decimal or fraction readings at the centred indices $-1,0,1$. The program checks positive curvature and a middle reading no higher than either neighbour. It returns a sharp minimum with an attaining pair for the first grid and for both within-grid promises simultaneously, including which grid attains the paired minimum. Its default threshold is five. The first command gives six and three, with the second grid supplying the latter. The second command gives exactly five on the first grid, a failed strict comparison. `python3 -B experiments/gaps.py 0 1 3` is rejected because the middle reading is above a neighbour. The unit tests also check very large integer readings, exact fractional arithmetic and witnesses.
 
+## exclusion_multiples
+
+[Statement and proof in Rocq](Exclusions.v#L131) · [two forced reports](../paper/which-ten.md#must-a-false-answer-come-along-when-i-double)
+
+For two subgroup models omitting $s=(4,0)$, if $x$ belongs to the first and $x+s$ to the second, then multiplication by every integer $n$ preserves membership of $nx$ in the first and of $nx+(n\bmod2)s$ in the second. Their translates by $s$ are outside the respective subgroups. Hence the forced first action is move at every multiple. The forced second action is move on even multiples and stay on odd multiples. Arbitrary answers at free classes need not satisfy this parity relation. The trivial subgroup supplies the control.
+
+## exclusion_certificate
+
+[Statement and proof in Rocq](Exclusions.v#L71) · [two claimed exclusions](../paper/which-ten.md#what-must-the-two-answers-carry-together) · [finite controls](../experiments/exclusions.py)
+
+The two adaptive answers, even if given arbitrarily, produce a label index $k$ and classes $a,b$ claimed safe, with $a=2b+s$ and $b=(2k+4,1)$. The chosen label vanishes on the forbidden subgroup exactly when all three classes $s,b,a$ are outside it. The theorem is valid for any integer $k$ and does not assume membership decidability. The proof subtracts $2kw$ from the first coordinate, then uses closure under multiples to turn a nonzero first residue into four. This yields one of the three obstructions. If the shift itself lies in the subgroup, both reported exclusions can hold for a failed label.
+
+~~~sh
+python3 -B experiments/exclusions.py move move
+python3 -B experiments/exclusions.py move move --model 1
+python3 -B experiments/exclusions.py move move --model shift
+~~~
+
+The no-model command prints the exact obligations without deciding them. A model option tests a finite abstract subgroup, with 0 through 3 selecting the corresponding maximal graphs, or zero and shift for the two additional controls. The tests replay all 22 subgroups and all four transcripts. No query reads actual height data.
+
+## exclusion_at_most_one
+
+[Statement and proof in Rocq](Exclusions.v#L111) · [unknown answer convention](../paper/which-ten.md#have-you-changed-the-meaning-of-move) · [finite controls](../experiments/test_exclusions.py)
+
+Assume the subgroup omits $s$. It cannot contain both $b$ and $2b+s$, since subtraction would give $s$. In the classical finite model, for 28 possible subgroup/transcript pairs the counts for both exclusions true, first false only, second false only are 12, 12 and 4. The Rocq proposition rules out two failures without supplying a procedure for selecting a true exclusion. The result also does not identify the actual forbidden subgroup on the curve.
+
+Suppose the speaker uses one successful rule and either reverses all its words or keeps them all. Ask at the origin to learn the convention, then decode the two adaptive answers. Three adaptive calls are necessary and sufficient in the four maximal models. Four fixed calls are necessary and sufficient. The exact controls test 32 single sites, 528 unordered pairs and 5,984 unordered triples of fixed quotient readings, including repeated classes with independent free replies at distinct full records. Repeating the identical record supplies just one bit and cannot improve the lower bound. An entirely counterfeit complementary rule from a different maximal subgroup still passes internal consistency checks. On a particular run the [certificate](#exclusion_certificate) uses only the visited classes. Assume the subgroup omits the shift. Interpret the word heard at the origin as move. The label succeeds precisely when that convention is respected on the forced questions we reach. Free choices and answers off that path impose no further conditions on the selected label. The transcript alone cannot establish that promise.
+
+## two_anchors
+
+[Statement and proof in Rocq](Anchors.v#L7) · [authenticated readings](../paper/start-at-the-other-end.md#16-how-many-places-must-i-change) · [the two signed differences](#grid_tie)
+
+Two real quadratics agreeing at distinct sites $r,s$ differ at every site $t$ by $(c'-c)(t-r)(t-s)$. The corollary `anchored_site` says a changed quadratic coefficient obliges every report away from the anchors to be false. `anchored_difference` gives the error in the signed change from $x$ to $y$ as $(c'-c)(y-x)(x+y-r-s)$. A pair with the original midpoint preserves the signed change, even if both individual readings are false. A third authenticated site determines the quadratic. These results require no sign or positivity of the quadratic coefficients.
+
+~~~sh
+python3 -B experiments/anchors.py
+~~~
+
+The exact impulse example uses $12p$, its unit translate and $p*p$. These signals have zero moments of orders zero and one, so the first two agreements hold. Their fifth gaps span the space of quadratics. The original and counterfeit show how the signed change between $-1$ and 2 survives a false curvature anchored at 0 and 1.
+
+## even_anchor
+
+[Statement and proof in Rocq](Anchors.v#L58) · [one radius](../paper/start-at-the-other-end.md#17-keep-just-one-radius) · [five reports](../paper/start-at-the-other-end.md#18-the-witness-brings-five-readings)
+
+If both quadratics are even, a single authenticated radius suffices for their possible difference to be $(c'-c)(t^2-r^2)$. If the coefficient differs, they agree precisely on the authenticated radius. They give the same signed difference between two sites exactly when their squares agree. The even analytic signal on Stein is an application assuming the quadratic formula for the fifth gap. The independent interval for the third gap still contains zero. Two authenticated radii would determine it. Synthetic impulses demonstrate the instrument's information limits.
+
+~~~sh
+python3 -B experiments/anchors.py --samples 1 7 26 55 97
+python3 -B experiments/anchors.py --samples 1 1 1 1 1
+python3 -B experiments/test_anchors.py
+~~~
+
+Two consecutive third differences of five readings give a consistency check. A nonzero pair in one of the five single-error directions identifies a candidate repair. This is a unique correction only with a promise of at most one false report. With no such promise, a nonzero check establishes at least one error (at least two when the direction is outside the five lines). A zero check establishes compatibility with a quadratic. No synthetic rival is a new analytic signal for the actual curve.
+
+## outside_anchored
+
+[Statement and proof in Rocq](Anchors.v#L91) · [unordered shifted pair](../paper/start-at-the-other-end.md#19-can-every-reading-be-false) · [linked client](../clients/Carry.v)
+
+The pair of readings at $-r,r$, $r\ne0$, may be exchanged and have an arbitrary common additive offset. For two quadratic rulers satisfying this joint hypothesis, every signed outside change at $-h,h$ has the same magnitude. The proof applies `anchored_difference` after translating the free constant and reversing the linear coefficient if necessary. It places no bound on the common offset, curvature, or individual reading errors. A changed midpoint and separate offsets have exact negative controls.
+
+## transport_separation
+
+[Statement and proof in Rocq](Transport.v#L44) · [transported gaps](../paper/how-deep.md#23-may-i-hide-the-distance-between-the-two-departures) · [reader and calibration](../experiments/transport.py)
+
+For genuine outside signed gaps divided by two, $g(A)=2\langle A,D\rangle$. If original rational arrivals satisfy $g(B-2A)=nc$, the diagnostic after movements by $\epsilon U,\eta U$ is $nc+(\eta-2\epsilon)u$. The movement codes range from minus two to one. If $0\le d<u+pc<c/6$ for some integer $p$, the theorem separates distinct codes by more than $d$ for every pair of integers $n,m$. On the original curve take $p=133$ and $d=10$ using the eight-stage bounds. The rational transport hypothesis is supplied, for example by constructing $B=2A+nR$.
+
+## transport_absolute
+
+[Statement and proof in Rocq](Transport.v#L93) · [magnitude mystery](../paper/how-deep.md#24-tell-me-only-the-magnitude) · [reader](../experiments/transport.py)
+
+For any set $N$ of allowed integers, with the bounds in [transport_separation](#transport_separation), magnitudes of the diagnostic for different movement codes are separated by more than $d$ exactly when $N$ contains no integer together with its negative. For the reverse direction the codes $1,-1$ give exactly opposite diagnostics at $n,-n$. A class modulo three can already suffice. Try the interval below. The reader is promised that it contains the true magnitude and has width at most ten.
+
+~~~sh
+python3 -B experiments/transport.py --between 18606 18610 --absolute --residue 280 420
+~~~
+
+The two author commands on [the following page](../paper/how-deep.md#25-what-does-the-measurement-oblige-me-to-disclose) construct the actual departures. The reader refines the curvature and shift bounds without knowing $n$ and can use a stage cutoff to report unresolved. The control at $A=-U/2$ distinguishes loss of one common orientation from independently losing the sign of each gap.
+
+## transport_error_bound
+
+[Statement and proof in Rocq](Transport.v#L118) · [equally wrong measurements](../paper/how-deep.md#26-can-both-of-your-measurements-be-wrong) · [joined controls](../experiments/carry.py)
+
+If the pair of exact measurements at opposite sites $-r,r$ has genuine difference $2rT$, and errors $e_-,e_+$ before possible exchange, the reported magnitude divided by $2r$ differs from $|T|$ by at most $|e_+-e_-|/(2r)$. The proof uses the reverse triangle inequality. At radius $r>0$, an independent error-difference bound $\delta\le10r$ yields an enclosure of width at most ten when the reported pair is exact. A preexisting diagnostic interval of width $w$ after division and absolute value needs $w+\delta/r\le10$ for the same uniform width guarantee. Equal errors give an exact magnitude even if both reports are false. For a single reported quadratic obeying the common shift and exchange condition, dividing the magnitude of the outside change by twice the radius gives the same answer at every positive radius. Independent false reports have no such extension.
+
+Run `python3 -B experiments/carry.py` and `python3 -B -m unittest discover -s experiments -p test_carry.py -v`. The exact synthetic reports and the two stage-eight arithmetic bands are distinct inputs. The arithmetic bands distinguish the two modeled movements at hidden transport 280 and coincide at zero. The synthetic control adds $1+t^2$ at all sites and permits exchange. A shift in the midpoint or unequal errors can change the result. The [radius-two control](../experiments/test_carry.py) adds a common error of $10^{12}$. A further 20 on just one side gives width ten. A further 21 exceeds this width and still leaves the two particular choices distinct. The genuine arithmetic transport, residue and difference-of-errors bounds remain supplied promises. None is certified by a compatible counterfeit record.
+
+## What survives at every radius?
+
+[Opposite instructions](#exclusion_multiples) · [An unordered pair](#outside_anchored) · [A measurement with its sign erased](#transport_absolute) · [Replay](../experiments/carry.py)
+
+Use [Carry.v](../clients/Carry.v) to compare the two instructions at a paired local element $x$ and its double. The subgroups in `invited_actions` omit $(4,0)$, and they contain $x$ and $x+(4,0)$ respectively. A valid rule must move on the subgroup and stay on its translate. The resulting actions are move/move and stay/move, as certified using `exclusion_multiples`. With move recorded as 1 they have codes $k=-1$ and $k'=1$ for twice the first reading subtracted from the second.
+
+For final departures $A',B'$ form the single quadratic
+$$
+Q(t)=H(B'+tD)-2H(A'+tD).
+$$
+Its constant disappears when we subtract, its linear coefficient is $T=g(B')-2g(A')$, and its quadratic coefficient is $-c$. The client assumes the arithmetic height law supplies actual quadratic rulers $Q(t)=a+(nc+ku)t-ct^2$ and the corresponding rival.
+
+If reported quadratics retain each unordered anchor pair at nonzero radius up to a common additive shift, `outside_slope` recovers the magnitude of its linear coefficient as half the magnitude of the reported change between $-1$ and 1. The hypotheses $d\ge0$ and $d<u+pc<c/6$ then give separation greater than $d$ for the two action codes whenever the allowed integer set contains no opposite pair, by `carry_separation`. The class $280\pmod{420}$ satisfies this condition. At $n=0$ the two action codes yield equal magnitudes, proved in `carry_collision`. The client allows the reported curvature and constant to be arbitrary, even if every individual reading is false. The joint anchor hypothesis and the external arithmetic inputs are essential to the guarantee.
+
+In [§24](../paper/how-deep.md#24-tell-me-only-the-magnitude) the two possible subgroups use the same initial element $x$, yielding the two codes by `invited_actions`. In [§25](../paper/how-deep.md#25-what-does-the-measurement-oblige-me-to-disclose) two distinct histories with initial elements $x,x+(4,0)$ use a single specified rule. They have $n=280,700$ and codes $1,-1$, respectively. Both integers belong to the class $280\pmod{420}$. The separation follows from `transport_absolute` once these actions have been computed. This leaves the actual forbidden subgroup open.
+
+Count the [local observations](../experiments/test_transport.py). There are two departures, each read at six primes before and after acting. Of the 24 entries, 23 coincide. At 53 the first departure is $(0,17)$ in one history and $(4,3)$ in the other. After acting, both give $(0,17)$. If you keep just this last point, can you tell which instruction was given?
+
+Replace every reading by $Q(t)+1+t^2$. Can you keep the outside magnitude?
+
+At a single radius, knowing that the unordered pair is correct up to a common shift amounts to knowing its absolute difference. The quadratic law lets you carry that information to other radii. A rival quadratic with an added linear term can pass every internal consistency test and change the absolute difference.
+
+~~~sh
+python3 -B experiments/carry.py
+~~~
+
+The [exercise](../paper/how-deep.md#26-can-both-of-your-measurements-be-wrong) uses exact synthetic rulers to let you see both individual errors. It also computes interval bounds from the curve. The artificial values $c=126$ and $u=-133c+14$ serve only the first calculation. Moving the midpoint to one spoils the cancellation.
+
 ## Use the proofs
 
 Use Rocq 9.3.0 with its standard library. In a local file import the module and try a new interval.
@@ -229,8 +343,12 @@ From Dovetail Require Import Paired Four Reflection Gaps.
 Require Import HalfStep.
 Check half_step_choice.
 Eval compute in (choose_k (graph_rule 3)).
+From Dovetail Require Import Exclusions Anchors Transport.
+Require Import Carry.
+Check carry_collision.
+Check carry_separation.
 ~~~
 
-Run `./scripts/connections --use myfile.v` from the root. The script compiles in a temporary directory. Both [ThreeVisits](../clients/ThreeVisits.v) and [HalfStep](../clients/HalfStep.v) are checked even without your file. The integer results are closed under the global context. The real results use the standard library's classical Dedekind reals. The audit reports dependent functional extensionality and `sig_forall_dec`. No experiment uses a decision procedure for equality of real numbers.
+Run `./scripts/connections --use myfile.v` from the root. The script compiles in a temporary directory. The clients [ThreeVisits](../clients/ThreeVisits.v), [HalfStep](../clients/HalfStep.v) and [Carry](../clients/Carry.v) are checked even without your file. The integer results are closed under the global context. The real results use the standard library's classical Dedekind reals. The audit reports dependent functional extensionality and `sig_forall_dec`. No experiment uses a decision procedure for equality of real numbers.
 
 For Lean run `lake build Client.Connections`. [Import the operations](Connections.lean) or change [the offer and the requested measurement](../clients/Client/Connections.lean). Lean uses exact integer units. The two systems check separate proofs. We compare the operations by hand and on common examples. Neither kernel verifies the translation into the other or the English. The source of the local periods, the height law, the numerical bounds and the analytic gap equation remains visible in the [ledger](../CLAIMS.md).

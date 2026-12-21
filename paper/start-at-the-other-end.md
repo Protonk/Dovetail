@@ -550,6 +550,109 @@ The two earlier agreements are essential inputs. Take the fifth gap for a single
 
 <!-- page -->
 
+## 16. How many places must I change?
+
+After the first two agreements I ask for the fifth gaps at zero and one. You have two authenticated readings, 1 and 7. I have the input $12p$, with third gap 12 and fifth gap $g(t)=1+6t^2$. Suppose I want to give you the impression that the third gap was zero. I must give you a single signal satisfying the two earlier agreements and keep the two readings you already have.
+
+What should I tell you at $-1$, at $1/2$ and at 2? Could I tell the truth at even one of these places?
+
+The fifth gap of my counterfeit must be $\tilde g(t)=1+6t$. This gap really can come from a signal. Subtract the unit translate of $12p$ from $12p$, divide the result by two and add four copies of $p*p$. The two earlier agreements still hold. The new gap has zero quadratic coefficient.
+
+At $-1$ the actual and counterfeit gaps are 7 and $-5$. At $1/2$ they are $5/2$ and 4. At 2 they are 25 and 13. Every one differs. Yet the signed outside change from $-1$ to 2 is 18 on both signals.
+
+**Keep two authenticated sites $r,s$ with $r\ne s$.** Write $c=C_2/2$ for the actual quadratic coefficient and $c'$ for the asserted one. For two quadratics agreeing at the authenticated sites,
+$$
+ \tilde g(t)-g(t)=(c'-c)(t-r)(t-s).
+$$
+The difference has two distinct roots and the indicated quadratic coefficient.[^two_anchors] If I change that coefficient, the error vanishes exactly at the two sites. Outside the anchors the error has the sign of $c'-c$. Between them it has the opposite sign.
+
+[^two_anchors]: If two quadratic rulers have quadratic coefficients $c,c'$ and agree at two distinct sites $r,s$, their difference (second ruler less first) at every site $t$ is $(c'-c)(t-r)(t-s)$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#two_anchors)
+
+Take any two new sites $x,y$ and request the signed change between them. The error in that change is
+$$
+ (c'-c)(y-x)(x+y-r-s).
+$$
+For different sites and changed curvature the signed change is correct exactly when the two sites have the same midpoint as the anchors. This explains the outside answer 18. Choose the new midpoint elsewhere to force an error even in this difference. A second difference at any three equally spaced sites forces an error too, by §10.
+
+One more authenticated reading at any site outside the two anchors settles the quadratic. A single unverified additional reading supplies a claim for that site. Even when I keep my counterfeit compatible with the earlier agreements, a comparison to an independent reading is needed to expose it.
+
+~~~sh
+python3 -B experiments/anchors.py
+~~~
+
+<!-- page -->
+
+## 17. Keep just one radius
+
+Suppose you have also established that the signal is even. Keep the value at zero from the previous exercise. The actual gap is $1+6t^2$. I could now claim the third gap was zero using $p*p$. What must I tell you at every nonzero radius?
+
+Both gaps are even quadratics. In general if the two agree at $r$, then
+$$
+ \tilde g(t)-g(t)=(c'-c)(t^2-r^2).
+$$
+If $c'\ne c$, every site outside the authenticated radius has a false reading. Two sites of the same absolute value still give the same reading within either ruler. Their signed change is zero on both. More generally the error in a signed change from $x$ to $y$ is $(c'-c)(y^2-x^2)$.[^even_anchor]
+
+[^even_anchor]: If two even quadratic rulers have different quadratic coefficients and agree at a site $r$, they agree exactly at the sites with square $r^2$. The signed differences taken between sites $x,y$ on the two rulers agree exactly when $x^2=y^2$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#even_anchor)
+
+The outside difference in §14 is an example of what can survive a common change of sign in both readings. Its magnitude survives a common reversal. For the distinct readings 1 and 7, the signed change is 6, and negating both gives $-6$. Negating only the first gives 8. A witness who is free to reverse the two readings independently gives us no such invariant.
+
+**Return to Stein's curve.** The even signal gives
+$$
+ D_5(t)=K+(C_2/2)t^2 .
+$$
+Suppose we had one authenticated value at zero. Any asserted change of $C_2$ would then change the reading at every nonzero radius. An independently authenticated reading at one different radius would distinguish the alternatives and determine $C_2$ with the known spacing. A certified nonzero difference would settle nonvanishing. To settle vanishing from this test one needs authenticated equality. Two overlapping intervals about the two readings do not give it. The enclosure in §13 remains compatible with both zero and nonzero $C_2$.
+
+The synthetic signals here keep the earlier agreements and can be chosen with either curvature. They supply no second modular form on Stein's curve.
+
+<!-- page -->
+
+## 18. The witness brings five readings
+
+I no longer give you any authenticated reading from my input. You may trust that its fifth gap is a quadratic because the two earlier agreements have been established independently. At the five sites $0,1,2,3,4$ I report
+$$
+ 1,\quad 7,\quad 26,\quad 55,\quad 97.
+$$
+What can you prove if I have made at most one false report? What can you prove with no bound on the number of false reports?
+
+Take the third differences on the two consecutive blocks of four readings. The results are $-3,3$. A true quadratic gives two zeros. A single nonzero error $e$ at positions 0 through 4, respectively, contributes $e$ times one of the five pairs
+$$
+ (-1,0),\quad (3,-1),\quad(-3,3),\quad(1,-3),\quad(0,1).
+$$
+They have different directions. This pair identifies position 2 and error 1 if there was at most one. The corrected record is $1,7,25,55,97$, giving third gap 12 by the second difference.
+
+With no error bound the nonzero check proves there was at least one false report, since a genuine quadratic cannot give these five values. It does not prove position 2 was false. The gap $1-t/2+13t^2/2$ gives the same first three readings, and 58 and 103 at positions 3 and 4. The reported 26 can be right. For any three of the five positions there is a quadratic passing through those reports. Such a quadratic is itself realizable as a fifth gap satisfying the first two agreements. A linear combination of $12p$, its unit translate and $p*p$ supplies arbitrary constant, linear and quadratic coefficients, just as in §16. If the check is nonzero and in a direction different from all five displayed ones, at least two reports must be false.
+
+Try the given record and then one for which both check values vanish.
+
+~~~sh
+python3 -B experiments/anchors.py --samples 1 7 26 55 97
+python3 -B experiments/anchors.py --samples 1 1 1 1 1
+~~~
+
+A witness can supply an internally consistent record with third gap zero when the actual signal has third gap 12. There need be no inconsistency to expose. In §16 the two authenticated values were what allowed us to track a change of the coefficient through the rest of the record. An interval calculation of these two third differences can certify an inconsistent record when one of the intervals excludes zero. An interval containing zero is not an exact identity, and the direction test for one false report also requires sufficient exactness to distinguish its proposed explanations.
+
+<!-- page -->
+
+## 19. Can every reading be false?
+
+This time I give you two readings at $-2$ and 2, in either order, after adding the same unknown number to both. The genuine fifth gap is $g(t)=1+6t+6t^2$. You may trust that my two readings are jointly related to these genuine readings in the stated way. After this I consistently use a single reported quadratic.
+
+I give you the ruler
+$$
+ \tilde g(t)=g(t)+1+t^2 .
+$$
+Every reading has changed, at the two anchor sites by five each. At $-1,1$ the genuine readings are 1 and 13, while mine are 3 and 15. Yet the signed change is 12 in both records. If I reverse the sites first and then add $1+t^2$, my signed change is $-12$. Can you still extract its magnitude?
+
+For a quadratic $g(t)=a+bt+ct^2$, the change between $-r$ and $r$ is $2rb$. A report that keeps the two genuine values up to a common additive shift and an exchange must preserve the magnitude of this change. When $r\ne0$ this fixes $|b|$ and hence the magnitude of the outside change at every other radius $h$.[^outside_anchored]
+
+[^outside_anchored]: If two quadratic rulers give the same pair of readings at $-r,r$ up to a common additive shift and possible exchange, with $r\ne0$, the magnitudes of their signed changes from $-h$ to $h$ agree for every real $h$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#outside_anchored)
+
+Try moving the midpoint to one. Between 0 and 2 the extra term $1+t^2$ adds four to the change. Separately changing the two anchor values also breaks the guarantee. If the addition is common, its size is immaterial. If it is separate, even its difference could be an entirely false signed change.
+
+The hypothesis about the two anchor readings is an extra input. The compatibility of a reported quadratic with its own readings supplies no certificate that their shifts from the genuine numbers are equal.
+
+<!-- page -->
+
 ## What to keep with the sheets
 
 **For the hand calculation.** The [first replay](https://github.com/Protonk/Dovetail/blob/main/paper/other-end-first.txt) includes the twelve rational visits reduced at four primes and the four finite signals. In the [program](https://github.com/Protonk/Dovetail/blob/main/experiments/other_end.py), `pair` takes a list of positions and weights, a pass and a position. The two answers are fractions. Try the shifted signal on page five. First ask for the two changes beginning at zero. Then give both observers the earlier position too.

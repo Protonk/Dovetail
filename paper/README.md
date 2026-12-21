@@ -6,11 +6,15 @@
 
 Begin with [two dials](../Dovetail/Connections.md), or give two readers [one page each](../reports/sol-20/README.md). The traveller takes the same signed step at every visit. Ask what one arrival can tell us about three heights. To try the converse, print pp.18–21 of *How Deep?* separately. Keep pp.20–21 until the reader has settled what they know about the departure.
 
-Each numbered note leads to its [Rocq statement](../Dovetail/Connections.md). Run `./scripts/connections` to check them and the clients [ThreeVisits](../clients/ThreeVisits.v) and [HalfStep](../clients/HalfStep.v). The exact English is kept beside each theorem. A changed sentence requires a fresh comparison of its hypotheses and conclusion with the formal statement. The check enforces the pairing and the text. It cannot do that reading for us.
+Each numbered note leads to its [Rocq statement](../Dovetail/Connections.md). Run `./scripts/connections` to check them and the clients [ThreeVisits](../clients/ThreeVisits.v), [HalfStep](../clients/HalfStep.v) and [Carry](../clients/Carry.v). The exact English is kept beside each theorem. A changed sentence requires a fresh comparison of its hypotheses and conclusion with the formal statement. The check enforces the pairing and the text. It cannot do that reading for us.
 
 ## Half a step
 
 Try the readings $7,0,13$ on [pp.22–23](how-deep.md#21-which-three-readings-must-i-keep) of *How Deep?* or the two signals on [pp.15–16](start-at-the-other-end.md#14-which-two-visits-could-have-the-same-gap) of *Start at the Other End*. Keep the spacing and shift the starting position half a step. For a choice that has to serve twice, try [the paired replies](which-ten.md#did-we-prevent-a-tie) on p.80 of *Which Ten?* The [worked example](../Dovetail/Connections.md#paired_gaps) uses the three calculations together.
+
+## Can every reading be false?
+
+Try [two subgroups that disagree at one departure](which-ten.md#must-a-false-answer-come-along-when-i-double). Double the departure. Next use [the same erroneous addition at two opposite sites](start-at-the-other-end.md#19-can-every-reading-be-false). What could the two errors leave intact? Try [the interval from 18606 to 18610](how-deep.md#24-tell-me-only-the-magnitude) before seeing the two histories. The [joint calculation](../Dovetail/Connections.md#what-survives-at-every-radius) specifies which facts a reader has to know.
 
 ## How Deep?
 
@@ -118,7 +122,10 @@ The [figure readings](other-end-389.txt) are pass, position, left, right and gap
 | 80–81 | [Did we prevent a tie?](which-ten.md#did-we-prevent-a-tie) Which paired records could hide one? |
 | 82–83 | [Which of four readings shall I keep?](which-ten.md#which-of-four-readings-shall-i-keep) Can one choice serve several subgroups? |
 | 84 | [May I use your working rule twice?](which-ten.md#may-i-use-your-working-rule-twice) Must I decide both questions now? |
-| 85–86 | What can be replayed independently? |
+| 85 | [Must a false answer come along when I double?](which-ten.md#must-a-false-answer-come-along-when-i-double) Try an odd multiple. |
+| 86 | [What must the two answers carry together?](which-ten.md#what-must-the-two-answers-carry-together) Can both claims be false? |
+| 87 | [Have you changed the meaning of move?](which-ten.md#have-you-changed-the-meaning-of-move) Which question recovers the convention? |
+| 88–89 | What can be replayed independently? |
 
 ## What to replay
 

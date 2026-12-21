@@ -2752,6 +2752,79 @@ The calls above consume only values of a supplied successful rule. The construct
 
 <!-- page -->
 
+## Must a false answer come along when I double?
+
+Keep the same rational arrivals and quotient $G=(\mathbb Z/8)\times(\mathbb Z/4)$. Write $(l,w)=(L,c)$ for its two coordinates, $s=(4,0)$ for the shift, and $B$ for the still unknown forbidden subgroup. Let $x=q(M_0)=(0,1)$, so $2x=q(2M_0)=(0,2)$. Imagine two possible subgroups of forbidden readings, $H_0=\langle(0,1)\rangle$ and $H_2=\langle(4,1)\rangle$. Neither contains $s=(4,0)$. I give you the first answer at $M_0$. Before you read the second, decide what each model requires at $2M_0$.
+
+| Model | At $M_0$ | At $2M_0$ |
+|---|---|---|
+| $H_0$ | move | move |
+| $H_2$ | stay | move |
+
+The second arrival is twice the first. The opposing actions have become the same. What happens at $3M_0$? At $-M_0$?
+
+Here is the general obligation. If one forbidden subgroup $H$ contains a class $x$ and another $H'$ contains $x+s$, then $nx$ belongs to $H$ for every integer $n$. Also $nx+ns$ belongs to $H'$. Since $2s=0$, the second subgroup requires a stay at $nx$ for odd $n$ and a move there for even $n$. The first always requires a move. Each of these actions is forced because neither subgroup contains $s$.[^exclusion_multiples]
+
+[^exclusion_multiples]: Let two subgroups $H,H'$ of $(\mathbb Z/8)\times(\mathbb Z/4)$ omit $s=(4,0)$. If $x\in H$ and $x+s\in H'$, then for every integer $n$ we have $nx\in H$ and $nx+(n\bmod2)s\in H'$, and their respective translates by $s$ lie outside those subgroups. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#exclusion_multiples)
+
+**Will any two opposing answers do?** Take the subgroup consisting of zero alone. The speaker can say move at $x=(0,1)$ and stay at $2x$. Both answers are permitted because both choices there avoid zero. Another successful speaker can say stay at $x$ and also stay at $2x$. Opposite reports at $x$ have given us no forced answer at its double. Even adding $s$ to a free arrival need not reverse the answer.
+
+A move says the translated arrival is safe. It is silent about whether staying would also have been safe. A stay says the present arrival is safe, with no obligation on the other choice. The multiplication argument used two subgroup memberships. It cannot infer those memberships from bare reports.
+
+**Reverse the words.** If you change every move to a stay and every stay to a move for one speaker at every departure, the relation of agreement or disagreement between two answers survives. At $M_0,2M_0$, the words from the $H_0$ model would now be stay, stay. Both are false as actions for that model. They still agree.
+
+<!-- page -->
+
+## What must the two answers carry together?
+
+Return to the two adaptive questions. I allow the speaker to answer arbitrarily. After each answer keep the class the speaker claims is safe. On move, keep the class translated by $s$. On stay, keep the class just read. Write $a$ for the first such class and $b$ for the second. Keep the selected instruction $k$ too.
+
+| First | Second | $k$ | $a$ | $b$ |
+|---|---|---:|---|---|
+| move | move | 0 | $(4,2)$ | $(4,1)$ |
+| move | stay | 2 | $(4,2)$ | $(0,1)$ |
+| stay | move | 1 | $(0,2)$ | $(6,1)$ |
+| stay | stay | 3 | $(0,2)$ | $(2,1)$ |
+
+Read across each row. In $G$, for every possible pair of answers, $a=2b+s$ and $b=(2k+4,1)$.
+
+Suppose $B$ is the actual forbidden subgroup. The chosen label $L_k=l-2kw$ vanishes on $B$ exactly when $s,b,a$ all lie outside $B$.[^exclusion_certificate] Each of these three classes has label four. To see sufficiency, suppose an element of $B$ has a nonzero label. Multiply it by an integer making its label four. The second coordinate of this multiple is 0, 1, 2 or 3. If it is 3, take its negative, which still has label four and has second coordinate 1. At second coordinates 0, 1 and 2, the only points with label four are $s,b,a$ respectively. So one of the three supposedly safe classes belongs to $B$.
+
+[^exclusion_certificate]: For a subgroup $H$ of $(\mathbb Z/8)\times(\mathbb Z/4)$, put $s=(4,0)$ and $b=(2k+4,1)$ for an integer $k$. The label $l-2kw$ modulo eight vanishes on all of $H$ if and only if $s$, $b$ and $2b+s$ all lie outside $H$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#exclusion_certificate)
+
+Suppose we already know $s\notin B$. The two answers need only give true exclusions at the classes they actually claim are safe. If $b$ and $a$ both belong to $B$, subtraction gives $a-2b=s\in B$. This is impossible.[^exclusion_at_most_one] Arithmetic rules out two false exclusions even when the speaker is entirely arbitrary. When a witness shows the selected $k$ fails, it follows from the preceding argument that precisely one exclusion is false. The relation alone cannot tell us which.
+
+[^exclusion_at_most_one]: If a subgroup $H$ of $(\mathbb Z/8)\times(\mathbb Z/4)$ omits $s=(4,0)$, then it cannot contain both $b$ and $2b+s$ for any $b$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#exclusion_at_most_one)
+
+**Try move, move.** The classes claimed safe are $(4,2),(4,1)$. Both exclusions hold in the model $H_0$. In $H_1=\langle(2,1)\rangle$ the first exclusion is false. In $H_2$ the second is false. Thus either one alone is insufficient. More strikingly, in the subgroup generated by $s$ both reported exclusions hold, whichever two answers we get. No rule on the full pair succeeds there. The first condition $s\notin B$ is essential.
+
+~~~sh
+python3 -B experiments/exclusions.py move move
+python3 -B experiments/exclusions.py move move --model 1
+~~~
+
+The program displays the exclusions, and for a chosen abstract model tells which have failed. It knows no heights of rational points. No finite transcript by itself entitles us to assert these exclusions on the actual curve.
+
+<!-- page -->
+
+## Have you changed the meaning of move?
+
+There is a difference between two exclusions failing and two words being reversed. Use the genuine zero-trigger rule for the abstract subgroup $H_0$. Now suppose that every answer from this rule is reversed.
+
+Our first question is at $(0,2)$. Its genuine answer is move, but we receive stay. We therefore ask at $(2,1)$. Here the genuine rule stays because its label is 2. After reversal we receive move. The selected $k=1$ fails. The first claimed safe class $(0,2)$ belongs to $H_0$. The second claimed safe class $(6,1)$ does not. At $(2,1)$ the original rule could have chosen either action successfully. The wrong first word sent us to a free second question.
+
+**Can I recover the instruction when all words may have been reversed together?** Promise that the speaker is reporting a single successful rule with a fixed but unknown convention, either its true answers or their simultaneous reversal. At the origin a successful rule must move, because zero belongs to every subgroup. Ask at the origin once. Use that answer to decode the remaining two adaptive questions. Three calls suffice.
+
+Given $s\notin B$, the convention picked at the origin needs to hold only on the forced questions actually asked. At either a free or an unvisited site no obligation is needed. Indeed each decoded action succeeds precisely when its claimed safe class lies outside $B$. The two exclusions are together equivalent to success of the selected label. This exact obligation still requires evidence about $B$.
+
+Three are necessary in the worst case among the four maximal subgroup models. For any first question each model permits either reported word by choosing its convention. A branch after that one answer must still be able to distinguish all four required labels. One further bit cannot do so.
+
+What if the questions must be fixed in advance? Four suffice. Use the origin and the three sites from the two-question procedure. Three fixed bits offer eight strings. Each maximal model allows at least two complementary strings, so to distinguish all four models each must allow exactly two. A free answer at any of the three distinct sites would give at least four strings for that model. Every query would therefore have to be forced in all four models. The sites with this property have second coordinate 0 or 2 and first coordinate 0 or 4. At second coordinate 0 the actions are the same in all models. At second coordinate 2 they distinguish only the parity of $k$. Thus three fixed questions cannot distinguish all four models. Asking the same full record again yields the same word. Distinct full records in a free quotient class may give independent answers. Neither repetition repairs the fixed-query deficit.
+
+**May I check the speaker's consistency instead?** Suppose the actual model is $H_0$, but the speaker gives a rule for $H_2$. Say move when the residue $L_2$ is 0, 1, 2 or 3, and stay otherwise. This rule has a correct origin word and complementary answers across $s$. It is repeatable, and is successful for $H_2$. It fails on $H_0$ at $(0,1)$, whose $L_2$ is 4. The same answers are entirely sound in the rival model. Arithmetic checks of the speaker's rule alone cannot certify its success for the unknown subgroup. The promise of one common reversal permitted us to repair a convention. It cannot make such a counterfeit into a successful rule.
+
+<!-- page -->
+
 ## Verification and provenance
 
 **Draft of 21 December 2026.** The [Dovetail working files](https://github.com/Protonk/Dovetail) include inputs and corrections. With Python 3.9+ replay the finite arithmetic, descent and interval calculations.
