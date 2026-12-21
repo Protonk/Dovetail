@@ -2,6 +2,15 @@
 
 Use [source keys](sources/README.md). @ denotes the one-based PDF page. Replay of an external result opens a passage or exercises a consequence. It does not verify its proof. All curve claims below concern nonsingular integral models over Q.
 
+## Can I hand you the rule? · 21 December 2026
+
+[First account](reports/fable-08/first.md) · [Proof and replay](reports/fable-08/README.md) · [Interruption](reports/flight/anthropic.md). Use the curve, height and bounds of §§17–20 below. Set $R=P_3-3P_2$, so $D=2R$. Only the original five replies must be preserved.
+
+Status | Inputs, scope and conclusion | Evidence and replay
+---|---|---
+Conditional rule | Given just the reductions at 13 and 53 of any rational $P$, add $84S$ precisely when one multiple of $R$ matches both. The resulting heights separate all distinct signed instructions for every $P$ iff every rational point orthogonal to $D$ has that same property of matching one multiple. The orthogonality condition is unresolved. | [Group argument](reports/fable-08/README.md#what-would-defeat-it) using $2\langle R,D\rangle=H(D)$ and the paired table. Either prime individually admits $84S$, the pair excludes it.
+Finite obstruction | Even with the six full reductions at 5, 11, 13, 17, 19 and 53, no choice works uniformly for gaps greater than five. Staying at $-30D$ ties 29 and 31. Moving from $-72S$ gives a gap below 2.816 at 9 and 10. | [Exact reductions and the eight-doubling bound](reports/fable-08/README.md#try-the-stronger-promise) with the precision and tail below. This tests one list of primes.
+
 ## What did the subtraction cost us? · 21 December 2026
 
 [Three visits](Dovetail/Connections.md) · [two Sol examinations](reports/sol-20/README.md) · [original inputs and later choices](reports/sol-20/inputs.md) · [heights](paper/how-deep.md#17-which-way-did-i-go). The main arithmetic below is on 234446.a1 with $S=-5P_1-10P_3$, $D=2(P_3-3P_2)$ and the full canonical logarithmic $x$-height of [STEIN@10]. No rank equality, leading coefficient or finiteness conjecture is used here. Replay with `./scripts/connections`, `lake build Client.Connections` and `python3 -B -m unittest discover -s experiments -p test_three_visits.py -v`.
