@@ -2070,9 +2070,438 @@ To refuse $(74,52)$ we used the **rational** quotient by triples. We have made n
 
 <!-- page -->
 
+## 14. Who wrote the zero?
+
+I have a zero in my book. Somebody compared my departure with $X$ through 4 and found that they agreed. I have lost the signature.
+
+It could have been 47 or 233. Give me one more comparison before the walk. I shall give you the opening at 263 and the return at 1321. Which instruction brought me back?
+
+Use the twist by 118081 and the fixed references of p.52. Either reviewer can write on any of the sixteen starts. Either return is possible. Here are the four readings again, added modulo two.
+$$
+A=w_1,\quad B=w_1+w_3,\quad s=w_1+w_2+w_3+w_4,\quad r=s+w_3+e.
+$$
+The reviewers at 47 and 233 get $A,B$ respectively. Use the ordinates when comparing points. At opening and return we get $s,r$. We want $e=A+B+s+r$, zero for $R$ and one for $T$.
+
+**Whoever didn't write, please write now.** Stay through 4. If each remembers whether they wrote, we can have both bits without either signature. Add them in either order.
+
+**Start again and wait until inclusion through 8.** Keep just the original zero. Neither reviewer saved the unused comparison. We get only fresh comparisons at the new level. Ask 47 and suppose we get a one. Through 4 we multiplied by 14. Inclusion doubles the representative and now we multiply by 7. This is the very same point. So $A=1$. It was 233 who wrote the zero.
+
+Suppose we get a zero instead. Ask 233 as well. On p.29 the two possible marks were $O,(48,0)$. The multiplier stays 61 and inclusion doubles both to $O$. Take $s=r=0$. Here are all the possibilities, with the labels of p.54.
+
+| Writer | Possible offsets | Return |
+|---|---|---|
+| 47 | 0, 10 | $R$ |
+| 47 | 6, 12 | $T$ |
+| 233 | 0, 10 | $R$ |
+
+**Tell me I came back by translation.** Then 47 wrote. We had to get the comparison at 233 through 4.
+
+**Tell me instead that I came back by reflection.** Uncover the start too. It was zero. Had we kept the name, could we still have guaranteed the answer through 8 using just these two reviewers? If 233 wrote, yes. If 47 wrote, the first two lines defeat us. Through 16 both comparisons disappear by p.52. Even the whole journey leaves us unable to say whether we missed our last opportunity on passing from 4 to 8 or from 8 to 16.
+
+<!-- page -->
+
+## What else will fit in one bit?
+
+Let me consult 13 through 8. With the ordinates, p.56 gives $C=w_3=A+B$. I can tell you $e=s+r+C$ without looking in the book.
+
+Could we have made better use of that one bit? Give the reporter even the writer's name and the solution. Let the reader see the original entry $m$, now either zero or one, the marks $s,r$ and just one bit from the reporter. Any choice of speaker visible to the reader must fit in the bit.
+
+Fix $m,s,r$. Choose either instruction and either writer. Put
+$$
+w_3=s+r+e,\qquad
+w_1=\begin{cases}m&\text{for 47},\\ m+w_3&\text{for 233}.\end{cases}
+$$
+Choose $w_4$ freely and solve for $w_2$ from $s$. Both choices work.
+
+The replies for $R$ and $T$ must be disjoint if the reader can always tell the instruction. Each needs at least one reply. Each therefore uses up one whole reply. **Both writers still fit every answer**, even after the solution.
+
+**Allow three replies.** Through 8 consult 13 and, if necessary, 47. Report which comparisons could have supplied the entry.
+
+| Reply | How to make it | Instruction bit |
+|---|---|---|
+| Both | $C=0$ | $s+r$ |
+| 47 alone | $C=1$ and $m=A$ | $s+r+1$ |
+| 233 alone | $C=1$ and $m\ne A$ | $s+r+1$ |
+
+We learn the name whenever the comparisons differed. On agreement either writer can have used the very same start.
+
+**Choose the writer in advance of the walk.** Withdraw 13. Announce a rule assigning a writer to each start. Whoever writes must enter their own comparison through 4. The reader gets just $m,A,s,r$, with $A$ obtained afresh through 8.
+
+Keep every start and both returns. **Every successful rule leaves $B$ in the book.** Suppose 47 writes on a disagreement. Add $6=P_2+P_3$ to the offset. This preserves $A,s$ and reverses $B$. On the new start either reviewer must write the old $A$. Exchange the instructions and even $r$ agrees. Conversely $m=B$ suffices. See `owes` in the [example](https://github.com/Protonk/Dovetail/blob/main/clients/Client/Anonymous.lean) for [`Dovetail.Anonymous`](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Anonymous.lean).
+
+<!-- page -->
+
+## You write
+
+You are 47. You got zero and sent it privately to 233. Two envelopes come back. One contains the other comparison. One says who will write. Both arrive on every start. The rule gives you the job on agreement and 233 the job on disagreement.
+
+At 233 keep the original $B$. Compare my departure again, this time with $X+j(AP_1)$ as on p.54. This reads $A+B$. The temporary change for $A=1$ is the rational move $2(T-K)$ on p.29.
+
+**Open the instruction.** It says “You write.” What's in the other envelope?
+
+Zero. A moment ago you could have had either of these starts.
+
+| Offset | $A$ | $B$ | Opening $s$ | Writer |
+|---|---:|---:|---:|---:|
+| 0 | 0 | 0 | 0 | 47 |
+| 6 | 0 | 1 | 0 | 233 |
+
+**Open the comparison first instead.** The zero tells you already who will write. Give me both envelopes open, the start, the journey and the solution. How could I tell which envelope first taught you that you agreed?
+
+Under *every* successful rule for the book without signatures, a request to you establishes agreement, since $m=A$ and we proved $m=B$. It first teaches you this precisely when a disagreement still fitted everything you had seen before the request.
+
+**Could 233 make the request without first learning your comparison?** Allow any finite conversation. You know just $A$ and 233 knows just $B$. Earlier messages specify the next speaker. Each message depends only on those earlier messages and the speaker's bit. Include every visible signal. At the end 233 decides whom to ask.
+
+Stop just before 233 asks you. Suppose $(a,b)$ and $(a',b')$ fit the conversation. All four input pairs are available, even with $s=0$, at offsets $0,3,5,6$. Try $(a',b)$. At every step you can give your answer from the second account and 233 theirs from the first. Each speaker sees the same preceding messages.
+
+Take $(a,b)$ to be the actual pair. On $(a',b)$ the reviewer at 233 issues the same request. Thus $a'=b=a$. Anyone who heard the conversation already knows your bit. Try `cross` and `before` in [`Dovetail.Request`](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Request.lean).
+
+<!-- page -->
+
+## Put the name back
+
+Let the reader see the signature too. We can change the rule. Let 233 ask 47 to write if $B=0$ and write personally otherwise. The name gives $B$. The reader can always call $e$.
+
+Try starts 0 and 5. In both cases 233 sees zero and asks you to write. You agree on 0 and disagree on 5. Now 233 can make the request without knowing which.
+
+How long can **you** remain uncertain? Given the request, your $A$ and the opening $s$, you must know $B$ under every successful rule. If two starts still fit and differ in $B$, bring both back with $r=0$. They need opposite instructions, yet the reader sees your name, your entry $A$ and the same $A,s,r$.
+
+**Let 1321 choose.** Give the job of choosing to a third reviewer. Compare the departure with $X$ through 4. The bit from p.51 is
+$$
+D=w_1+w_2+w_4=s+A+B.
+$$
+Ask 47 on zero and 233 on one. The name gives the reader $D$, hence $e=D+r$. On starts 0 and 4 you have $A=0$ and the same request. Did you agree with 233? The opening settles it. Here $A+B=s$.
+
+**Try 809.** Put $F=D+A$. The signature can give $F$ instead, since the reader also gets $A$. Again ask 47 on zero. You still receive the same request on 0 and 4. See [the signed trials](https://github.com/Protonk/Dovetail/blob/main/paper/request.md#was-it-the-prime-that-mattered).
+
+| Prime | Root of $h$ | Row | Multiply by | Marks through 4 |
+|---:|---:|:---:|---:|---|
+| 1321 | 884 | 1101 | 324 | $O,(826,0)$ |
+| 809 | 665 | 0101 | 210 | $(492,150),(492,659)$ |
+
+Subtract 665 from $-40,-36,-32,-28$ modulo 809. Only the second and fourth differences are nonsquares. This gives $F$. At 1321 inclusion through 16 followed by multiplication by 81 gives the same mark as multiplication by 324 here.
+
+By p.28 doubling the mark gives $O$ at 1321 and the point of order two at 809, since $D(L)=0$ and $F(L)=1$. Cover the ordinates. At 1321 we can still choose the writer. At 809 we get 492 either way.
+
+<!-- page -->
+
+## Can we keep them both?
+
+I should like to cover the ordinates at 809. I will uncover them at 1321 in exchange. You may keep the entire point at 47. Or, if you prefer, at 991.
+
+**Can you have both?**
+
+Take a copy of $X$ and all sixteen departures through 4. Add the same rational point $Q$ to everything in the copy. The gap $j(w)$ from the reference stays put. We still get $D(w),F(w)$ if we compare the points. What can we see with the ordinates covered?
+
+To keep a place, choose any local representative there. I must leave that very reduction unchanged. This amounts to $Q$ reducing to $O$, whichever representative you chose.
+
+Call the class of $Q$ modulo doubles $q$. The copy now lies above $L+q$. At either prime, twice the mark of the new reference is the point of order two or $O$ according to the bit on $L+q$. In the former case the marks are negatives with one abscissa. In the latter they are $O$ and the point of order two. To exchange the need for an ordinate we require
+$$
+D(q)=F(q)=1.
+$$
+Insist that the copy remain above $L$ and we cannot even begin. Adding $j(q)$ as on p.54 would keep it there.
+
+Use the points $K,T$ of §11. From now on $T$ is the point. By p.34, $K=P_4$ and $T=P_1+P_4$ span modulo doubles. Applying this twice gives
+$$
+Q=iK+jT+4N,\qquad D(q)=i\bmod2,\qquad F(q)=(i+j)\bmod2 .
+$$
+Here $j$ is an integer. The exchange requires $i$ odd and $j$ even. Thus **every exchange has class $K$**.
+
+Try $K-34T$. It reduces to $O$ at 47 by p.28. The marks at 809 become $O,(707,0)$ and at 1321 they become $(988,190),(988,1131)$. To keep 991 try $13K$ instead. There $K=(382,917)$ has order thirteen.
+
+At 47 and 991 the row is $1000$, so they agree on every offset. Measure the marks of the movement through 4 in units of the mark of $T$, of order four.
+
+| Prime | Root | Multiplier | Mark of $T$ | Mark of $K$ | Mark of $Q$ |
+|---:|---:|---:|---|---|---|
+| 47 | 41 | 14 | $(42,32)$ | $(39,0)$ | $2i+j$ |
+| 991 | 340 | 234 | $(259,30)$ | $O$ | $j$ |
+
+For an exchange the two answers are even and differ by two modulo four. Exactly one is zero. Keeping the whole point at both places would already require both marks to be zero.
+
+Keeping a mark alone costs less. At 47 try $K+2T=36T$ locally. Its mark is $O$. The point has order fourteen.
+
+<!-- page -->
+
+## Which movements are forbidden?
+
+Can I repair $K$ by subtracting twice some rational point? Its marks are $(2,0)$ in the units just used. We need a half of 2 at 47 and a half of 0 at 991. The first must be odd and the second even. Yet $2i+j$ and $j$ always have the same parity.
+
+**Both marks have halves. No pair of halves occurs.**
+
+Let $\rho$ record any list of reductions and $I$ be the image of the rational points. A movement of class $q$ can leave all the reductions fixed if and only if
+$$
+\rho(Q)\in 2I
+$$
+for one representative $Q$ of $q$. Indeed $Q-2N$ works precisely when $\rho(Q)=2\rho(N)$. We can use marks in place of full reductions. In the last table every equal-parity pair occurs. Take $j$ from the second entry of the pair and solve for $i$. Doubling that image gives only $(0,0),(2,2)$.
+
+**Suppose I haven't chosen the class yet.** Take two binary linear comparisons $f,g$ on rational classes modulo doubles. I want a movement with zero record that reverses both.
+
+For $f$, find two rational points with the same record and different answers. Do the same for $g$. The second pair may have an entirely different record.
+
+This suffices. Subtract within each pair. Both differences have zero record. If either reverses both comparisons use it. Otherwise add the differences. Conversely a successful movement and $O$ supply both pairs.
+
+Thus we cannot make the exchange precisely when the record determines at least one of the two comparisons. In the last table, write $u=2i+j$ and $v=j$ modulo four. It determines both.
+$$
+D(q)=[u\ne v],\qquad F(q)=[u\ne -v].
+$$
+Reverse both units and both formulas survive. Reverse just one and they exchange jobs.
+
+Try three comparisons. With no protected places, $K,T,K+T$ give $011,101,110$ in the order $A,D,F$. Any two can be reversed together. All three cannot, since $A+D+F=0$.
+
+Try `criterion` and `clear` in [`Dovetail.Interchange`](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Interchange.lean). The [longer calculation](https://github.com/Protonk/Dovetail/blob/main/paper/interchange.md#how-many-comparisons-may-we-change-together) tests any number of comparisons and changes the twist.
+
+<!-- page -->
+
+## 15. Keep one more prime
+
+I made the exchange at 809 and 1321. I promised to leave two reductions alone. I have kept both promises.
+
+I kept one of these pairs. I have rubbed out the tick beside it.
+$$
+(991,12413),\quad(47,5333),\quad(2467,4253),\quad(4931,14699).
+$$
+
+Now you ask me to keep **23081** as well. I may begin again with any rational movement, provided I still keep both old promises. Can I do it?
+
+I kept the class of my movement. It was $K$.
+
+I even kept the list of **all** classes that could have left those two reductions alone. It was $0,K$.
+
+Here are the figures. At each prime $p$ write $8h_p$ for the order of the group. Each $h_p$ is odd. The parenthesis gives the unique root of $h$ before twisting, then $h_p$. Try any of the four new primes against any of the four old pairs.
+
+| First old prime | Second old prime | New prime | $b$ |
+|---|---|---|---:|
+| 991 (340, 117) | 12413 (10259, 1553) | 15139 (1738, 1889) | 0 |
+| 47 (41, 7) | 5333 (5156, 675) | 23081 (16740, 2899) | 1 |
+| 2467 (1196, 303) | 4253 (2991, 519) | 16001 (10854, 1985) | 2 |
+| 4931 (2756, 627) | 14699 (11063, 1831) | 15013 (1670, 1861) | 3 |
+
+All twelve primes give $1000$ by the square test of §10. Thus each reads the same bit on every one of the sixteen departures. On rational movements $T$ gives one and $K$ gives zero. The 2-primary part is cyclic, so $h_pT$ has order eight and $h_pK$ is an even multiple of it.
+
+**Find that multiple.** Reduce the two points on p.27 and add. The last column records the answer for all three primes on its line.
+$$
+h_pK=2b\,h_pT .
+$$
+At 47 we already have $K=34T$. At 5333 the multiples of $K,T$ by 675 are $(3073,1467),(3940,1798)$. At 23081 the multiples by 2899 are $(2008,8362),(22457,643)$. Double the second point in each pair.
+
+<!-- page -->
+
+## What should I have written?
+
+Write $Q=iK+jT+8N$. Apply the spanning assertion on p.34 three times. For an exchange $i$ is odd and $j$ is even. If the reduction of $Q$ at $p$ is $O$, then
+$$
+0=2bi+j\pmod8,\qquad b=-i(j/2)\pmod4 .
+$$
+We divided by two before working modulo four. Every odd number is its own inverse modulo four.
+
+**A single movement gives a single answer.** All the primes we keep must be on one line. Conversely choose a line and take $H$ to be any common odd multiple of its three $h_p$. Then
+$$
+H(K-2bT)
+$$
+keeps all three reductions. Multiplication by $H$ preserves the class $K$. This also verifies the old list $0,K$. Each protected prime already excludes $T,K+T$.
+
+So 23081 can be added just to 47 and 5333. Of sixteen requests four succeed.
+
+**Keep the point.** One movement keeping 47 and 5333 is
+$$
+Q=14175K+9450T=4725(3K+2T).
+$$
+At 23081 it gives $(20700,1670)$. It fails. But $2899Q$ works. Indeed for *any* old witness on this line the congruence gives $2899Q=O$ at the new place. Both old zeros survive the multiplication.
+
+**Put the point away.** Before you name the next prime I may leave one entry. You know the table, the rules and that I succeeded. All you get about the earlier calculation is that entry. You must always give the right answer.
+
+Any two lines require different entries. Name the new prime from the first of the two. The answer has to be yes there and no on the other. **Four values are necessary.** The two bits of $b$ calculated from any successful witness suffice.
+
+**Build the point too.** Even if we destroy the witness, you can use the formula above. Take $H$ from the whole public table if you like. If you tell me which prime you want *before* I write, a single yes or no will settle the question. On yes, you can supply the point yourself.
+
+So far my two bits give away both old names. Let me promise **any nonempty selection** of the eight old primes. I still have to succeed. Of the 255 selections only twelve work. I can keep the first prime on a line, the second, or both. The same two bits still do both jobs. You need never learn which of the three promises I made.
+
+Try `needs_four` and `read` in the [four-line example](https://github.com/Protonk/Dovetail/blob/main/clients/Client/Promises.lean).
+
+<!-- page -->
+
+## I kept the point. I lost the addition.
+
+How can I write the entry without knowing how many copies of $K$ and $T$ went into $Q$?
+
+Go back to 47 and 991. We can use them to inspect $Q$ even if I never promised to leave either one alone. At 47 take $7Q$, at 991 take $117Q$. In units of the corresponding multiples of $T$ we get
+$$
+2i+j,\qquad j\pmod8 .
+$$
+Indeed $K=34T$ at 47 and $13K=O$ at 991. We can recover $i$ modulo four by subtracting and halving. That is all we need of $i$.
+
+**Cover both ordinates.** Write down just the abscissae, giving $O$ its own mark. Put $j=-2bi$ modulo eight. The two multiples now read $2(1-b)i$ and $-2bi$ in their respective units. Multiplication by odd $i$ leaves 0 and 4 alone and takes 2 to either 2 or 6. Those last two are negatives.
+
+| Entry $b$ | 47 | 991 |
+|---:|:---:|:---:|
+| 0 | 42 | $O$ |
+| 1 | $O$ | 259 |
+| 2 | 42 | 148 |
+| 3 | 39 | 259 |
+
+Neither column suffices. Together they give exactly the four entries.
+
+**Try a single prime.** At 2833 the three roots are $820,2249,2600$. The order is $2880=45\cdot64$. Take
+$$
+U=45K=(724,1317),\qquad V=45T=(2385,857).
+$$
+Now $4U=(1223,0)$ and $4V=(1582,0)$. Thus $U,V$ have order eight. Their cyclic groups intersect only at $O$, since a nontrivial intersection would contain an element of order two.
+
+No exchange can keep 2833 fixed. In $45Q=iU+jV$ the first coefficient is odd. Can we use this very prime to read the entry?
+
+**Ask for the abscissa of $45Q$.** We have $45Q=i(U-2bV)$. For each $b$ form the point in parentheses and triple it. Up to sign this exhausts the odd multiples.
+
+| $b$ | 0 | 1 | 2 | 3 |
+|---|---|---|---|---|
+| Possible abscissae | 724, 1731 | 2358, 785 | 1767, 2361 | 2553, 338 |
+
+<!-- page -->
+
+## Could one cyclic group have done it?
+
+At 2833 no two lines can give the same abscissa. Equal abscissae give equal or opposite points. Compare the coefficients of $U,V$ modulo eight. We recover $i,j$ up to a simultaneous reversal. That reversal leaves $-i(j/2)$ unchanged modulo four.
+
+Suppose we use one prime where the 2-primary part of the reduction group is cyclic. Let us have the **entire reduction** of $Q$, including the ordinate. Can we always write the entry?
+
+Choose the prime before seeing the witness. Write $h$ for the odd part of the order and $U=hK,V=hT$ there. One of $U,V$ generates their joint group. Indeed the subgroups of a cyclic group of order a power of two are nested.
+
+**Suppose $V=aU$.** Try
+$$
+K,\qquad (1-2a)K+2T .
+$$
+After multiplication by $h$ both give $U$. Their entries are zero and $2a-1$ modulo four.
+
+**Otherwise $U=2aV$.** An odd multiple would have generated the same group. Try
+$$
+K+2(1-a)T,\qquad -K+2(1+a)T .
+$$
+After multiplication by $h$ both give $2V$. The entries are $a-1$ and $a+1$ modulo four.
+
+So far these are candidate movements. **Make them witnesses.** Multiply both by $h$ and by all eight old odd factors on p.69. Their full reductions at the chosen prime agree. Their entries remain different, since multiplying both coefficients by an odd number multiplies the formula for $b$ by an odd square. Each movement now keeps the old pair on its own line.
+
+Give either witness to the writer. We can follow the same reduction with every multiple we like. Ask for the new prime from the first line of the two. We still owe different answers.
+
+**Name the new prime first.** Now its own cyclic group suffices. Multiply the old witness by the odd part of the new order there. We get $O$ precisely when the lines agree. In that case we have even made the required movement.
+
+The [calculation](https://github.com/Protonk/Dovetail/blob/main/experiments/another.py) takes the abscissa from 2833. Try 1767, then 2361.
+
+~~~sh
+python3 -B experiments/another.py --read 1767 --add 16001
+~~~
+
+<!-- page -->
+
+## How many promises must I remember?
+
+Leave the table. You may give me **any finite list of good odd primes** on 118081. I want to keep the whole reduction fixed at each prime and exchange the need for the ordinate at 809 and 1321. Whenever I succeed you may add one more prime. I may choose a fresh witness.
+
+For each $p$ on your list write $\#G_p=2^{e_p}h_p$ with $h_p$ odd. Ask for integers $z$ satisfying
+$$
+h_pK=2z\,h_pT\qquad\text{in }G_p .
+$$
+Start at $O$ and add $2h_pT$ until you return to $O$. If we never met $h_pK$ there is no solution. If we met it at step $a$, including step zero, the whole answer is
+$$
+z\equiv a\pmod m,\qquad m=\operatorname{ord}(2h_pT).
+$$
+Even a group with several points of order two gives at most one congruence. The point we are adding generates a cyclic group.
+
+**One integer must serve throughout.** Indeed, take $e\ge1$ at least as large as every $e_p$. Repeatedly using the basis modulo doubles, write a successful movement as
+$$
+Q=iK+jT+2^eN .
+$$
+Choose $u$ with $ui\equiv1\pmod{2^e}$, possible since $i$ is odd. At each place multiply the zero reduction by $uh_p$. We get $h_pK+ujh_pT=O$. Thus $z=-u(j/2)$ serves everywhere.
+
+Conversely any such $z$ supplies the movement
+$$
+H(K-2zT),\qquad H=\operatorname{lcm}_p h_p .
+$$
+It has class $K$ and reduces to $O$ throughout.
+
+**Keep a single congruence.** All the moduli are powers of two. On receiving another congruence compare the residues modulo the smaller modulus. If they differ, stop. No further requirement can repair this refusal. Otherwise keep the congruence with the larger modulus. Begin with $0$ modulo one.
+
+For deciding every later request we may thus keep just one of the old requirements, one with the largest modulus. To construct the point as well, we can keep $H$, initially one, taking the least common multiple with each new odd factor.
+
+Go back to the twelve successful selections on p.70. They all start us with modulus four. The two bits left from that calculation suffice even if you now ask for any finite list of good odd primes. We may have to keep more about the additions to the list.
+
+Use `merge_iff` and `keep_iff` in [`Dovetail.Promises`](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Promises.lean). They check the operation once the congruences have been supplied.
+
+<!-- page -->
+
+## Did I promise you 883?
+
+Here is the very point I used.
+$$
+Q=2883045(K-4T).
+$$
+I made two promises. The first was to keep 2467. The other was to keep either 4253 or 883. I have forgotten which.
+
+I can give you every addition I made. I can give you the reduction of $Q$ at every good prime. Can I take on 1877?
+
+| $p$ | $\#G_p$ | $h_p$ | $h_pK$ | $h_pT$ | Required $z$ |
+|---:|---:|---:|---|---|---|
+| 2467 | 2424 | 303 | $(1461,0)$ | $(116,2177)$ | 2 mod 4 |
+| 4253 | 4152 | 519 | $(2645,0)$ | $(1723,507)$ | 2 mod 4 |
+| 883 | 880 | 55 | $(746,791)$ | $(399,719)$ | 2 mod 8 |
+| 1877 | 1888 | 59 | $(985,460)$ | $(885,588)$ | 6 mod 16 |
+
+Check the last column by doubling the point in the preceding one, then adding until it returns. The orders of the doubled points are $4,4,8,16$.
+
+The coefficient $2883045$ is the least common multiple of $303,519,55$. We have $z=2$. Thus **the point keeps all three old reductions**, including the one I never promised to keep.
+
+At 1877 it gives $(373,1195)$. The old point fails in either account.
+
+If I promised 4253, take $z=6$. Both old congruences hold. The point
+$$
+3092721(K-12T),\qquad 3092721=\operatorname{lcm}(303,519,59)
+$$
+works at all three places now required. It moves 883.
+
+If I promised 883, we need 2 modulo eight and 6 modulo sixteen. No rational point of class $K$ can do it.
+
+~~~sh
+python3 -B experiments/another.py --keep 2467 4253 --add 1877
+python3 -B experiments/another.py --keep 2467 883 --add 1877
+~~~
+
+We can tell that I kept 883. Did I have to?
+
+<!-- page -->
+
+## What did the denominator keep?
+
+I saved two numbers. From $Q$ I took **just the denominator** of $X'(Q)$ in lowest terms. From the list of promises I took the largest modulus on p.73. Use one for an empty list.
+
+These two numbers suffice to decide any further finite list of requests and, on success, to supply a rational movement.
+
+**Try $K$.** Its abscissa is $3073803620/247^2$. The denominator gives us 13 and 19. At 13 both $K,T$ reduce to $O$. At 19 we have $K=O$ and $T$ of order three. The old modulus can only be one.
+
+Ask to keep 47 as well. We need $z=1$ modulo four. Try $7(K-2T)$. It works at 47 since $K=34T$ there. At 19 we get $(4,16)$. Had I promised to keep 19?
+
+Multiply by three. Now $21(K-2T)$ works in either case.
+
+~~~sh
+python3 -B experiments/another.py --denominator 61009 --modulus 1 --add 47
+~~~
+
+**In general** the movement $Q$ is not $O$, since it has class $K$. A good odd prime divides the denominator precisely when $Q$ reduces to $O$ there. Indeed if the abscissa is integral at the prime so is the ordinate by the equation. A pole of the abscissa puts the reduction at the unique point at infinity.
+
+So the denominator supplies a list of places containing every promise I made. Keeping this entire list was possible. I did it. Apply p.73 to the list and get
+$$
+z\equiv a\pmod M .
+$$
+Let $m$ be the modulus I told you. It divides $M$. The old answer must have been **all** integers congruent to $a$ modulo $m$. Indeed the old list gave one congruence of that modulus, and $a$ satisfies it.
+
+Keep the odd factors from the entire list when constructing the point. Use $a$ modulo $m$ when testing the next request. Try `recover` in [`Dovetail.Promises`](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Promises.lean).
+
+**What if I also forgot the precision?** Suppose I kept a reduction fixed modulo $p^r$. If the abscissa has a pole of order $2k$, the equation gives the ordinate a pole of order $3k$. Thus $-X'/Y'$ has valuation $k$ and $r\le k$ by p.35. Multiply the new movement by $p^{k-1}$ as well. It now works even through $p^k$. All these extra factors are odd. Try $13K$ as the old point. It keeps $13^2$. The movement $21(K-2T)$ keeps 13 but loses $13^2$ until we multiply by 13.
+
+Writing out the denominator can be expensive. On p.74 we need never do it. We already know that $a$ must be 2 modulo eight. The one detail I owe you is whether you may reduce that answer modulo four.
+
+<!-- page -->
+
 ## Verification and provenance
 
-**Draft of 20 December 2026.** The [Dovetail working files](https://github.com/Protonk/Dovetail) include inputs and corrections. With Python 3.9+ replay the finite arithmetic, descent and interval calculations.
+**Draft of 21 December 2026.** The [Dovetail working files](https://github.com/Protonk/Dovetail) include inputs and corrections. With Python 3.9+ replay the finite arithmetic, descent and interval calculations.
 
 ~~~sh
 for name in directions cover_primes parents parent_character half_ideal \
@@ -2085,6 +2514,7 @@ python3 -B experiments/which_ten.py
 python3 -B experiments/strip.py
 python3 -B experiments/twist_graphs.py
 python3 -B experiments/one_pair.py
+python3 -B experiments/another.py
 ./scripts/check.sh
 ~~~
 
@@ -2096,6 +2526,8 @@ python3 -B experiments/one_grid.py
 ~~~
 
 For the chord picture, run `python3 -B experiments/chords.py` for the exact points and residues. Add `--svg` to draw the real locus. The plot uses separate scales for the two axes. Only the horizontal separations are compared.
+
+**One more prime.** The question came from [the two cuts, Theorem 6](https://github.com/Protonk/underhand/blob/c69eaa2eb7c180082600a93f8e328518caab34f1/paper/one-bit-is-all-you-need-and-you-aint-got-it.md#15-the-two-cuts). Three pieces joined at once always permit a move. To admit a fourth we can need a comparison that the first three never required. See the [fourth piece and the prime searches](https://github.com/Protonk/Dovetail/blob/main/paper/another-inputs.md).
 
 The scripts replay particular descents and local computations. The rank search using a ratio assumes exact finite Selmer orders at any fixed depth. We have no general implementation of that operation here.
 

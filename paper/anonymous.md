@@ -1,6 +1,6 @@
 # Who wrote the zero?
 
-20 December 2026 · Proposed passage following [Which Ten? §13, p.56](which-ten.md#what-if-we-have-to-keep-47-fixed) · [Inputs](anonymous-inputs.md) · [First run](anonymous-first.txt) · [Two and three replies](anonymous-messages.txt)
+20 December 2026 · Longer calculation for [Which Ten? §14, pp.63–64](which-ten.md#14-who-wrote-the-zero) · [Inputs](anonymous-inputs.md) · [First run](anonymous-first.txt) · [Two and three replies](anonymous-messages.txt)
 
 ## I have a zero in my book
 

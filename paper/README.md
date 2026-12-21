@@ -34,7 +34,14 @@
 | 57 | [What permits us to stop?](which-ten.md#what-permits-us-to-stop) What if the last two tables agree? |
 | 58–60 | [When does agreement certify the rank?](which-ten.md#when-does-agreement-certify-the-rank) Hide either point on 249. |
 | 61–62 | [What may we do with the fifteen replies?](which-ten.md#what-may-we-do-with-the-fifteen-replies) Put 17 back, then add 113. |
-| 63–64 | What can be replayed independently? |
+| 63–64 | [Who wrote the zero?](which-ten.md#14-who-wrote-the-zero) Can one further bit give both the instruction and the writer? |
+| 65–66 | [You write](which-ten.md#you-write). What did the other reviewer have to learn before making the request? |
+| 67–68 | [Can we keep them both?](which-ten.md#can-we-keep-them-both) At 47 and 991 both marks have halves. Can we get a pair of halves? |
+| 69–70 | [Keep one more prime](which-ten.md#15-keep-one-more-prime). What do we need to keep of the first witness? |
+| 71–72 | [I kept the point. I lost the addition.](which-ten.md#i-kept-the-point-i-lost-the-addition) Can a single abscissa give us the two bits? |
+| 73–74 | [How many promises must I remember?](which-ten.md#how-many-promises-must-i-remember) May we add 1877 if we kept 883? |
+| 75 | [What did the denominator keep?](which-ten.md#what-did-the-denominator-keep) Which number do we need alongside it? |
+| 76–77 | What can be replayed independently? |
 
 ## What to replay
 
@@ -135,15 +142,30 @@ python3 -B -m unittest discover -s experiments -p test_joint_moves.py -v
 
 ### Who wrote the zero?
 
-In this [proposed passage after p.56](anonymous.md), the first reviewer leaves a comparison without a name. Replay `python3 -B experiments/anonymous.py --card 0000` before looking at the solution. Then add `--solution T` or `--solution R`. Now [ask 13](anonymous.md#let-me-ask-13-instead) and try to recover the name. The [Lean example](../clients/Client/Anonymous.lean) proves which bit a successful preparation must leave in the book.
+On [p.63](which-ten.md#14-who-wrote-the-zero), the first reviewer leaves a comparison without a name. Replay `python3 -B experiments/anonymous.py --card 0000` before looking at the solution. Then add `--solution T` or `--solution R`. Now [ask 13](anonymous.md#let-me-ask-13-instead) and try to recover the name. The [Lean example](../clients/Client/Anonymous.lean) proves which bit a successful preparation must leave in the book.
 
 ### You write
 
-In the [next proposed passage](request.md), 47 receives two envelopes from 233. Open them in either order with `python3 -B experiments/request.py --start 0`. Compare that play with `--start 6`. Then let the reader see the name and try `--signed --start 4`. [Cover the ordinates](request.md#was-it-the-prime-that-mattered) at 809 and 1321.
+On [p.65](which-ten.md#you-write), 47 receives two envelopes from 233. Open them in either order with `python3 -B experiments/request.py --start 0`. Compare that play with `--start 6`. Then let the reader see the name and try `--signed --start 4`. [Cover the ordinates](request.md#was-it-the-prime-that-mattered) at 809 and 1321.
 
 ### Can we keep them both?
 
 [Move the sign](interchange.md) between 809 and 1321. Try `python3 -B experiments/interchange.py --keep 47`, replace 47 with 991 and then ask for `--keep 47 991`. Can you halve the two marks of $K$ with one point? [Try the same sixteen departures on two twists](interchange.md#two-curves-the-same-sixteen-readings).
+
+### Keep one more prime
+
+On [p.69](which-ten.md#15-keep-one-more-prime) keep 47 and 5333. Ask for 23081. Keep just the two bits instead, then try an abscissa at 2833. The coefficients may change. Check which promises they fulfil.
+
+~~~sh
+python3 -B experiments/another.py --keep 47 5333 --add 23081
+python3 -B experiments/another.py --entry 1 --add 23081
+python3 -B experiments/another.py --read 2358 --add 23081
+python3 -B experiments/another.py --keep 2467 4253 --add 1877
+python3 -B experiments/another.py --keep 2467 883 --add 1877
+python3 -B experiments/another.py --denominator 61009 --modulus 1 --add 47
+~~~
+
+Compare the two requests for 1877 with [the very same point](which-ten.md#did-i-promise-you-883). The last command uses just the denominator of $X'(K)$ and the largest modulus promised. [The searches and controls](another-inputs.md#records-and-replay) give the precise inputs for each trial.
 
 ## Using an operation
 
@@ -162,6 +184,7 @@ Run `lake build Dovetail` once from the root. Put an import and a use in your ow
 | [`Dovetail.JointMoves`](../Dovetail/JointMoves.lean) | [Reconstruct two possible starts](../clients/Client/JointMoves.lean) from a card. Use `rectangle` for separate lists, `must_tell` for a reply to the first move and `handoff` for a reply to the first review. |
 | [`Dovetail.Request`](../Dovetail/Request.lean) | [Decide when a request first establishes agreement](../clients/Client/Request.lean). Supply a prior view and a rival history, or cross two accounts of a finite conversation. |
 | [`Dovetail.Interchange`](../Dovetail/Interchange.lean) | [Change two comparisons while preserving a list of reductions](../clients/Client/Interchange.lean). Test joint halving in the image of the record. |
+| [`Dovetail.Promises`](../Dovetail/Promises.lean) | [Keep one congruence and add a new request](../clients/Client/Promises.lean). Use `separate` to prove which earlier cases the entry must distinguish. |
 | [`Dovetail.VisibleDimension`](../Dovetail/VisibleDimension.lean) | [Recover a hidden dimension and protect it](../clients/Client/VisibleDimension.lean) under parity and a bound on loss. |
 
 ## Which parts are in Lean?

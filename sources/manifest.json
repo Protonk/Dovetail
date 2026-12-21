@@ -1099,7 +1099,7 @@
       "title": "One Bit Is All You Need, And You Ain’t Got It",
       "version": "c69eaa2eb7c180082600a93f8e328518caab34f1",
       "url": "https://github.com/Protonk/underhand/tree/main/paper",
-      "passage": "paper lines 861 and 957, Observation.conflict",
+      "passage": "§§9–11 and §15 Theorem 6 (printed p.32 · PDF 32), Observation.conflict, Circuit.three_need_no_comparison",
       "pdf_page": null,
       "question": "What survives forgetting the history?",
       "status": "sibling",
@@ -1115,6 +1115,12 @@
           "sha256": "e750b94a2b7da734fb08952af321266c52865d4187afac7a5595800112a4cd03",
           "role": "sibling",
           "url": "https://github.com/Protonk/underhand/blob/c69eaa2eb7c180082600a93f8e328518caab34f1/paper/one-bit-is-all-you-need-and-you-aint-got-it.md"
+        },
+        {
+          "path": "../underhand/Underhand/Finite/Join.lean",
+          "sha256": "b2d22b228f40be5e03cf3cee05f9a150101a12dda33c8382268f939212af0619",
+          "role": "sibling",
+          "url": "https://github.com/Protonk/underhand/blob/c69eaa2eb7c180082600a93f8e328518caab34f1/Underhand/Finite/Join.lean"
         }
       ],
       "links": [

@@ -1,6 +1,6 @@
 # You write
 
-20 December 2026 · A proposed continuation of [Who wrote the zero?](anonymous.md#can-we-arrange-matters-before-we-start) in *Which Ten?* · [Inputs](request-inputs.md) · [First run](request-first.txt)
+20 December 2026 · Longer calculation for [Which Ten? §14, pp.65–66](which-ten.md#you-write) · [Who wrote the zero?](anonymous.md#can-we-arrange-matters-before-we-start) · [Inputs](request-inputs.md) · [First run](request-first.txt)
 
 ## Which envelope did you open first?
 

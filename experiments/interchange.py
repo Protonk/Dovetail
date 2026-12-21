@@ -34,14 +34,13 @@ def witnesses(d):
     return tuple(row[:3] for row in POINTS[d])
 
 
-class Place:
-    """One root, through 4. All point operations use the primed model."""
+class Reduction:
+    """The two rational points on the primed model at a good odd prime."""
     def __init__(self, p, d=TWIST):
-        if p < 3 or not prime(p) or N*d % p == 0 or len(rows(p)) != 1 or order(d,p)%4:
-            raise ValueError(f"{p} needs good odd reduction, one root and order divisible by 4")
+        if p < 3 or not prime(p) or N*d % p == 0:
+            raise ValueError(f"{p} needs good odd reduction")
         self.p, self.d, self.n = p, d, order(d,p)
-        (root, self.row), = rows(p)
-        self.H = d*root % p, 0
+        self.odd = self.n // (self.n & -self.n)
         self.U, self.V = (None if e%p == 0 else (x*pow(e,-2,p)%p,y*pow(e,-3,p)%p)
                           for x,y,e in witnesses(d))
 
@@ -73,6 +72,16 @@ class Place:
 
     def point(self, i, j):
         return self.add(self.mul(i,self.U), self.mul(j,self.V))
+
+
+class Place(Reduction):
+    """One root, through 4."""
+    def __init__(self, p, d=TWIST):
+        super().__init__(p, d)
+        if len(rows(p)) != 1 or self.n % 4:
+            raise ValueError(f"{p} needs one root and order divisible by 4")
+        (root, self.row), = rows(p)
+        self.H = d*root % p, 0
 
     def mark(self, q):
         return self.mul(self.n//4, q)

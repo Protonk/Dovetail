@@ -1,6 +1,6 @@
 # Can we keep them both?
 
-20 December 2026 · A proposed continuation of [You write](request.md) in *Which Ten?* · [Inputs](interchange-inputs.md) · [First counts](interchange-first.txt) · [Movements](interchange-marks.txt)
+20 December 2026 · Longer calculation for [Which Ten? §14, pp.67–68](which-ten.md#can-we-keep-them-both) · [You write](request.md) · [Inputs](interchange-inputs.md) · [First counts](interchange-first.txt) · [Movements](interchange-marks.txt) · [Keep one more prime](which-ten.md#15-keep-one-more-prime)
 
 At 47 and 991 I get the same comparison on **every one of the sixteen departures**. I want to move a sign from 809 to 1321. I offer to leave the entire point at 47 undisturbed. You can have the same promise at 991 if you prefer.
 

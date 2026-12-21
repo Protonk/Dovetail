@@ -20,6 +20,7 @@ import Client.JointMoves
 import Client.Anonymous
 import Client.Request
 import Client.Interchange
+import Client.Promises
 import Dovetail.Reader
 import Dovetail.Recognition
 import Dovetail.Revision
