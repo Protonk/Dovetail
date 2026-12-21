@@ -1,6 +1,35 @@
-# Two papers
+# Three papers
 
-[Which Ten?](which-ten.pdf) · [Start at the Other End](start-at-the-other-end.pdf)
+[Which Ten?](which-ten.pdf) · [Start at the Other End](start-at-the-other-end.pdf) · [How Deep?](how-deep.pdf)
+
+## How Deep?
+
+[Draw the squares](how-deep.md) · [Typeset copy](how-deep.pdf) · [Try the envelope](how-deep.md#14-keep-the-date) · [First count](depth-first.txt) · [The students examine the author](../reports/sol-19/README.md)
+
+For a fresh pair of readers, print pages 1 and 15 separately. Give the first reader page 1 and squared paper, the second page 15 and [depth.py](../experiments/depth.py). Keep their first replies, then exchange pages and let each test one claim from the other. Ask each to set you a question. Reply before they show how they will check you.
+
+From the root try these with Python 3.9 or later.
+
+~~~sh
+python3 -B experiments/two_squares.py 3 -4
+python3 -B experiments/two_squares.py --strip -3 2
+python3 -B experiments/two_squares.py --strip -3 3
+python3 -B experiments/depth.py 13 19 --below 8 --exclude 3
+~~~
+
+The first two integers name the displacement to repeat. The answer gives the least positive multiplier, signed counts and arrival on each sheet. With `--strip` the inputs are the lowest and highest allowed horizontal lines, including both ends. A successful word can be replayed using `trace(TURNED, word)` in [two_squares.py](../experiments/two_squares.py).
+
+[depth.py](../experiments/depth.py) also runs on its own. Give it two inclusive endpoints as integers or fractions, then the strict ceiling on the index. Only the divisibility exclusions you send are known. The last column gives the date. Try dropping one exclusion. The interpretation on 118081 uses [the stronger formula and the pairing](how-deep.md#12-what-else-comes-in-pairs). The [independent descent](which-ten.md#what-does-19-decide) supplies a check.
+
+~~~sh
+python3 -B experiments/two_squares.py --trial
+python3 -B experiments/third_road.py
+python3 -B -m unittest discover -s experiments -p test_depth.py -v
+python3 -B -m unittest discover -s experiments -p test_third_road.py -v
+lake build Client.Depth
+~~~
+
+The [height proof and period calculation](../reports/fable-07/README.md) include the tails and imported finite factors. For a figure run `python3 -B experiments/depth_figures.py two-squares` and save the output as SVG. The other choices are `seven-lines` and `five-steps`.
 
 ## Start at the Other End
 
@@ -222,6 +251,7 @@ Run `lake build Dovetail` once from the root. Put an import and a use in your ow
 
 | Import | Use with your own inputs |
 |---|---|
+| [`Dovetail.Depth`](../Dovetail/Depth.lean) | Decide integer reachability with `reaches`, compute the change in squared area with `area`, or use `cutoff` to terminate a search. [Arrows, strip and two receipts](../clients/Client/Depth.lean) take the arithmetic inputs as given. |
 | [`Dovetail.Meeting`](../Dovetail/Meeting.lean) | [Move the meeting place](../clients/Client/Meeting.lean) on each pass. Use `through` until the first gap and `recover` on three later readings from each side. |
 | [`Dovetail.LocalSigns`](../Dovetail/LocalSigns.lean) | Supply a parity law and [find an odd negative factor](../clients/Client/UsingLocalSigns.lean). The law comes from reciprocity in §6. |
 | [`Dovetail.JointImage`](../Dovetail/JointImage.lean) | [Build one witness for two clocks](../clients/Client/UsingJointImage.lean) or [extend the decoder twice](../reports/sol-15/work/E.lean). |
@@ -253,6 +283,6 @@ The [offline script](../scripts/check.sh) builds the client, checks modules and 
 
 ## Rebuilding the typeset papers
 
-From the repository root, run `python3 paper/typeset.py` for *Which Ten?* or `python3 paper/typeset.py start-at-the-other-end` for the companion. The optional PDF build uses Python 3.9+, Pandoc 3.12.1, XeLaTeX (TeX Live 2026), `rsvg-convert` and Poppler’s `pdffonts` and `pdfinfo`. If TeX cannot find the four DejaVu Sans Mono faces, set `DEJAVU_FONT_DIR` to the directory containing the TrueType files.
+From the repository root, run `python3 paper/typeset.py` for *Which Ten?*. Add `start-at-the-other-end` or `how-deep` to build either companion. The optional PDF build uses Python 3.9+, Pandoc 3.12.1, XeLaTeX (TeX Live 2026), `rsvg-convert` and Poppler’s `pdffonts` and `pdfinfo`. If TeX cannot find the four DejaVu Sans Mono faces, set `DEJAVU_FONT_DIR` to the directory containing the TrueType files.
 
 Each manuscript supplies the title, subtitle, linked byline, figures and page breaks. The build follows [Toromi’s article format](https://github.com/Protonk/toromi/blob/main/paper/build-lifetime.sh). It checks the page count against the manuscript and rejects missing characters, overflowing boxes and unembedded fonts before replacing the PDF.

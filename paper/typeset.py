@@ -1,4 +1,4 @@
-"""Build either companion article, preserving the cited page breaks."""
+"""Build one companion article, preserving the cited page breaks."""
 import argparse
 import json
 import os
@@ -10,7 +10,7 @@ import tempfile
 from textwrap import indent
 
 ROOT = Path(__file__).resolve().parent
-ARTICLES = ("which-ten", "start-at-the-other-end")
+ARTICLES = ("which-ten", "start-at-the-other-end", "how-deep")
 
 # Same article dimensions, title, links and typefaces as Toromi's lifetime paper.
 HEADER = r"""

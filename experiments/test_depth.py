@@ -7,7 +7,7 @@ from pathlib import Path
 import unittest
 
 from depth import Candidate, candidates
-from depth_figures import picture
+from depth_figures import disk, picture
 import two_squares as sq
 from third_road import twist_heights
 
@@ -69,8 +69,16 @@ class Squares(unittest.TestCase):
         with redirect_stdout(record):
             sq.trial()
         self.assertEqual(record.getvalue(), (ROOT/"paper/depth-first.txt").read_text())
-        for name in ("two-squares", "seven-lines"):
+        for name in ("two-squares", "seven-lines", "five-steps"):
             self.assertEqual(picture(name), (ROOT/"paper"/(name+".svg")).read_text())
+
+    def test_counting(self):
+        self.assertEqual([len(disk(pair, 5)) for pair in (None, A, B)], [81, 5, 5])
+        self.assertNotEqual(disk(A, 5), disk(B, 5))
+        for radius in range(26):
+            self.assertEqual(len(disk(A, radius)), len(disk(B, radius)))
+        self.assertEqual(sq.square((25-5, 0)), 400)
+        self.assertEqual(sq.square((25-3, -4)), 500)
 
 
 class Receipts(unittest.TestCase):
@@ -108,3 +116,13 @@ class Receipts(unittest.TestCase):
         self.assertIn(Candidate(2, 1, 3), rows)
         self.assertIn(Candidate(7, 15, 1), rows)
         self.assertNotIn(Candidate(6, 13, 1), rows)
+        rows = list(candidates(F(145000000, 10696424), F(197000000, 10680612), 8))
+        self.assertEqual(len(rows), 9)
+        self.assertEqual({r.first_loss() for r in candidates(15, 17, 8, (2,))}, {8})
+        self.assertEqual({r.first_loss() for r in candidates(16, 16, 8)}, {8, 16, 32})
+        # The closing question. With 2, 3 and 5 the exact endpoint changes the answer.
+        radius = F(108, 49)
+        inside = candidates(16-radius+F(1, 1000), 16+radius, 8, (2, 3, 5))
+        self.assertEqual({r.first_loss() for r in inside}, {8})
+        boundary = candidates(16-radius, 16+radius, 8, (2, 3, 5))
+        self.assertEqual({r.first_loss() for r in boundary}, {4, 8})

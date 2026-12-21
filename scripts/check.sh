@@ -22,6 +22,8 @@ audit=$(mktemp -d)
 trap 'rm -f "$audit/Audit.lean" "$audit/out" "$audit/small"; rmdir "$audit"' EXIT
 {
     echo "import Client"
+    for n in reaches area cutoff; do echo "#print axioms Dovetail.Depth.$n"; done
+    for n in east same blocked receipts; do echo "#print axioms Client.Depth.$n"; done
     for n in through failure recover; do echo "#print axioms Dovetail.Meeting.$n"; done
     for n in moving latest twelve twice; do echo "#print axioms Client.Meeting.$n"; done
     for n in balance additiveError vertical telescope path backwards; do echo "#print axioms Dovetail.Diagonals.$n"; done

@@ -1,12 +1,42 @@
 """Make the two drawings from the instructions printed in How Deep?"""
 import argparse
 
-from two_squares import STRAIGHT, TURNED, trace
+from itertools import product
+from two_squares import STRAIGHT, TURNED, move, square, trace
 
 INK, BLUE, RED = "#1b3145", "#006b69", "#9e411d"
 
 
+def disk(pair, radius):
+    """Positions in the disk on the full grid or a sheet of side five."""
+    if pair not in (None, STRAIGHT, TURNED):
+        raise ValueError("expected the full grid or one of the two squares")
+    bound = radius if pair is None else radius//5
+    return {p for v in product(range(-bound, bound+1), repeat=2)
+            for p in (v if pair is None else move(pair, v),) if square(p) <= radius**2}
+
+
+def counts():
+    rows = ['<svg xmlns="http://www.w3.org/2000/svg" width="720" height="210" '
+            'viewBox="0 0 720 210" role="img"><title>All positions of length at most '
+            'five and the two sets of possible stops.</title>',
+            '<rect width="100%" height="100%" fill="white"/>']
+    for cx, title, pair, ink in ((120, "All dots", None, INK),
+                                  (360, "First sheet", STRAIGHT, BLUE),
+                                  (600, "Second sheet", TURNED, RED)):
+        rows.append(f'<circle cx="{cx}" cy="91" r="80" stroke="{ink}" fill="none"/>')
+        pts = disk(pair, 5)
+        for x, y in sorted(disk(None, 5)):
+            r, fill = (5, ink) if (x, y) in pts else (2, "#b6c3cd")
+            rows.append(f'<circle cx="{cx+16*x}" cy="{91-16*y}" r="{r}" fill="{fill}"/>')
+        rows.append(f'<text x="{cx}" y="202" text-anchor="middle" font-size="19" '
+                    f'font-family="DejaVu Sans, sans-serif" fill="{ink}">{title}</text>')
+    return "\n".join(rows+["</svg>"])+"\n"
+
+
 def picture(name):
+    if name == "five-steps":
+        return counts()
     strip = name == "seven-lines"
     width, height = (720, 205) if strip else (720, 276)
     desc = ("The walk b A b A b A b reaches the east line at 25, staying within three rows."
@@ -78,5 +108,5 @@ def picture(name):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("name", choices=("two-squares", "seven-lines"))
+    cli.add_argument("name", choices=("two-squares", "seven-lines", "five-steps"))
     print(picture(cli.parse_args().name), end="")

@@ -4,6 +4,8 @@ Run these from the repository root with Python 3.9 or later. Each command prints
 
 | Question | Command | Work with the answer |
 |---|---|---|
+| Can I go east with a line missing? | `python3 -B experiments/two_squares.py --strip -3 2` | [Rowan's examination](../reports/sol-19/numbers/reply-2.md). Try seven lines instead. |
+| Which receipts force a date? | `python3 -B experiments/depth.py 13 19 --below 8 --exclude 3` | [Try it by hand](../paper/how-deep.md#14-keep-the-date), then change the index bound. |
 | Can two positions on page five recover a missing page? | `python3 -B experiments/other_end.py --rivals -1 1` | [Change both sites](../paper/README.md#start-at-the-other-end) or [try a third](../paper/start-at-the-other-end.md#12-may-i-charge-for-the-positions). |
 | Can the same visits agree at 13 and 19? | `python3 -B experiments/sheets.py --pair 2 40 0` | Change the first argument to 1. [Recover the witnesses](../teaching/first.md) or [use the path library](crossings/__init__.py). |
 | When can we date the last change? | `python3 -B experiments/dated389.py` | Compare the [scheduled releases](../notes/389.md) with the [saved run](../notes/389-run.txt). |

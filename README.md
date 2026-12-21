@@ -1,8 +1,8 @@
 # Dovetail
 
-Dovetail teaches the Birch and Swinnerton-Dyer rank problem through two papers, experiments and a Lean library. One search raises a lower bound on the rank of an elliptic curve. Another lowers an upper bound on the order of vanishing of its $L$-function at $s=1$. **When can we certify the date of their last revision?**
+Dovetail teaches the Birch and Swinnerton-Dyer rank problem through three papers, experiments and a Lean library. One search raises a lower bound on the rank of an elliptic curve. Another lowers an upper bound on the order of vanishing of its $L$-function at $s=1$. **When can we certify the date of their last revision?**
 
-[*Which Ten?* (PDF)](paper/which-ten.pdf) · [*Start at the Other End* (PDF)](paper/start-at-the-other-end.pdf) · [Use a Lean operation](paper/README.md#using-an-operation) · [Run an experiment](experiments/README.md)
+[*Which Ten?* (PDF)](paper/which-ten.pdf) · [*Start at the Other End* (PDF)](paper/start-at-the-other-end.pdf) · [*How Deep?* (PDF)](paper/how-deep.pdf)
 
 * **Play [Which return?](onboarding/README.md#which-return)** An author takes you out and brings you back. Can you name the return instruction before the reveal? Keep the pages for the next book.
 * **Try [two walks](teaching/first.md).** At 13 they agree 490 times. At 19 they agree 350 times. Find a pair of visits that works at both, or show why you can't. [More chapters](teaching/README.md)
@@ -16,7 +16,11 @@ On the quadratic twist by 118081, descent through 8 certifies rank two. Yet one 
 
 *Start at the Other End* begins on the tenth step of the same walk. Make a signal from the point counts. Two observers integrate it repeatedly from opposite ends. How long can they agree? If we lose the third and fourth pages, can the fifth tell us what happened on the third? [First draft](paper/start-at-the-other-end.md) · [Choose two positions](paper/README.md#start-at-the-other-end)
 
+*How Deep?* gives two travellers the same instructions. Every distance between corresponding visits agrees. How close to home can each stop directly east? Take the arrows onto the twist by 118081, or start with [four receipts](paper/how-deep.md#14-keep-the-date) and decide which ones to send. [First draft](paper/how-deep.md) · [Draw the journey](paper/README.md#how-deep)
+
 ## The library
+
+[Use a Lean operation](paper/README.md#using-an-operation) · [Run an experiment](experiments/README.md)
 
 The Lean modules let you combine observations, recover the other intersection of a line with a cubic, or test whether a measurement can be discarded. A [two-clock example](Dovetail/README.md) uses the same operation as the paper’s opening problem. Given readings on clocks with six and four positions, it decides whether one time can produce both and supplies a time whenever possible.
 
