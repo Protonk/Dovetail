@@ -1,0 +1,19 @@
+The denominator remembered every good odd prime at which the old movement reduced to \(O\). It remembered accidental agreements as well as promised ones. The additional saved modulus distinguishes how restrictive the actual promises were.
+
+At the three possible old primes, the denominator of \(Q=2883045(K-4T)\) must be divisible by 2467, 4253 and 883. Their combined condition is \(z\equiv2\pmod8\).
+
+If the investigator saved \(m=4\), the reader can recover the actual constraint \(z\equiv2\pmod4\). At 1877, the calculation gave \(z\equiv6\pmod{16}\). Since \(6\equiv2\pmod4\), a movement is possible:
+\[
+3092721(K-12T).
+\]
+The reader can construct it from the denominator and modulus even without knowing which old primes were promised. Using the odd factors of *all* good odd denominator primes as additional multipliers is also safe. Those factors help kill odd components without changing a movement's class modulo doubles.
+
+If the investigator saved \(m=8\), then \(6\not\equiv2\pmod8\), and the reader must refuse.
+
+I would do the argument on p.75 more slowly at the step where it says to keep the odd factors from the entire denominator list. Keeping those factors does not require keeping the stronger 2-primary congruence from that list. This distinction is essential. Otherwise the reader might inadvertently impose the promise at 883 even when \(m=4\).
+
+I would also make explicit that the saved modulus comes from the maximum of the actual promises' moduli. At a successful movement all their congruences are compatible, so their intersection is exactly the congruence of largest modulus. Every denominator prime contributes a compatible congruence, including any accidental ones. Consequently the larger denominator-derived modulus \(M\) is a multiple of the saved \(m\), and its residue unambiguously reduces modulo \(m\).
+
+There is a further detail in the discussion of \(p^r\). The valuation improvement from multiplying by \(p^{k-1}\) relies on the local group law around the point at infinity. I would spell out the fact that multiplication by \(p\) sends a point with local parameter of valuation at least \(s\ge1\) to one of valuation at least \(s+1\). That explains why \(k-1\) iterations suffice when the new movement already reduces to \(O\).
+
+In my first account, the unfinished expression \(Q_{\rm new}=86571?\) should be deleted. The factored movement immediately following it was the intended answer for 1801. I would also sharpen my final sentence. The stronger congruence at 883 is inevitable only when keeping 883 was a promise. The fact that the original point happened to satisfy that congruence does not carry it forward as an obligation. The saved modulus gives exactly the information that resolves this ambiguity.

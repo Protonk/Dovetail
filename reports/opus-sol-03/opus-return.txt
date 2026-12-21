@@ -1,0 +1,48 @@
+## What the denominator remembered
+
+It remembered where the point stood still and how deeply, but not why. A good odd prime divides $D$ exactly where $Q$ reduces to $O$, and $p^{2k}\,\|\,D$ limits any promised precision to $p^k$. Running that list through p.73 gives back the residue $a$: the additions, cut down to the part that matters. For p.74's $Q$ the list contains 883, 2467 and 4253. It also contains 13 and 19, which nobody promised.
+
+It cannot answer p.74's "Did I have to?" Both accounts produce the same $Q$, so they produce the same $D$. The p.74 investigator still had the point and every addition, and forgot only which prime was promised. So the denominator gives back nothing they were missing: it shows that 883 was kept, not that it was promised. What was lost is exactly $m$: 4 if the promise was 4253, 8 if it was 883.
+
+Keeping extra depth is free, because it costs only odd factors, and those never touch the 2-adic congruence. Extra places are different: they can raise the modulus, so treating them as promises refuses requests that should succeed. $D$ can stand in for the depths but never for $m$.
+
+## Calculation: old point $13K$, request 47
+
+$D(13K)$ is divisible by:
+- $13^4$, since $K\in E_1\setminus E_2$ at 13. Modulus 1.
+- 19, where $K=O$. Modulus 1.
+- 991, where $K$ has order 13 (pp.67, 69). Modulus 4, with $z\equiv0$.
+
+So $a\equiv0\pmod4$, while 47 needs $z\equiv1\pmod4$.
+
+| Reader holds | Old answer | Keep 47? |
+|---|---|---|
+| $(D,1)$ | every $z$ | yes: $273(K-2T)$ |
+| $(D,4)$ | $z\equiv0\pmod4$ | no |
+| $D$ alone, read as the promise list | $z\equiv0\pmod4$ | no, which is wrong if $m=1$ |
+
+p.74 is the same table with 4, 8 and 1877 in place of 1, 4 and 47.
+
+I checked the text's numbers by hand:
+- **At 19:** $T\equiv(4,16)$, and $2T$ has abscissa 4 again. So $T$ has order 3 and $7(K-2T)=-14T=T$, as the text says.
+- **At 13:** the first-order parameters $t/13$ are 3 for $K$ and 9 for $T$. Since $3-18\equiv11\neq0$, $21(K-2T)$ keeps 13 but not $13^2$, as the text says.
+
+## What I would sharpen
+
+1. **The $13K$ example never states its modulus.** p.67 introduced $13K$ specifically to keep 991. If that was the promise, 47 must be refused, and multiplying by 13 does not help. Even with $m=1$, the factor 273 assumes the promises were among 13 and 19. p.75's own rule asks for the odd part at every prime of $D(13K)$.
+
+2. **"Two numbers suffice" is a claim about information, not cost.**
+   - Deciding needs only enough known primes of $D$ to pin down $a\bmod m$. On p.74, 883 alone is enough, and we know it divides $D$ without writing $D$ out.
+   - In general, building the point needs $h_p$ at every prime where a promise might be: a full factorization of $D$, plus point counts.
+   - For p.74's point, $\log D$ grows like $n^2$ times the height of $K-4T$, with $n^2\approx8.3\times10^{12}$. That is roughly trillions of digits, so "expensive" undersells it.
+   - p.73's own record, $(a\bmod m,\ m,\ H)$, fits in one line.
+
+## Changes to my first account (left as it stands)
+
+- **"The point cannot recover it":** I would strengthen this to "nothing computed from $Q$ can", including its denominator.
+- **"never warns that the entry stops being the right object":** this was unfair. p.73 already says to keep "one with the largest modulus", and it limits the two-bit claim to the twelve selections. I withdraw it.
+- **"It never names the other refusal":** this was wrong. p.73 says "If we never met $h_pK$ there is no solution." I withdraw it, together with the 1787 aside, which I had no basis for.
+- **"deliberately":** I would drop the word, since it guesses at intent.
+- **Precision:** my movements assume each promise was kept modulo $p$ only. If any was kept to $p^r$, multiply by $p^{k-1}$, as p.75 says.
+
+All three verdicts stand: 1787 no, 1801 yes, and 1877 depends on the forgotten promise. p.74's table agrees with my $6\bmod16$ at 1877 and with my moduli $4,4,8,16$.

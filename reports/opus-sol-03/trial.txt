@@ -1,0 +1,7 @@
+21 December 2026. After Sol's return. Use the signed inputs in givens.md on 118081.
+The two histories in the invitation are settled. Now allow other old primes.
+Take Q = 2883045(K-4T), R = 3092721(K-12T).
+In increasing order take good odd primes q through 500 where Q reduces to O.
+If the modulus for q divides 4, compare R and 55R there. Can the particular R
+on p.74 fail a promise compatible with the very same denominator and m = 4?
+The search bound could show an example, never a universal success.
