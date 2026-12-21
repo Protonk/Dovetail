@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="268" viewBox="0 0 900 268" role="img" aria-labelledby="title desc">
+<title id="title">Three impulses, two running totals</title><desc id="desc">A positive unit at each end and minus two at zero give two opposite steps and then a tent of area one.</desc>
+<g fill="#192f44" font-family="Helvetica, Arial, sans-serif" font-size="18">
+<text x="150" y="25" text-anchor="middle" fill="#192f44" font-size="22">Input</text>
+<polyline points="18,121 282,121" fill="none" stroke="#192f44" stroke-width="1.5"/>
+<polyline points="67,47 67,223" fill="none" stroke="#b3c3cb" stroke-width="1"/>
+<text x="67" y="251" text-anchor="middle" fill="#192f44" font-size="18">−1</text>
+<polyline points="150,47 150,223" fill="none" stroke="#b3c3cb" stroke-width="1"/>
+<text x="150" y="251" text-anchor="middle" fill="#192f44" font-size="18">0</text>
+<polyline points="233,47 233,223" fill="none" stroke="#b3c3cb" stroke-width="1"/>
+<text x="233" y="251" text-anchor="middle" fill="#192f44" font-size="18">1</text>
+<polyline points="67,121 67,80" fill="none" stroke="#006a65" stroke-width="4"/>
+<circle cx="67" cy="80" r="6" fill="#006a65"/>
+<text x="76" y="67" text-anchor="start" fill="#006a65" font-size="20">+1</text>
+<polyline points="150,121 150,203" fill="none" stroke="#973c20" stroke-width="4"/>
+<circle cx="150" cy="203" r="6" fill="#973c20"/>
+<text x="159" y="224" text-anchor="start" fill="#973c20" font-size="20">−2</text>
+<polyline points="233,121 233,80" fill="none" stroke="#006a65" stroke-width="4"/>
+<circle cx="233" cy="80" r="6" fill="#006a65"/>
+<text x="242" y="67" text-anchor="start" fill="#006a65" font-size="20">+1</text>
+<text x="450" y="25" text-anchor="middle" fill="#192f44" font-size="22">Pass 1</text>
+<polyline points="318,121 582,121" fill="none" stroke="#192f44" stroke-width="1.5"/>
+<polyline points="367,47 367,223" fill="none" stroke="#b3c3cb" stroke-width="1"/>
+<text x="367" y="251" text-anchor="middle" fill="#192f44" font-size="18">−1</text>
+<polyline points="450,47 450,223" fill="none" stroke="#b3c3cb" stroke-width="1"/>
+<text x="450" y="251" text-anchor="middle" fill="#192f44" font-size="18">0</text>
+<polyline points="533,47 533,223" fill="none" stroke="#b3c3cb" stroke-width="1"/>
+<text x="533" y="251" text-anchor="middle" fill="#192f44" font-size="18">1</text>
+<polyline points="318,121 367,121" fill="none" stroke="#006a65" stroke-width="4"/>
+<circle cx="367" cy="121" r="4.5" fill="white" stroke="#006a65" stroke-width="2"/>
+<polyline points="367,64 450,64" fill="none" stroke="#006a65" stroke-width="4"/>
+<circle cx="367" cy="64" r="4.5" fill="#006a65" stroke="#006a65" stroke-width="2"/>
+<circle cx="450" cy="64" r="4.5" fill="white" stroke="#006a65" stroke-width="2"/>
+<polyline points="450,178 533,178" fill="none" stroke="#973c20" stroke-width="4"/>
+<circle cx="450" cy="178" r="4.5" fill="#973c20" stroke="#973c20" stroke-width="2"/>
+<circle cx="533" cy="178" r="4.5" fill="white" stroke="#973c20" stroke-width="2"/>
+<polyline points="533,121 582,121" fill="none" stroke="#006a65" stroke-width="4"/>
+<circle cx="533" cy="121" r="4.5" fill="#006a65" stroke="#006a65" stroke-width="2"/>
+<text x="408" y="53" text-anchor="middle" fill="#006a65" font-size="18">+1</text>
+<text x="492" y="201" text-anchor="middle" fill="#973c20" font-size="18">−1</text>
+<text x="750" y="25" text-anchor="middle" fill="#192f44" font-size="22">Pass 2</text>
+<polyline points="618,121 882,121" fill="none" stroke="#192f44" stroke-width="1.5"/>
+<polyline points="667,47 667,223" fill="none" stroke="#b3c3cb" stroke-width="1"/>
+<text x="667" y="251" text-anchor="middle" fill="#192f44" font-size="18">−1</text>
+<polyline points="750,47 750,223" fill="none" stroke="#b3c3cb" stroke-width="1"/>
+<text x="750" y="251" text-anchor="middle" fill="#192f44" font-size="18">0</text>
+<polyline points="833,47 833,223" fill="none" stroke="#b3c3cb" stroke-width="1"/>
+<text x="833" y="251" text-anchor="middle" fill="#192f44" font-size="18">1</text>
+<polygon points="667,121 750,64 833,121" fill="#deefeb"/>
+<polyline points="618,121 667,121 750,64 833,121 882,121" fill="none" stroke="#006a65" stroke-width="4"/>
+<text x="765" y="62" text-anchor="start" fill="#006a65" font-size="18">1</text>
+<text x="750" y="174" text-anchor="middle" fill="#192f44" font-size="18">Area 1</text>
+</g></svg>

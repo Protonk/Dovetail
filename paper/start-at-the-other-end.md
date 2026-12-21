@@ -1,0 +1,525 @@
+# Start at the Other End
+
+*Running integrals, vanishing moments and the rank of an elliptic curve*
+
+Adam (<adam@adampunk.com>)
+
+## Abstract
+
+Two observers integrate the same signal, one from each end. Each integrates the result again. After each pass a third person chooses where to compare their answers. For the signal obtained from the local point counts of an elliptic curve, the number of consecutive agreements from the start is the order of vanishing of its $L$-function at one. The rank assertion of Birch and Swinnerton-Dyer says that this is the number of independent real additive readings on the rational points.
+
+We allow the person choosing the meeting place to see both answers first. They cannot conceal the first disagreement. They can conceal it from a later reader. After $d$ pages are lost we recover the first missing comparison at $d+1$ positions on the next page, provided every earlier comparison gave equality. For arbitrary finite signed impulses this many positions can be necessary even if the reader gets both totals each time.
+
+---
+
+Where must we agree to meet tomorrow if we are to be permitted to forget whether we met today?
+
+Write these ten numbers in a row.
+$$
+0\quad 1\quad 2\quad 3\quad 4\quad 5\quad 6\quad 7\quad 8\quad 9
+$$
+Take three neighbours. Add the outside two and subtract twice the middle one. Start at the left and move one place at a time. You get eight zeros.
+
+I have two more answers for you. They are $-10$ and $10$. What did I write after the nine?
+
+| First | Middle | Last | Answer |
+|---:|---:|---:|---:|
+| $7$ | $8$ | $9$ | $0$ |
+| $8$ | $9$ | $0$ | $-10$ |
+| $9$ | $0$ | $1$ | $10$ |
+
+On [the first page of *Which Ten?*](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md) we have a reason to write zero there. On the curve
+$$
+E\colon y^2+xy=x^3-x^2-79x+289
+$$
+take the four points, in order,
+$$
+P_1=(-10,7),\quad P_2=(-9,19),\quad P_3=(-8,23),\quad P_4=(-7,25).
+$$
+Start at $S=-5P_1-10P_3$. Keep adding $D=2(P_3-3P_2)$. At 5 and 11 we stay at the point at infinity $O$. At 17 we stay at $(7,7)$. At 13, read from the left.
+$$
+O,\ (6,8),\ (4,3),\ (3,3),\ (8,11),\ (7,3),\ (8,7),\ (3,7),\ (4,6),\ (6,12),\ O,\ (6,8).
+$$
+
+Write under each point the number of the first visit at which you saw it. That gives my answers.
+
+Write the number of the visit you are making. That gives two more zeros.
+
+**Could we try a longer clock?** Let the numbers on a clock be arbitrary reals. If every triple gives zero, the change from one number to the next is constant. Go round once. All those changes add to zero, so the constant is zero. On a clock of *any* length, taking one difference and taking two differences have exactly the same inputs on which they return all zeros.
+
+On a line the instruction “add one” will obey the second test forever and fail the first test at every step.
+
+I should like to write 10 under that second $O$ without keeping a count of my visits. May I get the 10 from the point itself?
+
+<!-- page -->
+
+## 1. A number on each point
+
+At 13 I cannot. Even the four replies together have returned. Give me the rational point.
+
+I want a real number $F(P)$ at every rational point. Adding $Q$ must change the number by the same amount wherever I start. Set $F(O)=0$. Starting at $O$ tells me the amount. Thus
+$$
+F(P+Q)-F(P)=F(Q).
+$$
+Conversely every such function does the job. Along our walk I can read $F(P)-F(S)$. It remains to arrange $F(D)=1$.
+
+**How much freedom have I got?** By [Mordell's theorem](https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf#page=1), for any elliptic curve $C$ over the rationals,
+$$
+C(\mathbb Q)\simeq \mathbb Z^r\oplus T,\qquad T\ \text{finite}.
+$$
+If $mP=O$ for some positive $m$, then $mF(P)=0$. The reading vanishes on $T$. On the $r$ generators of the free part we may write arbitrary real numbers. Addition gives all the other readings uniquely. The space of instruments therefore has dimension $r$, the rank.
+
+Here are four points at which we may write whatever we like. Put $U=3P_1+P_2+P_4$ and $V=2P_1+P_2+P_3$. At each prime identify two points when their difference is a double. Write 0 for the class of a double.
+
+| Point | At 17 | At 5 | At 11 |
+|---|:---:|:---:|:---:|
+| $P_1$ | $A$ | 0 | 0 |
+| $P_2$ | $B$ | 1 | 0 |
+| $U$   | 0 | 1 | 1 |
+| $V$   | 0 | 0 | 1 |
+
+One can [list the doubles](https://github.com/Protonk/Dovetail/blob/main/experiments/directions.py) by adding each point to itself. At 17 we find
+$$
+O,\ (1,2),\ (1,14),\ (2,16),\ (4,3),\ (4,10).
+$$
+Neither $(7,7)$ nor $(8,2)$ nor their sum $(6,16)$ is on that list. Thus $A,B$ are independent modulo doubles.
+
+The group at 3 has order seven. Good reduction there is injective on rational 2-torsion, so $T$ has odd order and consists of doubles. In a relation modulo $T$, reading 17 forces the first two coefficients even. Now read 5 and then 11. All four coefficients are even. Divide in the free quotient and repeat. Only the zero relation survives.
+
+The four integer vectors in the free part are consequently independent over the reals, by row reduction over the rationals. Extend them to a basis of $\mathbb R^r$. Put $0,0,0,1/2$ on the displayed four and zero on any added vectors. Restrict the resulting linear function to the free part. We have
+$$
+ D=2V-4P_1-8P_2,\qquad F(D)=1,\qquad F(P_3)=1/2,\qquad F(S)=-5 .
+$$
+At the second $O$ read $5-(-5)=10$. We used free coordinates to prove the reading exists. In §13 we shall read any rational point without being given those coordinates.
+
+The finite observations that could never display this reading helped prove we could have it.
+
+<!-- page -->
+
+## 2. Use the three weights again
+
+Put one unit at $-1$, take two away at 0 and put one at 1. Call this signal $p$. It consists of three impulses. Anywhere else there is nothing to add.
+
+Start well to the left with a total of zero. Move to the right. Pass $-1$ and the total becomes 1. Pass 0 and it becomes $-1$. Pass 1 and it becomes zero again.
+
+I start well to the right with zero. Moving to the left I **subtract** what I pass. Between 0 and 1 I have $-1$. Between $-1$ and 0 I have 1. Even at a mark we can agree. Give the impulse there to the traveller from the left. I will subtract it as soon as I move past it.
+
+![The height of an impulse gives the amount to add. On the next pass we add signed areas.](tent.svg){width=100%}
+
+Now cover up the three impulses. Each of us keeps the entire graph of our own running total. On the next pass start again from our respective ends and accumulate signed area under that graph.
+
+Approaching 0 from the left, you have accumulated a rectangle of area 1. Approaching it from the right, I have subtracted a rectangle of area $-1$. The two drawings of the tent agree everywhere.
+
+**Once more.** Cover the rectangles. Start from our respective ends of the tent. Stop at zero.
+
+| Pass | From the left | From the right | Left less right |
+|---:|---:|---:|---:|
+| 1 | $-1$ | $-1$ | $0$ |
+| 2 | $1$ | $1$ | $0$ |
+| 3 | $1/2$ | $-1/2$ | $1$ |
+
+I propose that we meet somewhere else.
+
+Suppose we meet at $x$. You have the area of the tent to the left of $x$. I have the negative of the area to its right. The difference is the area of the whole tent, wherever you put $x$.
+
+If we go all the way through, you finish with 1 and I finish with $-1$. Can either of us still make a fourth pass? At my starting end my own third total is still zero. At yours so is yours. We can both start again.
+
+<!-- page -->
+
+## 3. Let me choose where we meet
+
+Each observer draws one graph on each page of a notebook. Page one holds the first running total. On every new page they integrate their own preceding graph.
+
+I choose one position per pass, after seeing both graphs if I wish. A reader gets just the page number and whether the two values there agree. The reader gets every report in order. I may move the meeting place each time.
+
+For a continuous input $H$ write $A_0=B_0=H$. For $k\ge0$ set
+$$
+ A_{k+1}(x)=\int_{-\infty}^x A_k(u)\,du,\qquad
+ B_{k+1}(x)=-\int_x^\infty B_k(u)\,du.
+$$
+The minus sign makes both derivatives point the same way. Write $D_k=A_k-B_k$ for the gap on pass $k$. We count from pass one.
+
+Finite impulses work too. On pass one use the sums over $u\le x$ and $u>x$ with the signs above. Thereafter use the integrals. We assume absolute integrability with all polynomial weights for the original input. This suffices at every fixed position, as the formula below shows.
+
+**One comparison per pass.** If my first $n$ reports all say equal, the two graphs agree everywhere on each of those passes. If my next report says unequal, they differ everywhere on that pass.
+
+Indeed $D_1$ is the total input, independent of position. For $k\ge1$ and any $x,y$,
+$$
+ D_{k+1}(y)-D_{k+1}(x)=\int_x^y D_k(v)\,dv .
+$$
+Whenever a gap vanishes everywhere the next gap is constant. One reading decides whether that constant is zero. This proves both assertions by induction. The choice of the next position never entered the proof. [`Dovetail.Meeting`](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Meeting.lean) uses just this transfer of agreement.
+
+**Lose one page.** For the tent $D_3=1$. Thus $D_4(x)=x+D_4(0)$. The input is symmetric. On pass three reflection interchanges the graphs and reverses the sign. On pass four the sign reverses again, so $D_4(0)=0$. In fact we both have $1/6$ there.
+
+I can publish three truthful agreements, on passes one, two and four. A reader who knows we used the three impulses can even tell where I chose to meet on pass four. A reader who knows only that we used an even signal and agreed twice cannot infer what was on the third page.
+
+For example, I could have started with no impulses at all. This also gives three agreements on the published pages, and would have given a fourth on the missing one. In §9 both candidate inputs will be nonzero.
+
+**What was spent?** Neither observer was allowed to reset a total at a convenient interior position. Adding 1 to my third graph would make it agree with yours. It would also give me 1 all the way out to $+\infty$, where I need to start my next integral.
+
+<!-- page -->
+
+## 4. What is left on a page?
+
+Follow a single unit put down at $u$. To the right of $u$ it contributes 1 to the first total from the left, $x-u$ to the second, $(x-u)^2/2$ to the third. On the other side the traveller from the right gets $-1$, then $-(x-u)$, then $-(x-u)^2/2$.
+
+Write $d\mu(u)=H(u)\,du$ for a continuous signal. For impulses read $\int f\,d\mu$ as the sum of each weight times $f$ at its position. Superposition gives, for $k\ge1$,
+$$
+\begin{aligned}
+ A_k(x)&=\int_{u\le x}\frac{(x-u)^{k-1}}{(k-1)!}\,d\mu(u),\\
+ B_k(x)&=-\int_{u>x}\frac{(x-u)^{k-1}}{(k-1)!}\,d\mu(u),\\
+ D_k(x)&=\int_{\mathbb R}\frac{(x-u)^{k-1}}{(k-1)!}\,d\mu(u).
+\end{aligned}
+$$
+The power zero is 1, including at a mark. Integration of the single contribution proves the next formula on each side. For a fixed $x$ the same calculation with absolute values is bounded by the integral of $(|x|+|u|)^{k-1}/(k-1)!$ against the absolute input. This justifies changing the order of integration.
+
+Each individual graph can have corners. **The gap is a polynomial.** Put $m_j=\int u^j\,d\mu(u)$. The first three gaps are
+$$
+m_0,\qquad xm_0-m_1,\qquad \tfrac12 x^2m_0-xm_1+\tfrac12m_2 .
+$$
+Agreement on pass one sets $m_0=0$. Agreement also on pass two sets $m_1=0$. In general, if $m_0,\ldots,m_{r-1}$ vanish and $m_r\ne0$, we agree $r$ times. The next gap is the nonzero constant $(-1)^r m_r/r!$. This includes $r=0$.
+
+**Try an arbitrary polynomial.** Feed a polynomial $q$ through the filter
+$$
+ (\mu*q)(x)=\int q(x-u)\,d\mu(u).
+$$
+For our three impulses this is $q(x+1)-2q(x)+q(x-1)$. Every line disappears. The square $x^2$ comes back as 2.
+
+In general, if the first nonzero moment is $m_r$, exactly the polynomials of degree below $r$ disappear, including the zero polynomial. Indeed a leading term $a x^d$ with $d\ge r$ contributes $a\binom dr(-1)^r m_r x^{d-r}$. No lower power can cancel it. Thus the space of invisible polynomials has dimension $r$. We can measure it by running the integrals.
+
+<!-- page -->
+
+## 5. Make the signal from the curve
+
+Return to 13. We saw ten points. The other starting point in [*Which Ten?*](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md) gives ten more. To make our next measurement at 13, keep just the number 20.
+
+For an elliptic curve $C/\mathbb Q$ of conductor $N$, at each good prime $p$ put $a_p=p+1-\#C(\mathbb F_p)$, counting $O$. Here are two of the [point counts](https://github.com/Protonk/Dovetail/blob/main/notes/directions-run.txt) on our curve $E$.
+
+| $p$ | $\# E(\mathbb F_p)$ | $a_p$ | $a_{p^2}$ |
+|---:|---:|---:|---:|
+| 13 | 20 | $-6$ | 23 |
+| 17 | 24 | $-6$ | 19 |
+
+Can we interchange the two sixes? We still need to know which prime to subtract when computing $a_{p^2}=a_p^2-p$.
+
+Start with $a_1=1$. Multiply on coprime arguments, so $a_{13\cdot17}=36$. For $j\ge1$ at a good prime use
+$$
+a_{p^{j+1}}=a_p a_{p^j}-p a_{p^{j-1}} .
+$$
+At bad primes take $a_p=1,-1,0$ for split multiplicative, nonsplit multiplicative and additive reduction, respectively, and $a_{p^j}=a_p^j$ for $j\ge1$. These are the coefficients of the [full $L$-series](https://wstein.org/books/bsd/bsd.pdf#page=12). On $E$, $N=234446$ and the bad coefficients are $a_2=-1$, $a_{117223}=1$.
+
+**Where is the centre?** Give coefficient $a_n$ the weight $t e^{-nt}$. Set
+$$
+ c=\frac{2\pi}{\sqrt N},\qquad t=c e^u,\qquad
+ H_C(u)=t\sum_{n\ge1} a_n e^{-nt}.
+$$
+A step of one on the paper multiplies $t$ by $e$. Moving from $u$ to $-u$ replaces $t$ by $c^2/t$. This choice of zero has an arithmetic consequence.
+
+By modularity, the [weight-two form attached to $C$](https://wstein.org/books/bsd/bsd.pdf#page=13) satisfies the [Fricke relation](https://arxiv.org/pdf/1608.06423#page=9). With $f(y)=\sum a_n e^{-cny}$ and root number $w=\pm1$, this reads
+$$
+ f(1/y)=w y^2 f(y),\qquad H_C(-u)=wH_C(u).
+$$
+Indeed take $y=e^u$. At $-u$ we get $(c/y)f(1/y)=wcyf(y)$. The factor $t$ has absorbed both powers of $y$ in the reflection. To calculate far to the left we may start at the other end.
+
+Indeed $|a_n|\le d(n)\sqrt n\le 2n$ by the Euler factors and Hasse's bound, with $d(n)$ the number of divisors. On the right $|H_C(u)|\le 2t e^{-t}/(1-e^{-t})^2$. Reflection supplies the other tail. Even after multiplication by $e^{b|u|}$ for any fixed real $b$, both tails are integrable.
+
+<!-- page -->
+
+## 6. How many passes?
+
+Before integrating, turn up the right side by multiplying the signal at $u$ by $e^{zu}$. For real $z>0$ the left side is attenuated. Measure the total
+$$
+ g(z)=\int_{\mathbb R} e^{zu} H_C(u)\,du .
+$$
+The tail estimate on the preceding page permits differentiation under this integral to every order, locally uniformly for complex $z$. It gives $g^{(j)}(0)=m_j$. At $z=i\omega$ we get the Fourier transform with the positive sign in the exponential.
+
+Try the filter of §4 on a single frequency $q(x)=e^{i\omega x}$. The output is the same wave multiplied by $g(-i\omega)$. For the three impulses the multiplier is
+$$
+ e^{i\omega}-2+e^{-i\omega}=-4\sin^2(\omega/2).
+$$
+It has a double zero at frequency zero. A first difference gives $e^{i\omega}-1$, with a simple zero. On the clock at 13 only frequencies satisfying $e^{10i\omega}=1$ give single-valued waves. Among those frequencies the two tests erase exactly the same waves. On the line we can vary the frequency continuously and measure the order of the zero.
+
+**Identify the total.** Initially take $\operatorname{Re}z>1$. Substitute $t=ce^u$, so $du=dt/t$, and integrate each exponential.
+$$
+\begin{aligned}
+g(z)&=c^{-z}\sum_{n\ge1}a_n\int_0^\infty t^z e^{-nt}\,dt\\
+    &=c^{-z}\Gamma(1+z)\sum_{n\ge1}\frac{a_n}{n^{1+z}}\\
+    &=c^{-z}\Gamma(1+z)L(C,1+z).
+\end{aligned}
+$$
+Our bound $2n$ suffices for absolute convergence here. Analytic continuation gives the identity at the centre. We have avoided summing the Dirichlet series there. The multiplier of $L$ is 1 at zero. The function is not identically zero since $a_1=1$ and the Dirichlet series tends to 1 far to the right.
+
+**Two answers to one count.** Write $\rho$ for the order of $L(C,s)$ at $s=1$. The first nonzero moment has index $\rho$. Thus for *any* sequence of meeting places, the first unequal report is on pass $\rho+1$. It gives a gap of $(-1)^\rho g^{(\rho)}(0)/\rho!$. The comparison uses actual equality of the two real numbers.
+
+[Birch and Swinnerton-Dyer's rank assertion, as stated by Wiles](https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf#page=2), now reads as follows.
+
+> On every elliptic curve over the rationals, the number of independent real additive readings on rational points equals the number of consecutive agreements from the start.
+
+Equivalently it equates the dimensions of two spaces, the additive readings in §1 and the polynomials erased by $H_C$ in §4. Omitting finitely many Euler factors as in the Clay statement preserves $\rho$. At one each omitted good denominator is $\#C(\mathbb F_p)/p>0$ and each bad one is $1-a_p/p>0$. Use the full series for the signal and the size of a gap.
+
+The two dimension calculations can be made separately. Equating their answers is the arithmetic assertion. It gives no assignment of a particular polynomial to a particular rational direction.
+
+<!-- page -->
+
+## 7. A curve we can finish twice
+
+Take $C\colon y^2+y=x^3+x^2-2x$, of conductor 389. Try to obtain the first unequal report without looking at any rational points except $O$.
+
+The discriminant is 389 and $c_4=112$ is a unit there. We have multiplicative reduction at 389 and good reduction elsewhere. Counting on the singular fibre gives $a_{389}=1$. The [local sign](https://arxiv.org/pdf/2303.07883#page=5) is $-1$ there and $-1$ at infinity, so $w=+1$.
+
+**A small total.** Here are the two intervals obtained in the [first calculation](https://github.com/Protonk/Dovetail/blob/main/notes/first-run.txt), converted from the half-coefficients used in that calculation.
+$$
+ -8\cdot10^{-6}\le g(0)\le 10\cdot10^{-6},\qquad
+ 0.743782\le g''(0)/2\le0.775164 .
+$$
+We cannot sign the very first report from these inequalities. Yet the second one already rules out agreement everywhere through pass three. For that would require $m_2=0$.
+
+How can one do the first measurement on a laptop? Reflect the left half onto the right, then use $dt=t\,du$. The two sides contribute equally, giving
+$$
+ g(0)=2\int_c^\infty \sum_{n\ge1} a_n e^{-nt}\,dt
+     =2\sum_{n\ge1}\frac{a_n}{n}e^{-nc}.
+$$
+After 48 terms we can bound what is left by a geometric series. The resulting interval still includes zero. What would permit us to report equality?
+
+For a semistable curve [Wuthrich, §2, p.4](https://arxiv.org/pdf/1608.06423#page=4) bounds the denominator of $L(C,1)/\Omega^+$ by 24, with $\Omega^+$ the least positive real period. On the arc $1\le x\le2$ with $2y+1>0$,
+$$
+ 0<2y+1=\sqrt{4x^3+4x^2-8x+1}\le\sqrt{33}<6 .
+$$
+This arc continues to infinity. Its integral of $dx/(2y+1)$ exceeds $1/6$ and is less than the period of that real component. Hence a nonzero $|g(0)|=|L(C,1)|$ would exceed $1/144$. Our first interval excludes that possibility. We can sign the first report.
+
+Reflection kills the first moment. Put $C_2=g''(0)/2$. The first two gaps are zero and the third is $C_2$ everywhere. The two intervals have now settled the question.
+
+**Count directions separately.** Take $(0,0)$ and $(1,0)$. Their sum is $(-2,-1)$. The first is outside the doubles at 11, the second and the sum outside the doubles at 3. The 2-division polynomial in $2x$ is $f(t)=t^3+2t^2-8t+2$, Eisenstein at 2. The argument of §1 gives rank at least two.
+
+For the upper bound use [Brumer and Kramer in Klagsbrun, Sherman and Weigandt, Proposition 3.1](https://arxiv.org/pdf/1606.07178#page=5). The cubic field is totally real of discriminant $4\cdot389$ and the sole bad prime has discriminant valuation one on the curve. The bound here is two plus the 2-rank of the class group. The [Minkowski calculation](https://github.com/Protonk/Dovetail/blob/main/notes/small.md#can-either-side-finish) leaves ideals of norm at most eight. The unique primes of norms two and three are principal by $f(0)=2$ and $f(1)=-3$. There are no roots modulo 5 or 7. This gives rank two.
+
+<!-- page -->
+
+## 8. Move the meeting place
+
+Give me the page after the failure on 389a1. I know the derivative of the fourth gap. To find the gap I still need its value somewhere.
+
+Reflection $H(-u)=H(u)$ gives $B_k(x)=(-1)^k A_k(-x)$ by changing variables in the two integrals. So $D_4(0)=0$. As $D_3=C_2$,
+$$
+ D_4(x)=x C_2.
+$$
+Here are the individual readings. Find a place on the last panel where the two readings differ by exactly as much, with the same sign, as they do anywhere on the preceding panel.
+
+![The four passes on 389a1. Each panel has its own vertical scale. The broken line lies on the solid one throughout the first two panels.](both-ends.svg){width=100%}
+
+The answer is $x=1$. At $-1$ we have the opposite difference. At zero each total is about $0.27824$. No increase in the precision of the gap at zero could recover the erased third report.
+
+The [drawing](https://github.com/Protonk/Dovetail/blob/main/experiments/other_end_figures.py) uses 128 terms, log positions from $-6$ to 6, binary64 arithmetic and Simpson quadrature at step $1/400$. The two sides were integrated separately. The bounds in §7 come from a different calculation.
+
+The twist by 118081 in [*Which Ten?*, §§10–11](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#10-which-prime-sees-only-doubles) gives another test. Its first two gaps vanish, its sign is positive and [its third gap](https://github.com/Protonk/Dovetail/blob/main/reports/one/bounds.md) lies between $145.759190$ and $196.293512$. At the centre on pass four we get exactly the same report of equality. At one the erased gap returns in full.
+
+Now take away that page too.
+
+<!-- page -->
+
+## 9. May I have both answers?
+
+You are told that the first two graphs agreed everywhere. Pages three and four have gone missing. On page five you may ask whether the two graphs agree at zero.
+
+They disagree.
+
+You ask for the actual numbers. I have kept them.
+$$
+A_5(0)=\frac12,\qquad B_5(0)=-\frac12.
+$$
+Did they first disagree on page three or page five?
+
+Here are two possible inputs. Make the first by turning up the three impulses of §2 by a factor of twelve. Make the second by passing those original impulses through the original filter. For each pair of positions add the positions and multiply the weights. Collect equal positions. At zero this gives $1+4+1=6$.
+
+| Position | $-2$ | $-1$ | $0$ | $1$ | $2$ |
+|---|---:|---:|---:|---:|---:|
+| $12p$ | 0 | 12 | $-24$ | 12 | 0 |
+| $p*p$ | 1 | $-4$ | 6 | $-4$ | 1 |
+
+Try the centre. On page five an impulse to the left contributes its weight times the fourth power of its distance divided by 24. You get $12/24$ in the first case and $(16-4)/24$ in the second. Reflection supplies my answer. There is no rounding here.
+
+Try the **whole** page. In each case the mass and all odd moments vanish. The second moments are 24 and 0. Both fourth moments are 24. Expand $(x-u)^4$ in §4.
+
+| Input | $D_3(x)$ | $D_4(x)$ | $D_5(x)$ |
+|---|---:|---:|---:|
+| $12p$ | 12 | $12x$ | $1+6x^2$ |
+| $p*p$ | 0 | 0 | 1 |
+
+Even if I let you ask at every position on page five **which of the two totals is larger**, you will always get the same answer on the two inputs. The left is larger.
+
+[Hazel, a Sol reader](https://github.com/Protonk/Dovetail/blob/main/paper/other-end-inputs.md#the-fifth-page), asked us to lose the earlier comparison and supplied two smooth inputs with identical individual fifth readings at zero. The integer impulses above let us do the calculation by hand.
+
+I am willing to publish one more comparison. You may tell each observer how to prepare the two numbers to be compared, one number from each observer. They cannot look at one another's page.
+
+What would you ask them to do?
+
+<!-- page -->
+
+## 10. Before you show me anything, move one place
+
+From your own reading at 1 subtract your own reading at 0. Bring me the difference.
+
+| Input | $A_5(0)$ | $A_5(1)$ | Change | $B_5(0)$ | $B_5(1)$ | Change |
+|---|---:|---:|---:|---:|---:|---:|
+| $12p$ | $1/2$ | $7$ | $13/2$ | $-1/2$ | $0$ | $1/2$ |
+| $p*p$ | $1/2$ | $23/24$ | $11/24$ | $-1/2$ | $-1/24$ | $11/24$ |
+
+Publish just whether the changes agree. This single answer separates the two histories. A reader who kept only which side was larger could never prepare it, even with the answer at every position.
+
+**What did we use?** After two agreements everywhere write
+$$
+ C_2=m_2/2,\qquad M=-m_3/6,\qquad K=m_4/24 .
+$$
+We know the exact shape of the three successive gaps.
+$$
+ D_3(x)=C_2,\quad D_4(x)=xC_2+M,\quad
+ D_5(x)=\tfrac12 x^2 C_2+xM+K.
+$$
+Reflection of an even signal gives $M=0$. Thus the difference of the two changes is $C_2/2$. Equality of the changes recovers the missing third comparison. To say that the *first* failure is five we still need a nonzero fifth gap somewhere.
+
+**Move the signal instead.** Slide every impulse of $12p$ to the right by half a unit. The gap on page five becomes $1+6(x-1/2)^2$. The changes now agree. Yet the third gap is still 12. We have lost the right to put $M=0$.
+
+Take one more reading at $-1$. Each observer uses the three weights from the first page of this paper, this time on their own graph. Call the two results $a$ and $b$. Then
+$$
+ a-b=D_5(-1)-2D_5(0)+D_5(1)=C_2 .
+$$
+For the shifted signal we get $77/32$ and $-307/32$. Their difference is 12. Neither $K$ nor $M$ was needed. If we want $M$ as well, take half the difference of the gaps at 1 and $-1$.
+
+Adam Hyland's *The Watched Pot* (working draft, §2, p.2) asks a second difference to distinguish a quadratic from a line. Here even a very steep line must be allowed to pass for zero. Only the quadratic term is wanted.
+
+In [`Dovetail.Meeting`](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Meeting.lean) use `second` on each triple and `recover` for the comparison. The [two examples](https://github.com/Protonk/Dovetail/blob/main/clients/Client/Meeting.lean) use integer units of $1/24$ for the unshifted inputs.
+
+<!-- page -->
+
+## 11. How long may we leave the page unread?
+
+One observer still has a later graph. The other has the corresponding graph made from the opposite end. Their older pages are gone. We know the two graphs agreed everywhere through pass $j-1$, with $j\ge1$. We want the gap on pass $j$.
+
+We may use **any** later pass $j+d$, with $d\ge0$.
+
+Take $d+1$ equally spaced positions beginning at any $x$, with any nonzero spacing $h$. Have each observer form $d$ successive differences of their own readings, always subtracting the present entry from the next one. One number remains on each side. Subtract the right result from the left and divide by $h^d$. The result is $D_j$, the constant we wanted.
+
+**Proof.** Each new gap is a primitive of the preceding gap. Starting with $C=D_j$, the gap $d$ pages later has the form
+$$
+ D_{j+d}(x)=C\,\frac{x^d}{d!}+q(x),\qquad \deg q<d
+$$
+with $q=0$ allowed. Each step of $\Delta_h f(x)=f(x+h)-f(x)$ lowers the degree of a nonconstant polynomial by one and multiplies its leading coefficient by its degree and by $h$. Therefore
+$$
+ \Delta_h^d A_{j+d}(x)-\Delta_h^d B_{j+d}(x)=h^d C .
+$$
+We may compare the two results for equality without doing the division. For example, lose pages three, four and five. Take four readings $a,b,c,d'$ on page six, one unit apart. Each observer can do the subtraction in this order.
+$$
+\begin{array}{cccc}
+a&b&c&d'\\
+b-a&c-b&d'-c&\\
+c-2b+a&d'-2c+b&&\\
+d'-3c+3b-a&&&
+\end{array}
+$$
+If the first two pages agreed, the difference of the last entries is the gap on page three.
+
+**Why all the earlier agreements?** Put a single unit at zero and try to recover the third page from the fifth. The actual third gap is $x^2/2$. At zero it vanishes. The second difference of the fifth gap $x^4/24$ at $-1,0,1$ gives $1/12$. The missing hypothesis already failed on page one.
+
+**Why keep the spacing?** A test for zero tolerates any common nonzero spacing. A measurement of size needs the scale. Using $-2,0,2$ on the shifted signal in §10 returns 48 before division. Unequal spacings can even let a line through. The weights $1,-2,1$ applied to the positions $-1,0,2$ give 1.
+
+**What does delay cost?** Suppose each reading has absolute error at most $\epsilon$. A difference can double the error. After the final subtraction and division the error is at most $2^{d+1}\epsilon/|h|^d$. Alternating errors of opposite signs on the two sheets attain the bound. Moving farther apart helps only to the extent that we can still supply the promised accuracy there.
+
+<!-- page -->
+
+## 12. May I charge for the positions?
+
+After two agreements I lose pages three and four. You let me inspect page five at $-1$ and 1. You give me both totals at both places. Each time I see $(0,-6)$.
+
+Here are two possible inputs. All the impulses are to my right.
+
+| Position | 2 | 3 | 4 | 5 | 6 |
+|---|---:|---:|---:|---:|---:|
+| First | 6 | $-24$ | 36 | $-24$ | 6 |
+| Second | 119 | $-416$ | 546 | $-320$ | 71 |
+
+Multiply each row by the successive powers of the positions and sum. The moments of orders zero through four are $(0,0,0,0,144)$ and $(0,0,24,0,0)$. Thus the fifth gaps are $6$ and $6x^2$. Both give 6 at my two positions. The left observer has yet to encounter a single impulse, so both individual readings check out. At zero I could tell immediately which row I had. Could I have chosen two better places?
+
+**No two places always work.** More generally, suppose the only information about the input is that it consists of finitely many signed impulses and that the graphs agreed through pass $j-1$. On page $n=j+d$, $d\ge1$, the reader names a position and receives both totals there. Allow the next position to depend on every earlier answer. To decide in all cases whether pass $j$ agreed takes exactly $d+1$ positions in the worst case.
+
+Section 11 gives sufficiency. For necessity reply $(0,-6)$ to every request. Write $x_1,\ldots,x_d$ for the positions requested, padding a shorter list if necessary. On page $n$ realize the two gaps
+$$
+ 6,\qquad 6\left(1+\prod_{i=1}^d(x-x_i)\right).
+$$
+Their $d$th derivatives are 0 and $6d!$. These are the respective gaps on page $j$.
+
+Choose $n$ distinct impulse positions $u_i$ strictly to the right of all requests. With weights $w_i$ they produce
+$$
+ D_n(x)=\sum_{i=1}^n w_i\,\frac{(x-u_i)^{n-1}}{(n-1)!}.
+$$
+We can prescribe any polynomial of degree at most $n-1$. Its coefficients prescribe the $n$ moments in reverse order, each multiplied by a known nonzero factor. The matrix taking weights to moments has columns $(1,u_i,\ldots,u_i^{n-1})$. Its determinant is a product of nonzero differences. Solve once for each polynomial.
+
+Both degrees are at most $d$, so the first $j-1$ gaps vanish identically by differentiation. Every requested position lies before every impulse. Each left total is zero and each right total is $-6$. Either fixed input would therefore have elicited the very same requests. [Try your own list](https://github.com/Protonk/Dovetail/blob/main/experiments/other_end.py). The lower bound concerns arbitrary impulses. The symmetry in §10 already permits a saving.
+
+<!-- page -->
+
+## 13. Put the third page of Stein's curve away
+
+Use the curve on the first page. We know the first two comparisons. Already $P_1,P_2$ are independent. The [low-order theorem on Wiles's p.4](https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf#page=4) would give rank at most one if $\rho\le1$. Thus $\rho\ge2$. The sign is $+1$. We may use the three formulas of §10 with $M=0$.
+
+The [independent calculations in *Which Ten?*, p.22](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#the-next-two-coefficients) give
+$$
+ C_2=\frac{g''(0)}{2}=\frac{L''(E,1)}{2},\qquad
+ |C_2|<3.02\cdot10^{-268},\qquad K=\frac{g^{(4)}(0)}{24}>8 .
+$$
+The equality of the ordinary and completed second derivatives uses the two lower zeros. The interval for $C_2$ contains zero.
+
+Here are four requests. Make each on a fresh copy with the third page missing.
+
+| Request | Left less right |
+|---|---:|
+| Meet at 0 on page four. | $0$ |
+| Meet at 1 on page four. | $C_2$ |
+| Meet anywhere in $[-1,1]$ on page five. | $K+x^2 C_2/2>7$ |
+| Compare the changes from 0 to 1 on page five. | $C_2/2$ |
+
+The first and third requests are settled. The other two ask exactly the question left open by the interval. Comparing two changes that are very nearly equal has given us no new lower bound on a nonzero difference.
+
+**Can we use the step that took us back to $O$?** Try the three points $P_1,P_2,D$. Read them modulo doubles at 17, then 5, then 11. Every reading of $D$ is zero. Try any other good prime. It will stay zero. We made $D$ by doubling.
+
+But we kept the instruction. Before doubling we had
+$$
+ R=P_3-3P_2=V-2P_1-4P_2 .
+$$
+Read $P_1,P_2,R$ at 17 and 11 in §1. At 17 the first two give $A,B$ and $R$ gives zero. At 11 it gives 1. These three points are independent modulo torsion. Doubling the third preserves independence. Thus $P_1,P_2,D$ will do.
+
+**Admit one more result.** Take [OpenAI, Theorem 1.2, p.2](https://github.com/openai/math/blob/da599f2cecbc41da346df8a6f7af76ef37f27771/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf#page=2) as an external input. Three independent points modulo torsion force the first three Taylor coefficients of $L(E,1+z)$ to vanish. Applying it to $P_1,P_2,D$ gives $C_2=0$. Reflection gives agreement through pass four. Pass five has constant gap $K>8$. Remove this input and the calculations leave three and five as possible first failures.
+
+**Give me the rational point.** Independently, the fourth direction and the [descent in *Which Ten?*](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#what-did-the-four-points-measure) give rank exactly four. So the four points in §1 generate a subgroup of finite index. Given $P$, enumerate integer tuples in increasing sum of absolute values until
+$$
+ mP=iP_1+jP_2+kU+\ell V,\qquad m>0 .
+$$
+Some multiple must work. Applying $F$ shows every success gives the same $F(P)=\ell/(2m)$. For $S+10D$ we have $-25P_1-70P_2+10V$. Read $10/2+5=10$.
+
+<!-- page -->
+
+## What to keep with the sheets
+
+**For the hand calculation.** The [first replay](https://github.com/Protonk/Dovetail/blob/main/paper/other-end-first.txt) includes the twelve rational visits reduced at four primes and the four finite signals. In the [program](https://github.com/Protonk/Dovetail/blob/main/experiments/other_end.py), `pair` takes a list of positions and weights, a pass and a position. The two answers are fractions. Try the shifted signal on page five. First ask for the two changes beginning at zero. Then give both observers the earlier position too.
+
+~~~sh
+python3 -B experiments/other_end.py --signal shift --at 0 --order 1
+python3 -B experiments/other_end.py --signal shift --at -1 --order 2
+~~~
+
+The columns are pass, starting position, number of differences, left, right and gap. Cover the last three columns and decide where equality has to hold before running either command.
+
+**For 389a1.** [Replay the bounds](https://github.com/Protonk/Dovetail/blob/main/notes/389.md) with `python3 -B experiments/dated389.py`. The program reports $g^{(j)}(0)/(2j!)$. It uses 48 coefficients, directed rounding in units of $10^{-16}$ and an upper bound $q$ on $e^{-2\pi/\sqrt{389}}$. The [split integral](https://github.com/Protonk/Dovetail/blob/main/notes/arithmetic.md#what-the-searches-check) charges $2q^{49}/(1-q)$ for the omitted series. For the quadratic coefficient integrate in $y=e^u$ from 1 to 32 with mesh $1/64$ and charge another $8q^{32}/(1-q^{32})$ for the remaining integral. The proof is in [the calculation of the three small curves](https://github.com/Protonk/Dovetail/blob/main/notes/small.md#can-either-side-finish). Keep the two endpoints even after using the period.
+
+**For the last two curves.** The [twist calculation](https://github.com/Protonk/Dovetail/blob/main/reports/one/bounds.md) at 118081 uses conductor $234446\cdot118081^2$, mesh $1/8$ through log height 21, with separate bounds for the missing primes, series, grid and rounding. For Stein's curve the [quartic bound](https://github.com/Protonk/Dovetail/blob/main/notes/four.md) uses 1,600 coefficients and 492 geometric cells. The [second coefficient](https://github.com/Protonk/Dovetail/blob/main/notes/strip.md) uses 1,024 binary fractional places, mesh $1/80$ through log height 12 and bounds both tails and discretization. Its published interval is for $C_2/2$. These are imported enclosures. The [reading copy](https://github.com/Protonk/Dovetail/blob/main/teaching/reading.md) of the proposed rank proof is the 19 December 2026 manuscript at `da599f2cecbc`. We have not independently verified it.
+
+**One last meeting.** I have rubbed out the zero on page four. We can still put our sheets on top of one another and mark the same two distinct places $a,b$ on both. Have we lost the test for agreement on page three? Each of us reports the change between the marks. Subtract the two reports.
+$$
+ D_4(b)-D_4(a)=(b-a)C_2 .
+$$
+We have the test. We no longer need reflection, the name of either place or even the distance between them to ask for equality.
+
+Can we answer it from the independent bounds in §13? For a check take the finite signal $(9-\delta/12)(p*p)+\delta p$. It has $K=9$ and $C_2=\delta$. Both $\delta=0$ and $\delta=10^{-270}$ fit those bounds. These signals test the inequalities alone. To answer on Stein's curve we used the three points and the external implication.
+
+Now slide one sheet. Take $p*p$ in §9. On page four you measure from $-2$ to 0. I measure from 0 to 2. Your change is $2/3$. Mine is $-2/3$. Yet we agreed everywhere on page three.
+
+We could forget where zero was. We had to keep the two marks in register.

@@ -1,4 +1,36 @@
-# Which Ten?
+# Two papers
+
+[Which Ten?](which-ten.pdf) · [Start at the Other End](start-at-the-other-end.pdf)
+
+## Start at the Other End
+
+[First draft](start-at-the-other-end.md) · [Typeset copy](start-at-the-other-end.pdf) · [Inputs and Hazel's fifth page](other-end-inputs.md) · [First replay](other-end-first.txt)
+
+On the [first walk](which-ten.md) count ten steps. Take the three weights from the [companion's first page](start-at-the-other-end.md) to [the fifth pass](start-at-the-other-end.md#9-may-i-have-both-answers). Try choosing two positions on the surviving page before asking for the [rival histories](other-end-rivals.txt). Run from the repository root.
+
+~~~sh
+python3 -B experiments/other_end.py --rivals -1 1
+python3 -B experiments/other_end.py --rivals 0 1/2 3 --lost 2
+python3 -B experiments/other_end.py --signal shift --at 0 --order 1
+python3 -B experiments/other_end.py --signal shift --at -1 --order 2
+~~~
+
+With `--rivals` the first missing page is three unless you specify `--lost`. Supply one position per missing page. Ask at those positions on the next page. The [constructor](../experiments/other_end.py) puts the impulses beyond all your positions and solves for their weights using Lagrange interpolation. Your two lists of readings agree at every supplied position. Add one position of your own to the **same** two inputs using `pair`. Calling `rivals` again makes new inputs.
+
+For the two commands on the shifted signal, the columns give pass, starting position, number of forward differences, left, right and gap. Use [§13](start-at-the-other-end.md#13-put-the-third-page-of-steins-curve-away) beside [the two coefficients in *Which Ten?*](which-ten.md#the-next-two-coefficients) to see exactly where a third independent direction enters.
+
+~~~sh
+python3 -B experiments/other_end.py
+python3 -B experiments/other_end_figures.py readings
+python3 -B experiments/other_end_figures.py tent > paper/tent.svg
+python3 -B experiments/other_end_figures.py both-ends > paper/both-ends.svg
+python3 -B -m unittest discover -s experiments -p test_other_end.py -v
+lake build Client.Meeting
+~~~
+
+The [figure readings](other-end-389.txt) are pass, position, left, right and gap. They use floating point. For the [certified intervals](../notes/389.md) run `python3 -B experiments/dated389.py`. The [controls](../experiments/test_other_end.py) include moving one sheet, losing symmetry, ignoring an earlier failure and doubling the mesh resolution. The [Lean proof](../Dovetail/Meeting.lean) takes the transfer of agreement as input. The [example](../clients/Client/Meeting.lean) checks the two integer triples. The integrals, lower bound on positions and arithmetic arguments are on paper.
+
+## Which Ten?
 
 [Read the paper](which-ten.md) · [Typeset copy](which-ten.pdf) · [First reading and corrections](../reports/which-ten/README.md) · [First visit on the descent](../reports/fable-02/README.md) · [Fable's square test](../reports/fable-03/README.md) · [Earlier work on this equation](../notes/which-ten-sources.md)
 
@@ -190,6 +222,7 @@ Run `lake build Dovetail` once from the root. Put an import and a use in your ow
 
 | Import | Use with your own inputs |
 |---|---|
+| [`Dovetail.Meeting`](../Dovetail/Meeting.lean) | [Move the meeting place](../clients/Client/Meeting.lean) on each pass. Use `through` until the first gap and `recover` on three later readings from each side. |
 | [`Dovetail.LocalSigns`](../Dovetail/LocalSigns.lean) | Supply a parity law and [find an odd negative factor](../clients/Client/UsingLocalSigns.lean). The law comes from reciprocity in §6. |
 | [`Dovetail.JointImage`](../Dovetail/JointImage.lean) | [Build one witness for two clocks](../clients/Client/UsingJointImage.lean) or [extend the decoder twice](../reports/sol-15/work/E.lean). |
 | [`Dovetail.ResidualChord`](../Dovetail/ResidualChord.lean) | Supply five coefficients and a line. [Recover both intersections](../clients/Client/ResidualChord.lean) from a residual root. |
@@ -218,8 +251,8 @@ For §9 the key statements are `Reports.fixed_iff`, `Reports.equal_iff` and the 
 
 The [offline script](../scripts/check.sh) builds the client, checks modules and audits named declarations for `sorryAx`. The general polynomial identities and some particular coordinates are checked. The global curve descent, Hilbert reciprocity, the two theorems, the Chebotarev argument, the pairings in §§10–11 and numerical enclosures remain outside Lean. The cited external Lean submissions have their own dependencies and hypotheses.
 
-## Rebuilding the typeset paper
+## Rebuilding the typeset papers
 
-Run `python3 paper/typeset.py` from the repository root. The optional PDF build uses Python 3.9+, Pandoc 3.12.1, XeLaTeX (TeX Live 2026), `rsvg-convert` and Poppler’s `pdffonts` and `pdfinfo`. If TeX cannot find the four DejaVu Sans Mono faces, set `DEJAVU_FONT_DIR` to the directory containing the TrueType files.
+From the repository root, run `python3 paper/typeset.py` for *Which Ten?* or `python3 paper/typeset.py start-at-the-other-end` for the companion. The optional PDF build uses Python 3.9+, Pandoc 3.12.1, XeLaTeX (TeX Live 2026), `rsvg-convert` and Poppler’s `pdffonts` and `pdfinfo`. If TeX cannot find the four DejaVu Sans Mono faces, set `DEJAVU_FONT_DIR` to the directory containing the TrueType files.
 
-The [Markdown](which-ten.md) supplies the title, subtitle, linked byline and page breaks. The build follows [Toromi’s article format](https://github.com/Protonk/toromi/blob/main/paper/build-lifetime.sh). It checks the page count against the manuscript and rejects missing characters, overflowing boxes and unembedded fonts before replacing the PDF.
+Each manuscript supplies the title, subtitle, linked byline, figures and page breaks. The build follows [Toromi’s article format](https://github.com/Protonk/toromi/blob/main/paper/build-lifetime.sh). It checks the page count against the manuscript and rejects missing characters, overflowing boxes and unembedded fonts before replacing the PDF.

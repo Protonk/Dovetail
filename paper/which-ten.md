@@ -36,7 +36,7 @@ Put $R=P_3-3P_2$. Do the additions in the four small groups, writing $O$ for the
 | $R$ | $O$ | $(8,7)$ | $(1,11)$ | $(2,16)$ |
 | $2R$ | $O$ | $O$ | $(6,8)$ | $O$ |
 
-Start at $-5P_1-10P_3$. Its record is $(O,O,O,(7,7))$. Add $2R$. Only the reply at 13 changes. Keep going. The tenth step takes you back to $O$ at 13.
+Start at $-5P_1-10P_3$. Its record is $(O,O,O,(7,7))$. Add $2R$. Only the reply at 13 changes. [Keep going.](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md) The tenth step takes you back to $O$ at 13.
 
 Now start at $3P_1-7P_2+P_3-5P_4$. This gives the affirmative answer. Add $2R$ again.
 

@@ -1,4 +1,5 @@
-"""Build Which Ten? as a standalone article, preserving the cited page breaks."""
+"""Build either companion article, preserving the cited page breaks."""
+import argparse
 import json
 import os
 from pathlib import Path
@@ -9,8 +10,7 @@ import tempfile
 from textwrap import indent
 
 ROOT = Path(__file__).resolve().parent
-SOURCE = ROOT / "which-ten.md"
-FIGURES = ("chords", "squares", "board")
+ARTICLES = ("which-ten", "start-at-the-other-end")
 
 # Same article dimensions, title, links and typefaces as Toromi's lifetime paper.
 HEADER = r"""
@@ -43,25 +43,27 @@ def article(source):
     front = "\n".join(f"{key}: {json.dumps(value, ensure_ascii=False)}"
                       for key, value in fields.items())
     front += "\nabstract: |\n" + indent(abstract.removeprefix("## Abstract\n\n"), "  ")
-    for name in FIGURES:
+    figures = set(re.findall(r"!\[[^\n]*?\]\(([a-z0-9-]+)\.svg\)", text))
+    for name in sorted(figures):
         text = text.replace(f"({name}.svg)", f"({name}.pdf)")
     pages = text.split("<!-- page -->")
     # Fence only the LaTeX delimiters so Pandoc still typesets both Markdown tables.
     pages[0] = ("~~~{=latex}\n\\begin{opening}\n~~~\n\n" + pages[0]
                 + "\n~~~{=latex}\n\\end{opening}\n~~~\n")
-    return "---\n" + front + "\n---\n\n" + "\n\\clearpage\n".join(pages), len(pages)
+    return "---\n" + front + "\n---\n\n" + "\n\\clearpage\n".join(pages), len(pages), figures
 
 
-def build(work):
+def build(work, name):
+    manuscript = ROOT / (name + ".md")
+    source, pages, figures = article(manuscript.read_text(encoding="utf-8"))
     # Fix the timestamp at noon UTC on the draft date for reproducible local builds.
     env = dict(os.environ, SOURCE_DATE_EPOCH="1797854400", FORCE_SOURCE_DATE="1", TZ="UTC")
     if "DEJAVU_FONT_DIR" in env:
         for style in ("", "-Bold", "-Oblique", "-BoldOblique"):
             shutil.copy(Path(env["DEJAVU_FONT_DIR"]) / f"DejaVuSansMono{style}.ttf", work)
-    for name in FIGURES:
-        subprocess.run(["rsvg-convert", "--format=pdf", "-o", f"{name}.pdf",
-                        ROOT / f"{name}.svg"], cwd=work, env=env, check=True)
-    source, pages = article(SOURCE.read_text(encoding="utf-8"))
+    for figure in sorted(figures):
+        subprocess.run(["rsvg-convert", "--format=pdf", "-o", f"{figure}.pdf",
+                        ROOT / f"{figure}.svg"], cwd=work, env=env, check=True)
     subprocess.run([
         "pandoc", "--from=markdown+tex_math_dollars", "--to=latex", "--standalone",
         "--pdf-engine=xelatex", "--shift-heading-level-by=-1", "--wrap=none",
@@ -90,10 +92,12 @@ def build(work):
     info = subprocess.check_output(["pdfinfo", pdf], text=True)
     if not re.search(rf"^Pages:\s+{pages}$", info, re.M):
         raise SystemExit(f"Check page references. Expected {pages} pages.\n{info}")
-    shutil.copyfile(pdf, SOURCE.with_suffix(".pdf"))
-    print(f"Built {pages} pages with embedded fonts.")
+    shutil.copyfile(pdf, manuscript.with_suffix(".pdf"))
+    print(f"Built {name}, {pages} pages with embedded fonts.")
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("article", nargs="?", choices=ARTICLES, default=ARTICLES[0])
     with tempfile.TemporaryDirectory() as directory:
-        build(Path(directory))
+        build(Path(directory), parser.parse_args().article)

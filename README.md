@@ -1,18 +1,20 @@
 # Dovetail
 
-Dovetail teaches the Birch and Swinnerton-Dyer rank problem through a paper, experiments and a Lean library. One search raises a lower bound on the rank of an elliptic curve. Another lowers an upper bound on the order of vanishing of its $L$-function at $s=1$. **When can we certify the date of their last revision?**
+Dovetail teaches the Birch and Swinnerton-Dyer rank problem through two papers, experiments and a Lean library. One search raises a lower bound on the rank of an elliptic curve. Another lowers an upper bound on the order of vanishing of its $L$-function at $s=1$. **When can we certify the date of their last revision?**
 
-[Read *Which Ten?* (PDF)](paper/which-ten.pdf) · [Use a Lean operation](paper/README.md#using-an-operation) · [Run an experiment](experiments/README.md)
+[*Which Ten?* (PDF)](paper/which-ten.pdf) · [*Start at the Other End* (PDF)](paper/start-at-the-other-end.pdf) · [Use a Lean operation](paper/README.md#using-an-operation) · [Run an experiment](experiments/README.md)
 
 * **Play [Which return?](onboarding/README.md#which-return)** An author takes you out and brings you back. Can you name the return instruction before the reveal? Keep the pages for the next book.
 * **Try [two walks](teaching/first.md).** At 13 they agree 490 times. At 19 they agree 350 times. Find a pair of visits that works at both, or show why you can't. [More chapters](teaching/README.md)
 * **Take [five cards](onboarding/README.md#when-was-the-last-revision).** Date each answer before you turn the next card.
 
-## The paper
+## The papers
 
 *Which Ten?* asks whether four prescribed reductions at four primes can come from **one rational point**. On Stein’s curve, ask for the point at infinity modulo 5 and 11. Ask for $(7,7)$ modulo 17. Exactly ten points are possible modulo 13. Change the request at 17 to $(8,2)$ and you get the other ten.
 
 On the quadratic twist by 118081, descent through 8 certifies rank two. Yet one impossible request at 5, 19 and 13 still has 2,048 matching Selmer classes through 16. At 32 it has none. The paper constructs a rational point for each of the fifteen surviving records. [Manuscript](paper/which-ten.md) · [Calculations and sources](paper/README.md) · [Claims and hypotheses](CLAIMS.md)
+
+*Start at the Other End* begins on the tenth step of the same walk. Make a signal from the point counts. Two observers integrate it repeatedly from opposite ends. How long can they agree? If we lose the third and fourth pages, can the fifth tell us what happened on the third? [First draft](paper/start-at-the-other-end.md) · [Choose two positions](paper/README.md#start-at-the-other-end)
 
 ## The library
 
