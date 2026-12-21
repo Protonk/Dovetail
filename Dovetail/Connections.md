@@ -333,6 +333,14 @@ The client applies that identity to a list whose differences approximate the hei
 
 Try one clip starting at site 4 and another at $-2$. Both read down, down, up, up. Keep the start modulo six. Then keep it modulo four. The code in `six_beats_collide` uses $n=-265,k=-2$ and $n=0,k=0$. An absolute label discloses more still. Which part of the answer would you lose by cutting both clips at the turn?
 
+## Two turns on a shared count
+
+[Seven Beats](https://protonk.github.io/Dovetail/) · [Album.v](../clients/Album.v) · [Reproduce the score](../experiments/README.md#seven-beats)
+
+What if the drummer forgot where zero was? Give the two turns $m$ and $8m+k$ the same unknown offset $a$. Keep both labels modulo $d>0$. Their difference is $7m+k$ modulo $d$. If seven divides $d$, reducing once more modulo seven identifies $k$ among $-2,-1,0,1$. Otherwise choose $m$ with $7m+1$ divisible by $d$. Offset the count by $-m$. Both labels are zero, just as for $m=k=a=0$. This is `unmarked_duet`. At period four the collision already occurs with $m=1$.
+
+At seven, $m=n-133k$ has the same residue as $n$. Record the first turn before choosing the moves. Only the sum of the transport and the offset must carry over modulo seven (`before_the_moves`). A recording starts two sites before its turn. Advancing that cut brings the bass earlier. For bass positions $A,B$ numbered from one and known delay $t$ in B, `recover_bass` gives $k$ as the least nonnegative residue of $A-B+t+2$ modulo seven, less two. With $A=6,B=1$, try $t=0$ and $t=1$.
+
 ## diagonal_contrast_invariant
 
 [Statement and proof in Rocq](Exchange.v#L8) · [two tables](../paper/start-at-the-other-end.md#20-keep-the-instrument-and-change-the-walk)
@@ -440,8 +448,13 @@ Require Import Listen.
 Check heard_turn.
 Eval compute in (retune_movements (-2)%Z).
 Eval compute in (phase_decode (1+2)%Z).
+Require Import Album.
+Check unmarked_duet.
+Check before_the_moves.
+Check recover_bass.
+Eval compute in ((6-1+1+2) mod 7 - 2)%Z.
 ~~~
 
-Run `./scripts/connections --use myfile.v` from the root. The script compiles in a temporary directory. The clients [ThreeVisits](../clients/ThreeVisits.v), [HalfStep](../clients/HalfStep.v), [Carry](../clients/Carry.v) and [Listen](../clients/Listen.v) are checked even without your file. The integer results are closed under the global context. The real results use the standard library's classical Dedekind reals. The audit reports dependent functional extensionality and `sig_forall_dec`. No experiment uses a decision procedure for equality of real numbers.
+Run `./scripts/connections --use myfile.v` from the root. The script compiles in a temporary directory. The clients [ThreeVisits](../clients/ThreeVisits.v), [HalfStep](../clients/HalfStep.v), [Carry](../clients/Carry.v), [Listen](../clients/Listen.v) and [Album](../clients/Album.v) are checked even without your file. The integer results are closed under the global context. The real results use the standard library's classical Dedekind reals. The audit reports dependent functional extensionality and `sig_forall_dec`. No experiment uses a decision procedure for equality of real numbers.
 
 For Lean run `lake build Client.Connections`. [Import the operations](Connections.lean) or change [the offer and the requested measurement](../clients/Client/Connections.lean). Lean uses exact integer units. The two systems check separate proofs. We compare the operations by hand and on common examples. Neither kernel verifies the translation into the other or the English. The source of the local periods, the height law, the numerical bounds and the analytic gap equation remains visible in the [ledger](../CLAIMS.md).

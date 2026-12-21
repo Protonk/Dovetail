@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f6f3eb">
+  <meta name="description" content="Listen to two bars in seven. Change the bass, then discover how the same recording can tell two different stories. A Dovetail instrument for Stein’s elliptic curve.">
+  <title>Seven Beats · Dovetail</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="play" viewBox="0 0 24 24"><path d="M5.5 4.78c0-1.3 1.4-2.1 2.5-1.45l12.2 7.22a1.68 1.68 0 0 1 0 2.9L8 20.67c-1.1.65-2.5-.15-2.5-1.45Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="stop" viewBox="0 0 24 24"><rect x="4.6" y="4.6" width="14.8" height="14.8" rx="2.2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="loop" viewBox="0 0 24 24"><path d="M17 2l3.5 3.5L17 9M20 5.5H7a4 4 0 0 0-4 4V12m4 10-3.5-3.5L7 15m-3 3.5h13a4 4 0 0 0 4-4V12"/></symbol>
+    <symbol id="left" viewBox="0 0 24 24"><path d="m14.6 6-6 6 6 6"/></symbol>
+    <symbol id="right" viewBox="0 0 24 24"><path d="m9.4 6 6 6-6 6"/></symbol>
+    <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6c-2-2-6-2.5-10-1v14c4-1.5 8-1 10 1 2-2 6-2.5 10-1V5c-4-1.5-8-1-10 1Zm0 0v14"/></symbol>
+    <symbol id="headphones" viewBox="0 0 24 24"><path d="M3 15v-3a9 9 0 0 1 18 0v3M7 12H5a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h2V12Zm10 0h2a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2V12Z"/></symbol>
+    <symbol id="reset-icon" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.2 8.2 0 1 1 .8 6"/></symbol>
+    <symbol id="share-icon" viewBox="0 0 24 24"><path d="M12 15V2m-5 5 5-5 5 5m-1 4h4v10H4V11h4"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+  </svg>
+  <div class="page">
+    <header>
+      <a class="brand" href="./" aria-label="Dovetail home"><img width="39" height="34" src="assets/mark.svg" alt="">Dovetail</a>
+      <nav aria-label="Guide and theory">
+        <button data-open="guide"><svg><use href="#headphones"/></svg>How to listen</button>
+        <button data-open="math"><svg><use href="#book"/></svg>The math</button>
+      </nav>
+    </header>
+    <main>
+      <div class="intro">
+        <div>
+          <h1>Seven Beats<span>.</span></h1>
+          <p>Play both bars. Tap a number to move the bass.</p>
+        </div>
+        <svg id="wave" viewBox="0 0 320 92" aria-hidden="true"></svg>
+      </div>
+      <div class="instrument">
+        <section class="console" aria-label="Two seven-beat records">
+          <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
+          <div class="decks">
+            <section class="deck" id="a" aria-label="Bar A"></section>
+            <div class="meter" aria-hidden="true">
+              <div class="grille"></div>
+              <div class="vu"><div id="level-a"></div><div id="level-b"></div></div>
+              <span>7/4</span>
+              <div class="grille"></div>
+            </div>
+            <section class="deck" id="b" aria-label="Bar B"></section>
+          </div>
+          <div class="transport">
+            <button id="both"><svg><use href="#play"/></svg><span>Play both</span></button>
+            <button id="repeat" class="metal" aria-label="Loop playback" title="Loop playback" aria-pressed="false"><svg><use href="#loop"/></svg></button>
+            <div class="strip" aria-hidden="true"></div>
+            <div class="tempo" role="group" aria-label="Tempo">
+              <button id="slower" aria-label="Slower by 10 beats per minute"><svg><use href="#minus"/></svg></button>
+              <span><b id="speed">120</b> BPM</span>
+              <button id="faster" aria-label="Faster by 10 beats per minute"><svg><use href="#plus"/></svg></button>
+            </div>
+          </div>
+          <span class="sr-only" id="playing" role="status"></span>
+        </section>
+        <noscript>Enable JavaScript to play these records.</noscript>
+        <section class="reading" aria-labelledby="who">
+          <div class="readtop">
+            <h2 id="who">Who moved?</h2>
+            <button id="reset"><svg><use href="#reset-icon"/></svg>Reset</button>
+          </div>
+          <div class="result" role="status" aria-atomic="true">
+            <h3 id="answer">Only Alice moved.</h3>
+            <p id="why"></p>
+          </div>
+          <div class="players">
+            <div class="player">
+              <div><strong>Alice</strong><small>+2 beats</small></div>
+              <div role="group" aria-label="Alice" class="picks" id="alice"><button>Stay</button><button>Move</button></div>
+            </div>
+            <div class="player">
+              <div><strong>Bob</strong><small>−1 beat</small></div>
+              <div role="group" aria-label="Bob" class="picks" id="bob"><button>Stay</button><button>Move</button></div>
+            </div>
+          </div>
+          <div class="experiment">
+            <button id="late" role="switch" aria-checked="false" aria-describedby="latenote">
+              <span>Count B one beat late</span><i></i>
+            </button>
+            <p id="latenote">Keep the sound. Change what it tells you.</p>
+          </div>
+        </section>
+      </div>
+      <p id="error" role="alert" hidden></p>
+      <div class="below">
+        <button data-open="math" class="explain"><span class="curve" aria-hidden="true"><svg viewBox="0 0 36 26"><path d="M2 14C7 14 9 7 15 7C24 7 24 22 15 22C9 22 7 14 2 14M33 2C25 8 24 17 33 24"/></svg></span>From an elliptic curve to a beat<svg><use href="#arrow"/></svg></button>
+        <button id="share"><svg><use href="#share-icon"/></svg>Share this mix</button>
+      </div>
+      <div id="copybox" hidden><label>Link to this mix <input readonly type="url"></label></div>
+      <p id="notice" role="status"></p>
+    </main>
+    <footer><span>Dovetail <span class="divider">/</span> Listening studies</span>
+      <div><button data-open="credits">Credits</button><a href="https://github.com/Protonk/Dovetail" target="_blank" rel="noopener">Source <svg><use href="#external"/></svg></a></div>
+    </footer>
+  </div>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="sheet">
+      <button class="close" aria-label="Close"><svg><use href="#close"/></svg></button>
+      <div class="eyebrow">Listening guide</div>
+      <h2 id="guide-title">Listen for the low note.</h2>
+      <p>Each record plays seven clicks. The first four carry a little melody, low, low, high, high. A deeper pluck lands once in each bar. That’s the bass. The colored number marks its beat.</p>
+      <p>Tap the middle of a record to hear it alone. Tap a number or use the arrows to move the bass. After beat 7 the count wraps to beat 1.</p>
+      <h3>Two players, one bass</h3>
+      <p>Alice can move the bass two beats later. Bob can bring it one beat earlier. They can each stay. Bar A gives the starting position and bar B lets you hear the result.</p>
+      <div class="examples">
+        <button data-example="equal"><b>Hear two identical bars</b><span>Both players stayed. What if someone just pressed replay?</span></button>
+        <button data-example="slip"><b>Change the count mid-song</b><span>Switch on the late count while the pair plays. Which player changed?</span></button>
+        <button data-example="impossible"><b>Find a contradiction</b><span>Can these two players move the bass three beats later?</span></button>
+      </div>
+      <p>Use the loop button to repeat the current selection. Moving the bass restarts the selected bars. Changing the count leaves the sound running.</p>
+    </div>
+  </dialog>
+  <dialog id="math" aria-labelledby="math-title">
+    <div class="sheet">
+      <button class="close" aria-label="Close"><svg><use href="#close"/></svg></button>
+      <div class="eyebrow">Inside the instrument</div>
+      <h2 id="math-title">Why seven?</h2>
+      <p>At an unknown starting beat, either bar by itself fits all four pairs of moves. Keep the same count across the two performances and the distance between the bass notes gives the answer.</p>
+      <h3>Where do the notes come from?</h3>
+      <p>On <a href="https://www.lmfdb.org/EllipticCurve/Q/234446/a/1" target="_blank" rel="noopener">Stein’s elliptic curve</a>, start at a rational point X and repeatedly subtract a fixed point R. At each visit write the x-coordinate as a reduced fraction and count the digits in the larger of the absolute numerator and denominator. Count one digit at infinity.</p>
+      <p>Play a low note for a falling count and a high note for a rising one. Cut two steps before the minimum. Both times you get the same four notes. The three remaining clicks let the bass mark any of the seven beats.</p>
+      <p>For the family of points in this experiment the first walk turns at position <i>m</i>. Start the other at eight times the point, keeping the same step. It turns at <i>8m + k</i>, where Alice moving contributes −2 to <i>k</i> and Bob moving contributes +1.</p>
+      <div class="formula">(8m + k) − m = 7m + k</div>
+      <p>Seven whole beats leave the bass in place. So does any multiple of seven. Even if the drummer chose a secret starting beat, subtracting the two turn positions cancels it.</p>
+      <p>Our bass marks a fixed site in the count. As the turn moves forward the cut starts later, so the bass comes <em>earlier</em> in the recording. That’s why Alice’s −2 sounds two beats later.</p>
+      <p>Subtract B’s beat from A’s. Add one if the drummer counted B one beat late. Which of −2, −1, 0 and 1 gives that answer up to whole sevens?</p>
+      <div class="calculation" id="arithmetic"></div>
+      <h3>Can we record A yesterday?</h3>
+      <p>Yes. For an integer <i>n</i> fixed before the moves, <i>m = n − 133k</i>. Since 133 is nineteen sevens, bar A has the same bass position before and after either player acts. The count must carry over. A late start in B can change the whole explanation.</p>
+      <p id="witness" class="calculation"></p>
+      <p>These are synthesized sounds. Rational height bounds certify the directions of the digit changes. The integer proof assumes the turn positions and a common count. It makes no claim about what a particular listener can distinguish.</p>
+      <p class="references"><a href="https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#can-you-hear-where-the-count-turned" target="_blank" rel="noopener">Read the calculation</a> · <a href="https://github.com/Protonk/Dovetail/blob/main/clients/Album.v" target="_blank" rel="noopener">Proof in Rocq</a> · <a href="https://github.com/Protonk/Dovetail/blob/main/experiments/album.py" target="_blank" rel="noopener">Reproduce the score</a></p>
+    </div>
+  </dialog>
+  <dialog id="credits" aria-labelledby="credit-title">
+    <div class="sheet">
+      <button class="close" aria-label="Close"><svg><use href="#close"/></svg></button>
+      <div class="eyebrow">Dovetail</div>
+      <h2 id="credit-title">Seven Beats</h2>
+      <p>An instrument for the walks in <a href="https://github.com/Protonk/Dovetail#the-papers" target="_blank" rel="noopener">Dovetail’s three papers</a>, developed with OpenAI Codex.</p>
+      <p>The drummer and the two recordings grew out of <a href="https://github.com/ragesoss/gimme-something-with-a-beat" target="_blank" rel="noopener">Gimme Something with a Beat</a>, proposed by @ragesoss and developed with OpenAI Codex. See <a href="https://github.com/Protonk/gimme-something-with-a-beat/blob/5f966d40fcd1e62b046611b44f51ab5e732f53f6/studies/00-beat.md" target="_blank" rel="noopener">The drummer’s two jobs</a> and <a href="https://github.com/Protonk/gimme-something-with-a-beat/blob/5f966d40fcd1e62b046611b44f51ab5e732f53f6/studies/05-album.md" target="_blank" rel="noopener">An album of experiments</a>. The original studies are available under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p>
+      <p>New score and browser synthesis with a seven-beat count. All sounds are generated on this device. Share links preserve the settings. Playback always starts with a tap.</p>
+      <p>Set in <a href="assets/OFL.txt" target="_blank" rel="noopener">Space Grotesk</a> by the Space Grotesk Project Authors.</p>
+    </div>
+  </dialog>
+</body>
+</html>

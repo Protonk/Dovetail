@@ -12,7 +12,7 @@ LINK = "https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#"
 MODULES = ("Connections", "Paired", "Reflection", "Gaps", "Four",
            "Exclusions", "Anchors", "Transport", "DigitOrder", "Both",
            "Retune", "Exchange", "Tuning")
-CLIENTS = ("ThreeVisits", "HalfStep", "Carry", "Listen")
+CLIENTS = ("ThreeVisits", "HalfStep", "Carry", "Listen", "Album")
 PAPERS = ("which-ten", "start-at-the-other-end", "how-deep")
 NOTE = re.compile(r"\(\*\* Note: (.+?) \*\)\nTheorem (\w+)\b")
 DECL = re.compile(r"^(?:Lemma|Theorem|Corollary|Example|Definition) (\w+)", re.M)

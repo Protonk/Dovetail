@@ -4,6 +4,7 @@ Dovetail teaches the Birch and Swinnerton-Dyer rank problem through three papers
 
 [*Which Ten?* (PDF)](paper/which-ten.pdf) · [*Start at the Other End* (PDF)](paper/start-at-the-other-end.pdf) · [*How Deep?* (PDF)](paper/how-deep.pdf)
 
+* **Listen to [Seven Beats](https://protonk.github.io/Dovetail/).** Tap *Play both*. While the two bars play, turn on *Count B one beat late*. Who moved?
 * **Play [Which return?](onboarding/README.md#which-return)** An author takes you out and brings you back. Can you name the return instruction before the reveal? Keep the pages for the next book.
 * **Try [two walks](teaching/first.md).** At 13 they agree 490 times. At 19 they agree 350 times. Find a pair of visits that works at both, or show why you can't. [More chapters](teaching/README.md)
 * **Take [three readings](Dovetail/Connections.md).** I can tell you the squared length of your step. Can I tell which way you went? Change the departure and keep every local reply.

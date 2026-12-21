@@ -2,6 +2,16 @@
 
 Use [source keys](sources/README.md). @ denotes the one-based PDF page. Replay of an external result opens a passage or exercises a consequence. It does not verify its proof. All curve claims below concern nonsingular integral models over Q.
 
+## Seven Beats · 21 December 2026
+
+[Instrument](https://protonk.github.io/Dovetail/) · [Two turns on a shared count](Dovetail/Connections.md#two-turns-on-a-shared-count) · [Score and replay](experiments/README.md#seven-beats). The drum part and paired recordings draw on [Gimme Something with a Beat](https://github.com/Protonk/gimme-something-with-a-beat/blob/5f966d40fcd1e62b046611b44f51ab5e732f53f6/studies/05-album.md).
+
+Status | Inputs, scope and conclusion | Evidence and replay
+---|---|---
+Integer theorem | For every $d>0$ read only $m+a$ and $8m+k+a$ modulo $d$. Uniform recovery of $k\in\{-2,-1,0,1\}$ for arbitrary integer $m$ and unknown shared $a$ holds iff $7\mid d$. At seven the first recording may precede the choices if $n+a$ is preserved modulo seven, since $m=n-133k$. | [Album.v](clients/Album.v), `./scripts/connections`. For $d=4$ the triples $(m,k,a)=(0,0,0),(1,1,-1)$ give identical readings. The four-beat theorem below assumes a known origin.
+Conditional curve inputs | On 234446.a1 start with $O,2R$. Keep the one-copy reference before the moves and four eight-copy walks for $k=\eta-2\epsilon$ in increasing order. Their strips start at $0$ and $2140,1077,14,-1049$ respectively, two sites before their turns. All give down, down, up, up. | [Calibration, precision and tails](#tuning-the-walk--21-december-2026) at stages 8 and 9. [Player](experiments/album.py) finds turns by genuine adjacent comparisons. `python3 -B experiments/album.py` reproduces [the input](docs/score.js). No unresolved edge in these five searches. The curve bounds remain external to the integer proof.
+Finite experiment | The bass marks site zero on the shifted count, delayed $t$ beats in B. The reader sees just the one-based slots $A,B$ and $t$. Then $k\equiv A-B+t\pmod7$. For each $t=0,1$, each bar alone permits all four moves at unknown origin. Together 28 pairs identify a unique move and 21 are impossible. | `python3 -B -m unittest discover -s experiments -p test_album.py -v`, `node experiments/test_web.mjs`. At $(6,1)$ the two delays give Alice alone and both players. At $(6,2)$ the steady count is impossible. The sound uses 24 kHz samples and no tail beyond each beat. The delay switch reinterprets the same events. No claim of perceptual discrimination.
+
 ## Tuning the walk · 21 December 2026
 
 [Two marks](paper/start-at-the-other-end.md#22-move-the-marks-by-half-a-step) · [Digit counts](paper/how-deep.md#27-keep-the-ruler-move-the-walk) · [A repeating label](paper/which-ten.md#can-you-hear-where-the-count-turned) · [Rocq](Dovetail/Connections.md#what-can-a-listener-recover) · [Public inputs and replay](experiments/README.md#listen-to-the-turn). The musical calculation keeps the marks of the rounded lap in [*There and Back Again*, §6.5](https://github.com/Protonk/landfall/blob/0ae637a90ae33828bc557e74b4085e2343cd1427/papers/there-and-back-again/THERE-AND-BACK-AGAIN.md#rounded-lap). The curve calculation uses a separate decimal comparison.

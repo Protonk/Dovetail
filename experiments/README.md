@@ -4,6 +4,7 @@ Run these from the repository root with Python 3.9 or later. Each command prints
 
 | Question | Command | Work with the answer |
 |---|---|---|
+| Can the same sound tell two stories? | `python3 -B experiments/album.py` | [Play Seven Beats](https://protonk.github.io/Dovetail/) or [rebuild the score](#seven-beats). |
 | Can you hear where the count turned? | `python3 -B experiments/tuning.py demo` | [Give the reader a strip](#listen-to-the-turn) and keep only the opening beat. |
 | Can I name the square without knowing the step? | `python3 -B experiments/three_visits.py 35` | [Try shifting the offer or dropping arrivals](../Dovetail/Connections.md#boundary). |
 | Did the promised height occur? | `python3 -B experiments/one_height.py --between 161900 161964 --last 5` | Try 6 doublings, then [a second interval](../reports/sol-20/README.md#after-the-readings). |
@@ -33,6 +34,24 @@ python3 -B -m unittest discover -s experiments -p test_sheets.py -v
 ~~~
 
 [Proofs and Lean examples](../paper/README.md#using-an-operation) · [Other replays](../paper/README.md#what-to-replay) · [Full offline check](../README.md#reproduce)
+
+## Seven Beats
+
+[Play both bars](https://protonk.github.io/Dovetail/) with the bass on 6 and 1. Alice can move it two beats later. Bob can move it one beat earlier. Count from 6 to 1 around the record. If the drummer supplied one of those beats, what did Bob do?
+
+Give [the listener](../docs/album.js) only the bass positions and the delay. Now give it [6 and 2](https://protonk.github.io/Dovetail/?a=6&b=2). Try each count. A free placement of the bass is playable even when no pair of movements could have produced it.
+
+[The performer](album.py) fixes $n=2$ and finds five turns by comparing adjacent counts. Bar A is recorded before either move. Each of the four possible B recordings begins two steps before its own turn. Every clip contains two downs followed by two ups. Listen for four pitched notes, then three clicks. The deeper pluck marks zero on a shared seven-beat count. [Why seven?](../Dovetail/Connections.md#two-turns-on-a-shared-count)
+
+The first command prints the shipped [score](../docs/score.js). The tests compare it byte for byte and replay all seven possible starting beats. The last command serves the site at [localhost](http://127.0.0.1:8000/).
+
+~~~sh
+python3 -B experiments/album.py
+python3 -B -m unittest discover -s experiments -p test_album.py -v
+python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
+~~~
+
+With Node 24, run `node experiments/test_web.mjs` to exercise the browser's two readers, every tempo and the [synthesizer](../docs/sound.js) offline. The site needs no build step.
 
 ## Listen to the turn
 
