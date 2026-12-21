@@ -1,0 +1,4 @@
+{
+  "utc": "2026-12-21T16:15:01.870714+00:00",
+  "text": "Yes. Give the new reader the rule and these marks:\n\n| Book | Opening 263 | Closing 1321 |\n|---|---|---|\n| 1 | 0 | 0 |\n| 2 | 0 | 1 |\n\nThe first closing mark is the second departure's 1321, so the first book supplies the departure value 0 for the second book. At the last call its closing value is 1. The rule says only T toggles 1321. Hence the second instruction must be T. The first solution is redundant. For this particular pair of openings, one can even recover the first instruction without the solution, since the two openings are equal and only T toggles 263. The first book alone does not determine the second return. Both RR and RT from start 0 agree on the whole first book.\n"
+}

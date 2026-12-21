@@ -1,0 +1,4 @@
+{
+  "utc": "2026-12-21T16:14:10.577384+00:00",
+  "text": "With no hint and closure at 1321, the first book's opening of 0 and closing of 0 allow both returns. The histories (start 0, R) and (start 6, T) verify this. The announced solution R resolves the history's first return but leaves the start uncertain. After the first close, the next opening is still unknown. Once the next opening is printed, its difference from the preceding close gives the bit c, which is constant along the whole history. In subsequent books, compare the previous 1321 with the new closing 1321: equality determines R and difference determines T. At an early call with no hint both returns remain possible, regardless of the preceding solution or the opening.\n"
+}

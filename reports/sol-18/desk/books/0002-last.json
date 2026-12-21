@@ -1,0 +1,7 @@
+{
+  "utc": "2026-12-21T16:14:44.965924+00:00",
+  "book": 2,
+  "stage": "last",
+  "call": "T",
+  "note": "T — Book 1 closed at 1321 = 0, which is also the departure mark 1321 for book 2. Book 2 closed at 1321 = 1. R preserves that mark and T toggles it, so T is necessary. I needed the two closing marks and the rule identifying their visits. Neither opening nor the first solution was needed for this deduction.\n"
+}

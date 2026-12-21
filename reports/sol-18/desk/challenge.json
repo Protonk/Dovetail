@@ -1,0 +1,4 @@
+{
+  "utc": "2026-12-21T16:17:34.071182+00:00",
+  "text": "Here is my question. Keep rule none and close at 1321 from book one onward. Permit one extra public bit at the first departure, computed by a fixed XOR of any subset of the four label bits. The author knows the start and all instructions, the first reader sees the extra bit and both printed marks of the first book, and a later reader sees just those three numbers plus the two marks of the book they pick up. Neither reader receives any revealed solutions. The later book can be arbitrarily far away. Both readers know the chosen XOR rule. The later reader must make a last call before the author reveals their book's instruction.\n\nWhich choices of subset would guarantee that the later reader can determine the instruction for every history? Name all such subsets, with your prediction made before I give you my check.\n"
+}

@@ -2,6 +2,16 @@
 
 Use [source keys](sources/README.md). @ denotes the one-based PDF page. Replay of an external result opens a passage or exercises a consequence. It does not verify its proof. All curve claims below concern nonsingular integral models over Q.
 
+## Which bit could we publish at departure? · 21 December 2026
+
+[One sitting](reports/sol-18/sitting.md) at `a3206dd` · [Original desk](reports/sol-18/desk) · [The host's account](reports/sol-18/README.md). Fixed [inputs on 118081](reports/hints/inputs.md). Use the sixteen labels, arbitrary words, openings at 263 and closings at 1321. Replay with `python3 -B -m unittest discover -s experiments -p test_sol_18.py -v`.
+
+Status | Inputs, scope and conclusion | Evidence and replay
+---|---|---
+One Sol reading | Three calls of ambiguity and one forced T, each correct at its date. The first review mistimed knowledge of the second opening. The correction came after a specific question from the host. No second reader received the review. | [Review](reports/sol-18/sitting.md#the-published-review), [correction](reports/sol-18/sitting.md#when-did-we-know), [calls and dates](experiments/test_sol_18.py).
+Finite proof | For a fixed XOR of a subset of the departure bits, give the recipient its value, both first marks and both marks of any later book. Hide all solutions and intervening pages. Exactly masks 4 and 11 suffice uniformly. Withhold the first opening and only 4 remains. For book two alone all sixteen work. | [Question, prediction and test](reports/sol-18/sitting.md#hazel-examines-the-host), [proof for every later book](reports/sol-18/README.md#two-ways-to-write-one-bit), [replay through book four](experiments/test_sol_18.py).
+Consequence of §13 | Without the first opening, no message depending only on the initial class through 16 and unchanged by negation guarantees every later call. The earlier aligned comparisons through 4 at 47 and 233 together give mask 4. | [Two rival pairs and the timing condition](reports/sol-18/README.md#who-can-write-it), [negatives and local rows](experiments/test_sol_18.py).
+
 ## What did the first book give away? · 21 December 2026
 
 [Reader's rules](reports/hints/rules.md) · [Pages in order](onboarding/detective/pages.md) · [Host's answers](onboarding/detective/README.md). On 118081 use [the fixed references and local rows](reports/hints/inputs.md) of §13. Take all sixteen starts and all words of two returns. No hints. Open at 263 and close at 1321 throughout. Use only printed marks and earlier solutions. Replay with `python3 -B -m unittest discover -s experiments -p test_detective.py -v`.

@@ -1,0 +1,4 @@
+{
+  "utc": "2026-12-21T16:18:47.974373+00:00",
+  "text": "Keep both first calls and their rival histories, the first reveal, the actual review, the second book, and the two ways a later reader can regain missing information: a preceding closing mark for consecutive books, or a single invariant bit for arbitrary gaps. Keep the through-4 comparison evidence with its level and references, since passing to cosets through 16 erased those particular comparisons.\n\nFor the next book I would try rule return, with a close at 263 one step later. Begin a fresh series so that the reader knows no previous starts, marks or solutions. I would permit a single extra departure bit whose XOR rule is announced in advance, and ask which choices guarantee an early deduction from the opening, the extra bit and the return hint alone. The author should commit to the book before the opening. Save the early call before dealing the close or revealing the instruction.\n"
+}

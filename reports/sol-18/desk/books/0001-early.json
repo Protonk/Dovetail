@@ -1,0 +1,7 @@
+{
+  "utc": "2026-12-21T16:13:34.485242+00:00",
+  "book": 1,
+  "stage": "early",
+  "call": "?",
+  "note": "? — Start at 0. Both R and T fit the opening 263 = 0. Check `python3 -B reader.py 0 R` and `python3 -B reader.py 0 T`. Only the departure's Next 263 column is given at this point.\n"
+}
