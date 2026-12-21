@@ -2393,37 +2393,39 @@ python3 -B experiments/another.py --read 1767 --add 16001
 
 ## How many promises must I remember?
 
-Leave the table. You may give me **any finite list of good odd primes** on 118081. I want to keep the whole reduction fixed at each prime and exchange the need for the ordinate at 809 and 1321. Whenever I succeed you may add one more prime. I may choose a fresh witness.
+Leave the table. Give me **any finite list of good odd primes** on 118081. I must keep each whole reduction and exchange the need for the ordinate at 809 and 1321. Whenever I succeed you may add a prime. I may choose a fresh witness.
 
-For each $p$ on your list write $\#G_p=2^{e_p}h_p$ with $h_p$ odd. Ask for integers $z$ satisfying
+Write $\#G_p=2^{e_p}h_p$ with $h_p$ odd. At each prime ask for all integers $z$ satisfying
 $$
 h_pK=2z\,h_pT\qquad\text{in }G_p .
 $$
-Start at $O$ and add $2h_pT$ until you return to $O$. If we never met $h_pK$ there is no solution. If we met it at step $a$, including step zero, the whole answer is
+Start at $O$ and add $2h_pT$ until you return to $O$. Did you meet $h_pK$? If you missed it, refuse. If you met it at step $a$, counting from zero, the whole answer is
 $$
 z\equiv a\pmod m,\qquad m=\operatorname{ord}(2h_pT).
 $$
-Even a group with several points of order two gives at most one congruence. The point we are adding generates a cyclic group.
+Even if the group has several points of order two, the walk follows one cyclic subgroup.
 
-**One integer must serve throughout.** Indeed, take $e\ge1$ at least as large as every $e_p$. Repeatedly using the basis modulo doubles, write a successful movement as
+**Try 2833.** Add $90T$ at each step. From the points on p.71 we get
 $$
-Q=iK+jT+2^eN .
+O,\quad(2300,2266),\quad(1582,0),\quad(2300,567),\quad O .
 $$
-Choose $u$ with $ui\equiv1\pmod{2^e}$, possible since $i$ is odd. At each place multiply the zero reduction by $uh_p$. We get $h_pK+ujh_pT=O$. Thus $z=-u(j/2)$ serves everywhere.
+We missed $45K=(724,1317)$. I can refuse before consulting any old promise.
 
-Conversely any such $z$ supplies the movement
+**Try 1787.** Here $\#G_p=16\cdot111$ and $111K=O$. We met the target at step zero. At the fourth step we have $8(111T)=(855,0)$ of order two. So we return every eight steps. Can I refuse? If I promised 2467, yes. It needs $2$ modulo four (p.69). No multiple of eight will do.
+
+**One integer must serve throughout.** Take $e\ge1$ at least as large as every $e_p$. Repeatedly using the basis modulo doubles, write a successful movement as $Q=iK+jT+2^eN$. The exchange requires $i$ odd and $j$ even. Choose $u$ with $ui\equiv1\pmod{2^e}$. At each place $2^eh_p$ kills the group. Multiply the zero reduction by $uh_p$.
 $$
-H(K-2zT),\qquad H=\operatorname{lcm}_p h_p .
+O=uh_pQ=h_pK+ujh_pT .
 $$
-It has class $K$ and reduces to $O$ throughout.
+Thus $z=-u(j/2)$ serves everywhere.
 
-**Keep a single congruence.** All the moduli are powers of two. On receiving another congruence compare the residues modulo the smaller modulus. If they differ, stop. No further requirement can repair this refusal. Otherwise keep the congruence with the larger modulus. Begin with $0$ modulo one.
+Conversely any common $z$ supplies $H(K-2zT)$ with $H=\operatorname{lcm}_p h_p$. It has class $K$ and reduces to $O$ throughout.
 
-For deciding every later request we may thus keep just one of the old requirements, one with the largest modulus. To construct the point as well, we can keep $H$, initially one, taking the least common multiple with each new odd factor.
+**Keep a single congruence.** Begin with $0$ modulo one. All moduli are powers of two. Compare the two residues modulo the smaller modulus. If they differ, refuse. No further requirement can repair either refusal. Otherwise keep the congruence with the larger modulus.
 
-Go back to the twelve successful selections on p.70. They all start us with modulus four. The two bits left from that calculation suffice even if you now ask for any finite list of good odd primes. We may have to keep more about the additions to the list.
+One requirement of largest modulus now answers every later question about existence. To build the point also keep $H$, initially one, taking the least common multiple with each new odd factor. The twelve selections on p.70 all start at modulus four. Two bits remember their requirement for every later question. A new promise can cost more.
 
-Use `merge_iff` and `keep_iff` in [`Dovetail.Promises`](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Promises.lean). They check the operation once the congruences have been supplied.
+Use `merge_iff` and `keep_iff` in [`Dovetail.Promises`](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Promises.lean) once the congruences have been supplied.
 
 <!-- page -->
 
@@ -2469,7 +2471,7 @@ We can tell that I kept 883. Did I have to?
 
 ## What did the denominator keep?
 
-I saved two numbers. From $Q$ I took **just the denominator** of $X'(Q)$ in lowest terms. From the list of promises I took the largest modulus on p.73. Use one for an empty list.
+I saved two numbers. From $Q$ I took **just the denominator** of $X'(Q)$ in lowest terms. From the promises I took their largest modulus $m$ on p.73. Use one for an empty list.
 
 These two numbers suffice to decide any further finite list of requests and, on success, to supply a rational movement.
 
@@ -2483,19 +2485,106 @@ Multiply by three. Now $21(K-2T)$ works in either case.
 python3 -B experiments/another.py --denominator 61009 --modulus 1 --add 47
 ~~~
 
-**In general** the movement $Q$ is not $O$, since it has class $K$. A good odd prime divides the denominator precisely when $Q$ reduces to $O$ there. Indeed if the abscissa is integral at the prime so is the ordinate by the equation. A pole of the abscissa puts the reduction at the unique point at infinity.
+**In general** $Q\ne O$ since it has class $K$. A good odd prime divides the denominator precisely when $Q$ reduces to $O$ there. An integral abscissa forces an integral ordinate by the equation. A pole puts the reduction at the unique point at infinity.
 
-So the denominator supplies a list of places containing every promise I made. Keeping this entire list was possible. I did it. Apply p.73 to the list and get
+List the good odd prime divisors. We have every promised place and possibly others. Keeping this entire list was possible. I did it. Apply p.73 to the list and get $z\equiv a\pmod M$.
+
+**Which part may I use?** The promised list gave one congruence of modulus $m$ dividing $M$. Since $a$ satisfies it, the promised list allows **all** $z\equiv a\pmod m$. Test the next request against this congruence. When constructing a point, keep the odd factors from the entire list. They clear the odd parts even at places whose names we lost. Try `recover` in [`Dovetail.Promises`](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Promises.lean).
+
+On p.74 we can spare ourselves the work of writing out the denominator. We already know $a\equiv2\pmod8$. May I reduce that answer modulo four? The point cannot tell me.
+
+**What if I also forgot the precision?** Say I kept a reduction through $p^r$. A pole of order $2k$ in $X'$ gives a pole of order $3k$ in $Y'$. Thus $t=-X'/Y'$ has valuation $k$ and $r\le k$. Multiplication by $p$ takes a point reducing to $O$ at least one level deeper (p.35). Multiply the replacement by $p^{k-1}$ as well. It now works through $p^k$. All these extra factors are odd.
+
+**Try $13K$.** Since $K$ keeps 13, this point keeps $13^2$. I promised that much and one more place, either 19, 127 or 991. The point keeps all three. At 19 we already know $K=O$. At 991 use p.67. At 127 we have
 $$
-z\equiv a\pmod M .
+\#G_{127}=143=11\cdot13,\qquad K=(91,85),\qquad T=(66,102),\qquad 13K=O .
 $$
-Let $m$ be the modulus I told you. It divides $M$. The old answer must have been **all** integers congruent to $a$ modulo $m$. Indeed the old list gave one congruence of that modulus, and $a$ satisfies it.
+Now you ask for 47. Try multiplying $21(K-2T)$ by 13. Which promise did you need me to remember?
 
-Keep the odd factors from the entire list when constructing the point. Use $a$ modulo $m$ when testing the next request. Try `recover` in [`Dovetail.Promises`](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Promises.lean).
+<!-- page -->
 
-**What if I also forgot the precision?** Suppose I kept a reduction fixed modulo $p^r$. If the abscissa has a pole of order $2k$, the equation gives the ordinate a pole of order $3k$. Thus $-X'/Y'$ has valuation $k$ and $r\le k$ by p.35. Multiply the new movement by $p^{k-1}$ as well. It now works even through $p^k$. All these extra factors are odd. Try $13K$ as the old point. It keeps $13^2$. The movement $21(K-2T)$ keeps 13 but loses $13^2$ until we multiply by 13.
+## May I keep 273?
 
-Writing out the denominator can be expensive. On p.74 we need never do it. We already know that $a$ must be 2 modulo eight. The one detail I owe you is whether you may reduce that answer modulo four.
+On p.67 we used $13K$ precisely to keep 991. **If that was the promise, refuse.** We need $z=0$ modulo four at 991 and $z=1$ modulo four at 47. No rational exchange can keep both.
+
+I find the number I saved. It was $m=1$. That rules out 991, which would give four. Either 19 or 127 gives one, so I can say yes to 47 without learning which I promised.
+
+**Give me the point.** Try the suggestion on the last page.
+$$
+S=273(K-2T),\qquad 273=13\cdot21 .
+$$
+At 13 the first coefficients $t/13$ of $K,T$ are 3 and 9 modulo 13. The group law adds them. Before the last multiplication we had $21(3-18)\equiv10\pmod{13}$. Multiplying by 13 clears that coefficient. We have kept $13^2$.
+
+The point still works at 19 and 47. Try it at 127 before going on.
+
+~~~sh
+python3 -B experiments/another.py --try-z 1
+~~~
+
+Since $13K=O$ there, we get $S=-546T=26T$ in the group of order 143. Here is a short check. Add
+$$
+6T=(52,7),\qquad 7T=(62,34).
+$$
+Even before adding, their different abscissae tell us they cannot be negatives. Thus $13T\ne O$. Their sum is $(26,114)$. Double it to get $S=(29,91)$.
+
+How many copies of $S$ do we need? Eleven suffice since $143$ divides $11\cdot273$. As $S\ne O$ at 127 it has order eleven there. Thus $11S$ works whichever promise I made.
+
+**Keep the multiplier instead.** Which integers $z$ let $273(K-2zT)$ do the whole job without learning whether I promised 19 or 127?
+
+Every $z$ works through $13^2$ because $K,T$ both reduce to $O$ at 13. Every $z$ works at 19 since three divides 273. The movement still has class $K$.
+
+At 127 we have $273K=O$. So there the new point is just $zS$. We need $11\mid z$.
+
+At 47 we have $K=34T$. The order of $T$ is 56 since $28T=(39,0)$ and $8T=(41,33)$ are both nonzero. Thus we need $56\mid273(34-2z)$, or $z\equiv1\pmod4$. Of the multiples of eleven that leaves exactly
+$$
+z\equiv -11\pmod{44}.
+$$
+When we could choose the multiplier, 127 placed no condition on $z$. Fix it at 273 and we owe a multiple of eleven. Fix it at 3003 and every $z\equiv1\pmod4$ works. Try `keep273` and `keep3003` in [`Client.Promises`](https://github.com/Protonk/Dovetail/blob/main/clients/Client/Promises.lean).
+
+<!-- page -->
+
+## Which place needed the thirteen?
+
+[Two readers](https://github.com/Protonk/Dovetail/tree/main/reports/opus-sol-03) gave me $33$ and $-11$. The same answer modulo 44. Stop them both **before** multiplying by 273. Write $P_z=K-2zT$.
+
+| $z$ | At 19 | At 47 |
+|---:|---|---|
+| $33$ | $O$ | $(13,4)$ |
+| $-11$ | $(4,16)$ | $O$ |
+
+At 19 the first reader has already finished. At 47 the other has $K+22T=56T=O$. Can we arrange to finish at both places? Could we leave out the multiplication altogether?
+
+Keep all four promises, through $13^2$ and at 19, 127 and 47. I may choose any odd multiplier $H$ and any integer $z$.
+
+**We need $13\mid H$.** At 127 check that $55T=(91,85)=K$. Since $K$ has order thirteen, the order of $T$ is divisible by thirteen. For $iK+jT$ to vanish there we need $55i+j\equiv0\pmod{13}$. Now put the first coefficient at 13 beside it.
+$$
+\begin{aligned}
+3i+9j&\equiv0\pmod{13} &&\text{to keep }13^2,\\
+3i+j&\equiv0\pmod{13} &&\text{to keep }127.
+\end{aligned}
+$$
+Subtract. Both $j$ and $i$ must be multiples of thirteen. For $HP_z$ we have $i=H$.
+
+Try `need13` and `before13` in [`Client.Promises`](https://github.com/Protonk/Dovetail/blob/main/clients/Client/Promises.lean) for this subtraction and the next calculation.
+
+**Try just thirteen.** For $P_z$ itself to keep 19 and 47 we need $3\mid z$ and $z\equiv17\pmod{28}$. For $13P_z$ to keep 127 we need $11\mid z$ since $13T$ has order eleven. Thus $z=33s$ and $5s\equiv17\pmod{28}$. Take $s=9+28b$. We have
+$$
+z=297+924b .
+$$
+Now $13P_z$ keeps all four promises. Before multiplying, which place is still waiting?
+
+Reduce $z$ modulo thirteen. We have $z\equiv11+b$. At 13 the first coefficient of $P_z$ is $3-18z\equiv-5b$. At 127 we have $P_z=(55-2z)T$. Eleven already divides $55-2z$. Modulo thirteen this integer is $-2(b+3)$. Try $b=0$ and $b=-3$.
+
+| $b$ | $z$ | $t(P_z)/13$ modulo 13 | $P_z$ at 127 |
+|---:|---:|---:|---|
+| $0$ | $297$ | $0$ | $(37,96)$ |
+| $-3$ | $-2475$ | $2$ | $O$ |
+
+~~~sh
+python3 -B experiments/another.py --try-z 297 -2475 --multiplier 1
+~~~
+
+Change 1 to 13. In the first row I needed the thirteen at 127. In the second I needed it at 13.
 
 <!-- page -->
 
@@ -2527,7 +2616,7 @@ python3 -B experiments/one_grid.py
 
 For the chord picture, run `python3 -B experiments/chords.py` for the exact points and residues. Add `--svg` to draw the real locus. The plot uses separate scales for the two axes. Only the horizontal separations are compared.
 
-**One more prime.** The question came from [the two cuts, Theorem 6](https://github.com/Protonk/underhand/blob/c69eaa2eb7c180082600a93f8e328518caab34f1/paper/one-bit-is-all-you-need-and-you-aint-got-it.md#15-the-two-cuts). Three pieces joined at once always permit a move. To admit a fourth we can need a comparison that the first three never required. See the [fourth piece and the prime searches](https://github.com/Protonk/Dovetail/blob/main/paper/another-inputs.md).
+**One more prime.** The question came from [the two cuts, Theorem 6](https://github.com/Protonk/underhand/blob/c69eaa2eb7c180082600a93f8e328518caab34f1/paper/one-bit-is-all-you-need-and-you-aint-got-it.md#15-the-two-cuts). Three pieces joined at once always permit a move. To admit a fourth we can need a comparison that the first three never required. See the [fourth piece and the prime searches](https://github.com/Protonk/Dovetail/blob/main/paper/another-inputs.md). [Sol and Opus](https://github.com/Protonk/Dovetail/tree/main/reports/opus-sol-03) returned to the promise at 991 and tried the fixed multiplier at 127.
 
 The scripts replay particular descents and local computations. The rank search using a ratio assumes exact finite Selmer orders at any fixed depth. We have no general implementation of that operation here.
 

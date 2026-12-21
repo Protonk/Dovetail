@@ -63,3 +63,11 @@ The [controls](../experiments/test_another.py) compare the two methods on all 25
 ## Independent local calculation
 
 With SageMath 10.9 run `sage -python experiments/another_sage.py`. The [program](../experiments/another_sage.py) starts again from the equation and coordinates, importing no Dovetail code. Its [first table](another-sage.txt) counts coefficient pairs modulo eight, before clearing the odd parts. Each 4 represents the four odd choices of $i$, each with one $j$. The remaining lines reproduce the readings at 2833, both reductions at each of the four places on p.74 and the pole orders used on p.75. This optional check takes the rational basis modulo doubles from §11.
+
+## Before multiplying
+
+21 December 2026. [Sol and Opus](../reports/opus-sol-03/README.md#third-reading) gave the same class modulo 44 with different representatives. Use the signed equation at the top of this file. With $P_z=K-2zT$ keep $13^2$ and the full reductions at 19, 127 and 47. The [first trial](../reports/opus-sol-03/before-273.txt) looks at $P_z$ for both representatives and for $33+44j$, $0\le j<13$. In the thirteen rows after the first table the columns are $z$, $z$ modulo 13, $t(P_z)/13$ modulo 13, then the points at 19, 127 and 47. None denotes $O$.
+
+[Page 77](which-ten.md#which-place-needed-the-thirteen) varies $z$ while insisting on 19 and 47 before multiplying. Use [these commands](README.md#keep-the-multiplier) for the exact reductions. Run `python3 -B -m unittest discover -s experiments -p test_promise_visit.py -v` to compare them with a second addition routine.
+
+Optional [SageMath 10.9 calculation](../experiments/another_sage.py) · [Output](../reports/opus-sol-03/before-sage.txt). Run `sage -python experiments/another_sage.py --before`. We reduce first at 19, 47 and 127. At 13 the independent check starts with relative precision 32 in $\mathbb Q_{13}$. For the two final trials the parameter $t=-X'/Y'$ is known modulo $13^{33}$. Its valuations before and after multiplication are strictly below 33. Only the first coefficient modulo 13 is needed to check the promise through $13^2$. The exact calculation uses the group law on this coefficient, with no numerical approximation.

@@ -57,4 +57,29 @@ theorem same_point :
     keep [a,a] = a ∧ keep [a,b] = b ∧
     keep [a,a,c] = c ∧ keep [a,b,c] = none := by decide
 
+-- Fix the multiplier before choosing z. At 47, K = 34T with T of order 56.
+-- At 127, 13K = 0 and T has order 143. Both multipliers below are odd
+-- multiples of 13 and 3, so the promises through 13² and at 19 already hold.
+def fits47and127 (h z : Int) : Prop :=
+  56 ∣ h*(34-2*z) ∧ 143 ∣ h*2*z
+
+theorem keep273 (z : Int) : fits47and127 273 z ↔ 44 ∣ z+11 := by
+  unfold fits47and127
+  omega
+
+theorem keep3003 (z : Int) : fits47and127 3003 z ↔ 4 ∣ z-1 := by
+  unfold fits47and127
+  omega
+
+-- For iK + jT, the first coefficient at 13 and the order-13 component
+-- at 127. The order-11 component at 127 is a separate condition.
+theorem need13 (i j : Int) :
+    (13 ∣ 3*i+9*j ∧ 13 ∣ 55*i+j) ↔ (13 ∣ i ∧ 13 ∣ j) := by
+  omega
+
+-- Ask K - 2zT to keep 19 and 47 already, and 13(K - 2zT) to keep 127.
+theorem before13 (z : Int) :
+    (3 ∣ z ∧ 28 ∣ z-17 ∧ 11 ∣ z) ↔ 924 ∣ z-297 := by
+  omega
+
 end Client.Promises

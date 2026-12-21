@@ -51,7 +51,7 @@ trap 'rm -f "$audit/Audit.lean" "$audit/out" "$audit/small"; rmdir "$audit"' EXI
     for n in criterion same_rivals clear; do echo "#print axioms Dovetail.Interchange.$n"; done
     for n in replace image read_difference exchange separately together no_halves; do echo "#print axioms Client.Interchange.$n"; done
     for n in check_iff merge_iff keep_iff realize recover separate; do echo "#print axioms Dovetail.Promises.$n"; done
-    for n in diagonal needs_four read odd_multiple abscissa same_point; do echo "#print axioms Client.Promises.$n"; done
+    for n in diagonal needs_four read odd_multiple abscissa same_point keep273 keep3003 need13 before13; do echo "#print axioms Client.Promises.$n"; done
     for n in spent all_writers; do echo "#print axioms Dovetail.Anonymous.$n"; done
     for n in realize unnamed three owes; do echo "#print axioms Client.Anonymous.$n"; done
     for n in criterion opposite rectangle must_tell; do echo "#print axioms Dovetail.JointMoves.$n"; done

@@ -4,6 +4,8 @@
     python3 -B experiments/another.py --entry 2 --add 1877
     python3 -B experiments/another.py --read 1767 --add 1877
     python3 -B experiments/another.py --denominator 61009 --modulus 1 --add 47
+    python3 -B experiments/another.py --try-z 1 -11 33
+    python3 -B experiments/another.py --try-z 1 --multiplier 3003
 """
 import argparse
 from functools import lru_cache
@@ -18,6 +20,19 @@ from interchange import A, N, TWIST, Place, Reduction, moves, order, prime, rows
 MENU = ((991,12413,15139), (47,5333,23081), (2467,4253,16001), (4931,14699,15013))
 PAIRS = tuple(product(range(1,8,2), range(0,8,2)))
 ANY = (0, 1)
+PLACES = (19, 127, 991, 47)
+
+
+def fixed_movement(z, multiplier=273):
+    """Observe multiplier*(K - 2zT) through 13² and at the four named places."""
+    if multiplier % 2 == 0:
+        raise ValueError("an exchange needs an odd multiplier")
+    # For (X',Y')=(x/e²,y/e³), t=-X'/Y'=-xe/y. Both points reduce to O
+    # at 13. The group law adds their t/13 coefficients modulo 13 (p.35).
+    k, t = [(-x*(e//13)*pow(y,-1,13)) % 13 for x,y,e in witnesses(TWIST)]
+    coefficient = multiplier*(k - 2*z*t) % 13
+    points = tuple(Reduction(p).point(multiplier, -2*z*multiplier) for p in PLACES)
+    return coefficient, points
 
 
 def meet(left, right):
@@ -215,12 +230,29 @@ def main():
     mode.add_argument('--entry', type=int, choices=range(4))
     mode.add_argument('--read', type=int, metavar='X', help="X' of 45Q at 2833")
     mode.add_argument('--denominator', type=int, help="reduced denominator of X'(Q), for small examples")
+    mode.add_argument('--try-z', type=int, nargs='+', metavar='Z',
+                      help="observe H(K - 2zT) for each listed integer z")
+    parser.add_argument('--multiplier', type=int, metavar='H',
+                        help="odd H for --try-z (default 273)")
     parser.add_argument('--modulus', type=int, help="largest modulus promised, with --denominator")
     for name, fn in [('first',first), ('search',search), ('split',split)]:
         mode.add_argument('--'+name, action='store_const', const=fn, dest='run')
     parser.add_argument('--add', nargs='+', type=int, metavar='P')
     args = parser.parse_args()
     try:
+        if args.try_z is not None:
+            if args.add or args.modulus is not None:
+                parser.error("--try-z takes only --multiplier")
+            h = 273 if args.multiplier is None else args.multiplier
+            print(f"H = {h}. At 13, t/13 mod 13 is zero exactly when we keep 13².")
+            print("z | t/13 |", " | ".join(map(str, PLACES)))
+            for z in args.try_z:
+                coefficient, points = fixed_movement(z,h)
+                print(" | ".join(str(v) if v is not None else "O"
+                                 for v in (z,coefficient,*points)))
+            return
+        if args.multiplier is not None:
+            parser.error("--multiplier needs --try-z")
         if (args.modulus is None) != (args.denominator is None):
             parser.error("give --denominator and --modulus together")
         if args.denominator is not None:

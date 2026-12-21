@@ -105,14 +105,32 @@ Both replacements keep 2467, 4253, 71 and 1877. Neither keeps 883. The old denom
 
 [Question before the search](trial.txt) · [All hits through 500](trial-first.txt) · [Exact checks](../../experiments/test_promise_visit.py). Run `python3 -B -m unittest discover -s experiments -p test_promise_visit.py -v`. The bound concerns the search for an example. Equality of the future decisions for the two lists follows from the congruences on p.73.
 
-## What I would change
+## Proposal after the second reading
 
 First put the two refusals beside one another on p.73. At 2833 the walk returns without meeting its target. At 1787 the walk begins on its target. Only the second needs us to look up what we promised at 2467.
 
-Then let p.75 ask for an actual point after the reader has given a verdict. Restore the old use of $13K$ at 991 explicitly and let the reader try 127 before supplying a repair. The example at 71 and the [signed correction](one-reading.md) can stay in the working files for now. The paper is unchanged by this visit.
+Then let p.75 ask for an actual point after the reader has given a verdict. Restore the old use of $13K$ at 991 explicitly and let the reader try 127 before supplying a repair. The example at 71 and the [signed correction](one-reading.md) can stay in the working files for now. At this point the paper was still unchanged.
 
-## Returning to the readers
+## Third reading
 
-The two conversations remain available. Neither reader has seen our trial at 71 or 127, the sign experiment or this account. Sol used a fresh `gpt-6.2-sol` conversation, `sol_promise`. Opus used the same Berman episode `episodes/dovetail-which-promise-20261221-opus` for both readings. We requested `claude-opus-5-5` at max effort. The usage reports list `claude-opus-5-5` and `claude-opus-5` on both turns. Berman supplied its normal opening. Three shell calls were denied on the first reading and none on return. An earlier launch in the default home stopped at sign-in with no reply. We archived that empty launch separately.
+After conferring with Adam, I sent [the same question](third.txt) to the original two readers. Both had their two previous files. I gave them the group order, the signed points and $13K=O$ at 127. Neither saw our searches, our proposed solution or the other's reply.
+
+[Sol](sol-third.txt) chose $33$. [Opus](opus-third.txt) chose $-11$. Both derived the entire progression. Both took a single movement to be responsible for the two possible promises. Both checked the precision at 13 separately.
+
+Sol proposed making the student try $z=1$ first. Opus suggested calculating $6T$ and $7T$ at 127. Their abscissae are different, so the sum cannot be $O$. We used both suggestions on [p.76](../../paper/which-ten.md#may-i-keep-273). This check needs only that $13T$ be nonzero in a group of order 143. The readers' stronger conclusion that $T$ has order 143 checks out too.
+
+Opus's comparison with 3003 applies to the named places. The larger multiplier takes care of the odd parts from 19, 127 and 47 and already contains the factor 13 needed for the stated precision. We never had to determine every prime divisor of the denominator of $13K$.
+
+**Which of the readers had already finished at 47?** The two representatives first came apart when we took off the multiplier. Opus had already finished at 47, Sol at 19. [The first trial](before-273.txt) includes the next thirteen representatives starting at 33. At 297 the first coefficient at 13 vanishes. At 385 the point at 127 vanishes. These events occupy different rows.
+
+On [p.77](../../paper/which-ten.md#which-place-needed-the-thirteen) we required both 19 and 47 before multiplication, then tried to make the same two events coincide. The linear conditions at 13 and 127 force both integer coefficients to be divisible by thirteen. For the family $H(K-2zT)$ the least positive multiplier is 13. At $z=297$ we need it to keep 127. At $z=-2475$ we need it to keep $13^2$. We proved the divisibility for the displayed combinations of $K,T$. We used no assertion that these points generate the whole rational group over the integers.
+
+[Exact controls](../../experiments/test_promise_visit.py) · [Sage at the four places](before-sage.txt) · [Replay and precision](../../paper/another-inputs.md#before-multiplying) · [Lean checks of the integer conditions](../../clients/Client/Promises.lean).
+
+## Record of the visit
+
+Both sittings ended after the third reading. Neither reader saw the new ending, our trial at 71, the sign experiment or this account. Sol used a fresh `gpt-6.2-sol` conversation, `sol_promise`. Opus used the same Berman episode `episodes/dovetail-which-promise-20261221-opus` for all three readings. We requested `claude-opus-5-5` at max effort. The usage reports list `claude-opus-5-5` and `claude-opus-5` on all three turns. Berman supplied its normal opening. Three shell calls were denied on the first reading and none on either return. An earlier launch in the default home stopped at sign-in with no reply. We archived that empty launch separately.
+
+We closed and verified the three-reading Berman record on 21 December 2026. Its SHA-256 is `8fd9791acf7ad17b4c72500c616533e413f644a6af9b4b75c435d5ed9c0741e2`.
 
 The return file `Ending.md` consists of pp.74–75 by the same rule as the first packet, starting immediately with the first page heading. Its SHA-256 is `aa6ad0e74879bf3a0673693ec8787f9653b0fc6d2f58755a4134af4f41f951a8`. The accounts preserve mistakes, with trailing white space removed. These are two readings of the stated excerpt with arithmetic supplied. They do not establish how readers of the complete paper would respond.

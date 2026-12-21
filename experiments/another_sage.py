@@ -1,7 +1,8 @@
 """Independent finite calculations for Which Ten? §15. Run sage -python experiments/another_sage.py."""
+import argparse
 from itertools import product
 
-from sage.all import QQ, GF, EllipticCurve
+from sage.all import QQ, Qp, GF, EllipticCurve
 
 d = 118081
 E = EllipticCurve(QQ, [0, -3*d, 0, -1264*d**2, 18496*d**3])
@@ -54,5 +55,33 @@ def replay():
         print([q[0].denominator().valuation(p) for p in (13,19,47)])
 
 
+def before():
+    """Reduce before taking large multiples. Keep the first coefficient at 13."""
+    print("p, group order, order of K, order of T")
+    print("  z, P = K-2zT, 13P, 273P")
+    for p in (19,47,127):
+        curve, k, t = local(p)
+        print(p,curve.cardinality(),k.order(),t.order())
+        if p == 127:
+            assert k == 55*t
+        for z in (1,33,-11,297,-2475):
+            q = k-2*z*t
+            print(" ",z,q,13*q,273*q)
+    curve = E.change_ring(Qp(13,prec=32))
+    k,t = curve(K),curve(T)
+    print("z, multiplier, valuation of t, t/13 mod 13, absolute precision")
+    for z in (297,-2475):
+        for h in (1,13):
+            q = h*(k-2*z*t)
+            parameter = -q[0]/q[1]
+            assert 1 <= parameter.valuation() < parameter.precision_absolute()
+            print(z,h,parameter.valuation(),(parameter/13).residue(),parameter.precision_absolute())
+
+
 if __name__ == "__main__":
-    replay()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--before", action="store_true", help="check pp.76–77")
+    if parser.parse_args().before:
+        before()
+    else:
+        replay()

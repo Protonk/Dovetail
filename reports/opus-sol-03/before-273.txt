@@ -1,0 +1,22 @@
+21 December 2026, on comparing the two third replies. Same signed equation as givens.md.
+Read the points before multiplying by 273. Sol used z=33 and Opus z=-11.
+Then on H=1 take the first thirteen nonnegative representatives 33+44j, 0 ≤ j < 13.
+Column order in the last thirteen rows is z, z mod 13, t/13 mod 13, then the points at
+19, 127, 47. None is O. The column at 991 played no part in the second run.
+H = 1. At 13, t/13 mod 13 is zero exactly when we keep 13².
+z | t/13 | 19 | 127 | 991 | 47
+-11 | 6 | (4, 16) | (112, 120) | (808, 420) | O
+33 | 7 | O | (122, 75) | (791, 178) | (13, 4)
+33 7 7 None (122, 75) (13, 4)
+77 12 8 (4, 3) (33, 11) (41, 14)
+121 4 9 (4, 16) (33, 116) (6, 22)
+165 9 10 None (122, 52) (6, 25)
+209 1 11 (4, 3) (112, 7) (41, 33)
+253 6 12 (4, 16) (40, 34) (13, 43)
+297 11 0 None (37, 96) None
+341 3 1 (4, 3) (91, 42) (13, 4)
+385 8 2 (4, 16) None (41, 14)
+429 0 3 None (91, 85) (6, 22)
+473 5 4 (4, 3) (37, 31) (6, 25)
+517 10 5 (4, 16) (40, 93) (41, 33)
+561 2 6 None (112, 120) (13, 43)

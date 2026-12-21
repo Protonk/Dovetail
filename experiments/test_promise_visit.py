@@ -1,9 +1,11 @@
-"""Exact controls for the two readings of Which Ten?, pp.67–75, on 118081."""
+"""Exact controls for the reading of pp.67–75 and the new exercise on 118081."""
 from math import lcm
 from pathlib import Path
+from subprocess import check_output
+import sys
 from unittest import TestCase
 
-from another import N, TWIST, Reduction, keep, restriction, witnesses, x
+from another import N, TWIST, Reduction, fixed_movement, keep, restriction, witnesses, x
 from test_another import direct
 from twist_directions import cubic
 from which_ten import prime, symbol
@@ -94,6 +96,8 @@ class PromiseVisit(TestCase):
                 self.assertEqual(direct(1877,*ij), None if c == s else (1544,0))
 
     def test_two_refusals(self):
+        self.assertIsNone(direct(1787,111,0))
+        self.assertEqual(direct(1787,0,8*111), (855,0))
         self.assertEqual(restriction(1787), (0,8))
         self.assertEqual(restriction(2467), (2,4))
         self.assertIsNone(keep([2467,1787]).condition)
@@ -124,6 +128,16 @@ class PromiseVisit(TestCase):
     def test_same_precision_three_histories(self):
         self.assertEqual("\n".join(precision())+"\n", (REPORT/"precision-first.txt").read_text())
         self.assertEqual(128+sum(symbol(cubic(i,118081),127) for i in range(127)), 143)
+        self.assertEqual(direct(127,1,0), (91,85))
+        self.assertEqual(direct(127,0,1), (66,102))
+        self.assertEqual(direct(127,0,6), (52,7))
+        self.assertEqual(direct(127,0,7), (62,34))
+        self.assertEqual(direct(127,0,11), (122,52))
+        self.assertEqual(direct(127,0,13), (26,114))
+        self.assertIsNone(direct(47,1,-34))
+        self.assertIsNone(direct(47,0,56))
+        self.assertEqual(direct(47,0,8), (41,33))
+        self.assertEqual(direct(47,0,28), (39,0))
         # First formal coefficient t/13 mod 13, t = -X'/Y'. Both points reduce to O.
         k,t = [(-a*(e//13)*pow(b,-1,13)) % 13 for a,b,e in witnesses(TWIST)]
         self.assertEqual((k,t), (3,9))
@@ -143,3 +157,51 @@ class PromiseVisit(TestCase):
             for p in (13,19,47,127,991):
                 expected = p != 991 and (p != 127 or (i,z) != (273,1))
                 self.assertEqual(direct(p,i,-2*z*i) is None, expected)
+
+    def test_fixed_multiplier(self):
+        self.assertRaises(ValueError, fixed_movement, 1, 546)
+        self.assertEqual(fixed_movement(1,21)[0], 10)
+        for z in range(-44,45):
+            for h in (273,3003):
+                coefficient, points = fixed_movement(z,h)
+                self.assertEqual(coefficient, 0)
+                self.assertEqual(points, tuple(direct(p,h,-2*h*z) for p in (19,127,991,47)))
+                q19, q127, q991, q47 = points
+                self.assertIsNone(q19)
+                self.assertEqual(q127 is None, h == 3003 or z % 11 == 0)
+                self.assertEqual(q47 is None, z % 4 == 1)
+                self.assertFalse(q991 is None and q47 is None)
+        command = [sys.executable, "-B", str(Path(__file__).with_name("another.py")), "--try-z"]
+        rows = check_output(command+["1","-11"], text=True).splitlines()
+        self.assertEqual(rows[-3:], ["z | t/13 | 19 | 127 | 991 | 47",
+                                     "1 | 0 | O | (29, 91) | (292, 849) | O",
+                                     "-11 | 0 | O | O | (292, 849) | O"])
+        self.assertIn("1 | 0 | O | O | (292, 142) | O",
+                      check_output(command+["1","--multiplier","3003"], text=True))
+
+    def test_before_thirteen(self):
+        self.assertEqual(direct(127,0,55), (91,85))
+        self.assertIsNone(direct(127,1,-55))
+        self.assertEqual(direct(19,1,22), (4,16))
+        self.assertIsNone(direct(47,1,22))
+        self.assertIsNone(direct(19,1,-66))
+        self.assertEqual(direct(47,1,-66), (13,4))
+        # Reproduce the first thirteen representatives tested, before multiplying.
+        rows = []
+        for z in range(33,33+13*44,44):
+            points = [direct(p,1,-2*z) for p in (19,127,47)]
+            rows.append(f"{z} {z%13} {(3-18*z)%13} " + " ".join(map(str,points)))
+        self.assertEqual(rows, (REPORT/"before-273.txt").read_text().splitlines()[-13:])
+        # One period in b. At b = 0 we need the factor at 127, at b = -3 at 13.
+        for b in range(-6,7):
+            z = 297+924*b
+            a, (q19,q127,_,q47) = fixed_movement(z,1)
+            self.assertIsNone(q19)
+            self.assertIsNone(q47)
+            self.assertEqual(a == 0, b == 0)
+            self.assertEqual(q127 is None, b == -3)
+            self.assertEqual(q127, direct(127,1,-2*z))
+            c, (r19,r127,_,r47) = fixed_movement(z,13)
+            self.assertEqual((c,r19,r127,r47), (0,None,None,None))
+        self.assertEqual(direct(127,1,-594), (37,96))
+        self.assertEqual(fixed_movement(-2475,1)[0], 2)

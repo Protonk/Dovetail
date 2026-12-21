@@ -41,7 +41,9 @@
 | 71–72 | [I kept the point. I lost the addition.](which-ten.md#i-kept-the-point-i-lost-the-addition) Can a single abscissa give us the two bits? |
 | 73–74 | [How many promises must I remember?](which-ten.md#how-many-promises-must-i-remember) May we add 1877 if we kept 883? |
 | 75 | [What did the denominator keep?](which-ten.md#what-did-the-denominator-keep) Which number do we need alongside it? |
-| 76–77 | What can be replayed independently? |
+| 76 | [May I keep 273?](which-ten.md#may-i-keep-273) Which choices work for both possible promises? |
+| 77 | [Which place needed the thirteen?](which-ten.md#which-place-needed-the-thirteen) Stop just before the last multiplication. |
+| 78–79 | What can be replayed independently? |
 
 ## What to replay
 
@@ -167,6 +169,21 @@ python3 -B experiments/another.py --denominator 61009 --modulus 1 --add 47
 
 Compare the two requests for 1877 with [the very same point](which-ten.md#did-i-promise-you-883). The last command uses just the denominator of $X'(K)$ and the largest modulus promised. [The searches and controls](another-inputs.md#records-and-replay) give the precise inputs for each trial.
 
+### Keep the multiplier
+
+On pp.75–77 keep the reduction through $13^2$, add 47 and allow for both 19 and 127. Try the same $z$ with three multipliers. Then put the [two readers' answers](../reports/opus-sol-03/README.md#third-reading) beside one another.
+
+~~~sh
+python3 -B experiments/another.py --try-z 1 --multiplier 21
+python3 -B experiments/another.py --try-z 1
+python3 -B experiments/another.py --try-z 1 --multiplier 3003
+python3 -B experiments/another.py --try-z 33 -11 --multiplier 1
+python3 -B experiments/another.py --try-z 297 -2475 --multiplier 1
+python3 -B experiments/another.py --try-z 297 -2475 --multiplier 13
+~~~
+
+Each row uses $H(K-2zT)$ with the odd multiplier $H$ you supply, initially 273. The first reading after $z$ is $t/13$ modulo 13 in the parameter on p.35. Zero keeps $13^2$. At the other primes look for $O$. The 991 column lets you try the earlier promise on p.67. [Exact controls](../experiments/test_promise_visit.py) · [Independent Sage replay](another-inputs.md#before-multiplying).
+
 ## Using an operation
 
 Run `lake build Dovetail` once from the root. Put an import and a use in your own file and run `lake env lean MyFile.lean`. The [printed clock](../reports/sol-15/work/S.lean) and a reader's [change of modulus](../reports/sol-15/work/S2.lean) can be run that way. Only Lean and Std are needed. The source links in the proof are the import names.
@@ -185,6 +202,7 @@ Run `lake build Dovetail` once from the root. Put an import and a use in your ow
 | [`Dovetail.Request`](../Dovetail/Request.lean) | [Decide when a request first establishes agreement](../clients/Client/Request.lean). Supply a prior view and a rival history, or cross two accounts of a finite conversation. |
 | [`Dovetail.Interchange`](../Dovetail/Interchange.lean) | [Change two comparisons while preserving a list of reductions](../clients/Client/Interchange.lean). Test joint halving in the image of the record. |
 | [`Dovetail.Promises`](../Dovetail/Promises.lean) | [Keep one congruence and add a new request](../clients/Client/Promises.lean). Use `separate` to prove which earlier cases the entry must distinguish. |
+| [`Client.Promises`](../clients/Client/Promises.lean) | Compare `keep273` with `keep3003`. Try `need13` for the two linear conditions and `before13` for the choices before multiplication. The input congruences come from the paper. |
 | [`Dovetail.VisibleDimension`](../Dovetail/VisibleDimension.lean) | [Recover a hidden dimension and protect it](../clients/Client/VisibleDimension.lean) under parity and a bound on loss. |
 
 ## Which parts are in Lean?

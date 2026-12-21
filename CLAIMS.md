@@ -2,6 +2,16 @@
 
 Use [source keys](sources/README.md). @ denotes the one-based PDF page. Replay of an external result opens a passage or exercises a consequence. It does not verify its proof. All curve claims below concern nonsingular integral models over Q.
 
+## Which place needed the thirteen? · 21 December 2026
+
+[Third reading](reports/opus-sol-03/README.md#third-reading) · [First trial before multiplying](reports/opus-sol-03/before-273.txt) · [Signed inputs on 118081](reports/opus-sol-03/givens.md). Write $P_z=K-2zT$ with $z$ integral. Keep the full reductions through $13^2$ and at 19, 127 and 47. An odd multiplier preserves the exchange of §14. Run the [fixed multiplier trials](paper/README.md#keep-the-multiplier) and the tests below. The [Lean client](clients/Client/Promises.lean) checks the integer congruences after the arithmetic inputs are supplied.
+
+Status | Inputs, scope and conclusion | Evidence and replay
+---|---|---
+Arithmetic proof and exact controls | For multiplier 273 the whole answer is $z\equiv -11\bmod44$. For 3003 it is $z\equiv1\bmod4$. The extra condition at 127 comes from fixing the multiplier. | [Paper p.76](paper/which-ten.md#may-i-keep-273), [orders and negative controls](experiments/test_promise_visit.py). In Lean use `keep273` and `keep3003`.
+Arithmetic proof with two witnesses | For an integer combination $iK+jT$ to keep $13^2$ and 127 both coefficients must be divisible by 13. Thus the least positive odd $H$ admitting a solution $HP_z$ to all four requests is 13. Requiring $P_z$ itself to keep 19 and 47 leaves $z=297+924b$ when $H=13$. At $b=0$ only 127 still needs the multiplier. At $b=-3$ only $13^2$ does. | [Paper p.77](paper/which-ten.md#which-place-needed-the-thirteen), [one period and both witnesses](experiments/test_promise_visit.py). In Lean use `need13` and `before13`. Build with `lake build Client.Promises`.
+Independent local computation | SageMath 10.9 checks the reductions for the listed representatives and the depths at 13 for both last witnesses. This takes the signed points as inputs. | [Output](reports/opus-sol-03/before-sage.txt), [precision and replay](paper/another-inputs.md#before-multiplying). Run `sage -python experiments/another_sage.py --before`.
+
 ## Three uses of the same movement · 21 December 2026
 
 [Two readings of pp.67–75](reports/opus-sol-03/README.md) · [Fixed inputs](reports/opus-sol-03/givens.md) · [Search question](reports/opus-sol-03/trial.txt) · [First run](reports/opus-sol-03/trial-first.txt). Same model and signs on 118081 as below. Assume the basis modulo doubles from §11 and the exchange criterion of §14. All reductions include $O$ and are exact. Run `python3 -B -m unittest discover -s experiments -p test_promise_visit.py -v`.
