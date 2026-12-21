@@ -1,0 +1,5 @@
+The visits along Tess's word `b A b A b A b` on the second sheet are `(0,0), (4,-3), (7,1), (11,-2), (14,2), (18,-1), (21,3), (25,0)`. I checked by adding the given signed arrows one at a time. The endpoints and the straight segments stay inside the specified strip.
+
+To check closest, let `u,v` be the signed counts of A and B. The final point is `(3u-4v,4u+3v)`. Due east requires `4u=-3v`; since 3 and 4 are relatively prime this forces `u=3t, v=-4t` for an integer t. The east coordinate is then `25t`. The displayed seven-step word attains the first positive possibility, so there is no need to enumerate longer words. In the strip of two rows on either side there is no permitted first step, since the vertical displacements are 3 and 4 in magnitude.
+
+My oral question for the author: Suppose the second sheet has three rows below the east line and only two rows above, with unlimited width. Can any finite word end at a point strictly east of O on the east line? Explain how you decide even when the length of the word is unrestricted.

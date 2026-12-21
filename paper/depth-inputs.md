@@ -1,0 +1,11 @@
+# Before trying the two squares
+
+21 December 2026 · Starting from [the visit](../reports/fable-07/README.md) at `589f55c`. These are the host's predictions before dealing either instrument. Both accounts must be saved before giving either reader more material.
+
+**The drawing.** Keep the ordered arrows $(5,0),(0,5)$ on one sheet and $(3,4),(-4,3)$ on another. Allow either sign and any finite word. Measure all distances between visits. Predict identical answers for corresponding visits, and first positive horizontal displacements 5 and 25 on restoring the grid. Try the same comparison along $(3,4)$. I expect the advantage to change hands. Try both senses of rotation.
+
+**The points.** Use $d=118081$, $Y'^2=X'^3-3dX'^2-1264d^2X'+18496d^3$ and the positive $K,T$ of [§11](which-ten.md#11-can-we-keep-47-fixed) as coordinate steps. At 5 keep whole reductions, at 43 take eight times each reduction. Predict two blank rows at 5. At 43 I expect the second row after multiplication to reproduce the original pair after multiplication. Check the sign. Compare the squared lengths using the [three height intervals](../reports/fable-07/enclosures.txt). Predict equal determinants and unequal first lengths.
+
+**The book with some missing pages.** With the full BSD formula assumed, positive left minus right and the full diagonal x-height, use the printed bounds $145<b<197$ and $10.680612\le A\le10.696424$. Use the inclusive outer interval $[13,19]$ for $b/A$. The candidate equation is $b/A=4^k s^2/I^2$, $k\ge1$, $s$ positive odd. Before inspecting a table take $1\le I<8$. Try every subset of the four index exclusions. I expect that crossing out 2 and 7 suffices to date the first loss, and that keeping either 3 or 5 as a possible index prevents recovering the whole order. A surviving number is only consistent with these scalar data.
+
+Give one fresh reader the drawing and movements. Give another the numerical question, an exact measuring instrument and no picture. Let each choose a question to ask the host before revealing their own test. Keep the host's answer before soliciting that test. The readings can expose a missing assumption. They cannot establish how a human reader would fare.

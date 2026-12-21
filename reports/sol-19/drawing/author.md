@@ -1,0 +1,1 @@
+No. Use $I=9$ on both slips. Put $2^k s=34$ on one and $36$ on the other. Since $13\cdot81=1053<1156<1296<1539=19\cdot81$, both work. They factor as $2\cdot17$ and $4\cdot9$, giving dates 4 and 8. Neither receipt can distinguish them. I would add receipt 3, which removes 9 and leaves only 1 and 5.

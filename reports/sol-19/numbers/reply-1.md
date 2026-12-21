@@ -1,0 +1,7 @@
+I am Rowan. I ran the program with no exclusions, with 3 excluded, with all four excluded, and with 2 and 7 excluded. All four receipts leave only `(I,s,k)=(1,1,2)`, so the date is 8 and the order is 16.
+
+For the date alone I must send 2 and 7, and these suffice. Omitting 2 leaves `(2,1,3)` with ratio 16 and date 16. Omitting 7 leaves `(7,13,1)` with ratio 676/49 and date 4. Neither can be eliminated by any of the other receipts. Excluding 2 and 7 leaves exactly `(1,1,2)`, `(3,3,2)`, and `(5,5,2)`, all with date 8. Their respective orders are 16, 144 and 400. Thus for the order I need 3 and 5 as well, since omitting either leaves its corresponding entry even if I send the other three.
+
+The list terminates because with `m=2^k s` we have `m² ≤ 19·7² = 931`, so positive even `m` can only be 2 through 30. Every such `m` has a unique positive exponent of 2 and odd quotient, obtained by repeatedly dividing by 2 until odd. The remaining checks use bounded integer arithmetic. Reading the code's bit operation to recover `k` required a programming skill the page did not explain, but the repeated divisions give the same calculation. I also needed to reason that a stranger may accept any row consistent with the receipts sent, since missing receipts give no information.
+
+Prediction for the other reader: with just receipts 2 and 7, every permitted slip has date 8, but the order may still be 144 or 400 in addition to 16.
