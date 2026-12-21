@@ -1,6 +1,6 @@
 # Read one date at a time
 
-Use [the five cards](../../onboarding/cards.md) to ask when the last change of two numbers can be certified. The default desk gives one reader the same sequence as the [pencil exercise](../../onboarding/README.md). It makes no model calls and needs only Python 3.9 or newer. No repository metadata or sibling checkout is needed.
+Use [the five cards](../../onboarding/cards.md) to ask when the last change of two numbers can be certified. The default desk gives one reader the same sequence as the [pencil exercise](../../onboarding/README.md#when-was-the-last-revision). It makes no model calls and needs only Python 3.9 or newer. No repository metadata or sibling checkout is needed.
 
 ~~~sh
 work=$(mktemp -d)

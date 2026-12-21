@@ -2,9 +2,11 @@
 
 Dovetail teaches the Birch and Swinnerton-Dyer rank problem through a paper, experiments and a Lean library. One search raises a lower bound on the rank of an elliptic curve. Another lowers an upper bound on the order of vanishing of its $L$-function at $s=1$. **When can we certify the date of their last revision?**
 
-[Read the paper (PDF)](paper/which-ten.pdf) · [Use the library](paper/README.md#using-an-operation) · [Try the five cards](onboarding/README.md)
+[Read *Which Ten?* (PDF)](paper/which-ten.pdf) · [Use a Lean operation](paper/README.md#using-an-operation) · [Run an experiment](experiments/README.md)
 
-Start with [two walks](teaching/first.md). At 13 they agree 490 times. At 19 they agree 350 times. Can you find one pair of visits that works at both? [Chapters and experiments](teaching/README.md)
+* **Play [Which return?](onboarding/README.md#which-return)** An author takes you out and brings you back. Can you name the return instruction before the reveal? Keep the pages for the next book.
+* **Try [two walks](teaching/first.md).** At 13 they agree 490 times. At 19 they agree 350 times. Find a pair of visits that works at both, or show why you can't. [More chapters](teaching/README.md)
+* **Take [five cards](onboarding/README.md#when-was-the-last-revision).** Date each answer before you turn the next card.
 
 ## The paper
 
@@ -14,9 +16,9 @@ On the quadratic twist by 118081, descent through 8 certifies rank two. Yet one 
 
 ## The library
 
-The Lean modules let you combine observations, recover the other intersection of a line with a cubic, or test whether a measurement can be discarded. A [two-clock example](clients/Client/UsingJointImage.lean) uses the same operation as the paper’s opening problem. Given readings on clocks with six and four positions, it decides whether one time can produce both and supplies a time whenever possible.
+The Lean modules let you combine observations, recover the other intersection of a line with a cubic, or test whether a measurement can be discarded. A [two-clock example](Dovetail/README.md) uses the same operation as the paper’s opening problem. Given readings on clocks with six and four positions, it decides whether one time can produce both and supplies a time whenever possible.
 
-The library uses Lean and Std. The paper supplies the arithmetic arguments for the global descent and the analytic estimates. [Examples](clients/Client) · [Proof coverage](paper/README.md#which-parts-are-in-lean)
+The library uses Lean and Std. The paper supplies the arithmetic arguments for the global descent and the analytic estimates. [Try the reader's instrument in Lean](clients/README.md) · [Proof coverage](paper/README.md#which-parts-are-in-lean)
 
 ## The last revision
 
@@ -39,4 +41,6 @@ With Lean 4.33.1 installed, run the full offline check.
 ./scripts/check.sh
 ```
 
-The check builds the library and examples, audits the Lean proofs and replays the arithmetic tests. It works in a plain copy without Git history or private sources. [Source catalogue](sources/README.md) · [Open questions](RETURN.md) · [Earlier work](HISTORY.md)
+The check builds the library and examples, audits the Lean proofs and replays the arithmetic tests. It works in a plain copy without Git history or private sources.
+
+[Working in Dovetail](AGENTS.md) · [Source catalogue](sources/README.md) · [Calculations](notes/README.md) · [Reader accounts](reports/README.md) · [Earlier questions](notes/archive/README.md)

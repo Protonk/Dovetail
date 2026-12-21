@@ -1,0 +1,14 @@
+# Read a sitting
+
+To play, start with [a new deal](../onboarding/README.md). These records include the answers. Dates and section numbers belong to the draft the reader saw.
+
+| Try the question | Inspect what happened |
+|---|---|
+| [Which journey did I make?](return/README.md) | [The two deals](sol-17/sitting.md), [both reviewers said “same”](sol-17/README.md), [the starting square](fable-06/README.md) |
+| [What was promised about the point?](opus-sol-03/invitation.txt) | [Sol and Opus change one prime](opus-sol-03/README.md) |
+| [Did I continue the same entry?](sol-14/question.md) | [Two readings](sol-14/README.md), [the branches through 16](sol-13/README.md), [the request at 13](back-to-13/README.md) |
+| [Which primes can the machine miss?](opus-sol-02/README.md) | [The square test](fable-03/README.md), [what the ideal forgot](fable-04/README.md), [two covers](cancellation/README.md) |
+| [Can I use the operation?](sol-15/README.md) | [Reader programs](sol-15/work), [a minimum without a command](sol-16/README.md), [where another line helped](opus-02/README.md) |
+| [When can we stop?](flight/README.md) | [Earlier readings and their assumptions](../notes/archive/README.md), [what changed in the question](transition/README.md) |
+
+The [first review of *Which Ten?*](which-ten/README.md) and [two attempts to break the paper](opus-01/README.md) preserve different drafts. Use the [ledger](../CLAIMS.md) to find which conclusions survived.

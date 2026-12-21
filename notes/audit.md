@@ -1,6 +1,6 @@
 # Attempts to break the search
 
-[First account](first.md), commit c92f52e, predates consultation of the four recent leads. Versions below were checked on 18 December 2026. Hashes refer to bytes actually retrieved. The notes are an audit of selected steps, with no general verification of the preprints or any imported computation.
+[First account](archive/first.md), commit c92f52e, predates consultation of the four recent leads. Versions below were checked on 18 December 2026. Hashes refer to bytes actually retrieved. The notes are an audit of selected steps, with no general verification of the preprints or any imported computation.
 
 ## Four distinct targets
 

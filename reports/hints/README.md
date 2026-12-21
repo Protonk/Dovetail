@@ -1,5 +1,7 @@
 # Deal a mystery
 
+For the guided sitting with a review and an oral examination, [start here](../../onboarding/README.md#which-return). The commands below let you write your own series.
+
 Give the reader [the rules](rules.md) and [their instrument](reader.py). The author keeps the desk and shares only the public output. Python 3.9 or later, no installation. Run from the repository root.
 
 ## Play at one keyboard
@@ -43,7 +45,11 @@ python3 -B reports/hints/play.py audit "$desk"
 
 Extending retains the starting class, rule, earlier word and replies. The audit gives one possible original offset for each surviving answer at each call, then the actual classes. Showing it to the reader changes the game. Keep it private until all extensions are finished.
 
-## First Sol sitting
+## Earlier protocol
+
+[First Sol sitting, 20 December](../sol-17/sitting.md) · [The readers' findings](../sol-17/README.md)
+
+The invitation below belongs to that earlier pair of deals.
 
 Two separate readers. For each, use a clean context with only `rules.md`, `reader.py` and the public pages. Give both the same invitation.
 

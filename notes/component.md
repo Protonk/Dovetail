@@ -1,6 +1,6 @@
 # What survives the cut?
 
-18 December 2026 · [Return](../RETURN.md) · [The joined paths](join.md) · [Ledger](../CLAIMS.md)
+18 December 2026 · [Return](archive/return.md) · [The joined paths](join.md) · [Ledger](../CLAIMS.md)
 
 The question from [Phong and Sturm](join.md#three-readings-from-ricci-flow) was whether we could compute the surviving component a second way, using an invariant defined independently of the cut. I found an arithmetic quantity that passes a much harder test than the earlier control. **The identity connecting it to the complex component is missing.**
 

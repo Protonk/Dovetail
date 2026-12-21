@@ -82,22 +82,19 @@ def validate():
             if path.suffix == ".pdf" and not path.read_bytes().startswith(b"%PDF-"):
                 sys.exit("not PDF "+str(path))
             count += 1
-    docs = [Path("AGENTS.md"), Path("README.md"), Path("CLAIMS.md"), Path("RETURN.md"),
-            Path("HISTORY.md"), INDEX]
-    for folder in ("notes", "onboarding", "reports/flight", "reports/flight/cards", "reports/sol-luna-01",
-                   "reports/tie", "reports/sol-luna-02", "reports/transition", "reports/fable-01",
-                   "reports/opus-sol-01", "reports/astra-01", "reports/sol-unsigned-01",
-                   "reports/sol-unsigned-01/return", "reports/sol-unsigned-02",
-                   "reports/which-ten", "reports/direction", "reports/three", "reports/one",
-                   "reports/cancellation", "reports/keep47", "reports/fable-05", "reports/fable-06",
-                   "reports/back-to-13", "reports/sol-13", "reports/sol-14", "reports/sol-15", "paper",
-                   "reports/sol-16", "reports/opus-02", "reports/third-direction", "reports/return", "teaching"):
-        docs.extend(Path(folder).glob("*.md"))
-    # The unedited visitor responses refer to the contents of isolated checkouts.
-    docs.extend(p for p in Path("reports/opus-01").glob("*.md") if not re.search(r'-\d+\.md$', p.name))
-    docs.append(Path("reports/sol-luna-01/visits/README.md"))
-    docs.append(Path("reports/sol-luna-02/return/README.md"))
-    for doc in docs:
+    docs = {Path("AGENTS.md"), Path("README.md"), Path("CLAIMS.md"), INDEX}
+    for folder in ("notes", "onboarding", "paper", "teaching", "experiments", "Dovetail", "clients"):
+        docs.update(Path(folder).rglob("*.md"))
+    # Check each sitting's own pages. Deeper folders contain unedited reader
+    # packets whose links can refer to their original isolated checkouts.
+    reports = Path("reports")
+    docs.update(reports.rglob("README.md"))
+    docs.update(reports.glob("*/*.md"))
+    docs.update((reports / "flight/cards").glob("*.md"))
+    docs.update((reports / "sol-unsigned-01/return").glob("*.md"))
+    for doc in sorted(docs):
+        if doc.parent == reports / "opus-01" and re.search(r'-\d+\.md$', doc.name):
+            continue
         content = doc.read_text()
         for key, page in re.findall(r'\[([A-Z][A-Z0-9-]*)(?:@(\d+))?\]', content):
             if key not in DB or (page and not 1 <= int(page) <= DB[key]["files"][0].get("pages", 0)):

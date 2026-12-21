@@ -2,6 +2,16 @@
 
 Use [source keys](sources/README.md). @ denotes the one-based PDF page. Replay of an external result opens a passage or exercises a consequence. It does not verify its proof. All curve claims below concern nonsingular integral models over Q.
 
+## What did the first book give away? · 21 December 2026
+
+[Reader's rules](reports/hints/rules.md) · [Pages in order](onboarding/detective/pages.md) · [Host's answers](onboarding/detective/README.md). On 118081 use [the fixed references and local rows](reports/hints/inputs.md) of §13. Take all sixteen starts and all words of two returns. No hints. Open at 263 and close at 1321 throughout. Use only printed marks and earlier solutions. Replay with `python3 -B -m unittest discover -s experiments -p test_detective.py -v`.
+
+Status | Inputs, scope and conclusion | Evidence and replay
+---|---|---
+Finite enumeration | Before the second reveal, openings 0, 0, closings 0, 1 and first solution R admit four histories. Omitting R leaves the same four. Restoring R and omitting the first closing instead admits eight, with both instructions possible. For every continuation the last two closing marks determine the latest instruction. | [All 64 histories and the rival pair](experiments/test_detective.py). The two calls in book one allow either answer. [Old comparisons](reports/sol-17/README.md) require their own reference hypothesis.
+Finite proof | Suppose a deterministic review of the first book and today's two marks are all a newcomer gets. For all starts, all words and every later book, the last call is determined exactly when the review determines the third label bit. The two first marks alone fail even for book three. | [Both directions and a rival pair](onboarding/detective/README.md#let-a-book-go-missing), [all 128 three-book histories](experiments/test_detective.py). Only the second bit ever changes.
+Protocol rehearsal | For a fixed opening deal and invented replies, the first review precedes the next opening, the host's prediction precedes the reader's test, and play can continue afterwards. No new student evidence. | [Dealer](onboarding/detective/desk.py), [controls for order, custody and resumption](experiments/test_detective.py). The recipient of a review must specify which claims they accept.
+
 ## Which place needed the thirteen? · 21 December 2026
 
 [Third reading](reports/opus-sol-03/README.md#third-reading) · [First trial before multiplying](reports/opus-sol-03/before-273.txt) · [Signed inputs on 118081](reports/opus-sol-03/givens.md). Write $P_z=K-2zT$ with $z$ integral. Keep the full reductions through $13^2$ and at 19, 127 and 47. An odd multiplier preserves the exchange of §14. Run the [fixed multiplier trials](paper/README.md#keep-the-multiplier) and the tests below. The [Lean client](clients/Client/Promises.lean) checks the integer congruences after the arithmetic inputs are supplied.
@@ -420,7 +430,7 @@ Effective equivalence on the stated inputs | For fixed uniform effective searche
 Conditional Lean implication | For any a ≥ 4 and b ∈ {2,4}, an extra a − b ≤ 1 implies b = 4 and a ∈ {4,5}. That extra bound remains unproved on Stein's file. | [oneShort](clients/Client.lean), [controls](experiments/test_finality.py), `./scripts/check.sh`
 Computation with external theorems | On the specified 389a1 schedule the final pair first appears at 1. The low-order route certifies it at 3 and the period route at 4. Neither closes with the cap withheld under these rules. | [Timetable and evidence](notes/389.md), [KSW@5] [WILES@4] [NUMSYM@4], `python3 -B experiments/dated389.py`
 Synthetic controls | For six continuations with stipulated bounds and retained reports, the equality verdict, last change and first proof date can differ. Includes a certified unequal pair. | [Thursday](experiments/walk.py), `python3 -B experiments/walk.py --thursday`
-Protocol and controls | One fixed sequence with saved entries. Earlier decks replay from their archived packets. No new pupil observations claimed. | [Desk](reports/flight/README.md), [archive](HISTORY.md), `./scripts/check.sh`
+Protocol and controls | One fixed sequence with saved entries. Earlier decks replay from their archived packets. No new pupil observations claimed. | [Desk](reports/flight/README.md), [archive](notes/archive/README.md), `./scripts/check.sh`
 
 ## Charles on Stein (1.4.1) · 18 December 2026
 
@@ -617,7 +627,7 @@ Computation + external theorems | 389a1 and its twist by 5 have the same 2-Selme
 
 ## Reading trial · 18 December 2026
 
-The following three sections retain the hypotheses of the earlier [sittings](HISTORY.md). Their private-choice and price claims are outside the current stopping question. See [the later audit](notes/without.md).
+The following three sections retain the hypotheses of the earlier [sittings](notes/archive/README.md). Their private-choice and price claims are outside the current stopping question. See [the later audit](notes/without.md).
 
 Status | Quantifiers and assumptions | Evidence and replay
 ---|---|---

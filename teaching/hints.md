@@ -1,6 +1,6 @@
 # Can I end the book here?
 
-[Play first](../reports/hints/README.md) · [Reader's card](../reports/hints/rules.md) · [Try your own history](../reports/hints/reader.py)
+[Play first](../onboarding/README.md#which-return) · [Reader's card](../reports/hints/rules.md) · [Try your own history](../reports/hints/reader.py)
 
 The first three solutions were T, R, T. You kept all four openings at 263.
 

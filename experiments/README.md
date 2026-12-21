@@ -1,0 +1,19 @@
+# Try one calculation
+
+Run these from the repository root with Python 3.9 or later. Each command prints its result and leaves the saved runs alone.
+
+| Question | Command | Work with the answer |
+|---|---|---|
+| Can the same visits agree at 13 and 19? | `python3 -B experiments/sheets.py --pair 2 40 0` | Change the first argument to 1. [Recover the witnesses](../teaching/first.md) or [use the path library](crossings/__init__.py). |
+| When can we date the last change? | `python3 -B experiments/dated389.py` | Compare the [scheduled releases](../notes/389.md) with the [saved run](../notes/389-run.txt). |
+| Which ten replies can complete the record? | `python3 -B experiments/which_descent.py` | [Change the prescribed point at 17](../paper/which-ten.md#1-one-sign-at-each-prime). |
+| Can I tell which way we came back? | `python3 -B reports/hints/reader.py 5 T` | Change T to R. [Play a book](../onboarding/README.md#which-return) before opening the [dealer's calculation](hints.py). |
+| Can I keep another prime? | `python3 -B experiments/another.py` | [Keep the point or the multiplier](../paper/README.md#keep-one-more-prime). |
+
+For the hypotheses and a control that should fail, open the [ledger](../CLAIMS.md) or the corresponding `test_*.py`. To run one set of tests, select its filename.
+
+~~~sh
+python3 -B -m unittest discover -s experiments -p test_sheets.py -v
+~~~
+
+[Proofs and Lean examples](../paper/README.md#using-an-operation) · [Other replays](../paper/README.md#what-to-replay) · [Full offline check](../README.md#reproduce)

@@ -1,0 +1,20 @@
+# Use a proof
+
+Can two clocks with six and four positions show 5 and 3 together? Change the request to 0 and 1. The same function gives you a number in both cases. When can you use that number?
+
+From the repository root with the pinned Lean toolchain, run
+
+~~~sh
+lake build Client.UsingJointImage
+lake env lean --stdin <<'LEAN'
+import Client.UsingJointImage
+open Clocks
+#eval both.build (5, 3)
+#eval (six (both.build (0, 1)), four (both.build (0, 1)))
+#check Dovetail.JointImage.Decoder.realizes
+LEAN
+~~~
+
+Time 11 gives the first pair. The second attempt reads back as $(0,2)$. In [the example](../clients/Client/UsingJointImage.lean) the clocks must agree in parity. In [the general decoder](JointImage.lean) the caller supplies a proof of `accepts` to use `realizes`. Import `Dovetail.JointImage` to use the operation on your own reports.
+
+[Choose another operation](../paper/README.md#using-an-operation) · [Try the reader's instrument](../clients/README.md) · [What Lean checks](../paper/README.md#which-parts-are-in-lean)

@@ -1,6 +1,6 @@
 # Return to the last revision · Before Charles (5565661)
 
-18 December 2026 · [Question](../../README.md) · [What is proved](../../notes/finality.md) · [Earlier return notes](../../HISTORY.md)
+18 December 2026 · [Question](../../README.md) · [What is proved](../../notes/finality.md) · [Earlier return notes](../../notes/archive/README.md)
 
 **Can we bound what remains to change on [Stein's example](../../notes/four.md)?** The file already has four independent points and a certified nonzero fourth coefficient. The reported pair is $(4,4)$. The central value vanishes and the sign leaves $b\in\{2,4\}$.
 

@@ -1,0 +1,19 @@
+# Try the reader's instrument in Lean
+
+The [reader's card](../reports/hints/rules.md) takes a possible start and an instruction. Try start 5 and T. From the repository root, run
+
+~~~sh
+lake build Client.PublicHints
+lake env lean --stdin <<'LEAN'
+import Client.PublicHints
+open Client.Exchange Client.PublicHints
+#eval starts false
+#eval marks 5
+#eval marks (state 5 [true])
+LEAN
+python3 -B reports/hints/reader.py 5 T
+~~~
+
+The first line of Lean output lists all starts with opening mark zero. Compare the next two lines with the four rightmost columns in Python. In [the Lean example](Client/PublicHints.lean) T is `true` and the newest instruction comes first. The Python word starts with the oldest. Each row gives all the marks you **could** take. In a game, count only the marks actually published.
+
+[Change the four readings](Client/Exchange.lean) · [Bound the supply of fresh hints](../Dovetail/PublicHints.lean) · [More examples by question](../paper/README.md#using-an-operation)
