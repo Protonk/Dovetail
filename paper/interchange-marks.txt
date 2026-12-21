@@ -1,0 +1,39 @@
+118081. Prime, order, marked K, marked T, two-torsion point.
+13 8 None None (4, 0)
+43 40 (2, 0) None (2, 0)
+47 56 (39, 0) (42, 32) (39, 0)
+479 484 None (48, 0) (48, 0)
+809 840 (492, 150) (492, 150) (707, 0)
+991 936 None (259, 30) (148, 0)
+1321 1296 (988, 1131) (826, 0) (826, 0)
+47 and 991. T, (order-1)T modulo p^2, parameter divided by p modulo p.
+47 (458, 607) (364, 2166) 35
+991 (913401, 288448) (159250, 821472) 797
+Keep 47 on 118081. Possible (i,j) modulo two in iK+jT.
+2 [(0, 0), (1, 0)] exchange 809 and 1321 with (i,j): (1, 0)
+4 [(0, 0), (1, 0)] exchange 809 and 1321 with (i,j): (1, 2)
+full [(0, 0), (1, 0)] exchange 809 and 1321 with (i,j): (21, 14)
+Keep 991 on 118081. Possible (i,j) modulo two in iK+jT.
+2 [(0, 0), (1, 0)] exchange 809 and 1321 with (i,j): (1, 0)
+4 [(0, 0), (1, 0)] exchange 809 and 1321 with (i,j): (1, 0)
+full [(0, 0), (1, 0)] exchange 809 and 1321 with (i,j): (117, 0)
+Keep 47 991 on 118081. Possible (i,j) modulo two in iK+jT.
+2 [(0, 0), (1, 0)] exchange 809 and 1321 with (i,j): (1, 0)
+4 [(0, 0)] exchange 809 and 1321 with (i,j): impossible
+full [(0, 0)] exchange 809 and 1321 with (i,j): impossible
+Keep 13 on 118081. Possible (i,j) modulo two in iK+jT.
+2 [(0, 0), (0, 1), (1, 0), (1, 1)] exchange 809 and 1321 with (i,j): (1, 0)
+4 [(0, 0), (0, 1), (1, 0), (1, 1)] exchange 809 and 1321 with (i,j): (1, 0)
+full [(0, 0), (0, 1), (1, 0), (1, 1)] exchange 809 and 1321 with (i,j): (1, 0)
+Keep 43 on 118081. Possible (i,j) modulo two in iK+jT.
+2 [(0, 0), (0, 1), (1, 0), (1, 1)] exchange 809 and 1321 with (i,j): (1, 0)
+4 [(0, 0), (0, 1)] exchange 809 and 1321 with (i,j): impossible
+full [(0, 0), (0, 1)] exchange 809 and 1321 with (i,j): impossible
+Keep 479 on 118081. Possible (i,j) modulo two in iK+jT.
+2 [(0, 0), (0, 1), (1, 0), (1, 1)] exchange 809 and 1321 with (i,j): (1, 0)
+4 [(0, 0), (1, 0)] exchange 809 and 1321 with (i,j): (1, 0)
+full [(0, 0), (1, 0)] exchange 809 and 1321 with (i,j): (121, 0)
+Matched references on 1281 and 1561. Before and after -3M+5N on 1561.
+47 ((2, 29), (2, 18)) ((35, 36), (35, 11)) ((35, 36), (35, 11))
+809 (None, (797, 0)) (None, (118, 0)) ((710, 38), (710, 771))
+1321 ((831, 934), (831, 387)) ((298, 158), (298, 1163)) (None, (800, 0))

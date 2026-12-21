@@ -141,6 +141,10 @@ In this [proposed passage after p.56](anonymous.md), the first reviewer leaves a
 
 In the [next proposed passage](request.md), 47 receives two envelopes from 233. Open them in either order with `python3 -B experiments/request.py --start 0`. Compare that play with `--start 6`. Then let the reader see the name and try `--signed --start 4`. [Cover the ordinates](request.md#was-it-the-prime-that-mattered) at 809 and 1321.
 
+### Can we keep them both?
+
+[Move the sign](interchange.md) between 809 and 1321. Try `python3 -B experiments/interchange.py --keep 47`, replace 47 with 991 and then ask for `--keep 47 991`. Can you halve the two marks of $K$ with one point? [Try the same sixteen departures on two twists](interchange.md#two-curves-the-same-sixteen-readings).
+
 ## Using an operation
 
 Run `lake build Dovetail` once from the root. Put an import and a use in your own file and run `lake env lean MyFile.lean`. The [printed clock](../reports/sol-15/work/S.lean) and a reader's [change of modulus](../reports/sol-15/work/S2.lean) can be run that way. Only Lean and Std are needed. The source links in the proof are the import names.
@@ -157,6 +161,7 @@ Run `lake build Dovetail` once from the root. Put an import and a use in your ow
 | [`Dovetail.PublicHints`](../Dovetail/PublicHints.lean) | [Bound the number of fresh hints](../clients/Client/PublicHints.lean) that keep both returns possible. [Play the exchange](../reports/hints/README.md) on the four comparison rows. |
 | [`Dovetail.JointMoves`](../Dovetail/JointMoves.lean) | [Reconstruct two possible starts](../clients/Client/JointMoves.lean) from a card. Use `rectangle` for separate lists, `must_tell` for a reply to the first move and `handoff` for a reply to the first review. |
 | [`Dovetail.Request`](../Dovetail/Request.lean) | [Decide when a request first establishes agreement](../clients/Client/Request.lean). Supply a prior view and a rival history, or cross two accounts of a finite conversation. |
+| [`Dovetail.Interchange`](../Dovetail/Interchange.lean) | [Change two comparisons while preserving a list of reductions](../clients/Client/Interchange.lean). Test joint halving in the image of the record. |
 | [`Dovetail.VisibleDimension`](../Dovetail/VisibleDimension.lean) | [Recover a hidden dimension and protect it](../clients/Client/VisibleDimension.lean) under parity and a bound on loss. |
 
 ## Which parts are in Lean?
