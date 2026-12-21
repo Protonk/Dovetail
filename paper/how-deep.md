@@ -8,7 +8,7 @@ Adam (<adam@adampunk.com>)
 
 Two travellers execute the same instructions. Every distance between visits on the first journey is repeated on the second. How close can each traveller stop directly east of home? The answers differ.
 
-We give both sets of instructions to rational points on an elliptic curve. Using the rank calculation in *Which Ten?* we prove that two particular points generate the rational group on the twist by 118081. Then we withhold part of that proof. Assuming the Birch and Swinnerton-Dyer leading-coefficient formula, how much of it do we need to predict the first loss of classes in a sequence of descents? Two of four divisibility tests suffice. The numerical evidence still admits three group orders. We compare the prediction with a descent independent of the formula.
+We give both sets of instructions to rational points on an elliptic curve. Given rank two we prove that two particular points generate the rational group on the twist by 118081. Then we withhold part of that proof. Assuming the Birch and Swinnerton-Dyer leading-coefficient formula, how much of it do we need to predict the first loss of classes in a sequence of descents? Two of four divisibility tests suffice. The numerical evidence still admits three group orders. We compare the prediction with a descent independent of the formula.
 
 ---
 
@@ -129,7 +129,7 @@ There are $uw=|ad-bc|$ classes. On both sheets the area of the square counted th
 
 ## 4. Let a prime tell the sheets apart
 
-Use $K$ for one step east and $T$ for one step north. On the twist of [*Which Ten?*, §11](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#11-can-we-keep-47-fixed) they are rational points. Put $d=118081$. The equation and the points are
+Use $K$ for one step east and $T$ for one step north. Both are [rational points on a twist](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#11-can-we-keep-47-fixed). Put $d=118081$. The equation and the points are
 $$
 \begin{aligned}
  Y'^2&=X'^3-3dX'^2-1264d^2X'+18496d^3,\\
@@ -165,7 +165,7 @@ Can two different pairs of counts give the same rational point? Even if we can r
 
 ## 5. How long is one step?
 
-Take a smaller curve from [*Start at the Other End*, §7](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#7-a-curve-we-can-finish-twice).
+Try a smaller curve.
 $$
  C\colon y^2+y=x^3+x^2-2x,\qquad P=(0,0),\quad Q=(1,0).
 $$
@@ -204,7 +204,7 @@ Here we use [the canonical height theorem, Stein, p.4](https://wstein.org/books/
 $$
  \langle R,S\rangle=\tfrac12\big(H(R+S)-H(R)-H(S)\big).
 $$
-Use precisely this normalization. Along $nP$ we have $H(nP)=n^2H(P)$. Add the outside readings on three consecutive visits and subtract twice the middle. Every time we get $2H(P)$. The additive instrument on [the first walk of *Start at the Other End*](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#1-a-number-on-each-point) gave zero.
+Use precisely this normalization. Along $nP$ we have $H(nP)=n^2H(P)$. Add the outside readings on three consecutive visits and subtract twice the middle. Every time we get $2H(P)$. An additive reading gives zero here, since its two successive changes are equal.
 
 **Suppose I can only count.** On a rational elliptic curve let $N(B)$ count the rational points with $H\le B$, including $O$. In our ordinary grid take $B=25$. All the dots with both coordinates at most 3 in absolute value fit. Every dot that fits has both coordinates at most 5 in absolute value. This puts the count between $7^2$ and $11^2$.
 
@@ -263,7 +263,7 @@ For $K,T$ themselves the enclosures give $617<D<619$. In particular no nontrivia
 
 ## 8. A bound we can take to another curve
 
-Here is a check on the three numbers in §7. The equation on the first page of [*Which Ten?*](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md) is
+Here is a check on the three numbers in §7. Begin with the untwisted equation
 $$
  y^2+xy=x^3-x^2-79x+289.
 $$
@@ -292,7 +292,7 @@ For §7 we took five doublings, keeping both ends of the interval. On the curve 
 
 ## 9. How close could the next point be?
 
-Here is what we need from the earlier papers. The group on each of our two curves has rank two. For $C$ see the [reductions and cubic field bound](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#7-a-curve-we-can-finish-twice). For $d=118081$ see the [descent](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#what-does-19-decide). Both calculations are independent of the leading-coefficient formula. We shall have an occasion to cover up the second one.
+Take rank two as an input on both curves. The proofs use [reductions and a cubic field bound](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#7-a-curve-we-can-finish-twice) on $C$ and a [descent](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#what-does-19-decide) on the twist. Both calculations are independent of the leading-coefficient formula. We shall have an occasion to cover up the second one.
 
 Suppose every point other than $O$ has squared length at least $m>0$. This excludes torsion. It also puts a ceiling on $I$.
 
@@ -350,11 +350,15 @@ Can we leave some of the receipts at home? That depends on the question we have 
 
 ## 11. Two mistakes that fit
 
-On both curves the first unequal comparison of [*Start at the Other End*](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#6-how-many-passes) is the third. Use the full $L$-function including the bad factors. With both earlier gaps zero, left less right is
+On both curves the full $L$-function, including the bad factors, has order two at one. Write $E$ for the curve and $b$ for the first nonzero coefficient there.
 $$
- b=L''(E,1)/2
+ b=L''(E,1)/2 .
 $$
-at every meeting place. Call the curve in question $E$. For the two points we have been offered put
+This $b$ is also the [third gap between running integrals](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#6-how-many-passes), left less right. The [fifth gap](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#10-before-you-show-me-anything-move-one-place) has the form $K+Mt+bt^2/2$.[^fifth]
+
+[^fifth]: If two readings differ by $K+Mt+Ct^2/2$ at every $t$, applying the weights $1,-2,1$ to each at $x-h,x,x+h$ and subtracting gives $Ch^2$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#fifth)
+
+For the two points we have been offered put
 $$
  A=D\cdot\Omega\cdot\prod_p c_p .
 $$
@@ -391,7 +395,7 @@ $$
  0\longrightarrow E(\mathbb Q)/2^nE(\mathbb Q)
  \longrightarrow S_n\longrightarrow\mathcal X[2^n]\longrightarrow0 .
 $$
-Here brackets mean killed by the indicated integer. On our twist [the descent of §10 of *Which Ten?*](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#10-which-prime-sees-only-doubles) gives $|S_1|=16$. Rank two and trivial torsion give four rational classes. For every rational class exactly one entry is supplied, since two points give the same entry precisely when they differ by a double. Hence $|\mathcal X[2]|=4$. This count needs no leading-coefficient formula.
+Here brackets mean killed by the indicated integer. On our twist [the first descent](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#10-which-prime-sees-only-doubles) gives $|S_1|=16$. Rank two and trivial torsion give four rational classes. For every rational class exactly one entry is supplied, since two points give the same entry precisely when they differ by a double. Hence $|\mathcal X[2]|=4$. This count needs no leading-coefficient formula.
 
 **Could $|\mathcal X|$ tell us how many doublings it takes to kill the part of 2-power order?** The two squares in §3 object. Knowing the order of a group need not give its exponent.
 
@@ -498,9 +502,9 @@ Try [`Client.Depth.receipts`](https://github.com/Protonk/Dovetail/blob/main/clie
 
 <!-- page -->
 
-## 16. Open the other book
+## 16. Which class went missing?
 
-Keep the twist by 118081. To try the prediction without looking at its answer, close *Which Ten?* after §10. Here is exactly what we have to bring with us.
+On the twist by 118081 withhold the higher descents. Predict the first loss of classes from these data.
 
 * The [complex calculation](https://github.com/Protonk/Dovetail/blob/main/reports/one/bounds.md) gives order two. For the two lower zeros one only needs two independent points and the [low-order theorem](https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf#page=4). The positive determinant in §7 supplies the points.
 * For this prediction assume rank equality to obtain rank two. Now §9 gives $I<8$ without using the later descent. Keep the two receipts 2 and 7. Keep the number of original classes, sixteen.
@@ -512,13 +516,178 @@ $$
 $$
 The independent enclosure $(145,197)$ contains this interval. It does not certify the improvement.
 
-**Open [§11 of *Which Ten?*](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#what-does-19-decide).** The first pairing vanishes and the second does not. The images have sizes $16,16,4$ as predicted. The group of elements of 2-power order in $\mathcal X$ is $(\mathbb Z/4)^2$. Its sixteen elements supply exactly the factor that pays for my change from $T$ to $4T$ in §11 of this paper.
+**Check the prediction.** In the [independent descent](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#what-does-19-decide) the first pairing vanishes and the second does not. The images have sizes $16,16,4$ as predicted. The group of elements of 2-power order in $\mathcal X$ is $(\mathbb Z/4)^2$. Its sixteen elements supply exactly the factor that pays for my change from $T$ to $4T$ in §11 of this paper.
 
 We knew that calculation before asking for the date. Now withdraw rank equality, finiteness and the leading-coefficient formula. The descent still gives the date and rank two. With all four receipts we still have the generators. Under the formula, restoring the other two receipts fixes the order at sixteen and rules out an odd part. Neither that last exclusion nor the improved interval follows from the date alone.
 
 **May we stop testing replies at 8?** At 5 and 19 ask for $O$. At 13 ask for $(4,0)$. Every initial class that made it through 8 has a rational representative. Yet [2,048 entries through 16](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#13-back-to-13) can still give all three replies. At 32 none can.
 
 We asked when a class would be lost. The person who handed us three points has been waiting for a different date.
+
+<!-- page -->
+
+## 17. Which way did I go?
+
+Back on $y^2+xy=x^3-x^2-79x+289$, take
+$$
+ P_1=(-10,7),\quad P_2=(-9,19),\quad P_3=(-8,23),
+ \qquad S=-5P_1-10P_3,\quad D=2(P_3-3P_2).
+$$
+Start at $S$. Choose an integer $k$ once. At visit $n$ I am at $S+nkD$. You see every arrival at 13 and 19, beginning at visit zero. You never see what happens between visits.
+
+| Prime | Departure $S$ | Step $D$ | Twice $D$ | Halfway | Order of $D$ |
+|---:|---|---|---|---|---:|
+| 13 | $O$ | $(6,8)$ | $(4,3)$ | $5D=(7,3)$ | 10 |
+| 19 | $(8,7)$ | $(8,7)$ | $(3,7)$ | $7D=(11,4)$ | 14 |
+
+Each halfway point equals its own negative $(x,-x-y)$ locally. The double is nonzero, so the orders are as claimed. Subtract the departure. You know $k$ modulo 10 and 14, hence modulo 70. Later visits multiply both remainders by known integers.
+
+**I offer you every integer from $-35$ to $35$.** The first arrival can leave two instructions in play. Which two? Could you still tell me the squared length of the instruction in units of $H(D)$?
+
+Only the endpoints are 70 apart. Both put us halfway round both clocks. Either gives $35^2$ units. [Kit](https://github.com/Protonk/Dovetail/blob/main/reports/sol-20/clock/reply-2.md) moved the offer one place to the right. Now the tie is between $-34$ and $36$. We have lost the squared length as well.[^boundary]
+
+[^boundary]: If steps agree in the record exactly modulo $m>0$, the record determines $k^2$ throughout a nonempty integer interval $[a,b]$ precisely when $b-a<m$, or $b-a=m$ and $a=-b$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#boundary)
+
+**Measure the journey.** For this departure write
+$$
+ q(t)=H(S+tD)=a+bt+ct^2,\qquad
+ a=H(S),\quad b=2\langle S,D\rangle,\quad c=H(D).
+$$
+Read the heights at visits 0, 10 and 20. Add the outside two and subtract twice the middle.
+$$
+ q(0)-2q(10k)+q(20k)=200ck^2 .
+$$
+We can predict this answer in units of $c$ from the first arrival under the original offer. [Jo](https://github.com/Protonk/Dovetail/blob/main/reports/sol-20/ruler/reply-2.md) asked to see the local points only when I read the heights. At visit 10 you get $10k$ modulo 70. At visit 20 you get twice that. Now $-3$ and $4$ agree at every visit you see. Their measurements differ.
+
+**What did the subtraction cost us?** The two signs of 35 gave the same measurement. Did the three heights themselves agree? At visit ten subtract the readings in the two directions.
+$$
+ q(350)-q(-350)=700b .
+$$
+We lost exactly the term we need to tell these directions apart. Is it zero?
+
+~~~sh
+python3 -B experiments/three_visits.py 35
+python3 -B experiments/three_visits.py 7 --stride 10
+~~~
+
+<!-- page -->
+
+## 18. How much of one reading?
+
+This time take just the height at visit one. How accurately must I give it to you to identify $k$, even if we never agreed on a bound for $|k|$?
+
+Here are the six squared lengths used to calibrate the ruler. Entries in the two outside columns of numbers are bounds in **millionths**. The middle columns tell how many copies to take for $a,b,c$.
+
+| Point | Lower | $a$ | $b$ | $c$ | Upper |
+|---|---:|---:|---:|---:|---:|
+| $P_1$ | 2379068 | $-25$ | $-20$ | 0 | 2394694 |
+| $P_2$ | 2682157 | 0 | $-90$ | 48 | 2697783 |
+| $P_3$ | 2288589 | 50 | $-90$ | 16 | 2304215 |
+| $P_1+P_2$ | 4815507 | 0 | 30 | 0 | 4831133 |
+| $P_1+P_3$ | 4500561 | 50 | $-10$ | 0 | 4516187 |
+| $P_2+P_3$ | 3272341 | 0 | 60 | $-12$ | 3287967 |
+
+Use §8 with five doublings and tail $8/4^5$. For the middle columns expand $H(iP_1+jP_2+lP_3)$ by §6. The coefficients of $H(P_1)$ and $H(P_1+P_2)$ are $i(i-j-l)$ and $ij$. Substitute $(-5,-6t,-10+2t)$. Using the upper bound whenever a negative multiplier calls for it gives
+$$
+ 279<a<282,\qquad -203<b<-197,\qquad 125<c<128 .
+$$
+
+Take integers $i<j$. Subtract the readings.
+$$
+ q(j)-q(i)=(j-i)\big(b+c(i+j)\big).
+$$
+If $i+j\le0$ the second factor is less than $-197$. If $i+j\ge3$ it exceeds 172. At $i+j=2$ it exceeds 47 and $j-i$ is even. At $i+j=1$ its magnitude is between 69 and 78. Here $j-i$ is odd. The [closest pair](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#a-single-height) is therefore 0 and 1.
+
+**Tell me an interval of width at most 64 containing the reading.** For $|k|\ge2$ we have $q(k)>20k^2$. The upper endpoint gives a finite list. Refine the six bounds, increasing the doublings and logarithm precision together. Discard a candidate when its interval misses yours. Every wrong one eventually goes. We can keep the last without deciding equality at an endpoint.
+
+For instance $201<q(1)<213$. The report $[192,256]$ therefore identifies step one. Try $[256,320]$. At visit ten in the previous experiment, $700b<0$. Even the direction was available to us before subtraction.
+
+**Did I keep my promise?** Try $[161900,161964]$ and $[162200,162264]$. At five doublings each leaves just $-35$. At six, the first has lost its last candidate. At eight, $162211<q(-35)<162237$, inside the second.
+
+~~~sh
+python3 -B experiments/one_height.py --between 161900 161964 --last 6
+~~~
+
+If I keep the ruler private, the separation still holds. But with $b=-200,c=126$ a reading of zero could mean step zero when $a=0$, or step one when $a=74$. And if we move our departure to $O$, even a perfect reading on the known curve loses the direction.
+
+<!-- page -->
+
+## 19. Where did I start?
+
+I tell you my departure at 5, 11, 13, 17 and 19. It is $O$ everywhere. Can you tell whether one height will distinguish all the steps?
+
+Certainly I could have started at $O$. Then steps $k$ and $-k$ always give the same height. Here is a second choice. Compute the orders of the old departure $S$ in the five groups.
+
+| Prime | 5 | 11 | 13 | 17 | 19 |
+|---|---:|---:|---:|---:|---:|
+| Order of $S$ | 1 | 1 | 1 | 12 | 14 |
+
+Take $U=84S$. All five replies are still $O$. On the new walk we have
+$$
+ H(U+tD)=84^2a+84bt+ct^2 .
+$$
+Try the subtraction of §18. A tie for two distinct integers $i,j$ requires $i+j=-84b/c$. Conversely, for any integer sum we can choose two distinct integers having that sum. I need to know whether this particular number is an integer.
+
+| Doublings | Lower bound on $-84b/c$ | Upper bound |
+|---:|---:|---:|
+| 5 | 130.694574 | 135.054592 |
+| 6 | 132.337016 | 133.427188 |
+| 7 | 132.743834 | 133.016375 |
+| 8 | 132.846007 | 132.914144 |
+
+At seven we still have to allow 133. At eight the number is more than $0.08$ from every integer. Since $c>125$, the readings at any two distinct integers are [separated by more than ten](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#a-change-of-departure). This uses the same six points. At stages seven and eight keep 66 and 68 leading bits, 19 and 20 terms of the logarithm series, and round the half-heights out to 13 and 14 decimal places before doubling them.
+
+~~~sh
+python3 -B experiments/one_height.py --departure
+~~~
+
+**Give me every height as well.** Choose between two journeys,
+$$
+ U+n(35D),\qquad -U+n(-35D).
+$$
+The two departures agree locally. The instructions differ by $70D$, invisible at all five primes. At every visit the two rational points are negatives of each other. Every height agrees, including the height at departure.
+
+Had you told me which departure was mine, one height would have given me the instruction. I have all the heights. I still cannot tell whether I went forwards.
+
+<!-- page -->
+
+## 20. May I choose my departure?
+
+Hand me **any** rational point $P$ on this curve. I must preserve all five of its local replies. I want a departure at which a height reading will identify my first step $kD$. I must choose before I hear $k$.
+
+I offer just two departures, $P$ and $P+U$. Adding $U$ changes none of the replies. Write
+$$
+ B=2\langle P,D\rangle,\qquad u=2\langle U,D\rangle=84b,\qquad c=H(D).
+$$
+The linear coefficients of the two rulers are $B$ and $B+u$. For the first ruler, a difference between two readings factors as
+$$
+ (j-i)\big(B+c(i+j)\big).
+$$
+I can promise a gap greater than five between **every two distinct instructions** if $|B+cz|>5$ for all integers $z$.
+
+**Suppose neither test succeeds.** There would be integers $r$ and $s$ with
+$$
+ |B+cr|\le5,\qquad |B+u+cs|\le5.
+$$
+Subtract. We get $|u+c(s-r)|\le10$. But $-u/c$ is more than $0.08$ from every integer and $c>125$. Thus at least one departure passes. The two failures were allowed different witnesses.
+
+**Which one shall we use?** For each linear coefficient $L$ [look for a single integer](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#choose-before-moving) $z$ giving
+$$
+ L+cz<-5,\qquad L+c(z+1)>5 .
+$$
+These two strict inequalities cover every integer, since the expression increases with $z$. If all the values miss $[-5,5]$, one consecutive pair must straddle it. Refine the height bounds for both departures together. Try the integers on either side of $-L/c$ once the bounds locate it strictly between them. Sooner or later one pair of tests succeeds. We need never settle the other.
+
+Try $P=P_2$. Already at five doublings the two sums 0 and 1 work at $P$ itself. For $P=O$ it takes eight in this calculation. Then the sums 132 and 133 work at $U$.
+
+~~~sh
+python3 -B experiments/prepare_walk.py -9 19
+python3 -B experiments/prepare_walk.py O --last 7
+python3 -B experiments/prepare_walk.py O
+~~~
+
+**Could I have made this choice from the five replies?** At $P=O$ I must move. At $P=-U$ I must stay, since moving would take me to $O$. In both cases every reply I receive is $O$.
+
+The five replies I promised to preserve cannot tell me which move to make.
 
 <!-- page -->
 

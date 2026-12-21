@@ -1,0 +1,95 @@
+#!/usr/bin/env python3
+"""Check each printed footnote against a named, compiled Rocq declaration."""
+from argparse import ArgumentParser
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[1]
+LINK = "https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#"
+PAPERS = ("which-ten", "start-at-the-other-end", "how-deep")
+NOTE = re.compile(r"\(\*\* Note: (.+?) \*\)\nTheorem (\w+)\b")
+DECL = re.compile(r"^(?:Lemma|Theorem|Corollary|Example|Definition) (\w+)", re.M)
+UNFINISHED = re.compile(r"\b(?:Admitted|admit|Axioms?|Parameters?|Conjectures?|"
+                        r"Abort|exact_no_check|vm_cast_no_check|native_cast_no_check)\b")
+REAL_AXIOMS = {"ClassicalDedekindReals.sig_forall_dec",
+               "FunctionalExtensionality.functional_extensionality_dep"}
+
+
+def check_notes(source, papers, guide):
+    """Claim text is reviewed alongside its theorem. Do not infer textual
+    equivalence from a green build. These comparisons catch later drift."""
+    remaining = {}
+    for match in NOTE.finditer(source):
+        text, name = match.groups()
+        if name in remaining or f"## {name}\n" not in guide:
+            raise ValueError(f"duplicate name or missing library entry for {name}")
+        section = guide.split(f"## {name}\n", 1)[1].split("\n## ", 1)[0]
+        line = source.count("\n", 0, match.end()) + 1
+        if f"(Connections.v#L{line})" not in section:
+            raise ValueError(f"link {name} directly to Connections.v#L{line}")
+        remaining[name] = f"{text} [Proof]({LINK}{name})"
+    if not remaining:
+        raise ValueError("no linked Rocq statements")
+    for title, paper in papers.items():
+        defs = re.findall(r"^\[\^(\w+)\]: (.+)$(?=\n\n|\n?\Z)", paper, re.M)
+        if not defs or paper.count("[^") != 2*len(defs) or "^[" in paper:
+            raise ValueError(f"{title} needs named one-line footnotes")
+        for name, body in defs:
+            if paper.count(f"[^{name}]") != 2 or remaining.pop(name, None) != body:
+                raise ValueError(f"check printed text, reference and proof for {title}/{name}")
+    if remaining:
+        raise ValueError(f"unprinted notes {sorted(remaining)}")
+
+
+def run(work, *args):
+    return subprocess.run(["rocq", *args], cwd=work, check=True, text=True,
+                          stdout=subprocess.PIPE).stdout
+
+
+def verify(work, source, client, kernel):
+    library = work/"Dovetail"
+    library.mkdir()
+    files = (library/"Connections.v", work/"ThreeVisits.v")
+    for src, path in zip((source, client), files):
+        if UNFINISHED.search(src):
+            raise ValueError(f"unchecked declaration in {path.name}")
+        path.write_text(src)
+    flags = ("-Q", "Dovetail", "Dovetail")
+    names = DECL.findall(source) + DECL.findall(client)
+    audit = "From Dovetail Require Import Connections.\nRequire Import ThreeVisits.\n"
+    audit += "".join(f"Print Assumptions {name}.\n" for name in names)
+    (work/"Audit.v").write_text(audit)
+    for path in files:
+        run(work, "compile", "-q", *flags, str(path.relative_to(work)))
+    output = run(work, "compile", "-q", *flags, "Audit.v")
+    used = set(re.findall(r"^([\w.']+)\s*:", output, re.M)) - {"Axioms"}
+    if used - REAL_AXIOMS or output.count("Axioms:") + output.count(
+            "Closed under the global context") != len(names):
+        raise ValueError(f"inspect Rocq dependencies\n{output}")
+    print(f"Rocq checked {len(names)} declarations. Assumptions:", *sorted(used))
+    if kernel:
+        run(work, "check", "-silent", *flags, "Dovetail.Connections", "ThreeVisits")
+
+
+def main():
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--paper", action="store_true",
+                        help="compile and audit before typesetting, omit separate kernel replay")
+    parser.add_argument("--use", type=Path, help="also compile your own client in a scratch directory")
+    args = parser.parse_args()
+    source = (ROOT/"Dovetail/Connections.v").read_text()
+    check_notes(source, {p: (ROOT/f"paper/{p}.md").read_text() for p in PAPERS},
+                (ROOT/"Dovetail/Connections.md").read_text())
+    with tempfile.TemporaryDirectory() as temp:
+        work = Path(temp)
+        verify(work, source, (ROOT/"clients/ThreeVisits.v").read_text(), not args.paper)
+        if args.use:
+            shutil.copyfile(args.use, work/"Reader.v")
+            print(run(work, "compile", "-q", "-Q", "Dovetail", "Dovetail", "Reader.v"), end="")
+
+
+if __name__ == "__main__":
+    main()

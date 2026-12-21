@@ -1,3 +1,4 @@
+import Client.Connections
 import Client.Depth
 import Client.Meeting
 import Client.Diagonals

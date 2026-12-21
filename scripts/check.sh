@@ -13,6 +13,7 @@ for folder in ("Dovetail", "clients", "reports/sol-15/work"):
         if re.search(r'\b(sorry|sorryAx|admit|axioms?|native_decide|native_compute|implemented_by|unsafe)\b', p.read_text()):
             sys.exit("unchecked Lean declaration or placeholder in "+str(p))
 PY
+./scripts/connections
 lake build Client
 for file in Dovetail/*.lean clients/Client/*.lean clients/Client.lean; do
     mod=${file#clients/}
@@ -22,6 +23,8 @@ audit=$(mktemp -d)
 trap 'rm -f "$audit/Audit.lean" "$audit/out" "$audit/small"; rmdir "$audit"' EXIT
 {
     echo "import Client"
+    for n in bend scored replay square; do echo "#print axioms Dovetail.Connections.$n"; done
+    for n in noDirection oneMore compare; do echo "#print axioms Client.Connections.$n"; done
     for n in reaches area cutoff; do echo "#print axioms Dovetail.Depth.$n"; done
     for n in east same blocked receipts; do echo "#print axioms Client.Depth.$n"; done
     for n in through failure recover; do echo "#print axioms Dovetail.Meeting.$n"; done

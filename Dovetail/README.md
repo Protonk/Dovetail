@@ -1,5 +1,7 @@
 # Use a proof
 
+[Three visits in Lean and Rocq](Connections.md) · [Try a new interval](Connections.md#use-the-proofs)
+
 Can two clocks with six and four positions show 5 and 3 together? Change the request to 0 and 1. The same function gives you a number in both cases. When can you use that number?
 
 From the repository root with the pinned Lean toolchain, run

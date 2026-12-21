@@ -17,3 +17,11 @@ Save each first reply before exchanging pages. Ask both readers for a question o
 For the same $S,D$, ask whether **one** full height $H(S+kD)$ can distinguish all integer instructions if the curve and departure are known. Its value is $a+bk+ck^2$ where $a=H(S)$, $b=2\langle S,D\rangle$, $c=H(D)$. Two different integers $k,l$ tie exactly when $k+l=-b/c$. If the ratio avoids the integers, the separation is at least $c$ times its distance from the nearest integer. At departure $O$ the signs certainly tie.
 
 Use the six heights of the first three $P_i$ and their pairwise sums. Keep the full logarithmic x-height. Freeze doubling stages 2 through 6, tail $8/4^j$, 64 leading bits and 18 terms in each logarithm with the positive remainder enclosed. Keep outward endpoints before and after forming linear combinations. Report an interval even when inconclusive.
+
+## A change of departure
+
+After the one-height calculation, keep all five places, including 19. Compare departures $O$ and $uS$ where $u$ is the least positive multiple killing $S$ at all five places. A direct order check gave $1,1,1,12,14$, hence $u=84$. For the same step $D$ the linear term becomes $84b$ and the quadratic term stays $c$. Check $-84b/c$ at doubling stages 5 through 8 against the nearest integers. At stage 6 the earlier bounds still allow 133. Keep all four intervals, whether the test settles or fails. Use the precision policy of the two width-64 tests. For the control $O$, opposite instructions have identical height.
+
+## Choosing before the step
+
+Having certified the shift $U=84S$, test two possible departures $P,P+U$. Their linear coefficients differ by $84b$. Since the distance from $84b$ to $c\mathbb Z$ exceeds 10, one has distance strictly greater than 5. Try $P=O$ and $P_1,\ldots,P_4$, in order. Give no instruction to the program. Show the first certified departure and two successive integer sums bracketing zero beyond the margins. Use doubling stages 5 through 8 and report unresolved cases if any. Reverse the departure change at $O$ as a negative control.

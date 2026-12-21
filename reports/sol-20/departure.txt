@@ -1,0 +1,10 @@
+5 1
+11 1
+13 1
+17 12
+19 14
+u = 84
+stage 5 -u*b/c, gap in millionths (130694574, 135054592) 0
+stage 6 -u*b/c, gap in millionths (132337016, 133427188) 0
+stage 7 -u*b/c, gap in millionths (132743834, 133016375) 0
+stage 8 -u*b/c, gap in millionths (132846007, 132914144) 10858567

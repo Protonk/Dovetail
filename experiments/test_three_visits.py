@@ -4,35 +4,15 @@ from fractions import Fraction as F
 from io import StringIO
 from itertools import product
 from pathlib import Path
+import re
 
 import gram_height as gh
 import one_height as one
 import three_visits as t
 from other_end import SIGNALS, pair
 from which_ten import P, SITES
-
-
-def plus(a, b):
-    """Independent chord calculation over Q, on the original equation."""
-    if a is None or b is None:
-        return b if a is None else a
-    x, y = a
-    u, v = b
-    if x == u and y+v+x == 0:
-        return None
-    m = F(3*x*x-2*x-79-y, 2*y+x) if x == u else F(y-v, x-u)
-    z = m*(m+1)+1-x-u
-    w = m*(x-z)-y-z
-    assert w*w+z*w == z**3-z*z-79*z+289
-    return z, w
-
-
-def rational(row):
-    point = None
-    for n, (x,y) in zip(row, P):
-        for _ in range(abs(n)):
-            point = plus(point, (x, y if n >= 0 else -x-y))
-    return point
+import prepare_walk as prep
+from prepare_walk import rational
 
 
 class Visits(unittest.TestCase):
@@ -114,6 +94,20 @@ class Visits(unittest.TestCase):
         self.assertLess(one.reading(35).hi, one.reading(-35).lo)
         self.assertEqual(one.reading(35, start=(0,)*4), one.reading(-35, start=(0,)*4))
 
+    def test_printed_six_heights(self):
+        text = (Path(__file__).resolve().parents[1]/'paper/how-deep.md').read_text()
+        table = text.split("## 18. How much of one reading?")[1].split("Use §8")[0]
+        # Each row gives the input interval and all three expansion weights.
+        rows = [tuple(map(int, re.findall(r"-?\d+", line.split("|", 2)[2])))
+                for line in table.splitlines() if line.startswith("| $P_")]
+        a, c, together = map(one.coefficients, (t.S, t.D, t.add(t.S,t.D)))
+        expected = [(lo, x, z-x-y, y, hi) for (lo,hi), x,y,z in
+                    zip((v.units(6) for v in one.inputs(5)), a,c,together)]
+        self.assertEqual(rows, expected)
+        lo, hi = (sum(min(w*l, w*u) for l, _, w, _, u in rows),
+                  sum(max(w*l, w*u) for l, _, w, _, u in rows))
+        self.assertTrue(-203*10**6 < lo < hi < -197*10**6)
+
     def test_window(self):
         for lo, step in [(256,0), (192,1), (576,-1)]:
             result, = one.decode(lo, lo+64)
@@ -128,3 +122,56 @@ class Visits(unittest.TestCase):
         for k in (0,1):
             v = one.reading(k)
             self.assertTrue(192 < v.lo <= v.hi < 320)
+
+    def test_promise(self):
+        for lo in (161900, 162200):
+            answer, = one.decode(lo, lo+64, last=None)
+            self.assertEqual((answer.step, answer.contained), (-35, False))
+        self.assertEqual(one.decode(161900, 161964, last=6), [])
+        answer, = one.decode(162200, 162264, last=8)
+        self.assertEqual((answer.step, answer.contained), (-35, True))
+        self.assertTrue(162211 < answer.height.lo <= answer.height.hi < 162237)
+
+    def test_hidden_departure(self):
+        out = StringIO()
+        with redirect_stdout(out):
+            one.departure()
+        first = Path(__file__).resolve().parents[1]/'reports/sol-20/departure.txt'
+        self.assertEqual(out.getvalue(), first.read_text())
+        start = t.scale(84,t.S)
+        for n in range(4):
+            point = t.add(start, t.scale(35*n,t.D))
+            for p in t.PLACES:
+                self.assertIsNone(t.reduce_at(p,start))
+                self.assertEqual(t.reduce_at(p,point), t.reduce_at(p,t.scale(-1,point)))
+            self.assertEqual(one.reading(35*n, start=start),
+                             one.reading(-35*n, start=t.scale(-1,start)))
+        for j in (7,8):
+            _, b, c = one.ruler(j, start=start)
+            ratio, gap = one.separation(b,c)
+            if j == 7:
+                self.assertTrue(ratio.lo < 133 < ratio.hi)
+            else:
+                self.assertTrue(F(13284,100) < ratio.lo <= ratio.hi < F(13292,100))
+                self.assertGreater(gap, 10)
+
+    def test_choose_before_departure(self):
+        out = StringIO()
+        with redirect_stdout(out):
+            prep.trial()
+        first = Path(__file__).resolve().parents[1]/'reports/sol-20/short.txt'
+        self.assertEqual(out.getvalue(), first.read_text())
+        self.assertIsNone(prep.prepare(None, last=7))
+        self.assertEqual(prep.prepare(None)[0], 'P+84S')
+        self.assertEqual(prep.prepare(P[1])[0], 'P')
+        with self.assertRaises(ValueError):
+            prep.prepare((0,0))
+        for p in (None, *P):
+            d = rational(t.D)
+            # Independent check against a direct height of P+D at low precision.
+            direct = prep.height(prep.plus(p,d), 2) - prep.height(p, 2) - prep.height(d, 2)
+            v = prep.linear_term(p,5)
+            self.assertLessEqual(max(direct.lo, v.lo), min(direct.hi, v.hi))
+            name, stage, z, low, high = prep.prepare(p)
+            self.assertLess(low.hi, -5)
+            self.assertGreater(high.lo, 5)

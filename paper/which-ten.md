@@ -18,7 +18,7 @@ Adding two more primes gives an impossible request that survives every power of 
 
 At 5 and 11 I want the point at infinity. At 13 I want $(5,10)$. At 17 may I have $(7,7)$? What if I ask for $(8,2)$ instead?
 
-All four replies must belong to **one rational point** of
+All four replies must belong to **one rational point** on Stein's curve
 $$
 E\colon y^2+xy=x^3-x^2-79x+289.
 $$
@@ -36,7 +36,9 @@ Put $R=P_3-3P_2$. Do the additions in the four small groups, writing $O$ for the
 | $R$ | $O$ | $(8,7)$ | $(1,11)$ | $(2,16)$ |
 | $2R$ | $O$ | $O$ | $(6,8)$ | $O$ |
 
-Start at $-5P_1-10P_3$. Its record is $(O,O,O,(7,7))$. Add $2R$. Only the reply at 13 changes. [Keep going.](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md) The tenth step takes you back to $O$ at 13.
+Start at $-5P_1-10P_3$. Its record is $(O,O,O,(7,7))$. Add $2R$. Only the reply at 13 changes. Step ten brings you back to $O$ at 13. Could I have been taking eleven steps at a time?[^replay]
+
+[^replay]: If positions agree in the record exactly modulo ten, changing the integer step $k$ to $11k$ preserves every reply. For the same ruler $q(t)=a+bt+ct^2$ it multiplies $q(0)-2q(10k)+q(20k)$ by 121. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#replay)
 
 Now start at $3P_1-7P_2+P_3-5P_4$. This gives the affirmative answer. Add $2R$ again.
 
@@ -54,8 +56,6 @@ Now start at $3P_1-7P_2+P_3-5P_4$. This gives the affirmative answer. Add $2R$ a
 | 9 | $(6,12)$ | $(9,12)$ |
 
 Between them these two columns contain every point at 13. Why can no other rational point put even one entry from the second column into the first?
-
-This is Stein's rank-four curve of conductor 234446. We prove the exclusion by reciprocity and follow the missing sign when a quadratic twist admits a forbidden record. How much of the rank and order of vanishing can reductions certify? We end back at 13, asking when we can promise a rational point to anyone whose replies pass a finite test.
 
 <!-- page -->
 
@@ -475,7 +475,9 @@ reduces to $O$ at all four earlier primes. At 19 it reduces to $(8,4)$ of order 
 
 **Back to the two columns.** Keep $O$ at 5 and 11. With $(7,7)$ at 17 we may pair any entry in the first column at 13 with any double at 19. With $(8,2)$ we may pair any entry in the second column with any non-double. Each choice at 17 gives $10\cdot14=140$ pairs.
 
-Walking by $2R$ alone reaches only 70. At 19 its reduction is $(8,7)$, the negative of $(8,4)$. The two periods 10 and 14 share a factor of two. To reach all the pairs from either starting point, use $2R+H$ to change only 13 and $H$ to change only 19.
+Walking by $2R$ alone reaches only 70. At 19 its reduction is $(8,7)$, the negative of $(8,4)$. The periods 10 and 14 share a factor of two.[^sampling] To reach all the pairs from either starting point, use $2R+H$ to change only 13 and $H$ to change only 19.
+
+[^sampling]: If positions agree in the record exactly modulo $m>0$, visits $0,h,2h$ for an integer $h>0$ distinguish integer steps exactly modulo $m/\gcd(m,h)$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#sampling)
 
 **Can we see this relation by reciprocity too?** One multiplier is
 $$

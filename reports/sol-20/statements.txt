@@ -1,0 +1,86 @@
+(** Three visits.  The curve supplies a record, its exact period and
+    the quadratic law for its height.  No analytic oracle is used here. *)
+From Stdlib Require Import ZArith Lia Reals Lra.
+
+Open Scope Z_scope.
+
+Definition track {X : Type} (r : Z -> X) (k : Z) (n : nat) : X :=
+  r (Z.of_nat n * k).
+
+Definition Exact {X : Type} (r : Z -> X) (m : Z) :=
+  forall i j, r i = r j <-> (m | i - j).
+
+Lemma history {X : Type} (r : Z -> X) (m : Z) (period : Exact r m) (i j : Z) :
+  (forall n, track r i n = track r j n) <-> (m | i-j).
+
+
+Definition effective (m h : Z) := m / Z.gcd m h.
+
+Lemma cancel_gcd (m h x : Z) (pm : 0 < m) :
+  (m | h*x) <-> (effective m h | x).
+
+
+Definition visits {X : Type} (r : Z -> X) (h k : Z) :=
+  (r 0, r (h*k), r (2*h*k)).
+
+Theorem sampling {X : Type} (r : Z -> X) (m h : Z)
+    (pm : 0 < m) (ph : 0 < h) (period : Exact r m) (i j : Z) :
+  visits r h i = visits r h j
+    <-> (effective m h | i-j).
+
+
+Definition determined (m a b : Z) (f : Z -> Z) :=
+  forall i j, a <= i <= b -> a <= j <= b -> (m | i-j) -> f i = f j.
+
+Lemma narrow (m a b : Z) (pm : 0 < m) (ab : a <= b) :
+    determined m a b (fun k => k) <-> b-a < m.
+
+
+Theorem boundary (m a b : Z) (pm : 0 < m) (ab : a <= b) :
+  determined m a b (fun k => k*k) <-> b-a < m \/ (b-a = m /\ a = -b).
+
+
+Open Scope R_scope.
+
+Definition second (x y z : R) := x - 2*y + z.
+Definition q (a b c x : R) := a + b*x + c*x*x.
+Definition score (a b c : R) (k : Z) :=
+  second (q a b c 0) (q a b c (10*IZR k)) (q a b c (20*IZR k)).
+
+Theorem bend (a b c x h : R) :
+  second (q a b c (x-h)) (q a b c x) (q a b c (x+h)) = 2*c*h^2.
+
+
+Lemma scored (a b c : R) (k : Z) : score a b c k = 200*c*(IZR k)^2.
+
+
+Lemma filtered {X : Type} (r : Z -> X) (m : Z) (period : Exact r m)
+    (f : X -> R) (k : Z) :
+  second (f (r 0%Z)) (f (r (m*k)%Z)) (f (r (2*m*k)%Z)) = 0.
+
+
+Theorem replay {X : Type} (r : Z -> X) (period : Exact r 10) (a b c : R) :
+  (forall n, track r 11 n = track r 1 n) /\ score a b c 11 = 121 * score a b c 1.
+
+
+Theorem no_rule {X : Type} (r : Z -> X) (m : Z)
+    (pm : (0 < m)%Z) (period : Exact r m) (a b c : R) (pos : 0 < c) :
+  ~ exists answer : (nat -> X) -> R,
+    (forall u v, (forall n, u n = v n) -> answer u = answer v) /\
+    (forall k, (0 < k)%Z -> answer (track r k) = score a b c k).
+
+
+
+(** For the fifth page, the caller supplies the quadratic gap. *)
+Theorem fifth (left right : R -> R) (K M C : R)
+    (gap : forall t, left t - right t = q K M (C/2) t) (x h : R) :
+  second (left (x-h)) (left x) (left (x+h)) -
+  second (right (x-h)) (right x) (right (x+h)) = C*h^2.
+
+
+(** The interval for the coefficients comes from six height bounds. The
+    point 0 and point 1 give the exceptional pair in increasing order. *)
+Theorem closest (a b c : R) (hb : -203 < b < -197) (hc : 125 < c < 128)
+    (i j : Z) (ordered : (i < j)%Z) :
+    ((i = 0 /\ j = 1)%Z /\ 69 < q a b c (IZR i) - q a b c (IZR j) < 78)
+    \/ 94 < Rabs (q a b c (IZR j) - q a b c (IZR i)).

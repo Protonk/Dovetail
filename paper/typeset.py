@@ -54,6 +54,7 @@ def article(source):
 
 
 def build(work, name):
+    subprocess.run([ROOT.parent / "scripts/connections", "--paper"], check=True)
     manuscript = ROOT / (name + ".md")
     source, pages, figures = article(manuscript.read_text(encoding="utf-8"))
     # Fix the timestamp at noon UTC on the draft date for reproducible local builds.

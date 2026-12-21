@@ -28,7 +28,7 @@ I have two more answers for you. They are $-10$ and $10$. What did I write after
 | $8$ | $9$ | $0$ | $-10$ |
 | $9$ | $0$ | $1$ | $10$ |
 
-On [the first page of *Which Ten?*](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md) we have a reason to write zero there. On the curve
+Here is a reason to write zero. On the curve
 $$
 E\colon y^2+xy=x^3-x^2-79x+289
 $$
@@ -191,7 +191,7 @@ In general, if the first nonzero moment is $m_r$, exactly the polynomials of deg
 
 ## 5. Make the signal from the curve
 
-Return to 13. We saw ten points. The other starting point in [*Which Ten?*](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md) gives ten more. To make our next measurement at 13, keep just the number 20.
+Return to 13. We saw ten points. Substitute $x=0,\ldots,12$ in $(2y+x)^2=4x^3-3x^2-316x+1156$. Count the square roots and include $O$. We get 20. Which ten we visited drops out of the next measurement.
 
 For an elliptic curve $C/\mathbb Q$ of conductor $N$, at each good prime $p$ put $a_p=p+1-\#C(\mathbb F_p)$, counting $O$. Here are two of the [point counts](https://github.com/Protonk/Dovetail/blob/main/notes/directions-run.txt) on our curve $E$.
 
@@ -311,7 +311,7 @@ The answer is $x=1$. At $-1$ we have the opposite difference. At zero each total
 
 The [drawing](https://github.com/Protonk/Dovetail/blob/main/experiments/other_end_figures.py) uses 128 terms, log positions from $-6$ to 6, binary64 arithmetic and Simpson quadrature at step $1/400$. The two sides were integrated separately. The bounds in §7 come from a different calculation.
 
-The twist by 118081 in [*Which Ten?*, §§10–11](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#10-which-prime-sees-only-doubles) gives another test. Its first two gaps vanish, its sign is positive and [its third gap](https://github.com/Protonk/Dovetail/blob/main/reports/one/bounds.md) lies between $145.759190$ and $196.293512$. At the centre on pass four we get exactly the same report of equality. At one the erased gap returns in full.
+Twist the curve on the first page by 118081. Its first two gaps vanish, its sign is positive and [its third gap](https://github.com/Protonk/Dovetail/blob/main/reports/one/bounds.md) lies between $145.759190$ and $196.293512$. At the centre on pass four we get exactly the same report of equality. At one the erased gap returns in full.
 
 Now take away that page too.
 
@@ -383,7 +383,9 @@ Take one more reading at $-1$. Each observer uses the three weights from the fir
 $$
  a-b=D_5(-1)-2D_5(0)+D_5(1)=C_2 .
 $$
-For the shifted signal we get $77/32$ and $-307/32$. Their difference is 12. Neither $K$ nor $M$ was needed. If we want $M$ as well, take half the difference of the gaps at 1 and $-1$.
+For the shifted signal we get $77/32$ and $-307/32$. Their difference is 12. Neither $K$ nor $M$ was needed.[^bend] If we want $M$ as well, take half the difference of the gaps at 1 and $-1$.
+
+[^bend]: For $q(t)=a+bt+ct^2$ the weights $1,-2,1$ at $x-h,x,x+h$ give $2ch^2$, independently of $x$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#bend)
 
 Adam Hyland's *The Watched Pot* (working draft, §2, p.2) asks a second difference to distinguish a quadratic from a line. Here even a very steep line must be allowed to pass for zero. Only the quadratic term is wanted.
 
@@ -461,7 +463,7 @@ Both degrees are at most $d$, so the first $j-1$ gaps vanish identically by diff
 
 Use the curve on the first page. We know the first two comparisons. Already $P_1,P_2$ are independent. The [low-order theorem on Wiles's p.4](https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf#page=4) would give rank at most one if $\rho\le1$. Thus $\rho\ge2$. The sign is $+1$. We may use the three formulas of §10 with $M=0$.
 
-The [independent calculations in *Which Ten?*, p.22](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#the-next-two-coefficients) give
+The [independent coefficient bounds](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#the-next-two-coefficients) give
 $$
  C_2=\frac{g''(0)}{2}=\frac{L''(E,1)}{2},\qquad
  |C_2|<3.02\cdot10^{-268},\qquad K=\frac{g^{(4)}(0)}{24}>8 .
@@ -489,7 +491,7 @@ Read $P_1,P_2,R$ at 17 and 11 in §1. At 17 the first two give $A,B$ and $R$ giv
 
 **Admit one more result.** Take [OpenAI, Theorem 1.2, p.2](https://github.com/openai/math/blob/da599f2cecbc41da346df8a6f7af76ef37f27771/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf#page=2) as an external input. Three independent points modulo torsion force the first three Taylor coefficients of $L(E,1+z)$ to vanish. Applying it to $P_1,P_2,D$ gives $C_2=0$. Reflection gives agreement through pass four. Pass five has constant gap $K>8$. Remove this input and the calculations leave three and five as possible first failures.
 
-**Give me the rational point.** Independently, the fourth direction and the [descent in *Which Ten?*](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#what-did-the-four-points-measure) give rank exactly four. So the four points in §1 generate a subgroup of finite index. Given $P$, enumerate integer tuples in increasing sum of absolute values until
+**Give me the rational point.** Independently, the fourth direction and the [cubic descent](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#what-did-the-four-points-measure) give rank exactly four. So the four points in §1 generate a subgroup of finite index. Given $P$, enumerate integer tuples in increasing sum of absolute values until
 $$
  mP=iP_1+jP_2+kU+\ell V,\qquad m>0 .
 $$

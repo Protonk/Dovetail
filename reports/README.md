@@ -4,6 +4,7 @@ To play, start with [a new deal](../onboarding/README.md). These records include
 
 | Try the question | Inspect what happened |
 |---|---|
+| [The same departure](sol-20/clock/page.md) or [three numbers](sol-20/ruler/page.md) | [Kit shifts the offer. Jo keeps just three visits.](sol-20/README.md) |
 | [How much paper did you need?](sol-19/drawing/page.md) | [Tess raises the bound and Rowan takes a line away](sol-19/README.md) |
 | [Did we bring all the points?](fable-07/README.md) | [Fable reads both papers](fable-07/first.md), [two mistakes cancel](fable-07/third.md), [how deep?](fable-07/fourth.md) |
 | [Which bit would you publish at departure?](sol-18/sitting.md#hazel-examines-the-host) | [Hazel's review](sol-18/sitting.md#the-published-review), [the oral examination and the missing opening](sol-18/README.md) |

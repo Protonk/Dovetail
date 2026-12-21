@@ -55,17 +55,18 @@ def log_mantissa(x, terms=18):
 LOG2 = log_mantissa(2)
 
 
-def log_positive(h):
-    if h < 1:
-        raise ValueError("positive integer required")
+def log_positive(h, *, bits=64, terms=18):
+    if h < 1 or bits < 1 or terms < 1:
+        raise ValueError("positive integer, precision and series length required")
     d = h.bit_length()-1
-    # Bracket h/2^d by adjacent dyadics, using at most 64 leading bits.
-    cut = max(d-63, 0)
+    # Bracket h/2^d by adjacent dyadics.
+    cut = max(d+1-bits, 0)
     unit = 1 << (d-cut)
     m = h >> cut
-    lo = log_mantissa(F(m,unit)).lo
-    hi = log_mantissa(F(m + int((m << cut) < h),unit)).hi
-    return LOG2.scale(d) + Interval(lo,hi)
+    lo = log_mantissa(F(m,unit), terms).lo
+    hi = log_mantissa(F(m + int((m << cut) < h),unit), terms).hi
+    log2 = LOG2 if terms == 18 else log_mantissa(2, terms)
+    return log2.scale(d) + Interval(lo,hi)
 
 
 # Coefficients in descending powers of u, homogenized to degree four.
@@ -127,13 +128,13 @@ def coordinate(x,m):
     return twice(*coordinate(x,m-1))
 
 
-def height(x,m):
+def height(x, m, *, bits=64, terms=18, digits=12):
     """Enclose the height of the origin divisor. Round out before polarization."""
     u,v = coordinate(x,m)
-    approx = log_positive(max(abs(u), v)).scale(F(1,2*4**m))
+    approx = log_positive(max(abs(u), v), bits=bits, terms=terms).scale(F(1,2*4**m))
     error = F(K,6*4**m)
-    a,b = (approx + Interval(-error,error)).units(12)
-    return Interval(F(a,10**12), F(b,10**12))
+    a,b = (approx + Interval(-error,error)).units(digits)
+    return Interval(F(a,10**digits), F(b,10**digits))
 
 
 @dataclass(frozen=True)

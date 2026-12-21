@@ -4,6 +4,10 @@ Run these from the repository root with Python 3.9 or later. Each command prints
 
 | Question | Command | Work with the answer |
 |---|---|---|
+| Can I name the square without knowing the step? | `python3 -B experiments/three_visits.py 35` | [Try shifting the offer or dropping arrivals](../Dovetail/Connections.md#boundary). |
+| Did the promised height occur? | `python3 -B experiments/one_height.py --between 161900 161964 --last 5` | Try 6 doublings, then [a second interval](../reports/sol-20/README.md#after-the-readings). |
+| Can I hide the departure? | `python3 -B experiments/one_height.py --departure` | [Give back every height](../paper/how-deep.md#19-where-did-i-start). |
+| Can I choose a departure before the instruction? | `python3 -B experiments/prepare_walk.py O` | Try `-9 19` as the two coordinates, or [check the two bounding sums](../Dovetail/Connections.md#choose-before-moving). |
 | Can I go east with a line missing? | `python3 -B experiments/two_squares.py --strip -3 2` | [Rowan's examination](../reports/sol-19/numbers/reply-2.md). Try seven lines instead. |
 | Which receipts force a date? | `python3 -B experiments/depth.py 13 19 --below 8 --exclude 3` | [Try it by hand](../paper/how-deep.md#14-keep-the-date), then change the index bound. |
 | Can two positions on page five recover a missing page? | `python3 -B experiments/other_end.py --rivals -1 1` | [Change both sites](../paper/README.md#start-at-the-other-end) or [try a third](../paper/start-at-the-other-end.md#12-may-i-charge-for-the-positions). |

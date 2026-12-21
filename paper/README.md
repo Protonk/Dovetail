@@ -2,6 +2,12 @@
 
 [Which Ten?](which-ten.pdf) · [Start at the Other End](start-at-the-other-end.pdf) · [How Deep?](how-deep.pdf)
 
+## Three visits
+
+Begin with [two dials](../Dovetail/Connections.md), or give two readers [one page each](../reports/sol-20/README.md). The traveller takes the same signed step at every visit. Ask what one arrival can tell us about three heights. To try the converse, print pp.18–21 of *How Deep?* separately. Keep pp.20–21 until the reader has settled what they know about the departure.
+
+The five numbered notes in the papers lead to the [Rocq statements](../Dovetail/Connections.v). Run `./scripts/connections` to check them and the [client](../clients/ThreeVisits.v). The exact English is kept beside each theorem. A changed sentence requires a fresh comparison of its hypotheses and conclusion with the formal statement. The check enforces the pairing and the text. It cannot do that reading for us.
+
 ## How Deep?
 
 [Draw the squares](how-deep.md) · [Typeset copy](how-deep.pdf) · [Try the envelope](how-deep.md#14-keep-the-date) · [First count](depth-first.txt) · [The students examine the author](../reports/sol-19/README.md)
@@ -251,6 +257,7 @@ Run `lake build Dovetail` once from the root. Put an import and a use in your ow
 
 | Import | Use with your own inputs |
 |---|---|
+| [`Dovetail.Connections`](../Dovetail/Connections.lean) | Apply the three weights to a Gram matrix along a walk. [Change the allowed steps](../clients/Client/Connections.lean). |
 | [`Dovetail.Depth`](../Dovetail/Depth.lean) | Decide integer reachability with `reaches`, compute the change in squared area with `area`, or use `cutoff` to terminate a search. [Arrows, strip and two receipts](../clients/Client/Depth.lean) take the arithmetic inputs as given. |
 | [`Dovetail.Meeting`](../Dovetail/Meeting.lean) | [Move the meeting place](../clients/Client/Meeting.lean) on each pass. Use `through` until the first gap and `recover` on three later readings from each side. |
 | [`Dovetail.LocalSigns`](../Dovetail/LocalSigns.lean) | Supply a parity law and [find an odd negative factor](../clients/Client/UsingLocalSigns.lean). The law comes from reciprocity in §6. |
@@ -283,6 +290,6 @@ The [offline script](../scripts/check.sh) builds the client, checks modules and 
 
 ## Rebuilding the typeset papers
 
-From the repository root, run `python3 paper/typeset.py` for *Which Ten?*. Add `start-at-the-other-end` or `how-deep` to build either companion. The optional PDF build uses Python 3.9+, Pandoc 3.12.1, XeLaTeX (TeX Live 2026), `rsvg-convert` and Poppler’s `pdffonts` and `pdfinfo`. If TeX cannot find the four DejaVu Sans Mono faces, set `DEJAVU_FONT_DIR` to the directory containing the TrueType files.
+From the repository root, run `python3 paper/typeset.py` for *Which Ten?*. Add `start-at-the-other-end` or `how-deep` to build either companion. Each build first compiles the connections with Rocq 9.3.0 and its standard library. The PDF build uses Python 3.9+, Pandoc 3.12.1, XeLaTeX (TeX Live 2026), `rsvg-convert` and Poppler’s `pdffonts` and `pdfinfo`. If TeX cannot find the four DejaVu Sans Mono faces, set `DEJAVU_FONT_DIR` to the directory containing the TrueType files.
 
 Each manuscript supplies the title, subtitle, linked byline, figures and page breaks. The build follows [Toromi’s article format](https://github.com/Protonk/toromi/blob/main/paper/build-lifetime.sh). It checks the page count against the manuscript and rejects missing characters, overflowing boxes and unembedded fonts before replacing the PDF.

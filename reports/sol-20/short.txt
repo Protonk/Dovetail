@@ -1,0 +1,5 @@
+None P+84S stage 8 sums 132 133 factors in millionths (-115614196, -107012632) (10858567, 19478685)
+(-10, 7) P+84S stage 8 sums 132 133 factors in millionths (-114446819, -105839396) (12025944, 20651921)
+(-9, 19) P stage 5 sums 0 1 factors in millionths (-35832706, -35551455) (90072706, 91541457)
+(-8, 23) P stage 5 sums -1 0 factors in millionths (-107841867, -106310616) (19251045, 19594796)
+(-7, 25) P stage 5 sums -1 0 factors in millionths (-120022221, -118459720) (7070690, 7445691)
