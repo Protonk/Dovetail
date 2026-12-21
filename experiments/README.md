@@ -43,7 +43,7 @@ Give [the listener](../docs/album.js) only the bass positions and the delay. Now
 
 [The performer](album.py) fixes $n=2$ and finds five turns by comparing adjacent counts. Bar A is recorded before either move. Each of the four possible B recordings begins two steps before its own turn. Every clip contains two downs followed by two ups. Listen for four pitched notes, then three clicks. The deeper pluck marks zero on a shared seven-beat count. [Why seven?](../Dovetail/Connections.md#two-turns-on-a-shared-count)
 
-The first command prints the shipped [score](../docs/score.js). The tests compare it byte for byte and replay all seven possible starting beats. The last command serves the site at [localhost](http://127.0.0.1:8000/).
+The first command prints the shipped [score](../docs/score.js). The tests compare it byte for byte and replay all seven possible starting beats. The last command serves the site on your machine at `http://127.0.0.1:8000/`.
 
 ~~~sh
 python3 -B experiments/album.py
