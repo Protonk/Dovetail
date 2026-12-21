@@ -1,0 +1,29 @@
+S = (-5, 0, -10, 0) D = (0, -6, 2, 0)
+5 S None D None order 1
+11 S None D None order 1
+13 S None D (6, 8) order 10
+17 S (7, 7) D None order 1
+19 S (8, 7) D (8, 7) order 14
+places (5, 11, 13, 17) period 10
+visit zero ((5, None), (11, None), (13, None), (17, (7, 7)))
+1 first ((5, None), (11, None), (13, (6, 8)), (17, (7, 7))) matches 1 through 10 True in units of H(D) 200
+11 first ((5, None), (11, None), (13, (6, 8)), (17, (7, 7))) matches 1 through 10 True in units of H(D) 24200
+71 first ((5, None), (11, None), (13, (6, 8)), (17, (7, 7))) matches 1 through 10 True in units of H(D) 1008200
+radius 4 first ((5, None), (11, None), (13, (8, 11)), (17, (7, 7))) Reading(steps=(4,), multipliers=(3200,))
+radius 5 first ((5, None), (11, None), (13, (7, 3)), (17, (7, 7))) Reading(steps=(-5, 5), multipliers=(5000,))
+radius 6 first ((5, None), (11, None), (13, (8, 7)), (17, (7, 7))) Reading(steps=(-4, 6), multipliers=(3200, 7200))
+places (5, 11, 13, 17, 19) period 70
+visit zero ((5, None), (11, None), (13, None), (17, (7, 7)), (19, (8, 7)))
+1 first ((5, None), (11, None), (13, (6, 8)), (17, (7, 7)), (19, (3, 7))) matches 1 through 70 True in units of H(D) 200
+11 first ((5, None), (11, None), (13, (6, 8)), (17, (7, 7)), (19, (3, 9))) matches 1 through 70 False in units of H(D) 24200
+71 first ((5, None), (11, None), (13, (6, 8)), (17, (7, 7)), (19, (3, 7))) matches 1 through 70 True in units of H(D) 1008200
+radius 34 first ((5, None), (11, None), (13, (8, 11)), (17, (7, 7)), (19, (11, 4))) Reading(steps=(34,), multipliers=(231200,))
+radius 35 first ((5, None), (11, None), (13, (7, 3)), (17, (7, 7)), (19, (1, 4))) Reading(steps=(-35, 35), multipliers=(245000,))
+radius 36 first ((5, None), (11, None), (13, (8, 7)), (17, (7, 7)), (19, (12, 1))) Reading(steps=(-34, 36), multipliers=(231200, 259200))
+1 three readings 7 162 567 second 250
+11 three readings 7 15462 61167 second 30250
+-35 three readings 7 152082 610407 second 306250
+35 three readings 7 154182 614607 second 306250
+offer -34 36 visit 1 step 36 Reading(steps=(-34, 36), multipliers=(231200, 259200))
+offer -35 35 visit 10 step 7 Reading(steps=(-35, -28, -21, -14, -7, 0, 7, 14, 21, 28, 35), multipliers=(0, 9800, 39200, 88200, 156800, 245000))
+offer -3 3 visit 10 step -3 Reading(steps=(-3,), multipliers=(1800,))

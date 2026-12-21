@@ -1,0 +1,3 @@
+I can go up to 33. Then the width is 68, less than the period 70. At 34 the endpoints $-34$ and $36$ give identical histories and different squares. They are still there in every larger offer.
+
+Here is my stronger claim. For a nonempty integer interval $[a,b]$ and period $m>0$, the square is determined for every possible record precisely when $b-a<m$, or $b-a=m$ and $a=-b$. At width $m$ only the two endpoints can collide. If the width exceeds $m$, both $a,a+m$ and $a+1,a+1+m$ collide, and they cannot both be pairs of opposites. The signed step itself is always determined precisely when $b-a<m$.

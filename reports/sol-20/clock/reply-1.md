@@ -1,0 +1,7 @@
+At visit \(n\) the ten-position dial shows \(nk\bmod 10\). The first three readings therefore fit every positive \(k=1+10t\), with \(t\geq0\). I might guess \(k=1\), but choosing \(11\) spoils that guess while preserving even every future reading. The number of ordinary steps stays hidden.
+
+With the second dial the first visit says that \(k-1\) is a multiple of both 10 and 14. Their least common multiple is 70. Now the possibilities are \(1,71,141,\ldots\). In the offered range \(1,\ldots,B\), \(B=70\) is safe and \(B=71\) is already unsafe. The two choices 1 and 71 give identical readings at every visit, because their difference in total steps at visit \(n\) is \(70n\). Later visits cannot rescue the instrument.
+
+My general result is that for any nonempty finite set of dial sizes, with least common multiple \(L\), two positive step lengths produce identical observations at every visit if and only if they differ by a multiple of \(L\). Necessity comes from visit one, and sufficiency from multiplying the difference by each visit number. Thus the consecutive offered range starting at one uniquely identifies every choice precisely when \(B\le L\).
+
+I took “safe” to mean that every choice in the offered range must be distinguishable. Even if safety meant distinguishing only the observed pair of first readings, the first collision here would still be 1 and 71. I assumed the experiment cannot change the sizes or pace during the observation.

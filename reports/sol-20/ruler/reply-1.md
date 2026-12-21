@@ -1,0 +1,7 @@
+At visits $j=0,10,20$ the positions are $x+jk$. Write the three readings as $A,B,C$. Expanding the quadratic gives $A-2B+C=200ck^2>0$. Thus the readings determine $ck^2$ exactly. If two travellers use the same fixed ruler and produce the same ordered triple, their steps must have equal absolute values. Even without knowing $c$, this rules out every different step magnitude on that ruler.
+
+The sign is ambiguous: reflecting all three positions about the vertex $-b/(2c)$ gives the same readings in the same order and reverses the step. A numerical magnitude is also ambiguous if I must allow different unknown rulers. For any nonzero integer $h$, take the starting position to be zero and the ruler to be $q(t)=A+(B-A-D/2)t/(10h)+Dt^2/(200h^2)$, where $D=A-2B+C$. It gives precisely the same triple with step $h$.
+
+Under the modulo-ten offer, the three sampled positions all have the same residue as the integer start, since the two increments are multiples of ten. Consequently every permitted replacement rule returns the same number three times regardless of $k$. Even comparing candidates with a common start cannot distinguish any steps.
+
+Reusable result: for a fixed positive-curvature quadratic ruler, equality of these ordered reading triples implies equality of step magnitudes. I had to decide whether comparisons were made on the same unknown ruler or across possible unknown rulers, and whether “step” included direction. The conclusions differ in those respects.
