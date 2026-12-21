@@ -1,0 +1,41 @@
+## Answer
+
+Exactly the integers $z\equiv33\pmod{44}$. The simplest is $z=-11$, which gives $273(K+22T)$.
+
+## How I got it
+
+Every $z$ makes the exchange, since $i=273$ is odd and $j=-546z$ is even. Holding 273 fixed, I went place by place:
+
+- **13, modulo $13^2$.** 13 divides both 247 and 481, so $K$ and $T$ lie in $E_1(\mathbb{Q}_{13})$, and so does $K-2zT$. The factor 13 in 273 moves it into $E_2$. Every $z$ works.
+- **19.** $K=O$ there, and $T\equiv(4,16)$ has order 3, which I checked last time. Since $3\mid546$, every $z$ works.
+- **47.** $K=34T$ (pp.67, 69), the group has order 56, the 2-part of $T$ has order 8, and $7\mid273$. So I need $8\mid 34-2z$, which means $z\equiv1\pmod4$, as p.75 says.
+- **127.** Since $13\mid273$ and $13K=O$, the $K$ term vanishes, leaving $546zT$. Because $546=2\cdot3\cdot7\cdot13$ has no factor 11, everything depends on whether $13T=O$.
+
+**The calculation at 127.** Here $d\equiv98$, so the curve is $y^2=x^3+87x^2+93x+103$. Reducing the packet's integers gives $K\equiv(91,85)$ and $T\equiv(66,102)$, which match your data, signs included. Then
+$$2T=(56,49),\ 3T=(115,32),\ 4T=(1,41),\ 5T=(4,91),\ 6T=(52,7),\ 7T=(62,34).$$
+I computed $6T$ and $7T$ two ways each and checked every point on the curve.
+- $x(6T)\neq x(7T)$, so $13T\neq O$.
+- $x(5T)\neq x(6T)$, so $11T\neq O$.
+
+So $T$ has order 143, and keeping 127 requires $11\mid z$.
+
+**Combining.** If you promised 19, the condition is $z\equiv1\pmod4$. If you promised 127, you also need $z\equiv0\pmod{11}$. Since I don't know which, I need both: $z\equiv33\pmod{44}$.
+
+Checking $z=-11$: at 47, $K+22T=56T=O$ outright. At 127, $546\cdot11=42\cdot143$, so the remaining term vanishes.
+
+The 2-adic bookkeeping of pp.73–75 cannot see this factor 11. At 13, 19 and 127 its condition $h_pK=2z\,h_pT$ reduces to $O=O$, with modulus 1. The constraint comes from the fixed multiplier, not from the class. This is the gap I flagged last time, now made concrete: 127 divides $D(13K)$, and 273 lacks the 11 in $h_{127}=143$.
+
+## Where I had to decide what the exercise meant
+
+1. **"Use $273(K-2zT)$."** I held 273 fixed. Under p.75's own rule ("keep the odd factors from the entire list") you would use $3003(K-2zT)$, and then every $z\equiv1\pmod4$ works. The whole answer depends on this reading.
+2. **"Without learning which promise."** I took this to mean the movement must be safe under both accounts, so it keeps both 19 and 127.
+3. **"Keep."** At 19, 47 and 127 I read it as modulo $p$; at 13 as membership in $E_2(\mathbb{Q}_{13})$.
+4. **Signs.** These matter only at 47, and your instruction settles them as $K=34T$. With $K=-34T$ the answer would be $z\equiv11\pmod{44}$.
+
+## A calculation for another student
+
+On $y^2=x^3+87x^2+93x+103$ over $\mathbb{F}_{127}$, start from $T=(66,102)$:
+- Compute $2T$, $3T$, $6T$ and $7T$, and decide whether $13T=O$.
+- Then find the smallest multiple of 273 that removes the condition on $z$ modulo 11.
+
+The points are listed above, and the multiplier is 3003.

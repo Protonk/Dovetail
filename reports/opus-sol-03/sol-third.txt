@@ -1,0 +1,23 @@
+The integers which work for either possible promise are
+
+\[
+\boxed{z=33+44n,\qquad n\in\mathbb Z.}
+\]
+
+I put \(W=273(K-2zT)\), with \(273=13\cdot21\).
+
+- **Exchange:** The coefficient of \(K\) is odd and that of \(T\) is even, as required.
+- **Modulo \(13^2\):** Both \(K\) and \(T\) already reduce to \(O\) modulo 13. Multiplication by 13 increases the valuation of the local parameter by at least one. Hence every \(z\) works through \(13^2\).
+- **At 19:** \(K=O\) and \(T\) has order three. Since 3 divides 273, every \(z\) works.
+- **At 47:** \(K=34T\), with \(T\) of order 56. We require \(56\mid273(34-2z)\). As \(\gcd(56,273)=7\), this is equivalent to \(z\equiv1\pmod4\).
+- **At 127:** \(13K=O\), so \(273K=O\). I computed \(11T=(122,52)\) and \(13T=(26,114)\). Neither is \(O\). Since the group order is \(143=11\cdot13\), \(T\) has order 143. Consequently we need \(143\mid546z\), or equivalently \(11\mid z\).
+
+Combining the final two conditions, write \(z=11s\). Then \(3s\equiv1\pmod4\), giving \(s\equiv3\pmod4\). The least positive solution is \(z=33\), producing the movement
+
+\[
+273(K-66T).
+\]
+
+I interpreted the forgotten promise as requiring a single movement guaranteed to work in either possible situation. The original \(13K\) did keep both 19 and 127, so observing that point cannot establish which agreement was obligatory.
+
+For another student, I would give the case \(z=1\). Ask them to calculate \(273(K-2T)\) at 127. It passes the condition at 47 and preserves the required precision at 13, but fails at 127 because \(11\nmid1\). This isolates the additional restriction arising from the forgotten promise.

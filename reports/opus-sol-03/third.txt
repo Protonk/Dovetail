@@ -1,0 +1,7 @@
+Please return to the last exercise on p.75 in your original reading. I used 13K. I promised to keep the whole reduction modulo 13² and the whole reduction at either 19 or 127. I have forgotten which.
+
+Which integers z permit me to use 273(K − 2zT) to keep 47 as well, without learning which promise I made?
+
+At 127 you may take as given that the group has order 143, K = (91,85), T = (66,102), and 13K = O. Use the same signed points and the same sense of exchange as before.
+
+Please show how you got all your answers. Where, if anywhere, did you have to decide what the exercise meant? Give me one calculation you would let another student try. Work from this message and your original two files alone, under the same reading conditions. No edits, links, web or other readers. Reply here in under 500 words.
