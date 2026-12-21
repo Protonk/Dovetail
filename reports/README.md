@@ -4,6 +4,7 @@ To play, start with [a new deal](../onboarding/README.md). These records include
 
 | Try the question | Inspect what happened |
 |---|---|
+| [Did we bring all the points?](fable-07/README.md) | [Fable reads both papers](fable-07/first.md), [two mistakes cancel](fable-07/third.md), [how deep?](fable-07/fourth.md) |
 | [Which bit would you publish at departure?](sol-18/sitting.md#hazel-examines-the-host) | [Hazel's review](sol-18/sitting.md#the-published-review), [the oral examination and the missing opening](sol-18/README.md) |
 | [Which journey did I make?](return/README.md) | [The two deals](sol-17/sitting.md), [both reviewers said “same”](sol-17/README.md), [the starting square](fable-06/README.md) |
 | [What was promised about the point?](opus-sol-03/invitation.txt) | [Sol and Opus change one prime](opus-sol-03/README.md) |

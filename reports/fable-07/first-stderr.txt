@@ -1,0 +1,3 @@
+  ***   at top-level: ...order(G,P),ellorder(G,Q),ellorder(G,V)]," ",[e
+  ***                                             ^---------------------
+  *** ellorder: impossible inverse in Fl_inv: Mod(0, 5).

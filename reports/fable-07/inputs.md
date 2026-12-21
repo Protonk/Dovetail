@@ -1,0 +1,9 @@
+# Can we account for the entire index?
+
+21 December 2026 · After [Fable’s third reply](third.md), before searching for the remaining primes or running the height enclosures.
+
+**389a1.** Keep $y^2+y=x^3+x^2-2x$, $P=(0,0)$ and $Q=(1,0)$. Change the second point to $3Q$. Read the full reductions at 3 and 5 separately and together. Test the first ten signed terms from the [first reply](first.md) by adding $P$. For the index, try the height bound from the two quartics $(1,0,4,-2,3)$ and $(0,4,4,-8,1)$. Their certificate gave 1728 as the largest row sum. Try to exclude height at most $1/4$ by enumerating primitive abscissas of size at most 20.
+
+**118081.** Keep the primed model and the positive points $K,T$ of [§11](https://github.com/Protonk/Dovetail/blob/17b91af/paper/which-ten.md#11-can-we-keep-47-fixed). Change the second point to $4T$. Use $x=X'/(4d)$ with $d=118081$. We just checked again that $4x^3-3x^2-316x+1156$ has no root modulo $d$. Hence $x$ must have a denominator divisible by $d$. Subtracting $24/3$ from $\log d$ should give a minimum squared length above $3.67$. With Fable’s plane bound and the trial determinant that should leave index below eight. Test 2 at 17 and 3 at 17 and 19 as in the paper. For 5 and 7 try good odd primes in increasing order through 200. Keep all lines until two readings exclude every nonzero coefficient pair modulo the candidate prime. If a prime fails to separate a line, retain the failure.
+
+Use $\lim 4^{-j}h_x(2^jP)$ on the diagonal, natural logs, six doublings on 389 and five on the twist. Enclose the determinants and the full real periods independently of the exploratory [PARI/GP run](first.gp). Take its finite Tamagawa products 1 and 2 as inputs. Compare with the two published coefficient intervals. Neither the height argument nor a test of generation may import the leading-coefficient formula.

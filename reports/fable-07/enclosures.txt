@@ -1,0 +1,14 @@
+389 finite x of size <= 20 -2 -11/9 -1 -3/4 0 1/16 1/9 1 10/9 5/4 3 4 6
+Outward endpoints in millionths. Natural x-heights, full periods.
+389 heights of first, second, sum (326313, 327616) (476040, 477343) (920103, 921406)
+det (151795, 153071) period (4980425, 4980426) finite factor 1
+product (756003, 762355) after multiplying the second point by 3 (6804033, 6861190)
+118081 heights of first, second, sum (24789799, 24805425) (25225112, 25240738) (44386796, 44402422)
+det (617318375, 618232195) period (8650, 8651) finite factor 2
+product (10680612, 10696424) after multiplying the second point by 4 (170889800, 171142770)
+ell 3 p 17 survivors [(0, 1)]
+ell 3 p 19 survivors [(1, 0)]
+ell 5 p 5 survivors [(1, 3)]
+ell 5 p 43 survivors [(1, 2)]
+ell 7 p 3 survivors [(1, 4)]
+ell 7 p 47 survivors [(1, 1)]
