@@ -1,0 +1,50 @@
+I can take on 1801 or 1877 separately, but I cannot take on 1787 while keeping the original promises. This holds whichever of the two possible second primes you promised.
+
+I used the integer \(z\) from p.73. To keep a prime \(p\), it must satisfy
+\[
+U=2zV,\qquad U=h_pK,\quad V=h_pT.
+\]
+The order of \(2V\) tells me the modulus.
+
+At 2467 and 4253, \(U=4V\) and \(V\) has order eight. At 883, \(U=4V\) again, but \(V\) has order sixteen. Thus the possibilities for the old promises are
+
+| Old promises | Requirement |
+|---|---|
+| 2467, 4253 | \(z\equiv2\pmod4\) |
+| 2467, 883 | \(z\equiv2\pmod8\) |
+
+Your original movement has \(z=2\). Both sets of promises are consistent with it, so knowing even the entire calculation cannot tell me which promise you made.
+
+For the three new primes I obtained the following.
+
+**1787.** Here \(U=O\) and \(2V\) has order eight. We need \(z\equiv0\pmod8\). This contradicts even the requirement from 2467 alone.
+
+**1801.** Adding successive copies of \(2V\), I obtain
+\[
+28V=(150,1558),\qquad36V=(150,243)=U.
+\]
+Since \(2V\) has order 32, the requirement is \(z\equiv18\pmod{32}\). This agrees with both possibilities for the old promises.
+
+I can therefore give you
+\[
+Q_{\rm new}=86571?
+\]
+More directly, with no multiplication of large integers required, take
+\[
+\boxed{Q_{\rm new}=(303\cdot519\cdot55\cdot27)(K-36T).}
+\]
+This keeps all three possible old places as well as 1801.
+
+**1877.** I get \(12V=(985,460)=U\). The order of \(2V\) is sixteen, so we need \(z\equiv6\pmod{16}\). This is consistent with 2467 and 4253, but inconsistent with 883.
+
+If the promise was 4253, take
+\[
+\boxed{Q_{\rm new}=(303\cdot519\cdot59)(K-12T).}
+\]
+If it was 883, there is no such movement. Therefore I cannot guarantee that I have kept your forgotten promise when accepting 1877.
+
+The distinction at 1801 that made me hesitate was the sign. The abscissa of \(28V\) already agrees with that of \(U\), but its ordinate is the negative. Reading abscissae alone would suggest the wrong residue and wrongly exclude the case involving 883.
+
+My impossibility claims also depend on the supplied basis modulo doubles. Repeatedly applying it lets us write every rational exchange as \(iK+jT+2^eN\), with \(i\) odd and \(j\) even. The last summand disappears after projecting to the relevant 2-primary groups, and multiplying by the inverse of \(i\) gives a single \(z\) for every prime. This covers movements beyond the explicit combinations I constructed.
+
+One point the earlier reading might obscure is that knowing the movement and knowing the promises are different pieces of information. Here the stronger congruence at 883 matters for a future request, even though your movement already satisfies it.

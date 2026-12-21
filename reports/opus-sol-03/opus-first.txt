@@ -1,0 +1,38 @@
+## How I decide (p.73)
+
+At each good odd prime write $\#G_p=2^{e_p}h_p$ and solve $h_pK=2z\,h_pT$ by walking multiples of $2h_pT$. Either no $z$ exists, or $z\equiv a \pmod m$ with $m=\operatorname{ord}(2h_pT)$. The exchange at 809/1321 forces class $K$ (p.67), and then one $z$ must serve every promised prime; conversely $H(K-2zT)$, $H=\operatorname{lcm}h_p$, keeps them all. So the question is only whether the new prime's congruence agrees with the stored one modulo the smaller modulus.
+
+**Your state.** $Q=2883045(K-4T)=H(K-2\cdot2T)$, so $z=2$. From the table, 2467 and 4253 both have $U=4V$ with $V$ of order 8 → $z\equiv2\pmod 4$ (your entry $b=2$). 883 has $U=4V$ with $V$ of order **16** → $z\equiv2\pmod 8$.
+
+The forgotten promise does matter: your stored modulus is 4 or 8. The point cannot recover it, because $2883045=\operatorname{lcm}(303,519,55)$ — your $H$ covers all three, so the movement fixes 4253 *and* 883.
+
+## 1787 — no
+
+$h=111$, $V$ of order 16, $U=h_pK=O$, so $z\equiv0\pmod 8$. Against 2467 alone: $0\not\equiv2\pmod4$. No, under either reading, and no later witness repairs it.
+
+## 1801 — yes
+
+$h=27$, $V$ of order 64. $U=(150,243)$ is not a listed multiple, so I walked. Doubling $U$ gives exactly $(1271,124)=8V$. Hence $2(U-4V)=O$ with $U\neq4V$, so $U-4V$ is the point of order two $32V$, i.e. $U=36V$. Then $2z\equiv36\pmod{64}$, so $z\equiv18\pmod{32}$ — and $18\equiv2\pmod 8$, so it clears both readings.
+
+$$Q=25947405\,(K-36T),\qquad 25947405=\operatorname{lcm}(27,303,519,55).$$
+
+Class $K$; fixes 1801, 2467, 4253 and 883.
+
+## 1877 — turns on what you forgot
+
+$h=59$, $V$ of order 32. Doubling $U=(985,460)$ gives $(1511,1740)=-8V=24V$, so $U-12V$ has order dividing two; it is not $16V$ (that would put $U$ at abscissa 894), so $U=12V$ and $z\equiv6\pmod{16}$. Now $6\equiv2\pmod4$ but $6\not\equiv2\pmod 8$.
+
+If the second promise was **4253**: yes, $Q=3092721(K-12T)$, $3092721=\operatorname{lcm}(59,303,519)$.
+If it was **883**: no, permanently. So I cannot answer yes until you tell me which.
+
+## Where I hesitated
+
+The table hands you $U$ as a listed multiple at 2467, 4253, 883 and 1787 — and deliberately not at 1801 or 1877. I reduced the curve myself ($y^2=x^3+554x^2+687x+819$ at 1801; $x^3+510x^2+574x+124$ at 1877), checked your $K,T$ multiples lie on it, and doubled $U$ by hand. Both landed on $\pm 8V$ exactly, which I read as a check rather than luck.
+
+I took the group orders on trust. They are what makes the 2-primary part cyclic, and cyclicity is what lets me say $U-4V=32V$ rather than some second point of order two. With a second one, 1801 would admit no $z$ at all.
+
+## What the argument misses
+
+p.70's "four values are necessary, two bits suffice" is a fact about *that table*, where every protected prime has 2-part exactly eight. Your promise set may contain 883, whose modulus is eight. Two bits say $b=2$, and two bits would answer 1877 yes. The thing worth storing is the congruence, not the entry; p.73 concedes the twelve selections "all start us with modulus four" but never warns that the entry stops being the right object once an off-table prime is promised. Your case is exactly that boundary.
+
+Second: the merge rule on p.73 handles only disagreeing residues. It never names the other refusal — a prime where the walk never meets $h_pK$, so no $z$ exists. 1787 would have been that case had $U$ not happened to be $O$.
