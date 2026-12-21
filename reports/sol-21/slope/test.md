@@ -1,0 +1,1 @@
+My test: x=0,h=1, K=10,M=2, C=1 or C=3. Triplets are (8.5,10,12.5) and (9.5,10,13.5), both positive and strictly increasing, both having central slope 2. The first admits a tie at visits -4 and 0, the second requires sum -4/3 and hence admits none. The host's answer passes the test independently: its triplets are (4,5,8) and (4.5,5,8.5), and the first has equal gaps at -2 and 0.

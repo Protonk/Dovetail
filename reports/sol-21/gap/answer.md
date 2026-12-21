@@ -1,0 +1,1 @@
+Put δ=dist(b,cℤ), so 0≤δ≤c/2, with c>0. If a nearest multiple is odd the minimum is δ. If even it is min(2δ,c−δ). At a tie the formulas coincide. Thus every b passes iff δ>5. All fail iff 2δ≤5 or c−δ≤5. The other admissible reports are ambiguous.

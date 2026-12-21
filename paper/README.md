@@ -6,7 +6,11 @@
 
 Begin with [two dials](../Dovetail/Connections.md), or give two readers [one page each](../reports/sol-20/README.md). The traveller takes the same signed step at every visit. Ask what one arrival can tell us about three heights. To try the converse, print pp.18–21 of *How Deep?* separately. Keep pp.20–21 until the reader has settled what they know about the departure.
 
-The five numbered notes in the papers lead to the [Rocq statements](../Dovetail/Connections.v). Run `./scripts/connections` to check them and the [client](../clients/ThreeVisits.v). The exact English is kept beside each theorem. A changed sentence requires a fresh comparison of its hypotheses and conclusion with the formal statement. The check enforces the pairing and the text. It cannot do that reading for us.
+Each numbered note leads to its [Rocq statement](../Dovetail/Connections.md). Run `./scripts/connections` to check them and the clients [ThreeVisits](../clients/ThreeVisits.v) and [HalfStep](../clients/HalfStep.v). The exact English is kept beside each theorem. A changed sentence requires a fresh comparison of its hypotheses and conclusion with the formal statement. The check enforces the pairing and the text. It cannot do that reading for us.
+
+## Half a step
+
+Try the readings $7,0,13$ on [pp.22–23](how-deep.md#21-which-three-readings-must-i-keep) of *How Deep?* or the two signals on [pp.15–16](start-at-the-other-end.md#14-which-two-visits-could-have-the-same-gap) of *Start at the Other End*. Keep the spacing and shift the starting position half a step. For a choice that has to serve twice, try [the paired replies](which-ten.md#did-we-prevent-a-tie) on p.80 of *Which Ten?* The [worked example](../Dovetail/Connections.md#paired_gaps) uses the three calculations together.
 
 ## How Deep?
 
@@ -110,7 +114,11 @@ The [figure readings](other-end-389.txt) are pass, position, left, right and gap
 | 75 | [What did the denominator keep?](which-ten.md#what-did-the-denominator-keep) Which number do we need alongside it? |
 | 76 | [May I keep 273?](which-ten.md#may-i-keep-273) Which choices work for both possible promises? |
 | 77 | [Which place needed the thirteen?](which-ten.md#which-place-needed-the-thirteen) Stop just before the last multiplication. |
-| 78–79 | What can be replayed independently? |
+| 78–79 | [Can eight marks replace forty rows?](which-ten.md#16-can-eight-marks-replace-forty-rows) What if you want to add the marks? |
+| 80–81 | [Did we prevent a tie?](which-ten.md#did-we-prevent-a-tie) Which paired records could hide one? |
+| 82–83 | [Which of four readings shall I keep?](which-ten.md#which-of-four-readings-shall-i-keep) Can one choice serve several subgroups? |
+| 84 | [May I use your working rule twice?](which-ten.md#may-i-use-your-working-rule-twice) Must I decide both questions now? |
+| 85–86 | What can be replayed independently? |
 
 ## What to replay
 

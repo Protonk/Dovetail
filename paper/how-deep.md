@@ -691,6 +691,55 @@ The five replies I promised to preserve cannot tell me which move to make.
 
 <!-- page -->
 
+## 21. Which three readings must I keep?
+
+In §20 I asked for a gap greater than five. On a strip with $c=10$, try the two linear coefficients $B=3$ and $B=13$. Both are at distance three from the nearest multiple of $c$. Is the smallest gap the same?
+
+For any ruler $q(t)=a+Bt+ct^2$ with $c>0$, choose an integer $m$ nearest to $-B/(2c)$. Either will do at a halfway point. The reading at $m$ is at most either neighbour. Put $L=B+2cm$. Then $-c\le L\le c$ and
+$$
+ q(m+t)=q(m)+Lt+ct^2 .
+$$
+The three gaps among $m-1,m,m+1$ are $c-L$, $c+L$ and $2|L|$. For any two positions $m+i<m+j$ their gap is
+$$
+ (j-i)|L+c(i+j)|.
+$$
+When $i+j\le-1$ this is at least $c-L$. When $i+j\ge1$ it is at least $c+L$. At sum zero the positive difference $j-i$ is even, hence at least two. So **the least of the three gaps is the least among all distinct integer positions.**[^three_gaps] For the two strips above the answers are six and three. A gap of exactly five fails the promise.
+
+[^three_gaps]: For a quadratic ruler with positive quadratic coefficient and an integer position $m$ whose reading is at most either neighbour, every gap between distinct integer positions exceeds a given real threshold if and only if all three pairwise gaps among $m-1$, $m$ and $m+1$ exceed that threshold. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#three_gaps)
+
+**Try the old ruler on a new departure.** Keep the curve and $D$ from §17. Set $P=-3P_1$. The six bounds at five doublings give $-4<B<-3$ and $125<c<128$. We can keep $m=0$. The readings at steps $-1$ and $1$ have gap $2|B|$, between six and eight. The other two gaps exceed 121. Vera can certify staying here, even though the sufficient test in §20 fails at sum zero.
+
+Now set $R=P_3-3P_2$, so $D=2R$. Adding $R$ to this departure changes the linear coefficient to $B+c$ exactly by the height law. The middle remains at zero. The gap between steps $-1$ and zero is $|B|$, strictly between three and four. The distance to a multiple of $c$ has stayed the same.
+
+Give the program the three readings at $-1,0,1$ for the strip with $a=0,B=3,c=10$. You get the sharp minimum and a pair attaining it. Try also a strip whose minimum is exactly five.
+
+~~~sh
+python3 -B experiments/gaps.py 7 0 13
+python3 -B experiments/gaps.py 15/2 0 25/2
+~~~
+
+At higher precision we can enclose the three gaps and compare them with five. A strict pass or a strict failure has a finite certificate. A gap exactly five is a failure, even if the intervals alone never certify the equality. The preparation in §20 still supplies a terminating search for a departure with a strict pass.
+
+<!-- page -->
+
+## 22. May I keep the half step secret?
+
+Suppose you must give the same answer, stay or move by $U$, at two possible departures $P$ and $P+R$. I may ask for heights at any two distinct integer positions on the first chosen walk, and do the same on its half-step partner. You owe me gaps greater than five within each grid. Moving by $U$ preserves the five replies at each departure. The two possible departures themselves can give different replies at those primes.
+
+Adding $R$ shifts the argument of the ruler by one half. It keeps the quadratic coefficient $c$ and changes the linear coefficient $B$ to $B+c$. For any sum $z$ that is odd, two consecutive integer positions on the first walk have sum $z$. Their gap is exactly $|B+cz|$. For even $z$, use two consecutive integer positions on the second walk with sum $z-1$. Their gap is again exactly $|B+cz|$.
+
+So the original test of §20 is now necessary as well as sufficient. On both walks all gaps exceed five precisely when $|B+cz|>5$ for every integer $z$.[^paired_gaps]
+
+[^paired_gaps]: Let $q$ be a quadratic ruler with positive quadratic coefficient $c$ and linear coefficient $b$. For a nonnegative threshold $d$, every gap between distinct integer positions exceeds $d$ on both $q$ and the ruler obtained by shifting its argument by one half if and only if $|b+cz|$ exceeds $d$ for every integer $z$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#paired_gaps)
+
+Keep the three readings from §21 at the centre $m$. Since $-c\le L\le c$, the minimum of $|L+cz|$ over integer $z$ is the least of $c-L,c+L,|L|$. Sums less than $-1$ or greater than $1$ cannot improve it. Thus when you owe me separation on both grids, compare the two centre-to-neighbour gaps and half the outside gap with five. For readings $7,0,13$ these are 7, 13 and 3. The last comparison fails.
+
+Try the example of §21. Staying gives $P=-3P_1$ a minimum gap between six and eight. Staying gives its half-step partner $P+R$ a minimum gap between three and four. A common instruction therefore has to be move. If we move both, the new departures are $P+U$ and $P+U+R$. The same calculation applies with $B+u$ in place of $B$. By §20 one of the two linear coefficients $B$ and $B+u$ satisfies the unweighted test. Here it must be $B+u$.
+
+The unweighted test is invariant under replacing $B$ by $B+c$. Giving me either actual candidate therefore lets §20 certify the same common choice before I learn the actual departure or the step. A common local mark alone supplies no such height test. Read the coefficient $a$ of $R$ at 13 modulo 20 and the coefficient $b$ of $(5,50)$ at 53 modulo 16, where the other generator at 53 is $(0,17)$. At $P=-3P_1$ the two coefficients are $(18,13)$, giving $b-2a=1$ modulo eight. Adding $R$ adds $(1,2)$ to them, so the mark is still one at $P+R$. The rule that moves precisely at mark zero would stay at both and fail on the latter.
+
+<!-- page -->
+
 ## What to keep with the paper
 
 **Give someone one page.** For the drawing give the first page with its grid. For the envelope give §14 with [`depth.py`](https://github.com/Protonk/Dovetail/blob/main/experiments/depth.py). Ask the reader to set you a question whose answer they can test. [Tess and Rowan](https://github.com/Protonk/Dovetail/blob/main/reports/sol-19/README.md) asked the questions in §§1 and 15. Rowan pointed out that a copy of our table giving the index of $K,4T$ would defeat the exercise even if we covered the answer for $K,T$.

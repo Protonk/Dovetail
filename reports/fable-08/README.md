@@ -64,3 +64,5 @@ The printed intervals leave the perpendicular condition open. Fable's question a
 We also keep the narrower claim from our invitation about applications. We have established no cryptographic application. This calculation cannot rule out every possible application.
 
 The first sitting ended with seven reads and a clean desk. The invitation and answer match the native transcript and Berman’s receipt. Berman listed no denials or limitations. The native record separately identifies the change of model. We sent no follow-up.
+
+On 21 December 2026 the host closed and verified `episodes/dovetail-eight-6qljdar3` with SHA-256 `f945c18693ce8be036ee9c137158d8233dd8c6e7e53f501589654ec646dfb03f`. Both model versions appear in that one sitting. [Three Sol readers](../sol-21/README.md) subsequently worked on the papers.

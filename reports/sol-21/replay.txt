@@ -1,0 +1,52 @@
+$ python3 -B experiments/paired.py
+13: 20 points, all on the R clock
+53: 64 points, coordinates modulo 16 and 4; R=(2,0)
+R table: 40 rows; all 1280 pairs tested
+All 1280 pairs have rational witnesses; generator coordinates [(14, 1, 2), (16, 13, 2), (9, 9, 2), (18, 10, 1)]
+Rational witnesses: 8P1=12R and J=4P1+24R locally
+Rational labels of kP1: [0, 5, 2, 7, 4, 1, 6, 3]
+Parity collision at O and -J; zero flag loses addition
+
+$ python3 -B experiments/paired.py --point -3 0 0 0
+Reader's mark: 1
+Instruction: stay
+Final mark: 1
+
+$ python3 -B experiments/paired.py --point -3 -3 1 0
+Reader's mark: 1
+Instruction: stay
+Final mark: 1
+
+$ python3 -B experiments/reflection.py
+half F B -12 12 sum 1 even grid none 2 mod 3 grid -1
+third F B -8 12 sum none even grid none 2 mod 3 grid none
+scaled third F B -12 18 sum none even grid none 2 mod 3 grid none
+constant F B 0 0 sum all even grid all 2 mod 3 grid all
+linear F B 2 0 sum none even grid none 2 mod 3 grid none
+single impulse (Fraction(2, 3), Fraction(7, 12)) actual tie True
+
+$ python3 -B experiments/gaps.py 7 0 13
+one grid: minimum 6 at -1, 1 on the first grid; strictly greater than 5: True
+both grids: minimum 3 at -1, 0 on the half-shifted grid; strictly greater than 5: False
+
+$ python3 -B experiments/gaps.py 15/2 0 25/2
+one grid: minimum 5 at -1, 1 on the first grid; strictly greater than 5: False
+both grids: minimum 5/2 at -1, 0 on the half-shifted grid; strictly greater than 5: False
+
+$ python3 -B experiments/test_gaps.py
+paired labels 1, 1; stay; signed F in (-8,-6), B in (250,256)
+z=0 fails paired threshold 10, partner gap in (3,4)
+stage 5, B = Interval(lo=Fraction(-497858103423, 125000000000), hi=Fraction(-23791912713, 7812500000)) c = Interval(lo=Fraction(7869088228233, 62500000000), hi=Fraction(3177322791297, 25000000000))
+gap at P in (6,8); gap at P+R in (3,4)
+
+$ python3 -B experiments/four_marks.py
+subgroups 22 feasible 7
+number of sufficient labels -> number of subgroups [(0, 15), (1, 4), (2, 2), (4, 1)]
+nonempty feasible families 127; compatible chains 21
+two adaptive queries suffice; three fixed queries are necessary and sufficient
+choices [0] [1] opposing requirements at (0, 2) and (4, 2)
+choices [0] [2] opposing requirements at (0, 1) and (4, 1)
+choices [0] [3] opposing requirements at (0, 2) and (4, 2)
+choices [1] [2] opposing requirements at (0, 2) and (4, 2)
+choices [1] [3] opposing requirements at (2, 1) and (6, 1)
+choices [2] [3] opposing requirements at (0, 2) and (4, 2)

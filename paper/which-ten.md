@@ -2590,6 +2590,168 @@ Change 1 to 13. In the first row I needed the thirteen at 127. In the second I n
 
 <!-- page -->
 
+## 16. Can eight marks replace forty rows?
+
+Take the original curve $y^2+xy=x^3-x^2-79x+289$ again. Set $R=P_3-3P_2$, $S=-5P_1-10P_3$, and $J=84S$. At 5, 11, 13, 17 and 19 the movement $J$ is zero. We are allowed to inspect 13 and 53 before choosing to stay or add $J$. We owe no promise at 53.
+
+| Prime | $R$ | Order | $J$ |
+|---:|---|---:|---|
+| 13 | $(1,11)$ | 20 | $O$ |
+| 53 | $(17,13)$ | 8 | $(27,12)=2R$ |
+
+As $n$ runs from 0 through 39, the common multiples $nR$ give forty different pairs of replies. Call this table $F$. Move if the arrival is on $F$, otherwise stay. Since $J$ has indices 0 and 2, which disagree modulo four, the final pair always lies outside $F$. This is [the earlier table](https://github.com/Protonk/Dovetail/tree/main/reports/fable-08). It needs just one yes/no mark if someone else looks up the entry for us. A single bit can give the choice directly, whether or not the rule reports membership of $F$.
+
+Can we keep marks that add when the author adds two arrivals? On the two clocks read the difference of the indices modulo four. The movement adds two. Move on zero. A reading of the parity alone leaves these two possibilities together.
+
+**An arrival outside the clock.** All twenty points at 13 are on our clock. At 53 there are sixty-four, of which only eight belong to the clock. Even the four original rational points give replies at 53 outside it. Take two new hands, $Q=(5,50)$ and $W=(0,17)$ at 53. Their orders are sixteen and four. Their $16\cdot4$ sums are distinct, and $2Q=R$.
+
+The actual replies give coordinates $a$ modulo 20 at 13 and $(b,c)$ modulo $(16,4)$ at 53, multiplying $R$ and $(Q,W)$ respectively. Keep just
+$$
+L=b-2a\pmod8.
+$$
+The reading adds because both 16 and twice 20 are divisible by eight. Adding $R$ changes $(a,b)$ by $(1,2)$ and leaves $L$ unchanged. Every entry of $F$ has $L=0$. Adding $J$ changes the reading by four. Move on zero and the final reading is always nonzero.[^paired_exchange]
+
+[^paired_exchange]: For integer coordinates $a,b$, keep the residue of $b-2a$ modulo eight and add four to $b$ precisely when this reading is zero. The reading is unchanged by adding one to $a$ and two to $b$, and after the choice it is nonzero for every arrival. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#paired_exchange)
+
+The conclusion applies to arbitrary local pairs, hence to all rational arrivals. It allows more moves than the forty-row test. For example, the rational point $M_0=P_1+P_2+5P_4$ has coordinates $(0,0,1)$. Adding $M_0$ to any rational arrival changes only the forgotten $W$ coordinate.
+
+<!-- page -->
+
+## Can you make the marks add?
+
+The coordinates can be found by successive additions.
+
+| Rational point | $a$ at 13 | $b,c$ at 53 | $L$ |
+|---|---:|---|---:|
+| $P_1$ | 14 | 1, 2 | 5 |
+| $P_2$ | 16 | 13, 2 | 5 |
+| $P_3$ | 9 | 9, 2 | 7 |
+| $P_4$ | 18 | 10, 1 | 6 |
+
+In fact all 1,280 pairs arrive. In the first two coordinates $P_1$ has order eighty. Neither $P_3$ nor $2P_3$ belongs to its cyclic group: the first coordinate forces an even multiple of $P_3$, while for the double the second coordinate forces an even multiple of $P_1$, which disagrees in the first coordinate modulo four. Also $4P_3=4P_1$ in these two coordinates. Thus $iP_1+jP_3+kM_0$ gives every pair for $0\le i<80$, $0\le j,k<4$. All eight marks already arrive on $kP_1$ for $0\le k<8$. Suppose we read an additive mark $f$ from the paired local replies of any rational arrival, in an abelian group. We may choose to stay or move by a rule on that mark alone.
+
+If $f(J)$ equals $f(kR)$ for any integer $k$, compare the rational departures $-J$ and $-kR$. Their marks agree. Staying at $-kR$ leaves an entry on $F$, and moving from $-J$ gives $O$, also on $F$. No common choice can guarantee escape.
+
+Regard two marks as equivalent when their difference is a multiple of $f(R)$. Denote the resulting marks by bars. The paired local coordinates give
+$$
+8P_1=12R,\qquad J=4P_1+24R
+\quad\text{at both primes.}
+$$
+The first gives $8\overline f(P_1)=0$. The second gives $4\overline f(P_1)=\overline f(J)\ne0$. Hence $\overline f(P_1)$ has order eight.[^eight_distinct] Its eight multiples are all distinct, so the ordinary marks on the eight rational arrivals $kP_1$ must differ. Eight are necessary and the preceding reading suffices.
+
+[^eight_distinct]: Suppose a reading on the integers has period eight, equality of readings persists under every common integer translation, and the readings at zero and four differ. Then the eight readings at integers zero through seven are pairwise distinct. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#eight_distinct)
+
+**Delete a mark.** Parity, or even the reading modulo four, identifies $O$ and $-J$. Staying at one and moving from the other would leave $O$. If we just keep the zero flag of $L$, both $P_1$ and $-P_1$ have nonzero labels. The flag of $P_1+P_1$ is nonzero and the flag of $P_1-P_1$ is zero. The two input flags agree across these two additions. Thus one bit suffices to give the instruction while failing the addition test.
+
+~~~sh
+python3 -B experiments/paired.py
+python3 -B experiments/paired.py --point 1 1 0 5
+python3 -B experiments/paired.py --coords 0 0 0
+~~~
+
+Try the last two arrivals. The reader gets the additive mark, the chosen instruction and the final mark. The author supplies either point coefficients or local coordinates. The program checks the orders, the local group tables, both rational witness equalities and every one of the 1,280 arbitrary local pairs.
+
+<!-- page -->
+
+## Did we prevent a tie?
+
+At departure $A$ compare the full canonical logarithmic $x$-heights of $A+iD$ and $A+jD$, with $D=2R$ and distinct integers $i,j$. Set $C=H(D)>0$ and
+$$
+e(A)=\frac{2\langle A,D\rangle}{C}.
+$$
+Using the bilinear form of the canonical quadratic height, their signed difference is
+$$
+H(A+iD)-H(A+jD)=(i-j)C\big(e(A)+i+j\big).
+$$
+As any integer is a sum of two distinct integers, a tie occurs exactly when $e(A)$ is an integer. Also $e(R)=1$ by $D=2R$. So the departures at which a tie can occur are exactly $nR+Z$ for integers $n$ and rational points $Z$ with $e(Z)=0$.
+
+**A condition on all rational departures.** The eight-mark rule will avoid every tie exactly when every rational $Z$ with $e(Z)=0$ has $L(Z)=0$. Indeed, under that condition, any point admitting a tie must have label zero, by additivity and invariance under $R$. The rule always produces a nonzero final label. Conversely, if a perpendicular rational point $Z$ has nonzero label, the rule stays there and the opposite steps $-1,1$ tie.
+
+We have yet to establish the condition on rational perpendicular points. The forty-row test would require every such point to land on $F$, which implies this condition because every entry of $F$ has label zero.
+
+The lower bound of eight marks applies even if the requested guarantee is height separation on all rational departures. In the earlier collision between $-J$ and $-kR$, moving from the former produces $O$ and staying at the latter leaves an integer multiple of $R$. Both admit height ties. Thus an additive reader giving this guarantee must again separate the mark of $J$ from the subgroup generated by the mark of $R$. This lower bound leaves the guarantee open.
+
+**Try a gap greater than five.** Take $P=-3P_1$. Both $P$ and $P+R$ have label 1, so this rule stays on either. At five doublings the six full heights give $-4<B<-3$ and $125<C<128$, where $B=2\langle P,D\rangle$. For a gap with $i+j\le-1$ the factor $|B+C(i+j)|$ is at least $C-B$. For $i+j\ge1$ it is at least $C+B$. At sum zero the step difference is even and at least two, so the gap is at least $2|B|$. Hence at $P$ every gap exceeds five. But the linear coefficient at $P+R$ is $B+C$, and the gap between $-1$ and zero is $|B|<4$. This defeats the particular rule's stronger promise. It leaves the question about ties open. The bounds use 64 leading bits and 18 logarithm terms with their positive tails bounded, rounding half-heights out at twelve decimals and doubling. The full-height omitted tail is bounded by $8/4^5$. Replay with [the gap tests](https://github.com/Protonk/Dovetail/blob/main/experiments/test_gaps.py).
+
+<!-- page -->
+
+## Could a different rule on the full pair succeed?
+
+Keep both $L$ and the forgotten coordinate $c$. Write $q(A)=(L(A),c(A))$ for a rational point $A$. We add these readings modulo eight and modulo four respectively. All 32 readings arrive. The forty rows of $F$ give $(0,0)$ under this reading. Each of the 32 readings has forty full paired records, so the records giving $(0,0)$ are exactly $F$.
+
+Let $K$ be the group of rational points $Z$ with $e(Z)=0$. Keep the set of readings $B=\{q(Z):Z\in K\}$. This is a subgroup. The shift has reading $s=q(J)=(4,0)$.
+
+**Which full records can admit a tie?** Precisely those whose new reading belongs to $B$. If $e(A)$ is integral, subtract $e(A)R$ to obtain a point in $K$ with the same new reading. Conversely suppose a full record has the new reading of some $Z\in K$. Its difference from the full record of $Z$ belongs to $F$. Thus the record is attained by a rational point $Z+nR$, which admits a tie.
+
+**Can any choice on the full replies work?** Exactly when $s$ lies outside $B$. If that condition holds, move on readings in $B$ and stay otherwise. Every resulting reading lies outside $B$, for otherwise $s$ would belong to this subgroup too.
+
+If $s\in B$, then so is $-s$. Choose a rational perpendicular $Z$ with $q(Z)=-s$. The full replies of $-J$ and $Z$ differ by an entry of $F$. Consequently some rational point $Z+nR$ has exactly the full replies of $-J$. On the former departure staying admits a tie. On the latter moving produces $O$ and also admits a tie. We cannot give these two departures opposite answers using their identical replies.
+
+This obstruction concerns actual rational departures. We have yet to decide whether such a perpendicular exists.
+
+<!-- page -->
+
+## Which of four readings shall I keep?
+
+If $s$ lies outside $B$, its only element with second coordinate zero must be $(0,0)$. Indeed, every nonzero subgroup of the first clock contains four. Hence the second coordinate distinguishes all elements of $B$. There are only three cases.
+
+* If $B$ has order four it is generated by some $(u,1)$ with $u$ even.
+* If $B$ has order two it is generated by $(u,2)$ with $u=0$ or $4$.
+* Otherwise $B$ consists of zero alone.
+
+Give the reader one of four instructions for making a mark,
+$$
+L_k=L-2kc\pmod8,\qquad k=0,1,2,3.
+$$
+In the first case choose $2k=u$ modulo eight. In the second choose $4k=u$ modulo eight. In the third choose any $k$. The chosen reading vanishes on every element of $B$.[^four_marks] Each reading adds, is unchanged by adding $R$ and takes the shift $J$ to four. Moving on zero always produces a nonzero final reading. This rule avoids all ties exactly when the chosen reading vanishes on $B$.
+
+[^four_marks]: For a decidable subgroup $H$ of $(\mathbb Z/8)\times(\mathbb Z/4)$, the element $(4,0)$ lies outside $H$ if and only if some integer $k$ with $0\le k<4$ satisfies $l=2kw$ modulo eight for every $(l,w)$ in $H$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#four_marks)
+
+Thus if **any rule using the full pair can avoid all ties, some additive eight-mark rule can too**. Conversely these readings are all obtained from the full pair, so success with any one gives a rule using the full pair. The finite subgroup has a membership table in classical mathematics. Determining membership for the actual group $B$ requires arithmetic evidence that we do not yet have.
+
+**Try all four.** In the finite group take $B$ generated by $(0,1),(2,1),(4,1)$ or $(6,1)$, one generator at a time. The shift lies outside each resulting group, but only one of the four readings vanishes on each. Taking $B$ generated by $(4,0)$ defeats every rule. These are finite group tests of the argument.
+
+Could a different additive reading with eight marks do better? The earlier lower bound gives eight distinct marks even after identifying marks differing by a multiple of the mark of $R$. If there are just eight marks, the mark of $R$ must be zero. The group of marks is cyclic of order eight, and the reading is determined by the pair $(L,c)$. Normalize the mark of $(1,0)$ to one, since its fourth multiple must be nonzero. The mark of $(0,1)$ is even since four times it is zero. This leaves precisely the four displayed readings. If a reading has a nonzero value on $B$, the image of $B$ contains four, so the tied-departure collision defeats any choice on that reading. This exhausts the possible successful eight-mark additive readings up to choice of cyclic generator.
+
+All four zero-trigger rules stay at the two departures of the preceding example. Their $L$ is 1 and the correction $-2kc$ is even, so the reading is never zero. Every one of these rules also fails the promise of a gap greater than five there.
+
+<!-- page -->
+
+## What if I do not tell you the subgroup?
+
+Suppose the author promises a subgroup from a list of individually feasible subgroups of the two clocks, without telling you which. Treat these as possible finite models of the perpendicular readings. A common rule on the full replies exists exactly when the list is a chain under inclusion.
+
+If two subgroups contain elements with the same second coordinate and different first coordinates, multiply both by an integer so that their difference is $(4,0)$. A record with the new reading of the first resulting element requires a move in the first model and a stay in the second. The full replies cannot help because every full record with that new reading admits ties in the corresponding model. Thus any common rule requires the union to assign just one first coordinate to each second coordinate. Since the possible domains are nested subgroups of the order-four clock, the original subgroups must be nested too. Conversely, a chain has a largest member. Use any of the four readings vanishing on that member and hence on every member of the chain.
+
+For instance the groups generated by $(0,1)$ and $(4,1)$ separately admit rules. At the record with reading $(0,1)$ they require opposite choices. The obstruction uses two models, and we have identified neither model as the actual perpendicular image of this curve.
+
+~~~sh
+python3 -B experiments/four_marks.py
+~~~
+
+<!-- page -->
+
+## May I use your working rule twice?
+
+Suppose you hand me a rule that works on the full paired replies. I still have no list of all perpendicular points. Can I discover which of the four additive readings will work by asking your rule only two questions? Fix one full record for each of the 32 readings. The rule's answers on these fixed records define a rule on the 32 readings. On $B$ it must move, and on $B+s$ it must stay. At the remaining records its choice may vary between full records with the same new reading, which does not affect those two obligations.
+
+An answer of move at the new reading $v$ excludes $v+s$ from $B$. An answer of stay excludes $v$ itself. Ask first at the full record of $2M_0$, whose new reading is $(0,2)$. If your rule moves there, $(4,2)$ cannot be in $B$, and some even $k$ works. If it stays, $(0,2)$ cannot be in $B$, and some odd $k$ works.
+
+| First answer | Second departure | If move | If stay |
+|---|---|---:|---:|
+| move | $M_0$, reading $(0,1)$ | $k=0$ | $k=2$ |
+| stay | $2P_1+M_0$, reading $(2,1)$ | $k=1$ | $k=3$ |
+
+If $B$ has order four, its generator has first coordinate $2k$. The first answer rules out two of the four possibilities and the second rules out one of the remaining two. If $B$ has order two, either label of the chosen parity works and the second answer can be arbitrary. If $B$ consists of zero alone, all four labels work.[^read_four_marks]
+
+[^read_four_marks]: Let $H$ be a subgroup of $(\mathbb Z/8)\times(\mathbb Z/4)$. Suppose a rule moves on $H$ and stays on $H+(4,0)$. Read the rule at $(0,2)$. If it says move, take $k=0$ or $2$ according as the rule at $(0,1)$ says move or stay. Otherwise take $k=1$ or $3$ according as the rule at $(2,1)$ says move or stay. Then $l=2kw$ modulo eight for every $(l,w)$ in $H$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#read_four_marks)
+
+Two successive answers are necessary in the worst case for extracting a valid label from an arbitrary supplied successful rule among the four cyclic abstract models, since each model requires a different label. Two queries fixed in advance cannot suffice in those models. At a reading with odd second coordinate, at least two of the four models leave the answer free. Four different labels require four disjoint nonempty sets of answer strings, so neither fixed query could leave any model a free answer. The readings with even second coordinate distinguish at most the parity of $k$. Three fixed questions at the three displayed departures suffice.
+
+The calls above consume only values of a supplied successful rule. The construction gives no way to certify such a rule from a finite transcript alone. Its hypothesis on all rational departures remains open on this curve.
+
+<!-- page -->
+
 ## Verification and provenance
 
 **Draft of 21 December 2026.** The [Dovetail working files](https://github.com/Protonk/Dovetail) include inputs and corrections. With Python 3.9+ replay the finite arithmetic, descent and interval calculations.

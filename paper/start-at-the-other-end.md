@@ -499,6 +499,57 @@ Some multiple must work. Applying $F$ shows every success gives the same $F(P)=\
 
 <!-- page -->
 
+## 14. Which two visits could have the same gap?
+
+Return to the fifth pass after two agreements at every position. We may have lost the third and fourth sheets. Choose three sites on one common grid, $x-h,x,x+h$, with $h>0$. On each sheet take the last reading less the first, and take the weighted sum with weights $1,-2,1$. Subtract the right sheet's answers from the left sheet's answers. Keep the two signed differences in the following order.
+$$
+ F=D_5(x+h)-D_5(x-h),\qquad B=D_5(x-h)-2D_5(x)+D_5(x+h).
+$$
+
+**I will give you no more readings.** Try $F=-12,B=12$, with $x=0,h=1$. Which visits tie? Would ties remain if you kept the even visits only?
+
+By the two earlier agreements, $D_5(t)=K+Mt+C_2t^2/2$. So $F=2h(M+C_2x)$ and $B=C_2h^2$. On the grid,
+$$
+ 2[D_5(x+hj)-D_5(x+hi)]=(j-i)[F+(i+j)B].
+$$
+The constant reading has disappeared. Thus for distinct indices we must have $F+(i+j)B=0$, and that is sufficient.[^grid_tie]
+
+[^grid_tie]: For a quadratic gap $g$, set $F=g(x+h)-g(x-h)$ and $B=g(x-h)-2g(x)+g(x+h)$. Distinct integer indices $i,j$ give equal gaps at $x+hi,x+hj$ exactly when $F+(i+j)B=0$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#grid_tie)
+
+If $B=0$ and $F=0$, all pairs have equal gaps. If $B=0$ and $F\ne0$, none do. If $B\ne0$, write $s=-F/B$. A pair exists exactly when $s$ is an integer. When it is, the reflection $i\mapsto s-i$ gives every partner apart from a visit paired with itself. For example use $0,s$ when $s\ne0$, or $-1,1$ when $s=0$. If only nonnegative indices are offered, a distinct pair exists exactly when $s$ is a positive integer.
+
+**Keep every second visit.** More generally keep precisely $i=r+mn$, with integers $r,m$ and $m>0$. In the nonzero curvature case a pair of different retained visits exists exactly when the integer $s$ is congruent to $2r$ modulo $m$. Indeed their sum must be $2r+m(n+n')$. Every integer is a sum of two different integers. Changing the origin to $x+rh$ and stride to $mh$ gives differences $m(F+2rB)$ and $m^2B$. The new sum required is $(s-2r)/m$.
+
+~~~sh
+python3 -B experiments/reflection.py -12 12 --stride 2
+python3 -B experiments/reflection.py -12 12 --origin 2 --stride 3
+~~~
+
+<!-- page -->
+
+## 15. Keep half the visits
+
+Try the shifted signal of §10, with fifth gap $1+6(t-1/2)^2$. Use $x=0,h=1$. The signed differences are $-12,12$, so the two integer positions 0 and 1 tie. Here are both sheets.
+
+| Visit | Left | Right | Gap |
+|---:|---:|---:|---:|
+| $0$ | $1/32$ | $-79/32$ | $5/2$ |
+| $1$ | $79/32$ | $-1/32$ | $5/2$ |
+
+Both individual readings have changed. Keep only the even visits and no two tie. Keep the integer visits congruent to 2 modulo 3 and the visits $-1$ and 2 tie. Try the unshifted $12p$ on the original grid and $s=0$. The visits $-1$ and 1 tie there.
+
+**Could I keep only the change?** The signals $(12p)$ shifted by $1/2$ and by $1/3$, with the latter scaled by $3/2$, have the same $F=-12$ but different $B$, 12 and 18. The first ties and the second would require sum $2/3$. Try keeping the bend alone. Move the same $12p$ by $1/2$ and by $1/3$. The bend is 12 in both cases. Only the first has a pair of distinct integer visits with equal gaps.
+
+**Move half a step.** Keep $h$ but change the central visit to $x+h/2$. Now the signed differences are $F+B,B$.[^reflection_half_step] For $B\ne0$ the required sum changes from $s$ to $s-1$. Each of the two separate grids has a tie exactly when $s$ is an integer. With $B=0$ the constant and linear cases stay as they were. If we join the two grids, the new step is $h/2$. For nonzero $B$ the required sum is $2s$. When $s\in\mathbb Z+1/2$, a tie now joins one visit from each old grid. For instance the signal $12p$ shifted by $1/4$, with $x=0,h=1$, has $s=1/2$. Neither old grid admits a tie. In their union $0$ and $1/2$ tie.
+
+[^reflection_half_step]: For a quadratic gap, moving the common centre from $x$ to $x+h/2$ while keeping the spacing $h$ changes the signed outside difference $F$ and second difference $B$ to $F+B$ and $B$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#reflection_half_step)
+
+The two earlier agreements are essential inputs. Take the fifth gap for a single impulse at zero, $t^4/24$, and choose $x=1,h=1$. Then $F=2/3$, $B=7/12$. Their ratio predicts no integer sum, yet visits $i=-2,0$ tie.
+
+**How much have we learned about Stein's curve?** In §13 reflection of the signal gives $M=0$, so choose $x=0,h=1$. Always $F=0$. If $C_2\ne0$, precisely opposite signed visits tie, and no distinct nonnegative visits tie. If $C_2=0$, every pair ties. Consequently either establishing a single exact tie between different nonnegative visits or certifying that their gaps differ would decide the missing third comparison. The independent enclosure of $C_2$ still contains zero. At 0 and 1, the difference is $C_2/2$ with interval contained in $(-1.51\cdot10^{-268},1.51\cdot10^{-268})$. Overlapping enclosures of the fifth gaps are no certificate of equality. The exact opposite-visit tie is guaranteed even by the unresolved alternatives. If the external rank implication in §13 is admitted, we have the constant case.
+
+<!-- page -->
+
 ## What to keep with the sheets
 
 **For the hand calculation.** The [first replay](https://github.com/Protonk/Dovetail/blob/main/paper/other-end-first.txt) includes the twelve rational visits reduced at four primes and the four finite signals. In the [program](https://github.com/Protonk/Dovetail/blob/main/experiments/other_end.py), `pair` takes a list of positions and weights, a pass and a position. The two answers are fractions. Try the shifted signal on page five. First ask for the two changes beginning at zero. Then give both observers the earlier position too.
