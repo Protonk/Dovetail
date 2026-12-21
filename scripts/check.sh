@@ -46,6 +46,8 @@ trap 'rm -f "$audit/Audit.lean" "$audit/out" "$audit/small"; rmdir "$audit"' EXI
     for n in mem_survivors detects_perm sole_iff_indispensable detects_prune; do echo "#print axioms Dovetail.VanishingTests.$n"; done
     for n in necessary criterion pair at_visit; do echo "#print axioms Dovetail.Exchange.$n"; done
     for n in back apart replay loses hidden two_visits first_three; do echo "#print axioms Client.Exchange.$n"; done
+    for n in spent all_writers; do echo "#print axioms Dovetail.Anonymous.$n"; done
+    for n in realize unnamed three owes; do echo "#print axioms Client.Anonymous.$n"; done
     for n in criterion opposite rectangle must_tell; do echo "#print axioms Dovetail.JointMoves.$n"; done
     for n in walk law realize restore permitted rivals handoff common keep47 invisible together missed repair; do echo "#print axioms Client.JointMoves.$n"; done
     for n in capacity criterion recover; do echo "#print axioms Dovetail.PublicHints.$n"; done

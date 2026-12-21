@@ -1,0 +1,13 @@
+Per public triple, counts of successful reporting rules.
+The next column counts those ever forcing a writer on this triple.
+Binary must decide the turn. Ternary must also name the writer on disagreement.
+m s r    binary  names    ternary  names      actual return if matching
+                                             both      47     233
+0 0 0         2      0          6      6        R       T       T
+0 0 1         2      0          6      6        T       R       R
+0 1 0         2      0          6      6        T       R       R
+0 1 1         2      0          6      6        R       T       T
+1 0 0         2      0          6      6        R       T       T
+1 0 1         2      0          6      6        T       R       R
+1 1 0         2      0          6      6        T       R       R
+1 1 1         2      0          6      6        R       T       T

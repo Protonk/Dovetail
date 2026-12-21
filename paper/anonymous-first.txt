@@ -1,0 +1,34 @@
+Local checks. Multipliers act on the representative AFTER inclusion.
+p    order   through   multiply   full   abscissa   possible points
+ 47     56         4         14      1          0   (42, 15) (42, 32)
+ 47     56         8          7      1          0   (42, 15) (42, 32)
+ 47     56        16          7      0          0   (39, 0)
+233    244         4         61      1          1   (48, 0) O
+233    244         8         61      0          0   O
+233    244        16         61      0          0   O
+ 13      8         4          2      1          0   (3, 11) (3, 2)
+ 13      8         8          1      1          0   (3, 11) (3, 2)
+ 13      8        16          1      0          0   (4, 0)
+Winning requests with the writer known or hidden, both entry values.
+through 4 writer 47 requests (233,) restore 13 (233, 13)
+through 4 writer 233 requests (47,) restore 13 (47, 13)
+through 4 writer ? requests () restore 13 (13,)
+through 8 writer 47 requests () restore 13 (13,)
+through 8 writer 233 requests (47,) restore 13 (47, 13)
+through 8 writer ? requests () restore 13 (13,)
+through 16 writer 47 requests () restore 13 ()
+through 16 writer 233 requests () restore 13 ()
+through 16 writer ? requests () restore 13 ()
+Anonymous card. Count all plays by old entry and fresh 47 through 8.
+0 0 writers {47: 16, 233: 8} forced returns 0 of 4
+0 1 writers {233: 8} forced returns 4 of 4
+1 0 writers {233: 8} forced returns 4 of 4
+1 1 writers {47: 16, 233: 8} forced returns 0 of 4
+All 65536 one-bit archives and all 65536 writer rules on W.
+keep 47   forgotten past   good archives   good writer rules
+False     False                        4                   0
+False     True                         2                   0
+True      False                       16                 256
+True      True                         4                 256
+Good choices using only 47 out of four: [65535]
+Good choices using only 233 out of four: [65535]

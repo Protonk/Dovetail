@@ -133,6 +133,10 @@ python3 -B experiments/joint_figures.py squares > paper/squares.svg
 python3 -B -m unittest discover -s experiments -p test_joint_moves.py -v
 ~~~
 
+### Who wrote the zero?
+
+In this [proposed passage after p.56](anonymous.md), the first reviewer leaves a comparison without a name. Replay `python3 -B experiments/anonymous.py --card 0000` before looking at the solution. Then add `--solution T` or `--solution R`. Now [ask 13](anonymous.md#let-me-ask-13-instead) and try to recover the name. The [Lean example](../clients/Client/Anonymous.lean) proves which bit a successful preparation must leave in the book.
+
 ## Using an operation
 
 Run `lake build Dovetail` once from the root. Put an import and a use in your own file and run `lake env lean MyFile.lean`. The [printed clock](../reports/sol-15/work/S.lean) and a reader's [change of modulus](../reports/sol-15/work/S2.lean) can be run that way. Only Lean and Std are needed. The source links in the proof are the import names.
