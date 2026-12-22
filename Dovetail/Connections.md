@@ -835,12 +835,6 @@ If two trials are each rejected by just one test and those tests differ, every s
 
 The sum and difference of two integers are exactly the pairs of readings compatible on clocks of lengths 18 and 20. Each compatible pair has unique halves.
 
-## halves_mod
-
-[Statement and proof in Rocq](TwoReadings.v#L122) · [Use on p.101](../paper/which-ten.md#19-can-these-two-answers-come-from-one-pair)
-
-The two replies modulo eight determine both halves modulo four. Adding four to both halves preserves both replies modulo eight.
-
 ## minor_pair
 
 [Statement and proof in Rocq](TwoReadings.v#L19) · [Use on p.101](../paper/which-ten.md#19-can-these-two-answers-come-from-one-pair)
@@ -859,12 +853,6 @@ The four displayed old rows span precisely the integer vectors satisfying $3\mid
 
 In the two cases $(1,\pm1,0,0)$ the second coordinates have the same parity. No function of that parity can tell which sign occurred.
 
-## matched_minimum
-
-[Statement and proof in Rocq](TwoReadings.v#L137) · [Use on p.102](../paper/which-ten.md#was-the-point-in-my-list)
-
-With a least positive area $W$ and the diagonal area law, the least full-height area is $2W$ for arbitrary independent replies and $4W$ for independent replies agreeing modulo doubles.
-
 ## gap_three
 
 [Statement and proof in Rocq](TwoReadings.v#L57) · [Use on p.32](../paper/start-at-the-other-end.md#31-which-difference-did-you-keep)
@@ -877,53 +865,101 @@ For $K+xt^2$ the readings at $-1,1$ agree. The second difference is twice the ch
 
 If $b=2x$, the comparison $A\le C|x|$ holds exactly when $2A\le C|b|$, including equality and either sign.
 
-## same_comparison
-
-[Statement and proof in Rocq](TwoReadings.v#L166) · [Use on p.32](../paper/start-at-the-other-end.md#31-which-difference-did-you-keep)
-
-Doubling one reading and quadrupling another permits a change of coefficients multiplying the whole comparison by four. The sign and the equality case survive.
-
 ## nearest_midpoint
 
-[Statement and proof in Rocq](TwoReadings.v#L79) · [Use on p.33](../paper/start-at-the-other-end.md#can-the-two-zeros-make-different-requests)
+[Statement and proof in Rocq](TwoReadings.v#L79) · [Use on p.34](../paper/start-at-the-other-end.md#can-the-two-zeros-make-different-requests)
 
-Between zero and $6/25$, with a tie going left, zero wins exactly for $25u\le3$. This test also works outside the interval.
+For $a<b$ the left endpoint is at least as close to $u$ as the right exactly when $2u\le a+b$.
 
 ## ruler_change
 
-[Statement and proof in Rocq](TwoReadings.v#L84) · [Use on p.39](../paper/how-deep.md#38-did-i-use-the-right-ruler)
+[Statement and proof in Rocq](TwoReadings.v#L87) · [Use on p.39](../paper/how-deep.md#38-did-i-use-the-right-ruler)
 
 Taking the sum and difference and doubling the form together have exactly the effect on the Gram determinant of multiplying one original generator by four.
 
 ## one_change
 
-[Statement and proof in Rocq](TwoReadings.v#L89) · [Use on p.39](../paper/how-deep.md#38-did-i-use-the-right-ruler)
+[Statement and proof in Rocq](TwoReadings.v#L92) · [Use on p.39](../paper/how-deep.md#38-did-i-use-the-right-ruler)
 
 The old ruler on the new pair gives the very same squared area as the new ruler on the old pair.
 
 ## area_price
 
-[Statement and proof in Rocq](TwoReadings.v#L94) · [Use on p.39](../paper/how-deep.md#38-did-i-use-the-right-ruler)
+[Statement and proof in Rocq](TwoReadings.v#L97) · [Use on p.39](../paper/how-deep.md#38-did-i-use-the-right-ruler)
 
 For nonnegative areas with $B^2=16A^2$, the test $2A\le y$ is equivalent to $B\le2y$.
 
-## separating_allowance
-
-[Statement and proof in Rocq](TwoReadings.v#L161) · [Use on p.39](../paper/how-deep.md#38-did-i-use-the-right-ruler)
-
-The interval $526<1000W<527$ puts $3/2$ strictly between $2W$ and $4W$.
-
 ## winner_size
 
-[Statement and proof in Rocq](TwoReadings.v#L99) · [Use on p.40](../paper/how-deep.md#what-if-the-next-arrow-is-very-long)
+[Statement and proof in Rocq](TwoReadings.v#L102) · [Use on p.42](../paper/how-deep.md#what-if-the-next-arrow-is-very-long)
 
 If a different abscissa of denominator $v$ can tie or beat zero at distance $t$ from the origin, $1/v\le2t$. For $t<1/(2M)$ this forces $v>M$.
 
 ## shear_keeps
 
-[Statement and proof in Rocq](TwoReadings.v#L115) · [Use on p.40](../paper/how-deep.md#what-if-the-next-arrow-is-very-long)
+[Statement and proof in Rocq](TwoReadings.v#L118) · [Use on p.42](../paper/how-deep.md#what-if-the-next-arrow-is-very-long)
 
 Adding any multiple of the first vector to the second leaves the Gram determinant unchanged.
+
+## halves_mod
+
+[Statement and proof in Rocq](TwoReadings.v#L125) · [Use on p.101](../paper/which-ten.md#19-can-these-two-answers-come-from-one-pair)
+
+The two replies modulo eight determine both halves modulo four. Adding four to both halves preserves both replies modulo eight.
+
+## same_comparison
+
+[Statement and proof in Rocq](TwoReadings.v#L164) · [Use on p.32](../paper/start-at-the-other-end.md#31-which-difference-did-you-keep)
+
+Doubling one reading and quadrupling another permits a change of coefficients multiplying the whole comparison by four. The sign and the equality case survive.
+
+## any_difference
+
+[Statement and proof in Rocq](TwoReadings.v#L173) · [Use on p.103](../paper/which-ten.md#which-marks-can-the-clerk-rub-out)
+
+The reports $s=p+q$ and $t=p-(n-1)q$ come from integer slips exactly when $n$ divides $s-t$.
+
+## cyclic_reading
+
+[Statement and proof in Rocq](TwoReadings.v#L182) · [Use on p.103](../paper/which-ten.md#which-marks-can-the-clerk-rub-out)
+
+There is an integer $k$ with $n\mid(s-r-mk)$ exactly when $\gcd(m,n)\mid(s-r)$.
+
+## column_change
+
+[Statement and proof in Rocq](TwoReadings.v#L195) · [Use on p.40](../paper/how-deep.md#what-bills-can-i-bring-back)
+
+On two rows, replacing the second column $Q$ by $S-nQ$ multiplies the signed determinant by $-n$.
+
+## fixed_first
+
+[Statement and proof in Rocq](TwoReadings.v#L200) · [Use on p.40](../paper/how-deep.md#what-bills-can-i-bring-back)
+
+Fix $S$ and $n\ne0$. If the bill for $S-nQ$ is a prescribed change of the bill for $Q$, a matching integer column passes any test exactly when some changed bill passes it.
+
+## diagonal_bills
+
+[Statement and proof in Rocq](TwoReadings.v#L219) · [Use on p.40](../paper/how-deep.md#what-bills-can-i-bring-back)
+
+Given the diagonal area law, a matching pair of integer columns passes a test on its area exactly when some pair passes that test on twice its area.
+
+## shared_stride
+
+[Statement and proof in Rocq](TwoReadings.v#L242) · [Use on p.33](../paper/start-at-the-other-end.md#i-lost-the-spacing-on-both-strips)
+
+With nonzero strides of equal magnitude, comparing the two second differences at rate $C$ gives exactly the comparison of the leading coefficients $A$ and $C|x|$.
+
+## stride_ratio
+
+[Statement and proof in Rocq](TwoReadings.v#L257) · [Use on p.33](../paper/start-at-the-other-end.md#i-lost-the-spacing-on-both-strips)
+
+For nonzero strides $h,k$ the gap and bill differences $b,d$ give $A\le C|x|$ exactly when $h^2d\le Ck^2|b|$.
+
+## reduced_receipt
+
+[Statement and proof in Rocq](TwoReadings.v#L271) · [Use on p.41](../paper/how-deep.md#bring-the-receipt)
+
+Suppose reduced squared lengths satisfy $0<L<a\le b$ and $2|c|\le a$. If $z<3LM$ and $z<4(ab-c^2)$ whenever $b<M$, then $z<4(ab-c^2)$ without the cut.
 
 ## Use the proofs
 

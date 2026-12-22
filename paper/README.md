@@ -6,13 +6,13 @@
 
 | Start here | What you can try | Lean client |
 |---|---|---|
-| [Which Ten? pp.101–102](which-ten.md#19-can-these-two-answers-come-from-one-pair) | Halve two replies. Can the old points produce both of them? | [Halves](../clients/Client/Halves.lean) |
-| [Start at the Other End pp.32–33](start-at-the-other-end.md#31-which-difference-did-you-keep) | Choose the combination of three gaps to send. Erase the product of the zeros. | [Fifth](../clients/Client/Fifth.lean) |
-| [How Deep? pp.39–40](how-deep.md#38-did-i-use-the-right-ruler) | Buy two independent arrows for $3/2$. Now require that their difference be a double. | [Rulers](../clients/Client/Rulers.lean) |
+| [Which Ten? pp.101–103](which-ten.md#19-can-these-two-answers-come-from-one-pair) | Recover two slips. Which marks can the clerk rub out? | [Halves](../clients/Client/Halves.lean) |
+| [Start at the Other End pp.32–34](start-at-the-other-end.md#31-which-difference-did-you-keep) | Lose the spacing on both strips. Can you still settle the bill? | [Fifth](../clients/Client/Fifth.lean) |
+| [How Deep? pp.39–42](how-deep.md#38-did-i-use-the-right-ruler) | Keep the first arrow. Can you [bring back two diagonals](../reports/counter/deal.md) for what the clerk already paid? | [Rulers](../clients/Client/Rulers.lean) |
 
-The first two pages of each new section use results that earlier appeared in footnotes. In particular [two clocks](../Dovetail/Connections.md#clock_pair) and [two residues](../Dovetail/Connections.md#paired_residues) now recover two slips. The [fifth gap](../Dovetail/Connections.md#fifth) and [unit reading](../Dovetail/Connections.md#unit_probe) set a price. [Sixteen](../Dovetail/Connections.md#scale_area) turns up when both the arrows and ruler change.
+Each opening uses results that earlier appeared in footnotes. In particular [two clocks](../Dovetail/Connections.md#clock_pair) and [two residues](../Dovetail/Connections.md#paired_residues) now recover two slips. The [fifth gap](../Dovetail/Connections.md#fifth) and [unit reading](../Dovetail/Connections.md#unit_probe) set a price. [Sixteen](../Dovetail/Connections.md#scale_area) turns up when both the arrows and ruler change.
 
-Run `python3 -B experiments/printed.py` to read all eleven displayed propositions on these pages and check them against independently written Lean theorems. Add `--show which-ten` to see the generated goals for one paper. The [fourth client](../clients/Client/Join.lean) composes the three proofs. [What is checked, what is supplied and how the tests fail](../reports/split/README.md#reading-the-print).
+Run `python3 -B experiments/printed.py` to read all sixteen displayed propositions on these pages and check them against independently written Lean theorems. Add `--show which-ten` to see the generated goals for one paper. The [fourth client](../clients/Client/Join.lean) composes the three proofs. [What is checked, what is supplied and how the tests fail](../reports/split/README.md#reading-the-print).
 
 ## Seven receipts
 
@@ -170,7 +170,8 @@ The [figure readings](other-end-389.txt) are pass, position, left, right and gap
 | 95–96 | [What if one critic gets all three files?](which-ten.md#what-if-one-critic-gets-all-three-files) How many different reviews are needed? |
 | 97–99 | [Which count can I rub out?](which-ten.md#18-which-count-can-i-rub-out) When does a relation precede the counts? |
 | 100 | [Could both answers belong to curves?](which-ten.md#could-both-answers-belong-to-curves) A common interval at conductor 307. |
-| 101–102 | What can be replayed independently? |
+| 101–103 | [Can these two answers come from one pair?](which-ten.md#19-can-these-two-answers-come-from-one-pair) What can a dial retain of a second test? |
+| 104–105 | What can be replayed independently? |
 
 ## What to replay
 

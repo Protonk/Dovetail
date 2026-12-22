@@ -11,6 +11,25 @@ theorem coordinate (s t : Int) :
   · rintro ⟨q, h⟩
     exact ⟨t+q, q, by omega, by omega⟩
 
+theorem difference (s t n : Int) :
+    (∃ p q : Int, s = p+q ∧ t = p-(n-1)*q) ↔ n ∣ (s-t) := by
+  constructor
+  · rintro ⟨p, q, rfl, rfl⟩
+    exact ⟨q, by grind⟩
+  · rintro ⟨q, h⟩
+    exact ⟨s-q, q, by grind, by grind⟩
+
+theorem cyclic (m n r s : Int) :
+    (∃ k : Int, n ∣ (s-r-m*k)) ↔ (Int.gcd m n : Int) ∣ (s-r) := by
+  constructor
+  · rintro ⟨k, l, e⟩
+    obtain ⟨a, ha⟩ := Int.gcd_dvd_left m n
+    obtain ⟨b, hb⟩ := Int.gcd_dvd_right m n
+    exact ⟨a*k+b*l, by grind⟩
+  · rintro ⟨u, e⟩
+    obtain ⟨a, b, h⟩ := bezout m n
+    exact ⟨a*u, b*u, by grind⟩
+
 theorem minor (i j k l r s : Int) (h : i*l-j*k ≠ 0 ∧ r*i+s*k=0 ∧ r*j+s*l=0) :
     r=0 ∧ s=0 := by
   constructor <;> apply Int.eq_of_mul_eq_mul_left h.1 <;> grind

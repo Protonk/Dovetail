@@ -998,6 +998,48 @@ Mark every comparison that held with equality on one common set of readings. All
 
 <!-- page -->
 
+## I lost the spacing on both strips
+
+This time the clerk gives me three consecutive marks on each of two strips. He has lost both origins and both scales along the strips. He remembers cutting all six marks without changing the opening of his dividers. He may have turned one strip round.
+
+The first strip records $K+Mt+xt^2$. On the second I would like a bill whose leading coefficient is the area $A$ of two specified rational points $P,Q$. Use the canonical height pairing, with half the limiting logarithmic height for squared length. At the integer mark $t$ measure the area of $tP,tQ$. Each column has been multiplied by $t$. Even at a negative mark I get $t^2A$. Move only $Q$ and I get $|t|A$, which spoils the experiment.
+
+Allow the clerk to add any constant and any multiple of $t$ to this second record too. Choose the rate $C$ before opening the strips.
+
+**Keep just two numbers.** Add the outside readings and subtract twice the middle one on each strip. Call the answers $b$ for the gap and $d$ for the bill. With centre $u$ and stride $h$ the three squares give $(u-h)^2-2u^2+(u+h)^2=2h^2$. The constant and slope give zero. Use centre $v$ and stride $k$ on the bill.[^shared_stride]
+
+$$
+\begin{gathered}
+\forall A,C,x,b,d,h,k\in\mathbb R,\\
+(h\ne0\land h^2=k^2\land b=2h^2x\land d=2k^2A)\\
+\Rightarrow(A\le C|x|\iff d\le C|b|)
+\end{gathered}
+$$
+
+The same positive factor multiplies both sides. I can decide the comparison without recovering either coefficient. For the bill at integer marks I need the two points, or somebody able to measure their multiples.
+
+**How do I know he used the same dividers?** He sends $(4,0,4)$ twice. Both strips could show $t^2$ at stride two about zero. At rate one I can pay exactly. Keep the first strip. The second could show $4t^2$ at stride one about zero. The very same six numbers now leave me short. At stride zero both messages vanish whatever I owe.
+
+**What if he remembers the ratio?** Give me the ratio of the two nonzero strides. I can put the messages back on the same footing by multiplying each by the square of the other stride.[^stride_ratio]
+
+$$
+\begin{gathered}
+\forall A,C,x,b,d,h,k\in\mathbb R,\\
+(h\ne0\land k\ne0\land b=2h^2x\land d=2k^2A)\\
+\Rightarrow(A\le C|x|\iff h^2d\le Ck^2|b|)
+\end{gathered}
+$$
+
+Any common rescaling of $h,k$ in this last test cancels. For the second account take $h=2$, $k=1$. My two messages are both eight. With the correction I am asking eight to pay thirty-two.
+
+I still need the two earlier agreements to read the analytic coefficient on the fifth pass. I still need a way to choose the points. Could the zeros choose them?
+
+[^shared_stride]: With nonzero strides of equal magnitude, comparing the two second differences at rate $C$ gives exactly the comparison of the leading coefficients $A$ and $C|x|$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#shared_stride) · [Which Ten? p.103](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#which-marks-can-the-clerk-rub-out) · [How Deep? p.40](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#what-bills-can-i-bring-back)
+
+[^stride_ratio]: For nonzero strides $h,k$ the gap and bill differences $b,d$ give $A\le C|x|$ exactly when $h^2d\le Ck^2|b|$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#stride_ratio) · [Which Ten? p.101](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#19-can-these-two-answers-come-from-one-pair) · [How Deep? p.39](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#38-did-i-use-the-right-ruler)
+
+<!-- page -->
+
 ## Can the two zeros make different requests?
 
 Use the completed signal $g(z)$ with centre zero as in §13. On each of the following two equations its sign is positive. In $|z|<7/5$ there are [four zeros with multiplicity](https://github.com/Protonk/Dovetail/blob/main/notes/disc.md). Delete two copies at the centre. The sum of the remaining pair is zero. Write the pair as $\zeta,-\zeta$. Conjugation preserves the pair, so the product is real. On this page call that product $u=-\zeta^2$.
@@ -1006,13 +1048,13 @@ Give each of those two symmetric readings the same job. Choose the nearest absci
 
 **First try a pair that has separated.** On $y^2+xy=x^3-30x+41$ the remaining zeros are $\pm it$ with $1.23<t<1.24$. The sum chooses $(1,3)$. The product chooses $(31/25,231/125)$. The dividing mark between the two abscissas is $28/25$. Put the product back at zero and the second point disappears.
 
-**Now use Stein's equation.** For $y^2+xy=x^3-x^2-79x+289$ the sum chooses $(0,17)$. The next abscissa to the right is $6/25$. Multiply both distances by 25 and square.[^nearest_midpoint]
+**Now use Stein's equation.** For $y^2+xy=x^3-x^2-79x+289$ the sum chooses $(0,17)$. The next abscissa to the right is $6/25$. For any two neighbours $a<b$, compare squared distances. The difference of right and left squares is $(b-a)(a+b-2u)$.[^nearest_midpoint]
 
 $$
-\forall u\in\mathbb R,\quad 25u\le3\iff(25u)^2\le(25u-6)^2
+\forall a,b,u\in\mathbb R,\quad a<b\Rightarrow(2u\le a+b\iff(u-a)^2\le(u-b)^2)
 $$
 
-The neighbour on the left is $-65/81$. Zero wins throughout $(-65/162,3/25]$. Even the [earlier bound](https://github.com/Protonk/Dovetail/blob/main/notes/disc.md) $|u|<1/(9\cdot10^8)$ fits inside. We get the same answer whether the pair has separated or stayed at home.
+So each interior choice owns the interval between midpoints, open on the left and closed on the right. The neighbour on the left of zero is $-65/81$. Zero wins throughout $(-65/162,3/25]$. Even the [earlier bound](https://github.com/Protonk/Dovetail/blob/main/notes/disc.md) $|u|<1/(9\cdot10^8)$ fits inside. We get the same answer whether the pair has separated or stayed at home.
 
 **I can arrange two different answers every time.** Delete the first choice before taking the second. Try this on the [two lists](https://github.com/Protonk/Dovetail/blob/main/reports/split/first.txt). The abscissa increases by $6/25$ on both equations. Now erase the product. Neither second answer changes.
 
@@ -1020,7 +1062,7 @@ The neighbour on the left is $-65/81$. Zero wins throughout $(-65/162,3/25]$. Ev
 
 I wanted to be able to tell that the pair had separated. Which rule let me do that?
 
-[^nearest_midpoint]: Between zero and $6/25$, with a tie going left, zero wins exactly for $25u\le3$. This test also works outside the interval. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#nearest_midpoint) · [Which Ten? p.102](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#was-the-point-in-my-list) · [How Deep? p.40](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#what-if-the-next-arrow-is-very-long)
+[^nearest_midpoint]: For $a<b$ the left endpoint is at least as close to $u$ as the right exactly when $2u\le a+b$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#nearest_midpoint) · [Which Ten? p.102](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#was-the-point-in-my-list) · [How Deep? p.42](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#what-if-the-next-arrow-is-very-long)
 
 <!-- page -->
 

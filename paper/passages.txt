@@ -99,18 +99,24 @@ same_allowances                 99 30 *38
 
 # Two readings
 clock_halves                   *101 32 39
-halves_mod                     *101 32 39
-minor_pair                     *101 33 39
-third_lattice                  *102 32 39
-third_hidden                   *102 33 40
-matched_minimum                *102 32 39
+halves_mod                     *101 32 40
+minor_pair                     *101 34 39
+third_lattice                  *102 32 40
+third_hidden                   *102 34 42
+any_difference                 *103 33 40
+cyclic_reading                 *103 34 40
 gap_three                       101 *32 39
 twice_price                     101 *32 39
 same_comparison                 102 *32 39
-nearest_midpoint                102 *33 40
+shared_stride                   103 *33 40
+stride_ratio                    101 *33 39
+nearest_midpoint                102 *34 42
 ruler_change                    101 32 *39
 one_change                      102 33 *39
 area_price                      101 32 *39
-separating_allowance            102 32 *39
-winner_size                     102 33 *40
-shear_keeps                     101 33 *40
+column_change                   101 33 *40
+fixed_first                     103 33 *40
+diagonal_bills                  101 32 *40
+reduced_receipt                 102 34 *41
+winner_size                     102 34 *42
+shear_keeps                     101 33 *42

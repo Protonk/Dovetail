@@ -1202,22 +1202,81 @@ $$
 \end{gathered}
 $$
 
-**I offer you $3/2$ for two independent arrows on your ruler.** On $y^2+xy=x^3-x^2-79x+289$ the [least positive area](https://github.com/Protonk/Dovetail/blob/main/reports/scale/points.md) on mine is $W$, attained by $(6,-1),(4,3)$. Use the two strict bounds in the next line.[^separating_allowance]
+**The bill on the counter.** On $y^2+xy=x^3-x^2-79x+289$, the clerk has paid for two arrows, $(-7,-18)$ and $(0,17)$. The first stays on the counter. You may replace the second with any rational point on the curve. The charge is the area on the height ruler.
 
-$$
-\forall W\in\mathbb R,\quad
-(526<1000W\land 1000W<527)\Rightarrow(4W<3\land 3<8W)
-$$
-
-You can buy those very arrows for $2W$. Now I ask you to bring me two arrows of the same class modulo doubles. Write their difference as $2Q$. Calling their second member $T$, take $P=T+Q$. They are the diagonals of $P,Q$. The cheapest such pair costs $4W$. The very same allowance fails.
+Can you bring back the two diagonals of a pair of independent rational arrows without increasing the bill?
 
 [^ruler_change]: Taking the sum and difference and doubling the form together have exactly the effect on the Gram determinant of multiplying one original generator by four. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#ruler_change) · [Which Ten? p.101](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#19-can-these-two-answers-come-from-one-pair) · [Other End p.32](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#31-which-difference-did-you-keep)
 
-[^one_change]: The old ruler on the new pair gives the very same squared area as the new ruler on the old pair. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#one_change) · [Which Ten? p.102](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#was-the-point-in-my-list) · [Other End p.33](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#can-the-two-zeros-make-different-requests)
+[^one_change]: The old ruler on the new pair gives the very same squared area as the new ruler on the old pair. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#one_change) · [Which Ten? p.102](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#was-the-point-in-my-list) · [Other End p.33](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#i-lost-the-spacing-on-both-strips)
 
 [^area_price]: For nonnegative areas with $B^2=16A^2$, the test $2A\le y$ is equivalent to $B\le2y$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#area_price) · [Which Ten? p.101](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#19-can-these-two-answers-come-from-one-pair) · [Other End p.32](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#31-which-difference-did-you-keep)
 
-[^separating_allowance]: The interval $526<1000W<527$ puts $3/2$ strictly between $2W$ and $4W$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#separating_allowance) · [Which Ten? p.102](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#was-the-point-in-my-list) · [Other End p.32](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#31-which-difference-did-you-keep)
+<!-- page -->
+
+## What bills can I bring back?
+
+Write $S$ for the first arrow on the counter and $U$ for the one I may replace. Use one ruler throughout. Write $A(S,Q)$ for the area of $S,Q$.
+
+**I want a list with the first arrow fixed.** Write down every positive bill $A(S,Q)$ as $Q$ runs through the group. On a second list put every positive bill $A(S,T)$ for which $S-T$ belongs to $n$ times the group. Here $n$ is a positive integer. We can make the second list from the first without searching again.
+
+Take $T=S-nQ$. In two rows write $S=(a,b)$ and $Q=(c,d)$.[^column_change]
+
+$$
+\forall a,b,c,d,n\in\mathbb Z,\quad
+a(b-nd)-b(a-nc)=-n(ad-bc)
+$$
+
+In the plane of the two arrows the same change of columns multiplies area by $n$. Keep $S$ as base. Adding it to $-nQ$ leaves the perpendicular height unchanged. Conversely every permitted $T$ has this form. The second list consists of exactly $n$ times the bills on the first, ignoring repetitions. We can ask about an interval, a ceiling or an exact price. We need no cheapest bill.[^fixed_first]
+
+**For the clerk take $n=2$.** Given $Q$ put $P=S-Q$. Now $P+Q=S$ and $P-Q=T$. Conversely two diagonals give just this difference $2Q$. A positive bill ensures independence. If we release the first arrow too, the diagonal law alone gives the doubled list. Every pair has diagonals and every matching pair comes from some pair.[^diagonal_bills]
+
+**Suppose I only have a lower bound.** Perhaps every bill on the first list is at least $W>0$. I can turn down every offer below $2W$ for a matching pair. Can I take an offer of exactly $2W$? Only if somebody can show me a bill for $W$. If the least bill is attained at $W$, the offers which buy a pair but fail to buy a matching pair are exactly those in $[W,2W)$ on this ruler.
+
+Try the same rule in a rational vector space. Now every arrow has a half and the two lists coincide. Each positive bill can be halved again.
+
+**The clerk has already paid.** Write $D=A^2$ and $z=D(S,U)$. For me to win with $S$ fixed I need a $Q$ with $0<4D(S,Q)\le z$. I shall give myself the further liberty of changing $S$ as well. Can I find any independent pair at that price?
+
+[^column_change]: On two rows, replacing the second column $Q$ by $S-nQ$ multiplies the signed determinant by $-n$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#column_change) · [Which Ten? p.101](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#19-can-these-two-answers-come-from-one-pair) · [Other End p.33](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#i-lost-the-spacing-on-both-strips)
+
+[^fixed_first]: Fix $S$ and $n\ne0$. If the bill for $S-nQ$ is a prescribed change of the bill for $Q$, a matching integer column passes any test exactly when some changed bill passes it. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#fixed_first) · [Which Ten? p.103](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#which-marks-can-the-clerk-rub-out) · [Other End p.33](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#i-lost-the-spacing-on-both-strips)
+
+[^diagonal_bills]: Given the diagonal area law, a matching pair of integer columns passes a test on its area exactly when some pair passes that test on twice its area. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#diagonal_bills) · [Which Ten? p.101](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#19-can-these-two-answers-come-from-one-pair) · [Other End p.32](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#31-which-difference-did-you-keep)
+
+<!-- page -->
+
+## Bring the receipt
+
+Use half the limiting logarithmic height for squared length $H$. The [receipt](https://github.com/Protonk/Dovetail/blob/main/reports/counter/README.md) for $S=(-7,-18)$ and $U=(0,17)$ at five doublings gives $1.059432\le z\le1.082768$. The lower end already tells us these are independent. A common positive change of ruler multiplies both squared bills by the same factor.
+
+Take any pair of independent rational arrows. Reduce their lattice as in §9. We keep the area. Call the squared lengths $a\le b$ and the pairing $c$, so $2|c|\le a$. Write $d=4(ab-c^2)$. Then $d\ge4ab-a^2\ge3ab$.
+
+**How far do we have to look?** For an abscissa in lowest terms let $M$ be the larger of the absolute numerator and positive denominator. The [duplication estimate](https://github.com/Protonk/Dovetail/blob/main/reports/scale/points.md#start-with-a-finite-box) gives $H\ge\tfrac12\log M-17/6$. At $H\le0.77$ this forces $M<1350$.
+
+Write the abscissa as $r/s^2$ in lowest terms. Try $1\le s\le36$ and $|r|\le1350$. Completing the square, keep $r$ when $4r^3-3r^2s^2-316rs^4+1156s^6$ is a nonnegative square. Its positive or zero root gives $s^3(2y+r/s^2)$.
+
+There are 108 points up to sign in the box. Four doublings give $H>0.47$ for all of them. Outside the box $H>0.77$. Only four can still have $H<0.77$.
+
+| First | Second | Third | Fourth |
+|---|---|---|---|
+| $(6,-1)$ | $(4,3)$ | $(5,-2)$ | $(8,7)$ |
+
+**Try all six pairs.** Use half the height of the sum less half the two separate heights for the pairing. After $j$ doublings each height includes a tail of at most $4/4^j$ in either direction. Signs do not affect the area. At four doublings the interval for four times the first squared area still overlaps the squared receipt. At five every lower bound for $d$ reaches $1.088639$ or more.[^reduced_receipt]
+
+$$
+\begin{gathered}
+\forall a,b,d,z\in\mathbb R,\\
+(47<100a\land a\le b\land 3ab\le d\land\\
+(100b<77\Rightarrow1088639\le1000000d)\\
+\land 1000000z\le1082768)\Rightarrow z<d
+\end{gathered}
+$$
+
+Indeed if $b\ge0.77$ then $3ab>3(0.47)(0.77)=1.0857$. Otherwise the six pairs cover us. Even with both arrows free I cannot do it. The receipt settled the question without a rank bound or a minimum.
+
+**Was it the price?** Add the first two points in the table and I get $S$. Subtract and I get $(3,7)$. Five doublings on those two diagonals give a squared bill between $1.101075$ and $1.120218$. Let the clerk pay that much and I can leave his first arrow in place.
+
+[^reduced_receipt]: Suppose reduced squared lengths satisfy $0<L<a\le b$ and $2|c|\le a$. If $z<3LM$ and $z<4(ab-c^2)$ whenever $b<M$, then $z<4(ab-c^2)$ without the cut. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#reduced_receipt) · [Which Ten? p.102](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#was-the-point-in-my-list) · [Other End p.34](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#can-the-two-zeros-make-different-requests)
 
 <!-- page -->
 
@@ -1227,7 +1286,7 @@ Try this [price list](https://github.com/Protonk/Dovetail/blob/main/reports/spli
 
 On $y^2+xy=x^3-30x+41$ the choices $(1,3),(31/25,231/125)$ give squared area between $1.152090$ and $1.161690$. The [allowance](https://github.com/Protonk/Dovetail/blob/main/notes/strip.md) exceeds $2.9996$. Both independence and price pass. Require a positive area here. Two copies of one arrow could otherwise be had for nothing.
 
-On $y^2+xy=x^3-x^2-79x+289$ both choices give $(0,17)$. Refuse the repeated abscissa and you get squared area above $1.56$. Even the [least positive area](https://github.com/Protonk/Dovetail/blob/main/reports/scale/points.md) exceeds $0.526$.
+On $y^2+xy=x^3-x^2-79x+289$ both choices give $(0,17)$. Refuse the repeated abscissa and you get squared area above $1.56$. For any independent pair at all, the receipt gives four times its squared area above $1.059432$. Thus every independent pair costs more than half a unit of area.
 
 **Leave zero in the list and extend the search.** Suppose the pair splits. Its product $u$ satisfies $4|u|<|x|<4\cdot10^{-271}$ by the [quartic and strip bounds](https://github.com/Protonk/Dovetail/blob/main/reports/scale/README.md). To beat or tie zero we need $1/d^2\le |r/d^2|\le2|u|$ for a different abscissa in lowest terms. This forces $d^2>5\cdot10^{270}$.[^winner_size] The [height estimate](https://github.com/Protonk/Dovetail/blob/main/reports/scale/points.md#start-with-a-finite-box) gives squared length at least $\tfrac12\log(d^2)-17/6>300$.
 
@@ -1242,9 +1301,9 @@ Take $a=c=1$ and $b=0$. At $n=20$ the new squared length is 401 and the area is 
 
 **Where is the missing comparison?** If a split on this curve always supplied an independent pair within the allowance, the two bounds would rule out a split. Our search supplied the same point twice. Sending a second, different point by decree still leaves the bill unpaid.
 
-[^winner_size]: If a different abscissa of denominator $v$ can tie or beat zero at distance $t$ from the origin, $1/v\le2t$. For $t<1/(2M)$ this forces $v>M$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#winner_size) · [Which Ten? p.102](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#was-the-point-in-my-list) · [Other End p.33](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#can-the-two-zeros-make-different-requests)
+[^winner_size]: If a different abscissa of denominator $v$ can tie or beat zero at distance $t$ from the origin, $1/v\le2t$. For $t<1/(2M)$ this forces $v>M$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#winner_size) · [Which Ten? p.102](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#was-the-point-in-my-list) · [Other End p.34](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#can-the-two-zeros-make-different-requests)
 
-[^shear_keeps]: Adding any multiple of the first vector to the second leaves the Gram determinant unchanged. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#shear_keeps) · [Which Ten? p.101](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#19-can-these-two-answers-come-from-one-pair) · [Other End p.33](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#can-the-two-zeros-make-different-requests)
+[^shear_keeps]: Adding any multiple of the first vector to the second leaves the Gram determinant unchanged. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#shear_keeps) · [Which Ten? p.101](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#19-can-these-two-answers-come-from-one-pair) · [Other End p.33](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#i-lost-the-spacing-on-both-strips)
 
 <!-- page -->
 

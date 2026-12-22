@@ -20,11 +20,19 @@ class Printed(TestCase):
             ("which-ten", "t=p-q", "t=p+q"),
             ("which-ten", r"il-jk\ne0\land ", ""),
             ("which-ten", r"3\mid(i-j-k+l)", r"3\mid(i-j+k+l)"),
+            ("which-ten", "t=p-(n-1)q", "t=p-nq"),
+            ("which-ten", r"\gcd(m,n)", "n"),
             ("start-at-the-other-end", "l-2m+r=2x", "l-2m+r=x"),
             ("start-at-the-other-end", r"2A\le C|b|", r"2A<C|b|"),
             ("start-at-the-other-end", "(2a)(2u)+c(4w)", "(2a)(2u)+c(2w)"),
+            ("start-at-the-other-end", r"h\ne0\land ", ""),
+            ("start-at-the-other-end", r"h^2=k^2\land ", ""),
+            ("start-at-the-other-end", r"k\ne0\land ", ""),
+            ("start-at-the-other-end", r"h^2d\le Ck^2|b|", r"k^2d\le Ch^2|b|"),
+            ("start-at-the-other-end", r"2u\le a+b", "2u<a+b"),
             ("how-deep", "16(ac-b^2)", "4(ac-b^2)"),
-            ("how-deep", "526<1000W", "326<1000W"),
+            ("how-deep", "=-n(ad-bc)", "=n(ad-bc)"),
+            ("how-deep", "1082768", "1088639"),
             ("how-deep", r"0\le B\land ", ""),
             ("how-deep", "(b+na)^2", "(b-na)^2"),
         ]:
@@ -40,6 +48,7 @@ class Printed(TestCase):
 
     def test_vocabulary(self):
         for bad in [r"\forall x\in\mathbb R,\quad x=y",
+                    r"\forall m\in\mathbb Z,\quad \gcd(m,n)=m",
                     r"\forall x,x\in\mathbb R,\quad x=x",
                     r"\forall x\in\mathbb R,\quad x=\sqrt{x^2}",
                     "0 = 0 := by decide"]:

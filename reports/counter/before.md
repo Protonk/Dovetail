@@ -1,0 +1,1 @@
+Open audit of cc2c59a. Existing heights and lists known. On Stein's original signed y^2+xy=x^3-x^2-79x+289 in the origin-divisor convention recompute at six doublings the squared area of S=Q1+Q2 against Q3+Q4. Both are old. Compare with 9W^2 and 4W^2 to test the effect of leaving the specified plane. Also compare old P1..P3 with S. No new curve selection or external table.

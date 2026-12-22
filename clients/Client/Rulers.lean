@@ -36,7 +36,16 @@ theorem price (A B y : R) (h : 0 ≤ A ∧ 0 ≤ B ∧ B^2 = 16*A^2) :
   rw [factor A B h]
   grind
 
-theorem allowance (W : R) (h : 526 < 1000*W ∧ 1000*W < 527) :
-    4*W < 3 ∧ 3 < 8*W := by grind
+theorem column (a b c d n : Int) :
+    a*(b-n*d)-b*(a-n*c) = -n*(a*d-b*c) := by grind
+
+-- d is four times the reduced squared area. z is the paid squared area.
+theorem receipt (a b d z : R)
+    (test : 47 < 100*a ∧ a ≤ b ∧ 3*a*b ≤ d ∧
+        (100*b < 77 → 1088639 ≤ 1000000*d) ∧ 1000000*z ≤ 1082768) : z < d := by
+  by_cases small : 100*b < 77
+  · grind
+  · have := OrderedRing.mul_lt_mul_of_pos_left test.1 (show 0 < b by grind)
+    grind
 
 end Client.Rulers

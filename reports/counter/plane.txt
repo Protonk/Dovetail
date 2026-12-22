@@ -1,0 +1,11 @@
+S= (Fraction(-7, 1), Fraction(-18, 1)) U= (Fraction(0, 1), Fraction(17, 1)) old points ((-10, 7), (-9, 19), (-8, 23), (-7, 25))
+V= (Fraction(0, 1), Fraction(17, 1)) D(S,V) in millionths (1068021, 1073856)
+A<2W True A<3W True
+V= (-10, 7) D(S,V) in millionths (1448570, 1455248)
+A<2W False A<3W True
+V= (-9, 19) D(S,V) in millionths (1506045, 1514038)
+A<2W False A<3W True
+V= (-8, 23) D(S,V) in millionths (1189172, 1197135)
+A<2W False A<3W True
+direct group check
+coordinates on old list (0, 1, 1, 1)

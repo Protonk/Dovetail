@@ -64,15 +64,15 @@ Take coordinates in a free lattice and a positive definite height pairing. Write
 | Any two | $2W$ | $Q_1,Q_2$ |
 | They must agree modulo doubles | $4W$ | $Q_1+Q_2,Q_1-Q_2$ |
 
-Here $Q_1=(6,-1)$ and $Q_2=(4,3)$. To check the second line, every matching pair of columns admits the two integer halves, coordinate by coordinate. Its positive area gives positive area for the original pair, so $B\ge4W$. Conversely the two diagonals of any minimizer work. [Rocq](../../Dovetail/TwoReadings.v#L137) and [Lean](../../clients/Client/Join.lean#L30) prove both budget equivalences for any allowance, given attainment and the area law. The numerical [minimum on Stein](../scale/points.md) is external. It puts $3/2$ strictly between the two costs. This holds before we ask where the zeros are. The allowance is an illustration chosen after seeing the minimum.
+Here $Q_1=(6,-1)$ and $Q_2=(4,3)$. To check the second line, every matching pair of columns admits the two integer halves, coordinate by coordinate. Its positive area gives positive area for the original pair, so $B\ge4W$. Conversely the two diagonals of any minimizer work. [Rocq](../../Dovetail/TwoReadings.v#L140) and [Lean](../../clients/Client/Join.lean#L69) prove both budget equivalences for any allowance, given attainment and the area law. The numerical [minimum on Stein](../scale/points.md) is external. Every allowance in $[2W,4W)$ distinguishes the two requests. The [earlier illustration](https://github.com/Protonk/Dovetail/blob/cc2c59a/reports/split/README.md#what-does-matching-cost) chose one after seeing the minimum. The [paid receipt](../counter/README.md) now removes that choice and the need for the minimum.
 
 In the [earlier lattice](../scale/points.md#how-much-of-the-group-did-we-have) the two diagonal columns give different answers to the membership test modulo three. One belongs and one does not. Their agreement modulo doubles is precisely what makes the joint bill possible.
 
 ## Reading the print
 
-The [three local clients](../../paper/README.md#two-readings) can be checked independently. Each imports just the common [lattice and ruler definitions](../../Dovetail/TwoReadings.lean) with the existing bilinear-form library. The [reader](../../experiments/printed.py) uses a fixed list of pages and proof names. It takes every display on those pages, in order, from the Markdown. It translates single-letter binders, implicit multiplication, squares, absolute values, comparisons and logical connectives to Lean. The integer variables are actual Lean integers. For the real formulas we require the identity or implication over **every** linearly ordered commutative ring, using a decidable comparison for the absolute value. We do not run a comparison algorithm on a real zero.
+The [three local clients](../../paper/README.md#two-readings) can be checked independently. Each imports just the common [lattice and ruler definitions](../../Dovetail/TwoReadings.lean) with the existing bilinear-form library. The [reader](../../experiments/printed.py) uses a fixed list of pages and proof names. It takes every display on those pages, in order, from the Markdown. It translates single-letter binders, implicit multiplication, integer gcd, squares, absolute values, comparisons and logical connectives to Lean. The integer variables are actual Lean integers. For the real formulas we require the identity or implication over **every** linearly ordered commutative ring, using a decidable comparison for the absolute value. We do not run a comparison algorithm on a real zero.
 
-The reader supplies a type for each proof term. A second, independently authored declaration must have that type. The [controls](../../experiments/test_printed.py) change the sign, remove the minor or a nonnegativity condition, alter the group test, halve the curvature, change an inclusive boundary, misprice the bill, lose a ruler, lower a bound or reverse the shear. Every changed display must still parse and then fail in Lean. Unsupported notation fails in the reader. The [Rocq audit](../../scripts/connections) separately checks each named footnote and the two destinations. The agreement of this restricted notation with its mathematical reading, the prose and the arithmetic inputs still require review.
+The reader supplies a type for each proof term. A second, independently authored declaration must have that type. The [controls](../../experiments/test_printed.py) change the sign, remove the minor or a nonnegativity condition, alter the group test, halve the curvature, change an inclusive boundary, misprice the bill, lose a ruler, erase a stride condition, interchange the corrections, alter a divisor, close the price gap or reverse the shear. Every changed display must still parse and then fail in Lean. Unsupported notation fails in the reader. The [Rocq audit](../../scripts/connections) separately checks each named footnote and the two destinations. The agreement of this restricted notation with its mathematical reading, the prose and the arithmetic inputs still require review.
 
 ~~~sh
 python3 -B experiments/printed.py --show how-deep
@@ -86,6 +86,16 @@ $$
   A(P,Q)\le C|x|\quad\Longleftrightarrow\quad B\le 2C|b|.
 $$
 [Rocq](../../clients/Split.v) takes the whole quadratic instead. Neither proof asserts either inequality. In particular, checking this equivalence for an independent pair found by deleting a repeated point cannot give that selection any evidence of a split.
+
+## Two strips
+
+For a bill $A$ measured on the original points, both points must move. At integer marks $t$ measure the nonnegative area of $tP,tQ$. Each Gram entry scales by $t^2$, the determinant by $t^4$ and the area by $t^2$. Moving just $Q$ would give $|t|A$. The analytic strip is the fifth gap after the two prior agreements. Its coefficient is $x$ under the central vanishing and normalization above.
+
+With arbitrary affine terms and centres, let $b=2h^2x$ and $d=2k^2A$ be the second differences at nonzero strides $h,k$. Equal stride magnitudes give $A\le C|x|$ iff $d\le C|b|$. A known ratio suffices for the corrected comparison $h^2d\le Ck^2|b|$. With neither, the two triple readings $(4,0,4)$ can stand for equality or a failed purchase at rate one. See the [two tests in Lean](../../clients/Client/Fifth.lean), [Rocq](../../Dovetail/TwoReadings.v#L242) and [controls](../../experiments/test_counter_bill.py).
+
+For full-height diagonals replace the leading bill coefficient by $B=4A$. With equal stride magnitudes compare the new bill difference with $4C|b|$. [Lean](../../clients/Client/Join.lean#L49) recovers the two independent vectors before applying the comparison. [Rocq](../../clients/Split.v) starts with their Gram entries. Both use exact readings. For enclosures a comparison that straddles equality remains unresolved. This measurement presupposes a pair. It gives no source for the pair and no new analytic estimate.
+
+## What the minor protects
 
 To see what the minor protects, keep the parity agreement and give the first column twice. Try this after building the clients.
 

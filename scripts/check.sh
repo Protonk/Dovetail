@@ -23,12 +23,11 @@ audit=$(mktemp -d)
 trap 'rm -f "$audit/Audit.lean" "$audit/out" "$audit/small"; rmdir "$audit"' EXIT
 {
     echo "import Client"
-    for n in unique expand; do echo "#print axioms Dovetail.TwoReadings.$n"; done
-    for n in coordinate minor old halves recover twoReplies; do echo "#print axioms Client.Halves.$n"; done
-    for n in readings nearest price reprice; do echo "#print axioms Client.Fifth.$n"; done
-    for n in determinant shear counterfeit factor price allowance; do echo "#print axioms Client.Rulers.$n"; done
-    echo '#print axioms Client.Join.price'
-    echo '#print axioms Client.Join.thresholds'
+    for n in unique expand bezout available; do echo "#print axioms Dovetail.TwoReadings.$n"; done
+    for n in coordinate difference cyclic minor old halves recover twoReplies; do echo "#print axioms Client.Halves.$n"; done
+    for n in readings nearest price reprice triple bend shared ratio; do echo "#print axioms Client.Fifth.$n"; done
+    for n in determinant shear counterfeit factor price column receipt; do echo "#print axioms Client.Rulers.$n"; done
+    for n in price diagonal synchronized thresholds; do echo "#print axioms Client.Join.$n"; done
     for n in axis_iff unused_if_strict active_criterion lift_active precision_unused; do echo "#print axioms Dovetail.ActiveRows.$n"; done
     for n in noPrecision equality next tight padded; do echo "#print axioms Client.ActiveRows.$n"; done
     for n in found_iff accepted eventually change_schedule universal conditional paired; do echo "#print axioms Dovetail.Certificate.$n"; done

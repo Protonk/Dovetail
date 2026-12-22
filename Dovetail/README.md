@@ -6,6 +6,8 @@ For a vanishing question, [Comparisons](Comparisons.v) checks a vector or a sum 
 
 Which rows could contribute to an exclusion? [Rocq](ActiveRows.v) lifts a survivor and uses the finite alternative. [Lean](ActiveRows.lean) transports the weights directly. [Try equality at twenty](../clients/Client/ActiveRows.lean) or [send one table to both](../reports/split/README.md#one-table-in-two-kernels).
 
+For two columns or two strips, [Rocq](TwoReadings.v) and [Lean](TwoReadings.lean) start with integer coordinates. [Try a fixed first column](../reports/counter/README.md#all-the-prices-with-one-arrow-fixed) or [lose the spacing](../reports/split/README.md#two-strips). The [paper clients](../paper/README.md#two-readings) check the printed comparisons separately.
+
 Can two clocks with six and four positions show 5 and 3 together? Change the request to 0 and 1. The same function gives you a number in both cases. When can you use that number?
 
 From the repository root with the pinned Lean toolchain, run

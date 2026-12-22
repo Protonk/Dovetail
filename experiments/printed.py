@@ -1,7 +1,7 @@
-"""Read the displayed propositions on the six new pages as Lean goals.
+"""Read the displayed propositions in the three closing sections as Lean goals.
 
 One small vocabulary. Only the binder names, single-letter variables,
-numerals, relations, polynomial operations and absolute values below
+numerals, relations, polynomial operations, gcd and absolute values below
 cross the boundary. A proof is supplied by a separately written client.
 """
 import argparse
@@ -11,15 +11,19 @@ import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = {
-    "which-ten": ("Halves", {101: ("coordinate", "minor"), 102: ("old",)}),
-    "start-at-the-other-end": ("Fifth", {32: ("readings", "price", "reprice"), 33: ("nearest",)}),
-    "how-deep": ("Rulers", {39: ("determinant", "price", "allowance"), 40: ("shear",)}),
+    "which-ten": ("Halves", {101: ("coordinate", "minor"), 102: ("old",),
+                             103: ("difference", "cyclic")}),
+    "start-at-the-other-end": ("Fifth", {32: ("readings", "price", "reprice"),
+                                         33: ("shared", "ratio"), 34: ("nearest",)}),
+    "how-deep": ("Rulers", {39: ("determinant", "price"), 40: ("column",),
+                            41: ("receipt",), 42: ("shear",)}),
 }
 
 BINDER = r"\\(forall|exists)\s+([A-Za-z](?:,[A-Za-z])*)\\in\\mathbb ([ZR]),"
 OPERATORS = {r"\land": "∧", r"\mid": "∣", r"\iff": "↔", r"\Rightarrow": "→",
              r"\ne": "≠", r"\le": "≤", r"\cdot": "*"}
-TOKEN = re.compile(r"(?:" + BINDER + r")|\\[A-Za-z]+|[0-9]+|[A-Za-z]|[()+^=<>-]|\|[A-Za-z]\|")
+GCD = r"\\gcd\(([A-Za-z]),([A-Za-z])\)"
+TOKEN = re.compile(r"(?:" + BINDER + "|" + GCD + r")|\\[A-Za-z]+|[0-9]+|[A-Za-z]|[()+^=<>-]|\|[A-Za-z]\|")
 ORDER = """variable {R : Type} [Lean.Grind.CommRing R] [LE R] [LT R]
   [Std.LawfulOrderLT R] [Std.IsLinearOrder R] [Lean.Grind.OrderedRing R] [DecidableLT R]"""
 
@@ -48,10 +52,12 @@ def statement(source):
             words.append(f"{quantifier} {' '.join(variables)} : {domain},")
             multiply = False
             continue
-        atom = t.isdigit() or t in names or t.startswith("|")
+        atom = t.isdigit() or t in names or t.startswith("|") or bool(m[4])
         if multiply and (atom or t == "("):
             words.append("*")
-        if t.startswith("|") and t[1] in names:
+        if m[4] and m[4] in names and m[5] in names:
+            words.append(f"(Int.ofNat (Int.gcd {m[4]} {m[5]}))")
+        elif t.startswith("|") and t[1] in names:
             words.append(f"(magnitude {t[1]})")
         elif t in OPERATORS:
             words.append(OPERATORS[t])

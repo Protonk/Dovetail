@@ -3269,9 +3269,9 @@ Now let the clerk send the first answer twice. Both coordinate tests still pass.
 
 [^clock_halves]: The sum and difference of two integers are exactly the pairs of readings compatible on clocks of lengths 18 and 20. Each compatible pair has unique halves. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#clock_halves) · [Other End p.32](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#31-which-difference-did-you-keep) · [How Deep? p.39](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#38-did-i-use-the-right-ruler)
 
-[^halves_mod]: The two replies modulo eight determine both halves modulo four. Adding four to both halves preserves both replies modulo eight. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#halves_mod) · [Other End p.32](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#31-which-difference-did-you-keep) · [How Deep? p.39](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#38-did-i-use-the-right-ruler)
+[^halves_mod]: The two replies modulo eight determine both halves modulo four. Adding four to both halves preserves both replies modulo eight. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#halves_mod) · [Other End p.32](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#31-which-difference-did-you-keep) · [How Deep? p.40](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#what-bills-can-i-bring-back)
 
-[^minor_pair]: A nonzero two-row minor rules out every nontrivial integer relation. Passing from two columns to their sum and difference multiplies that minor by $-2$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#minor_pair) · [Other End p.33](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#can-the-two-zeros-make-different-requests) · [How Deep? p.39](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#38-did-i-use-the-right-ruler)
+[^minor_pair]: A nonzero two-row minor rules out every nontrivial integer relation. Passing from two columns to their sum and difference multiplies that minor by $-2$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#minor_pair) · [Other End p.34](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#can-the-two-zeros-make-different-requests) · [How Deep? p.39](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#38-did-i-use-the-right-ruler)
 
 <!-- page -->
 
@@ -3306,15 +3306,53 @@ So $S=-P_4$ is available and we can make $3T$ but cannot make $T$. Indeed the tw
 
 I can recover both original slips exactly from the full columns. Neither slip is in your list of combinations.
 
-**What would it cost to insist on matching?** Measure area using the canonical height pairing. Call the least positive area $W$ in the convention that uses half the limiting logarithmic height as squared length. Give the clerk the full height instead. His least area is $2W$. Now require that his two columns be possible replies to one pair.[^matched_minimum]
+**Does the old list miss something in every plane?** Keep $S$ and put $U=Q_3+Q_4$ beside it. In the first two coordinates the test on $(i,j,0,0)$ asks whether three divides $i-j$. In the new plane every column has the form $(i,i,j,j)$. Both differences cancel before I divide.
 
-They must be diagonals. Changing two arrows to their sum and difference has determinant $-2$, so the clerk needs at least $4W$. He can pay exactly that by taking the diagonals of a minimizing pair. On this equation [the two slips we just recovered](https://github.com/Protonk/Dovetail/blob/main/reports/scale/points.md) are such a pair.
+In fact $S=-P_4=(-7,-18)$ and $U=P_2+P_3+P_4=(0,17)$. I can make every integer combination of the two with the old list. They are independent. Use rows one and three.
 
-[^third_lattice]: The four displayed old rows span precisely the integer vectors satisfying $3\mid(i-j-k+l)$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#third_lattice) · [Other End p.32](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#31-which-difference-did-you-keep) · [How Deep? p.39](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#38-did-i-use-the-right-ruler)
+An index in four dimensions told me exactly how many classes the clerk was missing. He could still fill a whole plane with one class. Can I tell whether a column belongs to the old group if the clerk gives me only the last few marks on each dial?
 
-[^third_hidden]: In the two cases $(1,\pm1,0,0)$ the second coordinates have the same parity. No function of that parity can tell which sign occurred. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#third_hidden) · [Other End p.33](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#can-the-two-zeros-make-different-requests) · [How Deep? p.40](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#what-if-the-next-arrow-is-very-long)
+[^third_lattice]: The four displayed old rows span precisely the integer vectors satisfying $3\mid(i-j-k+l)$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#third_lattice) · [Other End p.32](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#31-which-difference-did-you-keep) · [How Deep? p.40](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#what-bills-can-i-bring-back)
 
-[^matched_minimum]: With a least positive area $W$ and the diagonal area law, the least full-height area is $2W$ for arbitrary independent replies and $4W$ for independent replies agreeing modulo doubles. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#matched_minimum) · [Other End p.32](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#31-which-difference-did-you-keep) · [How Deep? p.39](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#38-did-i-use-the-right-ruler)
+[^third_hidden]: In the two cases $(1,\pm1,0,0)$ the second coordinates have the same parity. No function of that parity can tell which sign occurred. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#third_hidden) · [Other End p.34](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#can-the-two-zeros-make-different-requests) · [How Deep? p.42](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#what-if-the-next-arrow-is-very-long)
+
+<!-- page -->
+
+## Which marks can the clerk rub out?
+
+**First change the replies.** Let $n$ be a positive integer. Send a sum as before. For the other reply subtract $n-1$ copies of the second slip from the first.[^any_difference]
+
+$$
+\begin{gathered}
+\forall s,t,n\in\mathbb Z,\\
+(\exists p,q\in\mathbb Z,\quad s=p+q\land t=p-(n-1)q)
+\iff n\mid(s-t)
+\end{gathered}
+$$
+
+In any abelian group $G$ ask whether $S-T$ belongs to $nG$. Given $nQ=S-T$, take $P=S-Q$. That does the job. If $n$ kills a nonzero point $D$, the slips $P-D,Q+D$ will do just as well. If two choices work, their difference is killed by $n$. For uniqueness it is enough that only zero is killed.
+
+**Now change the dials.** Suppose we have an additive test $f$ on a lattice $L$ taking every value modulo $n$. The clerk reports $v$ only modulo $mL$, for a positive integer $m$. He shows me a representative. I read $r$ on the test, lifting the reading to an integer. Could the original have read $s$?
+
+Call the representative $v$. Every possible original has the form $v+mw$. Its test reads $r+mk$ modulo $n$. Every $k$ is available because $f$ is onto.[^cyclic_reading]
+
+$$
+\begin{gathered}
+\forall m,n,r,s\in\mathbb Z,\\
+(\exists k\in\mathbb Z,\quad n\mid(s-r-mk))
+\iff \gcd(m,n)\mid(s-r)
+\end{gathered}
+$$
+
+The common divisor divides both terms in $mk+nl$. Conversely write it as $ma+nb$ by Bézout. If $s-r$ is $u$ copies of this, take $k=ua$. The report saves exactly the reading modulo the common divisor.
+
+Take four marks on the dials and six on the test. Starting at one, I can get one, five or three. I lose the choice among them and keep the parity. For our four points $m=2$ and $n=3$. The first coordinate alone can supply every increment. Nothing of the class survives.
+
+**Where did we use every value?** Double an integer and read it modulo six. Blank the dial completely, taking $m=1$. I still cannot have read an odd number. In general I must add $m$ times the actual image of the test to $r$. That is the whole list of possible readings.
+
+[^any_difference]: The reports $s=p+q$ and $t=p-(n-1)q$ come from integer slips exactly when $n$ divides $s-t$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#any_difference) · [Other End p.33](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#i-lost-the-spacing-on-both-strips) · [How Deep? p.40](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#what-bills-can-i-bring-back)
+
+[^cyclic_reading]: There is an integer $k$ with $n\mid(s-r-mk)$ exactly when $\gcd(m,n)\mid(s-r)$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#cyclic_reading) · [Other End p.34](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#can-the-two-zeros-make-different-requests) · [How Deep? p.40](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#what-bills-can-i-bring-back)
 
 <!-- page -->
 
