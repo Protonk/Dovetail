@@ -4,6 +4,9 @@ Run these from the repository root with Python 3.9 or later. Each command prints
 
 | Question | Command | Work with the answer |
 |---|---|---|
+| Can a receipt raise your price? | `python3 -B experiments/commission.py` | [Deliver the same news in another order](../reports/commission/README.md#the-four-desks). |
+| Where did the sixteenth come from? | `python3 -B experiments/run_share.py` | [Change the multiplier](../reports/commission/README.md#one-less-than-what) while keeping every pin. |
+| Can you tell which cuts travelled together? | `python3 -B experiments/run_distances.py` | [Try both rulers](../reports/commission/README.md#whose-ruler). |
 | Can your best estimate be a possible diary? | `python3 -B experiments/string_cuts.py` | [Weigh the two envelopes](../reports/string-cuts/README.md) and [erase a receipt](../reports/string-cuts/README.md#the-earliest-missing-cut). |
 | Can nine reach? | `python3 -B experiments/lantern.py` | [Try the walk](../onboarding/lantern/reader.md) and [settle the question mark](../reports/lantern/README.md#what-is-certified-on-a-mesh). |
 | Can a convergent sequence of sheets write your word? | `python3 -B experiments/string_dates.py 10110100010` | [Change a letter](../reports/lantern/README.md#a-moving-question). Keep all earlier pins and strings. |

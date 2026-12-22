@@ -1,8 +1,8 @@
 """Read the displayed propositions on the registered pages as Lean goals.
 
 One small vocabulary. Only the binder names, single-letter variables,
-numerals, relations, polynomial operations, gcd and absolute values below
-cross the boundary. A proof is supplied by a separately written client.
+numerals, relations, polynomial operations, gcd, absolute values and
+each paper's defined delivery predicate cross the boundary.
 """
 import argparse
 from pathlib import Path
@@ -23,16 +23,27 @@ PAGES = {
                                    12: ("string", "writeBit")}),
 }
 
+SLIPS = {
+    "which-ten": ("SignSlip", {104: ("parity",), 105: ("centre",), 106: ("window",),
+                                107: ("factor",)}),
+    "start-at-the-other-end": ("GaugeSlip", {35: ("contrast",), 36: ("signed",), 37: ("window",),
+                                             38: ("precision",)}),
+    "how-deep": ("OrderSlip", {43: ("crossing",), 44: ("window",), 45: ("opening",),
+                                46: ("marks",)}),
+    "lift-the-string": ("CutSlip", {15: ("reserve",), 16: ("lastPiece",),
+                                   17: ("window",), 18: ("share",), 19: ("marked",),
+                                   20: ("readShare",), 21: ("gap",)}),
+}
 BINDER = r"\\(forall|exists)\s+([A-Za-z](?:,[A-Za-z])*)\\in\\mathbb ([ZR]),"
 OPERATORS = {r"\land": "∧", r"\mid": "∣", r"\iff": "↔", r"\Rightarrow": "→",
-             r"\ne": "≠", r"\le": "≤", r"\cdot": "*"}
+             r"\ne": "≠", r"\le": "≤", r"\cdot": "*", r"\lor": "∨"}
 GCD = r"\\gcd\(([A-Za-z]),([A-Za-z])\)"
-TOKEN = re.compile(r"(?:" + BINDER + "|" + GCD + r")|\\[A-Za-z]+|[0-9]+|[A-Za-z]|[()+^=<>-]|\|[A-Za-z]\|")
+TOKEN = re.compile(r"(?:" + BINDER + "|" + GCD + r")|\\mathcal\{R\}\(([a-z])\)|\\[A-Za-z]+|[0-9]+|[A-Za-z]|[()+^=<>-]|\|[A-Za-z]\|")
 ORDER = """variable {R : Type} [Lean.Grind.CommRing R] [LE R] [LT R]
   [Std.LawfulOrderLT R] [Std.IsLinearOrder R] [Lean.Grind.OrderedRing R] [DecidableLT R]"""
 
 
-def statement(source):
+def statement(source, paper=None):
     """Preserve grouping and binder order. Leave type checking to Lean."""
     s = source.strip()
     if s.startswith(r"\begin{gathered}") and s.endswith(r"\end{gathered}"):
@@ -59,7 +70,9 @@ def statement(source):
         atom = t.isdigit() or t in names or t.startswith("|") or bool(m[4])
         if multiply and (atom or t == "("):
             words.append("*")
-        if m[4] and m[4] in names and m[5] in names:
+        if m[6] and m[6] in names and paper in SLIPS:
+            words.append(f"(Client.{SLIPS[paper][0]}.change {m[6]})")
+        elif m[4] and m[4] in names and m[5] in names:
             words.append(f"(Int.ofNat (Int.gcd {m[4]} {m[5]}))")
         elif t.startswith("|") and t[1] in names:
             words.append(f"(magnitude {t[1]})")
@@ -74,17 +87,23 @@ def statement(source):
 
 
 def client(paper, source):
-    module, pages = PAGES[paper]
     pieces = source.split("<!-- page -->")
-    lines = ["import Client."+module, "open Dovetail.TwoReadings", ORDER]
+    groups = (PAGES[paper], SLIPS[paper])
+    lines = ["import Client."+module for module, _ in groups]
+    lines.extend(["open Dovetail.TwoReadings", ORDER])
+    for module, pages in groups:
+        lines.extend(goals(module, pages, paper, pieces))
+    return "\n".join(lines)+"\n"
+
+
+def goals(module, pages, paper, pieces):
     for number, proofs in pages.items():
         page = pieces[number-1]
         displays = re.findall(r"^\$\$\n(.+?)\n\$\$$", page, re.M | re.S)
         if len(displays) != len(proofs) or page.count("$$") != 2*len(proofs):
             raise ValueError(f"check displays on {paper} p.{number}")
         for tex, name in zip(displays, proofs):
-            lines.append(f"-- {paper} p.{number}\nexample : {statement(tex)} := Client.{module}.{name}")
-    return "\n".join(lines)+"\n"
+            yield f"-- {paper} p.{number}\nexample : {statement(tex, paper)} := Client.{module}.{name}"
 
 
 def read(p):
@@ -105,8 +124,9 @@ if __name__ == "__main__":
     if args.show:
         print(client(args.show, read(args.show)), end="")
     else:
-        target = PAGES[args.paper][0] if args.paper else "Lantern"
-        subprocess.run(["lake", "build", "Client."+target], cwd=ROOT, check=True)
+        targets = ([PAGES[args.paper][0], SLIPS[args.paper][0]] if args.paper
+                   else ["Lantern", "FourSlips"])
+        subprocess.run(["lake", "build", *("Client."+t for t in targets)], cwd=ROOT, check=True)
         for title in ([args.paper] if args.paper else PAGES):
             verify(client(title, read(title)))
             print("Checked", title)

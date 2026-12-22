@@ -1066,6 +1066,128 @@ I wanted to be able to tell that the pair had separated. Which rule let me do th
 
 <!-- page -->
 
+## 32. A spare ruler in the drawer
+
+Someone has left two contrasts on the desk. They are 56 and 112, the last line of the table in §21. I have also found three rulers. One was used for the entire walk.
+
+Each ruler adds $et^2$ at position $t$. The three settings are $e=0,1/2,1$. I want the slope of the true quadratic at one. Write down an estimate. Keep a ruler beside it that could have given the recorded contrasts with that very slope.
+
+**Try it at another radius.** At centre one, read twice the difference between the values at $1+r$ and $1-r$. For a true quadratic this gives four times the radius times the slope at one. For the site error it adds $8er$. At radius one the observed slope is therefore $56/4=14$. At radius two it is $112/8=14$ again.
+
+| Setting | One possible true quadratic | True slope at one |
+|---:|---|---:|
+| $0$ | $1+7t^2$ | 14 |
+| $1/2$ | $1+(13/2)t^2$ | 13 |
+| $1$ | $1+6t^2$ | 12 |
+
+I wrote down a possible quadratic for each slope in order to let you continue the walk. Take the new radius as large as you like. You may even see the entire measured signal. Each of my three choices gives $1+7t^2$ everywhere.[^site_receipt]
+
+$$
+\begin{gathered}
+\forall e,r\in\mathbb R,\\
+2((1+(7-e)(1+r)^2+e(1+r)^2)\\
+\quad -(1+(7-e)(1-r)^2+e(1-r)^2))=56r
+\end{gathered}
+$$
+
+I offer an error of one unit on the slope. It must cover every answer the observations still permit. Thirteen does it. Keep the middle ruler and its quadratic.
+
+I am going to let you measure the ruler itself. Would you expect to need a larger allowance afterwards?
+
+[^site_receipt]: At centre one, the contrast of $1+(7-e)t^2+et^2$ is $56r$ for every radius $r$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#site_receipt) · [Which Ten? p.104](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#20-bring-me-the-point) · [How Deep? p.43](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#39-the-clerk-brings-back-my-slip) · [String p.15](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#14-keep-the-pieces)
+
+<!-- page -->
+
+## How far from the half mark?
+
+Take a separate standard whose true reading at one is known. Read it with the ruler used on the walk. The excess over the standard is $e$. The attendant compares this excess with a half and tells you just the distance between them.
+
+**The distance is a half.** How much has this helped?
+
+Put $x=14-2e$ for the slope you owe. Double the signed displacement of the excess from the half mark and call it $u$.[^unsigned_gauge]
+
+$$
+\begin{gathered}
+\forall e,x,u\in\mathbb R,\quad(x=14-2e\land u=2e-1)\\
+\Rightarrow (|u|=1\iff(x=12\lor x=14))
+\end{gathered}
+$$
+
+The middle ruler has gone. If you want to keep thirteen on the desk, find a ruler for which the measured slope fourteen is one more than the true slope. That ruler adds a half at one. The attendant would have reported zero.
+
+At error one, covering twelve requires $x\le13$ and covering fourteen requires $x\ge13$. You can still quote thirteen if you owe me only a number. Returning a ruler and a possible quadratic requires two. This is the full obstruction. In general, if the remaining slopes have extremes $l,h$, a permitted slope between $h-d$ and $l+d$ will do at allowance $d$. When none survives in that closed interval, every possible account fails.[^lost_slip]
+
+**Send me the direction instead.** Suppose the attendant tells you only that the excess was at most a half. The first two rulers remain. Either slope covers them both at cost one. Giving the direction has lost us the high error setting. Giving the distance lost us the middle setting.
+
+There is a charge for the new knowledge in both cases. I supplied a standard outside the walk and promised that the same ruler was used on it. Let the attendant reach into the drawer for a fresh ruler and even a perfectly signed reading can leave all three slopes on the desk.
+
+[^unsigned_gauge]: For $x=14-2e$, the unsigned reading $|2e-1|=1$ permits exactly $x=12$ and $x=14$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#unsigned_gauge) · [Which Ten? p.104](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#20-bring-me-the-point) · [How Deep? p.43](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#39-the-clerk-brings-back-my-slip) · [String p.17](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#did-the-run-end-here)
+
+[^lost_slip]: After an affordable opening, refusal with new attained extremes $l,h$ is equivalent to excluding every survivor from $[h-c,l+c]$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#lost_slip) · [Which Ten? p.105](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#where-can-i-put-the-pin) · [How Deep? p.44](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#in-which-order-shall-i-send-them) · [String p.16](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#which-piece-did-i-lose)
+
+<!-- page -->
+
+## Would a third contrast help?
+
+Give the attendant the first ruler, the one without error. Keep its label from the reader. Have the attendant send these two truthful reports separately, in an order arranged before the walk.
+
+* A gives the distance of the excess from a half. It is a half.
+* B says that the excess is at most a half.
+
+Judge each visit using only the reports then open. Write down a slope and hand over one compatible ruler and quadratic. Choose again after a disclosure. Keep every answer.
+
+| Reports | True slopes still possible | Least error with a ruler |
+|---|---|---:|
+| Neither | $12,13,14$ | 1 |
+| A alone | $12,14$ | 2 |
+| B alone | $13,14$ | 1 |
+| Both | $14$ | 0 |
+
+Allow a fraction $c$ of the original difference between the extreme slopes. This fixes the allowance at $2c$ for the entire walk. Say $\mathcal{R}(c)$ if you can accept, must refuse and can accept again with A first, while you can accept at every visit with B first.[^gauge_window]
+
+$$
+\forall c\in\mathbb R,\quad
+\mathcal{R}(c)\iff (1\le 2c\land c<1)
+$$
+
+With A first you need one at the opening and would need two at the next visit. With B first you can use thirteen until both reports arrive. Then bring fourteen. The time you first brought the right ruler may be earlier than the time it was forced.
+
+**Send both reports late.** Let the attendant seal the distance on Monday and the direction on Tuesday. Deliver the direction on Wednesday and the distance on Friday. Which order did you experience? Which date belongs beside your first proof that the true slope is fourteen?
+
+Every contrast on the original walk would have checked a proposed account with slope thirteen. A new radius asks the same question again. The standard asks a different question. If the signal is the one from the curve, what would supply such a standard? The little drawer of three errors is an assumption in this experiment.
+
+[^gauge_window]: For prices $1,2,1,0$ at opening, distance alone, side alone and both, an allowance of $2c$ pays for all stages except distance alone exactly when $1\le2c<2$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#gauge_window) · [Which Ten? p.106](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#which-envelope-will-you-open-first) · [How Deep? p.44](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#in-which-order-shall-i-send-them) · [String p.17](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#did-the-run-end-here)
+
+<!-- page -->
+
+## What if the attendant moves the zero?
+
+Mark the heights $4,2,1$ on a strip. For each pair let the attendant tell you the distance. Shake the three answers in a cup. If you draw a slip reading two, you know exactly which pair gave it. Let the attendant read each drop as a fraction of its starting height. You now draw a half. Which pair was it?
+
+Moving the zero alone would have done no harm. **The attendant changed the unit as well.**
+
+Here is a whole drawer of strips for which the first instrument works. I give you a finite table of positive heights with each at least twice the next. I circle some of them. You get the distance for each pair of circled heights, all in the same unit. You get no names.
+
+Say the last height on the table is $u$. Distances from different pairs are separated by at least $u$. For the same start, subtract the two finishing heights. For different starts let the lower start be $b$. A drop from the higher start is at least $b$. A drop from $b$ is at most $b-u$.
+
+**How sharp a pencil?** Let $p$ and $q$ be two proposed distances with $p$ the smaller. Write $x$ for the report. Allow error at most $e$ in either direction. Even two of the four inequalities suffice.[^marked_precision]
+
+$$
+\begin{gathered}
+\forall p,q,u,x,e\in\mathbb R,\quad
+(p+u\le q\land x-p\le e\land q-x\le e)\\
+\Rightarrow u\le2e
+\end{gathered}
+$$
+
+If $2e<u$, one report can have at most one pair of names. Compare it with the table. Provided at least two heights were circled, the complete cup gives every circle. At equality go back to the first strip. Let the distances one and two both be reported as a unit and a half. Either could have given the slip in your hand.
+
+This may be an expensive kindness. Halve the last height and my guarantee asks for twice the precision. Take one more reading with the first strip still on the desk. Have I asked you to sharpen your pencil?
+
+[^marked_precision]: On the same positive schedule through visit $N$, with each reserve at least twice the next, a reading within $e$ of two lengths identifies the same endpoints if $2e$ is below the last reserve. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#marked_precision) · [Which Ten? p.107](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#can-i-put-back-the-names) · [How Deep? p.46](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#how-much-for-a-postmark) · [String p.19](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#who-kept-the-ruler)
+
+<!-- page -->
+
 ## What to keep with the sheets
 
 **For the hand calculation.** The [first replay](https://github.com/Protonk/Dovetail/blob/main/paper/other-end-first.txt) includes the twelve rational visits reduced at four primes and the four finite signals. In the [program](https://github.com/Protonk/Dovetail/blob/main/experiments/other_end.py), `pair` takes a list of positions and weights, a pass and a position. The two answers are fractions. Try the shifted signal on page five. First ask for the two changes beginning at zero. Then give both observers the earlier position too.

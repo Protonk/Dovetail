@@ -1,0 +1,7 @@
+1023 positive words up to ten visits with first envelope fixed
+  (0, 1, 3, 4, 5, 10, 12, 14, 17) paid at first decoded as (0, 1, 3, 4, 5, 10, 12, 14, 17)
+  (0, 1, 3, 4, 5, 10, 12, 14, 17) paid at last decoded as (0, 3, 5, 7, 12, 13, 14, 16, 17)
+  (0, 1, 3, 4, 5, 10, 12, 14, 17) paid at none decoded as None
+  (0, 1, 3, 8, 10, 12, 13, 14, 17) paid at first decoded as (0, 1, 3, 8, 10, 12, 13, 14, 17)
+  (0, 1, 3, 8, 10, 12, 13, 14, 17) paid at last decoded as (0, 3, 4, 5, 7, 9, 14, 16, 17)
+  (0, 1, 3, 8, 10, 12, 13, 14, 17) paid at none decoded as None

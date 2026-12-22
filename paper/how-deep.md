@@ -1307,6 +1307,142 @@ Take $a=c=1$ and $b=0$. At $n=20$ the new squared length is 401 and the area is 
 
 <!-- page -->
 
+## 39. The clerk brings back my slip
+
+I gave the clerk two receipts and he gave me a price. I sent a third. His price went up.
+
+**Try his book.** Return to the stranger in §14. We have a positive index $I<8$, a positive even number $m$, and $13\le m^2/I^2\le19$. A receipt bearing a prime rules out indices divisible by that prime. The order is $m^2$. The date is twice the largest power of two dividing $m$. Give the clerk 2 and 7.
+
+I now ask for an estimate of the order. I shall hold him to it whichever slip still on his desk I turn out to have written. His charge is the largest absolute error he can incur. One more condition. **He must bring me one of the slips that gives his estimate.**
+
+By §15 the three slips are as follows.
+
+| $I$ | $m$ | Order | Date | Charge for quoting this order |
+|---:|---:|---:|---:|---:|
+| 1 | 4 | 16 | 8 | 384 |
+| 3 | 12 | 144 | 8 | 256 |
+| 5 | 20 | 400 | 8 | 384 |
+
+Had I wanted a number alone, he could have written 208 and charged 192. He brings me the middle slip. From 144 the farther end is 400. To check any proposed allowance $c$ put a mark $c$ below 400 and another $c$ above 16.[^order_charge]
+
+$$
+\forall c\in\mathbb R,\quad
+(400-c\le144\land144\le16+c)\iff 256\le c
+$$
+
+**I send 3.** Please settle the bill again. The clerk returns the slip he had brought me. Neither extreme moved. The ratio on every remaining slip is sixteen and the date is still eight. He must now quote an end. It costs 384.
+
+Keep a purse of 300 on the desk. Send 5 as well. On which visits could he have taken the commission?
+
+[^order_charge]: The three readings $16,144,400$ require $256$ with a slip. Removing $144$ raises the requirement to $384$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#order_charge) · [Which Ten? p.105](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#where-can-i-put-the-pin) · [Other End p.36](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#how-far-from-the-half-mark) · [String p.16](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#which-piece-did-i-lose)
+
+<!-- page -->
+
+## In which order shall I send them?
+
+I chose $(I,m)=(1,4)$ before sending anything. Every receipt is true. I let the clerk replace his slip at each visit and ask him to accept or refuse on the information then available. Neither the order of delivery nor a missing receipt supplies an exclusion.
+
+Call the receipt for 3 A and the receipt for 5 B. Start as before with 2 and 7. If B comes first, only 16 and 144 remain. The clerk needs 128. After both he needs nothing. Here are the prices in delivery order.
+
+| First new receipt | Opening | One delivery | Two deliveries |
+|---|---:|---:|---:|
+| A | 256 | 384 | 0 |
+| B | 256 | 128 | 0 |
+
+Fix an allowance of $384c$, using the **opening** span at every visit. Write $\mathcal{R}(c)$ if A first gives acceptance, refusal, acceptance, while B first gives three acceptances.[^order_window]
+
+$$
+\forall c\in\mathbb R,\quad
+\mathcal{R}(c)\iff (2\le 3c\land c<1)
+$$
+
+The opening already costs two thirds of the span. It pays for everything on the second line. On the first line the next visit costs the full span. A closed purse containing exactly enough may be opened.
+
+**Which slip did the clerk actually bring?** With B first, he may keep bringing 144 until I disclose 3. With a large enough purse he might have brought 16 at the opening. The date on which 16 became the only possible order is the same in both accounts.
+
+Try changing the job to estimating the date. The opening estimate of eight already costs nothing and has three witnesses. Even if I take the middle one away, another slip with that date will do. Sending a list of dates alone would make the two commissions hard to tell apart.
+
+There is a longer game. Take back the receipts for 2 and 7. I shall let you put all four in the post. What is the least you must leave in the purse?
+
+[^order_window]: For prices $256,384,128,0$ at opening, A alone, B alone and both, the required two delivery patterns hold exactly for $2\le3c$ and $c<1$ at allowance $384c$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#order_window) · [Which Ten? p.106](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#which-envelope-will-you-open-first) · [Other End p.37](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#would-a-third-contrast-help) · [String p.17](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#did-the-run-end-here)
+
+<!-- page -->
+
+## The purse must last all week
+
+At a fresh desk with no receipts yet, §14 gives eleven slips. In increasing order of index, write down the orders in each drawer.
+
+| Index | Orders |
+|---:|---|
+| 1 | 16 |
+| 2 | 64 |
+| 3 | 144 |
+| 4 | 256 |
+| 5 | 400 |
+| 6 | 484, 576, 676 |
+| 7 | 676, 784, 900 |
+
+**Keep both copies of 676.** When 7 arrives, one copy goes. You would give the clerk the wrong book if you crossed out the order itself.
+
+At the opening every possible estimate is at most 400 or at least 484. Both 16 and 900 are possible. This gives a lower bound on any purse.[^opening_charge]
+
+$$
+\forall x\in\mathbb R,\quad
+(x\le400\lor484\le x)\Rightarrow(468\le x-16\lor468\le900-x)
+$$
+
+Quote 484. The distances are 468 and 416. A purse of 468 will do today. Try these two postmarks for the week, always starting with 5.
+
+| Delivery order | Start | First | Second | Third | Fourth |
+|---|---:|---:|---:|---:|---:|
+| $5,7,2,3$ | 468 | 468 | 420 | 128 | 0 |
+| $5,3,2,7$ | 468 | 468 | 644 | 660 | 0 |
+
+On the first line bring 484 twice, then 256, 16 and 16. On the second line after three deliveries the open drawers are 1 and 7. Even the nearest order in drawer 7 is 660 away from 16. The purse pays for the greatest error at any visit. No coins are spent between visits.
+
+**To find the cheapest postmarks**, keep a card for each subset already delivered. Write the opening price on the empty card. For each larger subset try each possible last delivery. Take the larger of today's price and the amount on the preceding card. Keep the least result and remember the delivery that gave it. Every order ends somewhere and every predecessor can be continued.[^first_delivery]
+
+The [replay](https://github.com/Protonk/Dovetail/blob/main/experiments/commission.py) keeps the indices. Which card would you trust if someone had kept the orders alone?
+
+[^opening_charge]: With orders $16$ and $900$ still possible, a slip at most $400$ or at least $484$ needs at least $468$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#opening_charge) · [Which Ten? p.105](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#where-can-i-put-the-pin) · [Other End p.36](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#how-far-from-the-half-mark) · [String p.16](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#which-piece-did-i-lose)
+
+[^first_delivery]: A nonempty file admits a funded order exactly when the opening is funded and some first receipt leaves a funded order for the rest. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#first_delivery) · [Which Ten? p.106](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#which-envelope-will-you-open-first) · [Other End p.37](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#would-a-third-contrast-help) · [String p.17](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#did-the-run-end-here)
+
+<!-- page -->
+
+## How much for a postmark?
+
+I shall pay for an estimate of a date. It must be a date on my list. I shall judge it against **every** date on that list, in visits. Put your finger on the cheapest date in each of the following two diaries.
+
+~~~text
+0  1  3  4   5  10  12  14  17
+0  1  3  8  10  12  13  14  17
+~~~
+
+A number alone would cost eight and a half on either line. For any choice $x$ on the first line and $y$ on the second, the gaps around the middle give the lower bounds.
+
+$$
+\begin{gathered}
+\forall x,y\in\mathbb R,\quad
+((x\le5\lor10\le x)\land(y\le8\lor10\le y))\\
+\Rightarrow ((10\le17-x\lor10\le x)\land(9\le17-y\lor9\le y))
+\end{gathered}
+$$
+
+Bring 10 on the first line and 8 on the second. The bills are ten and nine.
+
+**Now I hide the line.** I send all thirty-six distances between my dates, without the dates at either end. I also send the lengths of the successive runs, putting the first, third, fifth and seventh in one envelope and the others in a second. I shake each envelope before sending it.
+
+Try the envelopes. Each time the first one holds $1,1,2,5$ and the second $1,2,2,3$. Try the distances too. Even counting repetitions the two files agree.[^postmark_price] If you send me nine on the strength of those two checks I can still present a bill for ten.
+
+**Which job have I given you?** To quote a date on a possible list, bring 8 and the second list. Nine covers every date on either list. To insist on a date occurring on both lists costs ten. Bring 10. To tell me the price I would have paid with my list open, ask whether the third run lasted more than one visit.
+
+In the stranger's book two slips said 676. A clerk who could remember only the number would have had trouble with 7. Here a clerk who remembers all the distances has trouble with the middle.
+
+[^postmark_price]: The two lists of nine marks give equal bags of all 36 distances and equal sorted runs for each envelope. Their least errors using a mark are 10 and 9. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#postmark_price) · [Which Ten? p.107](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#can-i-put-back-the-names) · [Other End p.38](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#what-if-the-attendant-moves-the-zero) · [String p.19](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#who-kept-the-ruler)
+
+<!-- page -->
+
 ## What to keep with the paper
 
 **Give someone one page.** For the drawing give the first page with its grid. For the envelope give §14 with [`depth.py`](https://github.com/Protonk/Dovetail/blob/main/experiments/depth.py). Ask the reader to set you a question whose answer they can test. [Tess and Rowan](https://github.com/Protonk/Dovetail/blob/main/reports/sol-19/README.md) asked the questions in §§1 and 15. Rowan pointed out that a copy of our table giving the index of $K,4T$ would defeat the exercise even if we covered the answer for $K,T$.

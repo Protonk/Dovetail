@@ -2,6 +2,8 @@
 
 [Three visits in Lean and Rocq](Connections.md) · [Try a new interval](Connections.md#use-the-proofs) · [Check an integer certificate](../reports/machine/README.md)
 
+If an estimate needs a witness, [Rocq](Commission.v) and [Lean](Commission.lean) give the interval to search. [RunMarks](RunMarks.v) asks whether the reader can recover the witness's dates from anonymous distances. Compare [two diaries](../reports/commission/README.md#whose-ruler) and [four prices](../clients/Client/FourSlips.lean).
+
 For the diagonal, [StringCuts](StringCuts.v) prices the error after any prefix. Compare `real_radius` and `diary_radius` or [ask which piece of string to recover](../reports/string-cuts/README.md#the-earliest-missing-cut).
 
 For a folded sheet, [Rocq](Lantern.v) and [Lean](Lantern.lean) compare chords, price the change of ruler and date the last agreement given a rule for the replies. [Try the signed steps](../clients/Client/Lantern.lean) or [check what the rule assumes](../reports/lantern/README.md#a-moving-question).

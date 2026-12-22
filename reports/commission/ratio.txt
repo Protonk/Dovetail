@@ -1,0 +1,7 @@
+256 histories. Every contiguous block checked with both extreme tails.
+(4,) last mesh 12 4 tail 1/16 block price 15/16
+(4, 4) last mesh 48 16 tail 1/256 block price 255/256
+(4, 4, 4) last mesh 192 64 tail 1/4096 block price 4095/4096
+(12,) last mesh 36 12 tail 1/144 block price 143/144
+(4, 12) last mesh 144 48 tail 1/2304 block price 2303/2304
+4 3 2. First piece 4 least error 5

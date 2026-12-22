@@ -1,0 +1,60 @@
+signs A 11 B 17
+  (-5, 0, -10, 0) reads 0 lost on
+  (0, -3, 1, 0) reads 1 lost on 11
+  (3, -7, 1, -5) reads 2 lost on 17
+  () limits 0 2 midpoint 1 price 1 using (0, -3, 1, 0)
+  ('11',) limits 0 2 midpoint 1 price 2 using (-5, 0, -10, 0)
+  ('17',) limits 0 1 midpoint 1/2 price 1 using (-5, 0, -10, 0)
+  ('11', '17') limits 0 0 midpoint 0 price 0 using (-5, 0, -10, 0)
+  original fractions 1/2 1 1/2 0
+  least peak 1 via 17 11 prices 1 1 0
+slope A distance B side
+  e=0 reads 14 lost on
+  e=1/2 reads 13 lost on distance
+  e=1 reads 12 lost on side
+  () limits 12 14 midpoint 13 price 1 using e=1/2
+  ('distance',) limits 12 14 midpoint 13 price 2 using e=0
+  ('side',) limits 13 14 midpoint 27/2 price 1 using e=0
+  ('distance', 'side') limits 14 14 midpoint 14 price 0 using e=0
+  original fractions 1/2 1 1/2 0
+  least peak 1 via side distance prices 1 1 0
+order A 3 B 5
+  I=1 m=4 date=8 reads 16 lost on
+  I=3 m=12 date=8 reads 144 lost on 3
+  I=5 m=20 date=8 reads 400 lost on 5
+  () limits 16 400 midpoint 208 price 256 using I=3 m=12 date=8
+  ('3',) limits 16 400 midpoint 208 price 384 using I=1 m=4 date=8
+  ('5',) limits 16 144 midpoint 80 price 128 using I=1 m=4 date=8
+  ('3', '5') limits 16 16 midpoint 16 price 0 using I=1 m=4 date=8
+  original fractions 2/3 1 1/3 0
+  least peak 256 via 5 3 prices 256 128 0
+string A same B one
+  10000 then 0 forever reads 15/16 lost on one
+  10000 then 1 forever reads 983041/1048576 lost on one
+  10001 then 0 forever reads 983055/1048576 lost on one
+  10001 then 1 forever reads 61441/65536 lost on one
+  10010 then 0 forever reads 61455/65536 lost on same one
+  10010 then 1 forever reads 983281/1048576 lost on same one
+  10011 then 0 forever reads 983295/1048576 lost on same one
+  10011 then 1 forever reads 3841/4096 lost on same one
+  10100 then 0 forever reads 3855/4096 lost on same
+  10100 then 1 forever reads 986881/1048576 lost on same
+  10101 then 0 forever reads 986895/1048576 lost on same
+  10101 then 1 forever reads 61681/65536 lost on same
+  10110 then 0 forever reads 61695/65536 lost on
+  10110 then 1 forever reads 987121/1048576 lost on
+  10111 then 0 forever reads 987135/1048576 lost on
+  10111 then 1 forever reads 241/256 lost on
+  () limits 15/16 241/256 midpoint 481/512 price 15/4096 using 10011 then 1 forever
+  ('same',) limits 15/16 241/256 midpoint 481/512 price 255/65536 using 10001 then 1 forever
+  ('one',) limits 3855/4096 241/256 midpoint 7711/8192 price 15/65536 using 10101 then 1 forever
+  ('same', 'one') limits 61695/65536 241/256 midpoint 123391/131072 price 15/1048576 using 10110 then 1 forever
+  original fractions 15/16 255/256 15/256 15/4096
+  least peak 15/4096 via one same prices 15/4096 15/65536 15/1048576
+common half-open window 15/16 255/256
+all four receipts. least peak 468 via 5 7 2 3
+  0 cost 468 witness I=6 m=22 date=4
+  1 cost 468 witness I=6 m=22 date=4
+  2 cost 420 witness I=4 m=16 date=32
+  3 cost 128 witness I=1 m=4 date=8
+  4 cost 0 witness I=1 m=4 date=8

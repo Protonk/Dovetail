@@ -56,6 +56,19 @@ class Footnotes(unittest.TestCase):
         with self.assertRaises(ValueError):
             check['check_notes'](self.sources, changed, self.guide)
 
+    def test_commission(self):
+        links = check['passages'](self.papers, check['ROUTES'].read_text())
+        names = {tag for module in ('StringCuts', 'Commission', 'RunMarks')
+                 for _, tag in check['NOTE'].findall(self.sources[module])}
+        starts = set()
+        for tag in names:
+            start, destinations = links[tag]
+            starts.add(start)
+            self.assertEqual([p for p in self.papers if f'/{p}.md#' in destinations],
+                             [p for p in self.papers if p != start[0]])
+        self.assertEqual(starts, {(p, n) for p, (a, b) in zip(
+            self.papers, [(104, 107), (35, 38), (43, 46), (15, 21)]) for n in range(a, b+1)})
+
     def test_stale_pages(self):
         routes = check['ROUTES'].read_text()
         first = next(line for line in routes.splitlines() if line.startswith('replay '))

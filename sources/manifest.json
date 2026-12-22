@@ -2776,6 +2776,25 @@
           "pages": 529
         }
       ]
+    },
+    "LEMKE": {
+      "author": "Paul Lemke, Steven S. Skiena and Warren D. Smith",
+      "title": "Reconstructing Sets From Interpoint Distances",
+      "version": "B. Aronov et al. (eds.), Discrete and Computational Geometry, Springer, 2003, pp.597–631. Two-page excerpt only",
+      "url": "https://dodona.be/exercises/1441444585/media/Lemke2003.pdf#page=2",
+      "passage": "Introduction, printed pp.597–598 = PDF 1–2. The line and the missing endpoint labels on p.598",
+      "pdf_page": 2,
+      "question": "If all distances survive, what does the reader still need to know about their endpoints?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/LEMKE.pdf",
+          "url": "https://dodona.be/exercises/1441444585/media/Lemke2003.pdf",
+          "sha256": "133ab2ec30f7782e653fbb4f14236ca90455e2f91448fb9d4ce6a3262c210be2",
+          "role": "text",
+          "pages": 2
+        }
+      ]
     }
   }
 }

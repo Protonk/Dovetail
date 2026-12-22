@@ -1069,6 +1069,156 @@ For $0\le r\le1$ the rescaled clearance $16+r$ lies above every $u^2$ with $0\le
 
 Give agreement at visit one and at $k+2$ for each event at $k$. One is the last agreement exactly when no event occurs. A unique event at $k$ gives last agreement $k+2$.
 
+## cantor_diagonal
+
+[Statement and proof in Rocq](StringCuts.v#L138) · [Use on p.21](../paper/lift-the-string.md#how-close-can-i-get-to-the-last-date)
+
+The diary made by reversing letter $i$ in entry $i$ of a list misses that entry in saved length by at least $14\,16^{-i}$, numbering from one.
+
+## run_length
+
+[Statement and proof in Rocq](StringCuts.v#L295) · [Use on p.15](../paper/lift-the-string.md#14-keep-the-pieces)
+
+A run of ones from visit $a+1$ through $z$ saves exactly $s_a-s_z$, where $s_n=8+16^{-n}$.
+
+## even_slip
+
+[Statement and proof in Rocq](Commission.v#L23) · [Use on p.104](../paper/which-ten.md#20-bring-me-the-point)
+
+Two bits $i,j$ have an even sum precisely when they agree.
+
+## slip_band
+
+[Statement and proof in Rocq](Commission.v#L28) · [Use on p.105](../paper/which-ten.md#where-can-i-put-the-pin)
+
+With attained extremes $l,h$, a quotation $x$ meets error $c$ exactly when $h-c\le x\le l+c$.
+
+## slip_distance
+
+[Statement and proof in Rocq](Commission.v#L38) · [Use on p.105](../paper/which-ten.md#where-can-i-put-the-pin)
+
+Twice the required allowance for $x$ is the span $h-l$ plus the displacement $|2x-l-h|$, when both extremes are attained.
+
+## keep_slip
+
+[Statement and proof in Rocq](Commission.v#L46) · [Use on p.106](../paper/which-ten.md#which-envelope-will-you-open-first)
+
+If the quoted slip survives a restriction, its former allowance still suffices.
+
+## site_receipt
+
+[Statement and proof in Rocq](Commission.v#L51) · [Use on p.35](../paper/start-at-the-other-end.md#32-a-spare-ruler-in-the-drawer)
+
+At centre one, the contrast of $1+(7-e)t^2+et^2$ is $56r$ for every radius $r$.
+
+## unsigned_gauge
+
+[Statement and proof in Rocq](Commission.v#L56) · [Use on p.36](../paper/start-at-the-other-end.md#how-far-from-the-half-mark)
+
+For $x=14-2e$, the unsigned reading $|2e-1|=1$ permits exactly $x=12$ and $x=14$.
+
+## lost_slip
+
+[Statement and proof in Rocq](Commission.v#L61) · [Use on p.36](../paper/start-at-the-other-end.md#how-far-from-the-half-mark)
+
+After an affordable opening, refusal with new attained extremes $l,h$ is equivalent to excluding every survivor from $[h-c,l+c]$.
+
+## order_charge
+
+[Statement and proof in Rocq](Commission.v#L75) · [Use on p.43](../paper/how-deep.md#39-the-clerk-brings-back-my-slip)
+
+The three readings $16,144,400$ require $256$ with a slip. Removing $144$ raises the requirement to $384$.
+
+## opening_charge
+
+[Statement and proof in Rocq](Commission.v#L93) · [Use on p.45](../paper/how-deep.md#the-purse-must-last-all-week)
+
+With orders $16$ and $900$ still possible, a slip at most $400$ or at least $484$ needs at least $468$.
+
+## first_delivery
+
+[Statement and proof in Rocq](Commission.v#L118) · [Use on p.45](../paper/how-deep.md#the-purse-must-last-all-week)
+
+A nonempty file admits a funded order exactly when the opening is funded and some first receipt leaves a funded order for the rest.
+
+## earliest_cut
+
+[Statement and proof in Rocq](Commission.v#L151) · [Use on p.16](../paper/lift-the-string.md#which-piece-did-i-lose)
+
+If the remaining totals have attained extremes $0,u$ and a piece $a\ge0$ can be included or omitted independently, allowance $a$ suffices exactly when $u\le a$.
+
+## two_pile_price
+
+[Statement and proof in Rocq](Commission.v#L163) · [Use on p.17](../paper/lift-the-string.md#did-the-run-end-here)
+
+For a free piece $a$ at least as long as the remaining range $[0,u]$ with both ends available, the least allowance with a slip is $a$.
+
+## two_estimates
+
+[Statement and proof in Rocq](Commission.v#L177) · [Use on p.16](../paper/lift-the-string.md#which-piece-did-i-lose)
+
+For every finite prefix with remaining length $W$, the optimal errors are $W/2$ for a number and $15W/16$ for a compatible diary.
+
+## last_cut
+
+[Statement and proof in Rocq](Commission.v#L191) · [Use on p.21](../paper/lift-the-string.md#how-close-can-i-get-to-the-last-date)
+
+With a one at visit one, the total is $15/16$ exactly when every later reply is zero.
+
+## gauge_window
+
+[Statement and proof in Rocq](Commission.v#L214) · [Use on p.37](../paper/start-at-the-other-end.md#would-a-third-contrast-help)
+
+For prices $1,2,1,0$ at opening, distance alone, side alone and both, an allowance of $2c$ pays for all stages except distance alone exactly when $1\le2c<2$.
+
+## order_window
+
+[Statement and proof in Rocq](Commission.v#L219) · [Use on p.44](../paper/how-deep.md#in-which-order-shall-i-send-them)
+
+For prices $256,384,128,0$ at opening, A alone, B alone and both, the required two delivery patterns hold exactly for $2\le3c$ and $c<1$ at allowance $384c$.
+
+## run_share
+
+[Statement and proof in Rocq](Commission.v#L224) · [Use on p.18](../paper/lift-the-string.md#one-less-than-what)
+
+If $W=nu$ with $u>0$, the block $W-u$ covers its tail $u$ exactly when $n\ge2$. Its share is then $(n-1)/n$.
+
+## allowance_depth
+
+[Statement and proof in Rocq](Commission.v#L232) · [Use on p.105](../paper/which-ten.md#where-can-i-put-the-pin)
+
+For $l\le x\le h$, the distance to the nearer end plus the worst error against the two ends is exactly $h-l$.
+
+## marked_separation
+
+[Statement and proof in Rocq](RunMarks.v#L40) · [Use on p.19](../paper/lift-the-string.md#who-kept-the-ruler)
+
+On a finite schedule with positive last reserve $u$ and each reserve at least twice the next, different pairs of marks give absolute lengths at least $u$ apart.
+
+## marked_precision
+
+[Statement and proof in Rocq](RunMarks.v#L58) · [Use on p.38](../paper/start-at-the-other-end.md#what-if-the-attendant-moves-the-zero)
+
+On the same positive schedule through visit $N$, with each reserve at least twice the next, a reading within $e$ of two lengths identifies the same endpoints if $2e$ is below the last reserve.
+
+## origin_factor
+
+[Statement and proof in Rocq](RunMarks.v#L81) · [Use on p.107](../paper/which-ten.md#can-i-put-back-the-names)
+
+For a block of $d$ visits the integers $9\cdot16^d$ at start zero and $16^d$ at positive starts are distinguished exactly by divisibility by three.
+
+## first_row
+
+[Statement and proof in Rocq](RunMarks.v#L94) · [Use on p.20](../paper/lift-the-string.md#one-change-on-the-first-visit)
+
+In any file of blocks using these denominators, $9\cdot16^d$ occurs exactly when the file includes the block starting at zero of duration $d$.
+
+## postmark_price
+
+[Statement and proof in Rocq](RunMarks.v#L136) · [Use on p.46](../paper/how-deep.md#how-much-for-a-postmark)
+
+The two lists of nine marks give equal bags of all 36 distances and equal sorted runs for each envelope. Their least errors using a mark are 10 and 9.
+
 ## Use the proofs
 
 Use Rocq 9.3.0 with its standard library. In a local file import the module and try a new interval.

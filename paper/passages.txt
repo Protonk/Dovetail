@@ -140,3 +140,30 @@ two_schedules                   99 34 38 *11
 writing_clearance               99 34 41 *12
 last_pulse                      99 30 15 *13
 alternating_strips              99 - 15 *14
+
+# Bring the slip. Source in the starred column.
+even_slip                     *104 36 43 17
+slip_band                     *105 36 43 16
+slip_distance                 *105 36 43 16
+allowance_depth               *105 36 43 18
+keep_slip                     *106 37 44 17
+site_receipt                   104 *35 43 15
+unsigned_gauge                 104 *36 43 17
+lost_slip                      105 *36 44 16
+gauge_window                   106 *37 44 17
+order_charge                   105 36 *43 16
+order_window                   106 37 *44 17
+opening_charge                 105 36 *45 16
+first_delivery                 106 37 *45 17
+run_length                      104 35 43 *15
+two_estimates                  105 36 43 *16
+earliest_cut                   103 35 45 *16
+two_pile_price                 106 37 44 *17
+run_share                      105 33 43 *18
+origin_factor                 *107 38 46 20
+marked_precision               107 *38 46 19
+postmark_price                 107 38 *46 19
+marked_separation              107 38 46 *19
+first_row                      107 38 46 *20
+cantor_diagonal                99 31 38 *21
+last_cut                        99 31 38 *21

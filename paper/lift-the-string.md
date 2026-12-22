@@ -397,3 +397,214 @@ Schwarz also records on [p.370](https://archive.org/details/gesammeltemathem02sc
 **What would you send back?** I have your model. I have measured every one of its edges. For the next sheet I can ask for more accurate measurements of these edges, the two new counts, or a restriction on how you may choose the counts thereafter. Which request could ever entitle me to date a last wrong answer?
 
 [^alternating_strips]: For positive counts $n,m$, doubling both halves the ratio $m/n^2$. Doubling the first and multiplying the second by eight then restores that ratio. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#alternating_strips) · [Which Ten? p.99](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#will-you-give-me-the-factor-or-the-interval) · [How Deep? p.15](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#14-keep-the-date)
+
+<!-- page -->
+
+## 14. Keep the pieces
+
+I gave the maker nine units of string. Each time she shortened it I asked her to give me the piece she had cut off.
+
+Keep two envelopes. If the new string reaches on the roll, put the piece in the left envelope. Otherwise put it in the right. Use the same instructions as on page 12. At visit $i$ the length is $s_i=8+16^{-i}$, starting with $s_0=9$. Let the maker measure exactly.
+
+**How much will I have on the left when she has finished cutting?** Try the beginning of my diary. A one means the string reaches.
+
+~~~text
+1   0   11   0   1   000   1   0
+~~~
+
+For a run of ones from visit $a$ through visit $z$, I need just $s_{a-1}-s_z$.[^run_length] To pay for the three zeros running, put $s_6-s_9$ in the right envelope. You can settle up to the present visit without knowing when the last run ends.
+
+After $N$ visits write $p,q$ for the lengths on the left and right and $w$ for the excess of the string over eight. We began with one unit to distribute.
+
+$$
+\forall p,q,w\in\mathbb R,\quad p+q+w=1\Rightarrow (1-q)-p=w
+$$
+
+The final amount on the left lies between $p$ and $1-q$. The interval has length $16^{-N}$, exactly the part still to be cut. All zeros and all ones from here on give its two ends. At eleven places the difference is already less than one part in seventeen trillion. Every later letter is still free.
+
+**Offer me an estimate.** The middle of the interval guarantees error at most $w/2$. No estimate can do better against both ends. Now I ask you to bring a diary which could actually give your estimate.
+
+The next piece is $15w/16$ long. Which envelope will you put it in?
+
+[^run_length]: A run of ones from visit $a+1$ through $z$ saves exactly $s_a-s_z$, where $s_n=8+16^{-n}$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#run_length) · [Which Ten? p.104](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#20-bring-me-the-point) · [Other End p.35](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#32-a-spare-ruler-in-the-drawer) · [How Deep? p.43](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#39-the-clerk-brings-back-my-slip)
+
+<!-- page -->
+
+## Which piece did I lose?
+
+Put the next piece on the right. The most you can add to the left is $w/16$. Put it on the left and you have already added $15w/16$. The middle estimate is gone. The best estimate you can accompany with a diary costs $15w/16$ in worst error. Put the next piece on the left and all later pieces on the right. The opposite choice works too.[^two_estimates]
+
+This is a Cantor set made by the string maker. At every cut take the two end intervals, each a sixteenth as long as its parent. In base sixteen the only digits needed are zero and F.
+
+**Now lose a receipt.** Perhaps I know which envelope got the first, third and fourth pieces but have lost the second entry. The missing positions are known. Any assignment at those positions is permitted. Subtract all the known contributions. Call the earliest missing length $a$ and the sum of the other missing lengths $u$. In our book $u\le a/15$.
+
+If I merely owe a number I can quote $(a+u)/2$. For a diary I quote $a$. Against any possible total $x$ this works whenever $u\le a$.
+
+$$
+\begin{gathered}
+\forall a,u,x\in\mathbb R,\quad
+(0\le x\land x\le a+u\land u\le a)\\
+\Rightarrow(x-a\le a\land a-x\le a)
+\end{gathered}
+$$
+
+Whatever diary you propose, change just the earliest missing entry. You get a compatible rival exactly $a$ away. So $a$ is the sharp price.[^earliest_cut]
+
+**Change the maker.** Let her take positive pieces with finite total in any order. With free choices, that same price works precisely when the missing remainder is at most $a$. Otherwise even a number needs more than $a$ to cover zero and $a+u$. Try pieces of lengths 4, 3, 2. They grow smaller at every cut. Four fails.
+
+If I can recover one entry, I know where to start. What if the maker offers a report about two entries without telling me either one?
+
+[^earliest_cut]: If the remaining totals have attained extremes $0,u$ and a piece $a\ge0$ can be included or omitted independently, allowance $a$ suffices exactly when $u\le a$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#earliest_cut) · [Which Ten? p.103](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#which-marks-can-the-clerk-rub-out) · [Other End p.35](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#32-a-spare-ruler-in-the-drawer) · [How Deep? p.45](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#the-purse-must-last-all-week)
+
+[^two_estimates]: For every finite prefix with remaining length $W$, the optimal errors are $W/2$ for a number and $15W/16$ for a compatible diary. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#two_estimates) · [Which Ten? p.105](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#where-can-i-put-the-pin) · [Other End p.36](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#how-far-from-the-half-mark) · [How Deep? p.43](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#39-the-clerk-brings-back-my-slip)
+
+<!-- page -->
+
+## Did the run end here?
+
+I show you the first two letters, one and zero. Cover up the rest of the word on page 15. You have $15/16$ on the left and $W=1/256$ still to cut. Give an estimate of the eventual amount on the left and a compatible diary. You can replace both when you get news. Keep your first account.
+
+The maker has two cards for you. The order is fixed independently of the letters. Use only the open cards.
+
+* A says there was no change of envelope between visits three and four.
+* B says the third piece went to the left.
+
+**Open A first.** The next two pieces must travel together. Together they weigh $255W/256$. Each extreme total is still possible. The two best diaries you could previously have supplied have both disappeared. One began the new part with 01 and the other with 10.
+
+With the two pieces treated as one, the rest of the diary is free. Quote the combined weight and send the rest to the right.[^two_pile_price] Remember to restore the amount already on the left.
+
+| Cards open | Possible next pair | Least error with a diary, in units of $W$ |
+|---|---|---:|
+| Neither | 00, 01, 10, 11 | $15/16$ |
+| A alone | 00, 11 | $255/256$ |
+| B alone | 10, 11 | $15/256$ |
+| Both | 11 | $15/4096$ |
+
+**Keep cutting.** After both cards, the fifth piece can still go either way. Quoting an end of what remains would cost $1/256$ in the table. A better diary is available.
+
+Fix the allowance at $cW$ throughout. Say $\mathcal{R}(c)$ when A first gives acceptance, refusal, acceptance and B first gives three acceptances. Read the four prices, counting a tie as acceptance.
+
+$$
+\forall c\in\mathbb R,\quad
+\mathcal{R}(c)\iff (15\le16c\land 256c<255)
+$$
+
+Recovering one individual letter could only have reduced the missing weight. Learning that a run continued has made the most expensive missing piece longer.
+
+[^two_pile_price]: For a free piece $a$ at least as long as the remaining range $[0,u]$ with both ends available, the least allowance with a slip is $a$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#two_pile_price) · [Which Ten? p.106](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#which-envelope-will-you-open-first) · [Other End p.37](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#would-a-third-contrast-help) · [How Deep? p.44](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#in-which-order-shall-i-send-them)
+
+<!-- page -->
+
+## One less than what?
+
+The clerk notices $15/16$ and $255/256$. He offers to tell me the next price. He writes $4095/4096$. I ask him what the next card says.
+
+**Three together.** Start a fresh book. Suppose the next three pieces go into the same envelope. I must be free to choose which envelope and free to dispose of the rest. The clerk is right. If the next card simply names the first letter, he has priced the wrong request.
+
+Let $w$ be the length left to distribute before a block and $u>0$ the length after it. Write $w=nu$. The block weighs $w-u$. We already know the condition under which that weight is the exact price.[^run_share]
+
+$$
+\begin{gathered}
+\forall n,u,w\in\mathbb R,\quad (w=nu\land 0<u)\\
+\Rightarrow ((u\le w-u\iff 2\le n)\land n(w-u)=(n-1)w)
+\end{gathered}
+$$
+
+Divide the price by the opening length $w$. The fraction is $(n-1)/n$. On page 12 the maker multiplies $k$ by four and the excess is $1/k^2$. A block of $d$ cuts gives $n=16^d$. Put two successive blocks together. Their ratios of lengths multiply.
+
+**Try twelve.** Start at $(3,2)$ with nine units of string. At the first visit take $k=12$. Put $3k$ pins around the ring as on page 12 and use $k$ or $2k$ strips. Here the ring count is 36. The ratio of excess lengths in the preceding calculation is 144. The price for one free piece is $143/144$ of a unit.
+
+More generally, choose any positive multiple of four as the next multiplier of $k$. Both counts then have even multipliers, including the first move. Every old pin survives. The bounds $3\le kma\le10/3$ or $6\le kma\le20/3$ still decide the new bit. The maker must announce the multipliers independently of the answers.
+
+Try four and then twelve. Before I tell you the envelope, what will you charge if the two pieces must go together?
+
+[^run_share]: If $W=nu$ with $u>0$, the block $W-u$ covers its tail $u$ exactly when $n\ge2$. Its share is then $(n-1)/n$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#run_share) · [Which Ten? p.105](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#where-can-i-put-the-pin) · [Other End p.33](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#i-lost-the-spacing-on-both-strips) · [How Deep? p.43](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#39-the-clerk-brings-back-my-slip)
+
+<!-- page -->
+
+## Who kept the ruler?
+
+Take a word of seventeen visits beginning on the left. Mark zero, the end of every run and the end of the word, counting the last mark once. For every two marks $i<j$ measure **all** the string cut between them, whichever envelope got it. Rub off both names. Send the measurements in a bag.
+
+Start with the timetable on page 12. Write $u_i=16^{-i}$. You will draw $u_i-u_j$ from the bag. You can put back both names.
+
+**How?** The amount is below $u_i$ and at least $u_{i+1}$. Find that interval on the public list, then subtract the amount from $u_i$ to find $u_j$. Indeed if the start $a$ leaves $x$ after one cut, even that first cut beats a whole block from a later start $b$ down to $y$.[^marked_separation]
+
+$$
+\forall a,b,x,y\in\mathbb R,\quad
+(2x\le a\land b\le x\land 0<y)\Rightarrow b-y<a-x
+$$
+
+**Reset the ruler.** Give the amount as a fraction of the excess left at the earlier mark. I now draw $1-16^{-(j-i)}$. I can recover the distance $j-i$. I have the [turnpike problem of Lemke, Skiena and Smith](https://dodona.be/exercises/1441444585/media/Lemke2003.pdf#page=2).
+
+Here is my bag, with each distance repeated as many times as indicated.
+
+~~~text
+distance   1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17
+copies     3  4  3  3  3  1  3  1  3  2  2  2  2  2  0  1  1
+~~~
+
+I give you the run lengths too. On the left I have $1,1,2,5$. On the right I have $1,2,2,3$. I have sorted them separately.
+
+Did pieces four and five go together? Write your answer before asking for a hint. Try to produce a rival diary.
+
+**Hint.** The first two runs took three visits. See what you can put at the other end without making a distance of fifteen.
+
+[^marked_separation]: On a finite schedule with positive last reserve $u$ and each reserve at least twice the next, different pairs of marks give absolute lengths at least $u$ apart. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#marked_separation) · [Which Ten? p.107](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#can-i-put-back-the-names) · [Other End p.38](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#what-if-the-attendant-moves-the-zero) · [How Deep? p.46](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#how-much-for-a-postmark)
+
+<!-- page -->
+
+## One change on the first visit
+
+Here are two possible lists of marks. The first breaks after visit four. The second keeps the fourth and fifth pieces together.
+
+~~~text
+0  1  3  4   5  10  12  14  17
+0  1  3  8  10  12  13  14  17
+~~~
+
+Try the runs on alternate sides. Then take the differences from each mark to all later marks. You get both envelopes and the whole bag on the preceding page either way. To [check every possibility](https://github.com/Protonk/Dovetail/blob/main/experiments/run_distances.py), choose the seven inner marks from the positive distances below seventeen. Each occurs as a distance from zero. There are just these two lists after checking both envelopes.
+
+**Keep resetting the ruler.** Can we change the timetable so that the maker gives herself away? Tell her to multiply $k$ by twelve on the very first visit. After that use four as usual. Give this instruction before the word is chosen.
+
+Suppose I draw $(n-1)/n$. No other positive denominator $m$ of the same form can give that reading.
+
+$$
+\forall n,m\in\mathbb R,\quad (n-1)m=(m-1)n\iff n=m
+$$
+
+For a block of $d$ visits starting at zero, $n=144\cdot16^{d-1}=9\cdot16^d$. Starting anywhere else, $n=16^d$. Separate out the multiples of three. For each of these divide by nine and read the exponent of sixteen. You have recovered **all the positive marks** simply by finding the distances from zero.[^first_row]
+
+The argument works for a word of any positive finite length. Put back the first envelope and you have the whole word. Without that first envelope, exchanging left and right would still pass every distance test.
+
+**Let the maker move the twelve to the last visit.** Keep that move from the reader. Now the multiples of three pick out distances to the end. The reader writes down the reflected list. Even checking the whole bag of fractions against that list and the reader’s timetable will pass. A separate record of the runs in each envelope might give the game away.
+
+We paid for a public change of timetable and exact readings. At length $d$ the two fractions we separated differ by just $8/(9\cdot16^d)$. How late can I keep finding names with the same pencil?
+
+[^first_row]: In any file of blocks using these denominators, $9\cdot16^d$ occurs exactly when the file includes the block starting at zero of duration $d$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#first_row) · [Which Ten? p.107](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#can-i-put-back-the-names) · [Other End p.38](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#what-if-the-attendant-moves-the-zero) · [How Deep? p.46](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#how-much-for-a-postmark)
+
+<!-- page -->
+
+## How close can I get to the last date?
+
+Return to the timetable on page 12. Take two completed diaries. Suppose they first differ at visit $i$. The new piece has length $15r$ with $r=16^{-i}$. The remaining pieces together weigh $r$. Call the later contributions on the two left sides $x,y$, giving the new piece to the second diary.
+
+$$
+\begin{gathered}
+\forall r,x,y\in\mathbb R,\quad
+(0\le x\land x\le r\land 0\le y\land y\le r)\\
+\Rightarrow (14r\le15r+y-x\land15r+y-x\le16r)
+\end{gathered}
+$$
+
+The two diaries can never pay out the same amount. Even the closest pair stays $14r$ apart. This gives a price to [Cantor's diagonal argument](https://sites.pitt.edu/~jdnorton/teaching/paradox/chapters/Infinity_sets/infinity_sets.html). Write a list of diaries. For the $i$th letter of a new one reverse the $i$th letter of diary $i$. The new amount misses that diary by at least $14\,16^{-i}$. An earlier difference only improves the guarantee.[^cantor_diagonal]
+
+**Try the actual rolls.** At this visit put $k=4^i$ and $q=(ka)^2$ using the inset on page 9. By page 12, $9r\le q\le100r/9$. The two squared heights are $64+q$ and $64+4q$. Their difference is at least $27r$. Every later difference is at most $100r/48$. The first disagreement is where the squared heights differ most.
+
+**Keep the promise from page 13.** One at the first visit and at most one further one. The eventual amount is exactly $15/16$ if and only if the first visit was the last agreement.[^last_cut] Give me a second one at visit $j$. You have moved the last date by $j-1$ and added just $15\,16^{-j}$ to my envelope.
+
+A request for a positive tolerance tells the maker when she may stop cutting for me. Suppose I ask her instead whether all the pieces she will ever put on my left are already there. Which part of her ruler would answer that?
+
+[^cantor_diagonal]: The diary made by reversing letter $i$ in entry $i$ of a list misses that entry in saved length by at least $14\,16^{-i}$, numbering from one. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#cantor_diagonal) · [Which Ten? p.99](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#will-you-give-me-the-factor-or-the-interval) · [Other End p.31](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#30-can-i-ask-for-any-prime) · [How Deep? p.38](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#37-when-is-it-safe-to-forget)
+
+[^last_cut]: With a one at visit one, the total is $15/16$ exactly when every later reply is zero. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#last_cut) · [Which Ten? p.99](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#will-you-give-me-the-factor-or-the-interval) · [Other End p.31](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#30-can-i-ask-for-any-prime) · [How Deep? p.38](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#37-when-is-it-safe-to-forget)

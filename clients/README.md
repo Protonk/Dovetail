@@ -2,7 +2,9 @@
 
 [Three independent paper clients](../paper/README.md#two-readings) · [Join their proofs](Client/Join.lean) · [Check the area conversion in Rocq](Split.v) · [Try a surviving vector](Client/ActiveRows.lean)
 
-Where did the eight come from? [The fourth paper's client](Client/Lantern.lean) applies the joint theorem to the fold. Use `python3 -B experiments/printed.py --paper lift-the-string` to compare the ten printed propositions with Lean. [What the traveller has to supply](../reports/lantern/README.md#four-ways-in).
+Where did the eight come from? [The fourth paper's client](Client/Lantern.lean) applies the joint theorem to the fold. Use `python3 -B experiments/printed.py --paper lift-the-string` to compare ten propositions about the walk and seven about its diary with Lean. [What the traveller has to supply](../reports/lantern/README.md#four-ways-in).
+
+To change the order of delivery, start at [any of the four desks](../paper/README.md#bring-the-slip). Run `lake build Client.FourSlips` for the [common interval](Client/FourSlips.lean). The letters in each table refer to that paper's own observations.
 
 The [reader's card](../reports/hints/rules.md) takes a possible start and an instruction. Try start 5 and T. From the repository root, run
 

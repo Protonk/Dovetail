@@ -3356,6 +3356,139 @@ Take four marks on the dials and six on the test. Starting at one, I can get one
 
 <!-- page -->
 
+## 20. Bring me the point
+
+I have a commission for you. I have chosen a rational point on the curve on page one. It comes home at 5. I have put the other three local signs in envelopes.
+
+**How many minus signs have I put at 13 and 17?** Give me an estimate. I shall pay if its distance from the answer is at most one, whichever point I chose.
+
+One is a very good estimate. I shall ask for one more thing. Bring me a rational point which comes home at 5 and gives your estimate. You need only bring a point I might have chosen. If I show you a sign later, you may bring a different point. Save each of your answers.
+
+Here are three slips for the counter. The multipliers refer to $P_1,P_2,P_3,P_4$ on page one. At 5 all three give $O$.
+
+| Multipliers | Sign at 11 | At 13 | At 17 | Count |
+|---|:---:|:---:|:---:|---:|
+| $(-5,0,-10,0)$ | $+$ | $+$ | $+$ | 0 |
+| $(0,-3,1,0)$ | $-$ | $-$ | $+$ | 1 |
+| $(3,-7,1,-5)$ | $+$ | $-$ | $-$ | 2 |
+
+You can check the middle line without adding a point. Multiply the signs in §1 on $P_3$ by those on $P_2$ to the power $-3$. Hand me $P_3-3P_2$.
+
+**I open the envelope for 11.** Plus. Do you want your point back?
+
+Write a one for a minus and a zero for a plus. Call the two entries at 13 and 17 $i,j$. The product law of Theorem 1 now requires their sum to be even.[^even_slip]
+
+$$
+\begin{gathered}
+\forall i,j,k\in\mathbb Z,\quad
+(0\le i\land i\le1\land 0\le j\land j\le1\land i+j=2k)\\
+\Rightarrow i=j
+\end{gathered}
+$$
+
+The outside slips remain. Your estimate of one still passes the distance test against both. Try finding a replacement point for it, even if you are allowed to use the whole rational group.
+
+[^even_slip]: Two bits $i,j$ have an even sum precisely when they agree. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#even_slip) · [Other End p.36](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#how-far-from-the-half-mark) · [How Deep? p.43](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#39-the-clerk-brings-back-my-slip) · [String p.17](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#did-the-run-end-here)
+
+<!-- page -->
+
+## Where can I put the pin?
+
+Draw the line from zero to two on a strip of paper. Put a pin through the estimate. Take a pair of dividers open one unit. The pin must be within reach of both ends. Now put a slip under each place where you can actually put the pin.
+
+We have taken away every slip at the one place the dividers permit. The two ends of the strip have stayed exactly where they were.
+
+**A rule for any counter.** Write $l,h$ for the least and greatest possible readings. Keep the slips that attain them. The allowance is $c$ in the units of the strip. To cover all the readings from $x$ we need $h-x\le c$ and $x-l\le c$. They suffice, since every other reading lies between the two. The places for the pin form the closed interval from $h-c$ to $l+c$. If the left end overtakes the right, there is no place.[^slip_band]
+
+Where is the charge for bringing a point? Put $u=2x-l-h$. Measure twice the displacement from the middle.[^slip_distance]
+
+$$
+\begin{gathered}
+\forall l,h,x,c,u\in\mathbb R,\quad u=2x-l-h\\
+\Rightarrow ((h-c\le x\land x\le l+c)\iff h-l+|u|\le 2c)
+\end{gathered}
+$$
+
+For $u$ positive the left end is farther. For $u$ negative the right end is farther. At zero we can just halve the span. If the clerk asks for a point, we must also pay the distance from the middle to a nearest available reading, whenever there is one.
+
+You can also read the price from the nearer end. Add the distance to that end to the charge for the farther one. You get the whole span. A slip one third of the way in costs two thirds of the span.[^allowance_depth]
+
+At our counter the allowance of one still puts the pin through the middle, even after I show you 11. Neither of the remaining points can go under it. Widen the dividers to two and either point will do.
+
+**Could we have settled this by looking at the three slips?** Their presence proves what you can bring. Their number proves nothing about what is missing. For the refusal we needed the sign law for *every* rational point on this fixed equation. If you may change the twist, read Theorem 2 before refusing.
+
+[^slip_band]: With attained extremes $l,h$, a quotation $x$ meets error $c$ exactly when $h-c\le x\le l+c$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#slip_band) · [Other End p.36](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#how-far-from-the-half-mark) · [How Deep? p.43](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#39-the-clerk-brings-back-my-slip) · [String p.16](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#which-piece-did-i-lose)
+
+[^slip_distance]: Twice the required allowance for $x$ is the span $h-l$ plus the displacement $|2x-l-h|$, when both extremes are attained. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#slip_distance) · [Other End p.36](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#how-far-from-the-half-mark) · [How Deep? p.43](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#39-the-clerk-brings-back-my-slip) · [String p.16](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#which-piece-did-i-lose)
+
+[^allowance_depth]: For $l\le x\le h$, the distance to the nearer end plus the worst error against the two ends is exactly $h-l$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#allowance_depth) · [Other End p.36](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#how-far-from-the-half-mark) · [How Deep? p.43](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#39-the-clerk-brings-back-my-slip) · [String p.18](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#one-less-than-what)
+
+<!-- page -->
+
+## Which envelope will you open first?
+
+Put the three slips back. This time I have written two true messages on separate cards. I choose the order of opening independently of the point. Until a card is open you may draw no conclusion from it.
+
+* A gives the sign at 11. It is plus.
+* B gives the sign at 17. It too is plus.
+
+A single original choice will do for the whole sitting. I could have used the first line of the table. You are allowed to change your estimate and the point accompanying it at each visit.
+
+| Cards seen | Possible counts | A point to bring, by line | Least allowance |
+|---|---|---:|---:|
+| Neither | $0,1,2$ | 2 | 1 |
+| A alone | $0,2$ | 1 | 2 |
+| B alone | $0,1$ | 1 | 1 |
+| Both | $0$ | 1 | 0 |
+
+B alone removes the two. It leaves your original choice of one available. Any point which survives a new restriction still covers all remaining replies at its former allowance.[^keep_slip] Once both messages arrive, the product law supplies the sign at 13 as well.
+
+**Name your terms before I start.** Let $c$ be the fraction of the opening span which you will allow at every visit. The span was two. Keep paying $2c$ even when only one reading remains. Call the following occurrence $\mathcal{R}(c)$. The clerk can accept at the opening, must refuse after A alone and can accept after both. With B first he can accept throughout.
+
+$$
+\forall c\in\mathbb R,\quad
+\mathcal{R}(c)\iff(1\le 2c\land c<1)
+$$
+
+Indeed the opening and B alone each need one. Refusal after A needs strictly less than two on the counter. A tie pays.
+
+Keep the point you brought with your estimate of one. I will tell you only that the two signs at 13 and 17 are **different**. Do you need to replace it? Could that message and my open card A have come from the same author?
+
+[^keep_slip]: If the quoted slip survives a restriction, its former allowance still suffices. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#keep_slip) · [Other End p.37](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#would-a-third-contrast-help) · [How Deep? p.44](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#in-which-order-shall-i-send-them) · [String p.17](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#did-the-run-end-here)
+
+<!-- page -->
+
+## Can I put back the names?
+
+On the last page you knew which envelope came from 11. Suppose the clerk has a whole drawer of slips. He has lost the names in pairs.
+
+Mark some of the integers from zero to seventeen, including both ends. For every pair of marks $i<j$ put a slip in the drawer. On it write the product of the multipliers on steps $i+1$ through $j$. Keep all copies and shake the drawer. **Which integers did I mark?**
+
+If every multiplier is sixteen, I have given you the distances in disguise. You can take the exponent off each product. Look at [Bloom's example](https://doi.org/10.1016/0097-3165(77)90013-9).
+
+~~~text
+0   1   4   10   12   17
+0   1   8   11   13   17
+~~~
+
+On either line you will find each distance from 1 to 13 once, then 16 and 17 once each. The second line starts with a step of one. Turn the first line round. It starts with five.
+
+**I change one multiplier.** Before drawing any marks I announce that the first step pays 144. All later steps still pay sixteen. Try the drawer again.
+
+$$
+\forall m\in\mathbb Z,\quad 3\mid 9m\land(3\mid 16m\iff 3\mid m)
+$$
+
+Run through the drawer once. Take out the slips divisible by three. A pair starting at zero has crossed the first step, so a distance $d$ gives $9\cdot16^d$. Every other slip is a power of sixteen.[^origin_factor] Divide the slips you took out by nine and read the exponents. You have just written down every marked integer above zero. You can throw the other slips away.
+
+The clerk could even have given you $(n-1)/n$ for each product $n$. In lowest terms the denominator gives you the product back.
+
+What did the trick cost? I had to know that zero was a mark, to choose a special multiplier and to have the products made **before** the names came off. At 11 we did have the name. Who supplied it?
+
+[^origin_factor]: For a block of $d$ visits the integers $9\cdot16^d$ at start zero and $16^d$ at positive starts are distinguished exactly by divisibility by three. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#origin_factor) · [Other End p.38](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#what-if-the-attendant-moves-the-zero) · [How Deep? p.46](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#how-much-for-a-postmark) · [String p.20](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#one-change-on-the-first-visit)
+
+<!-- page -->
+
 ## Verification and provenance
 
 **Draft of 22 December 2026.** The [Dovetail working files](https://github.com/Protonk/Dovetail) include inputs and corrections. With Python 3.9+ replay the finite arithmetic, descent and interval calculations.

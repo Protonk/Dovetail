@@ -134,6 +134,7 @@ Proof.
     destruct (separated_cuts b c n) as [h|[h|h]]; lra.
 Qed.
 
+(** Note: The diary made by reversing letter $i$ in entry $i$ of a list misses that entry in saved length by at least $14\,16^{-i}$, numbering from one. *)
 Theorem cantor_diagonal (rows:nat -> cut_diary) x
   (f:cut_value (fun i => negb (rows i i)) x) (n:nat) y (g:cut_value (rows n) y) :
   14*cut_width (S n) <= Rabs (x-y).
@@ -290,7 +291,7 @@ Proof.
   pose proof (cut_step i). lra.
 Qed.
 
-(** One consecutive run of successes from visit a+1 through visit z. *)
+(** Note: A run of ones from visit $a+1$ through $z$ saves exactly $s_a-s_z$, where $s_n=8+16^{-n}$. *)
 Theorem run_length b a z (ha:(a<=z)%nat)
   (yes:forall i,(a<=i<z)%nat -> b i=true) :
   saved_length b z - saved_length b a = (8+cut_width a)-(8+cut_width z).

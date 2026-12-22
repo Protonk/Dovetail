@@ -8,7 +8,8 @@ import printed
 class Printed(TestCase):
     @classmethod
     def setUpClass(cls):
-        subprocess.run(["lake", "build", "Client.Lantern"], cwd=printed.ROOT, check=True)
+        subprocess.run(["lake", "build", "Client.Lantern", "Client.FourSlips"],
+                       cwd=printed.ROOT, check=True)
 
     def test_pages(self):
         for paper in printed.PAGES:
@@ -45,6 +46,25 @@ class Printed(TestCase):
             ("lift-the-string", r"w^2\le 2e+e^2", r"w^2\le 3e+e^2"),
             ("lift-the-string", "=r(16+r)", "=r(16-r)"),
             ("lift-the-string", r"3u\le10", r"3u\le15"),
+            ("which-ten", "i+j=2k", "i+j=k"),
+            ("which-ten", "h-l+|u|", "h-l-|u|"),
+            ("which-ten", r"\mathcal{R}(c)\iff(1\le 2c", r"\mathcal{R}(c)\iff(1< 2c"),
+            ("which-ten", r"3\mid 16m", r"3\mid 15m"),
+            ("start-at-the-other-end", "=56r", "=56"),
+            ("start-at-the-other-end", r"x=12\lor x=14", r"x=13\lor x=14"),
+            ("start-at-the-other-end", r"1\le 2c\land c<1", r"1\le 2c\land c\le1"),
+            ("start-at-the-other-end", r"p+u\le q", r"p+u<q"),
+            ("how-deep", r"\iff 256\le c", r"\iff 255\le c"),
+            ("how-deep", r"2\le 3c\land c<1", r"2\le 3c\land c\le1"),
+            ("how-deep", r"468\le x-16", r"469\le x-16"),
+            ("how-deep", r"9\le17-y", r"10\le17-y"),
+            ("lift-the-string", "(1-q)-p=w", "(1-q)-p=2w"),
+            ("lift-the-string", r"u\le a)", "u<a)"),
+            ("lift-the-string", "256c<255", r"256c\le255"),
+            ("lift-the-string", r"w=nu\land 0<u", r"w=nu\land 0\le u"),
+            ("lift-the-string", "b-y<a-x", r"b-y\le a-x"),
+            ("lift-the-string", "(n-1)m=(m-1)n", "(n-1)m=(m+1)n"),
+            ("lift-the-string", r"14r\le15r+y-x", r"15r\le15r+y-x"),
         ]:
             with self.subTest(paper=paper, edit=before):
                 body = printed.read(paper)
@@ -61,9 +81,12 @@ class Printed(TestCase):
                     r"\forall m\in\mathbb Z,\quad \gcd(m,n)=m",
                     r"\forall x,x\in\mathbb R,\quad x=x",
                     r"\forall x\in\mathbb R,\quad x=\sqrt{x^2}",
+                    r"\forall c\in\mathbb R,\quad \mathcal{R}(c)",
                     "0 = 0 := by decide"]:
             with self.assertRaises(ValueError):
                 printed.statement(bad)
         p = "which-ten"
+        with self.assertRaises(ValueError):
+            printed.statement(r"\forall c\in\mathbb R,\quad \mathcal{R}(x)", p)
         with self.assertRaises(ValueError):
             printed.client(p, printed.read(p).replace(r"2\mid(s-t)", "2$$"))
