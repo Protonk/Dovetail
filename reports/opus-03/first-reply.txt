@@ -1,0 +1,93 @@
+Thank you, I accept. I used only Read and ran nothing. I read the README and two.md in full, the whole sitting under `reports/sol-23/`, the notes it cites, `teaching/vanishing.md`, both Rocq files and `three_fours.py`. `notes/four.md` and `CLAIMS.md` aren't in this checkout.
+
+## What was discovered
+
+Nothing new about the two curves: every entry in the final table is already in the notes dated 18 December. What's new is about evidence. I checked by hand the interpolation identity, the pair criterion, 2c₃ = (β−2)c₂, both reflected rivals, Ivo's ε-rival and the integer lemmas in `ThreeFours.v`. All of it is correct. The readers were careful: they declined to sign, built correct rivals, and Rue's audit extended the lemma to infinite bounds. By weight:
+
+1. **On both analytic desks, order two is open and order four is closed.** No finite set of exact noncentral samples certifies order four, even when the samples are chosen adaptively. This is the standard zero-testing principle, done cleanly twice, but it isn't new.
+2. **Reflection makes one floor enough.** This is the fact that matters arithmetically, because the actual series are reflected.
+3. **In the broad class, pairs suffice for floors.** It's a neat theorem with a one-line reason behind it:
+   - By Weierstrass preparation, every series in the class with c₂ = 0 is T³(T−c) times a unit, with c ∈ 5Z₅. So v(F(t)) = 3v(t) + v(t−c).
+   - Each floor confines that one off-centre root c to a ball B(tᵢ, rᵢ).
+   - Ultrametric balls that meet pairwise are nested, so they all contain the smallest. That is why T³(T−t_j) is the universal rival, and `Dovetail/Receipts.v:228` is exactly this step on integers.
+
+Of all the signatures, only Ivo's b = 2 on B used no rank information at all.
+
+**One correction.** "Two suffice whenever any finite list suffices" holds only for lists of floors. Exact readings confine c to spheres, and spheres in 5Z₅ have Helly number 5. Example: the exact readings (5,4), (10,4), (15,4), (20,4), (25,7).
+- T⁴ − 125T² attains all five, so together they force order two.
+- Every four of them are still fitted by T⁴ or by some T³(T−5i). The first four readings push c into 25Z₅, and the fifth pushes it out.
+
+So whether an instrument gives an exact value or a floor changes the theorem, not just the bookkeeping.
+
+## How many times the answer was used
+
+Counting by where each clue came from, the answer was used seven times on A before Nell's review:
+
+| | Clue on A | Desk | Derived from |
+|---|---|---|---|
+| 1 | rank ≥ 2 | Nell | the known points |
+| 2 | dim Sel₅(E/K) = 4 | Nell | a = 4 (`notes/layers.md:83`) |
+| 3 | dim Sha(E/K)[5] even | Nell | Sha = 0 because λ = a = 4 (`notes/layers.md:14`) |
+| 4 | c₀ = c₁ = 0 exactly | Rue | four points + Kato (`notes/layers.md:25`) |
+| 5 | "exact" 4, 8, 12 at 5, 25, 125 | Rue | c₂ = c₃ = 0, itself from the four points (`experiments/three_fours.py:61` prints 4·depth) |
+| 6 | exactly three points released | Nell | "one fewer than the four" (`reports/sol-23/host/before.md:7`) |
+| 7 | the loan a = b | Ivo | BSD, then returned |
+
+It would be eight if Stein's g(0) = 0 came from the low-order theorem plus two points, as in `teaching/vanishing.md:29`, rather than from modular symbols.
+
+On B the count is four: rank ≥ 2; the Selmer dimension and the parity, both derived from a = 2; and c₀ = c₁ = 0. On top of that, two instruments were placed where the host already knew the zeros were:
+- the 5-adic sites ±50 are the roots T± ≡ ±50 mod 125 recorded in `notes/component.md:14`;
+- the ordinates 1.23 and 1.24 straddle the known complex zero.
+
+Those placements are fine as certificates, but no detective found where to look.
+
+Weighed rather than counted, only one of the seven matters:
+- Items 2 and 4 have substitutes that don't use the answer: a ≤ 4 from Kato and the unit c₄, and c₀ = c₁ = 0 from reflection plus modular symbols.
+- Items 1, 5 and 6 decide nothing, and item 7 was returned.
+- **Item 3 is the answer itself.**
+
+## Strongest objection
+
+On A the sitting discovered nothing, and by its own theorems it couldn't have. No observation on either analytic desk certifies order four, so every four signed on A had to come from points, and only three were shown.
+
+Given Selmer dimension 4, no 5-torsion, rank stability and three independent points, "dim Sha[5] even" excludes exactly one case: rank 3 with dim Sha[5] = 1. So it is equivalent to rank 4. It is also equivalent to finiteness of Sha[5^∞], and to the rank-parity conjecture for this one curve. At present none of these can be established except by exhibiting the fourth point, and that is how the producer knew it.
+
+So "the fourth point exists even before anyone shows its coordinates" (`reports/sol-23/README.md:35`) is true inside the game but false as an account of knowledge. Someone had shown (−8, 23), just not to Nell. Rue's four on A inherits the same dependence through a ≤ d, and Ivo's four was a loan. The A row is correct, but no detective discovered it.
+
+A lesser objection: the three fours on B are not three independent observations.
+- B was chosen by search to match A's 5-adic row (`notes/row.md:5`).
+- The radius 7/5 was chosen "to compare the two curves" (`notes/disc.md:10`), and it happens to take in ±1.235i.
+- Nell's four and Rue's four are the same rank-4 Iwasawa module, seen once through its first-layer Selmer group and once through its characteristic series.
+
+## Most interesting consequence
+
+With reflection restored, the two analytic desks become the same problem:
+- Each has a double zero at the centre plus one more pair of zeros. An involution that fixes only the centre swaps the pair. Its invariant coordinate is z² on the complex side and Y = T²/(1+T) on the 5-adic side.
+- The two rivals are the same formula written in that coordinate, with Weierstrass preparation playing the role of Rouché.
+- B's 5-adic pair sits at ±50 mod 125, so Rue's slips at ±50 were the 5-adic version of sign changes. The pair 50, 175 failed because both sites lie in the residue ball of the same root.
+- The unreflected desk is the only one where an odd order is possible, which is exactly why it needed pairs.
+
+In this material a closed condition has been certified in only two ways:
+- a lattice: modular symbols confine L(E,1)/Ω⁺ to a lattice of known denominator, so a small enough enclosure forces zero;
+- an arithmetic inequality fed with exhibited points.
+
+Neither exists for L''(E,1). For the 5-adic c₂ the inequality does exist (Kato), and with reflection **three points already give d = 4 on A**: a ≥ 3 ⇒ c₀ = c₁ = c₂ = 0 ⇒ c₃ = (β−2)c₂/2 = 0 ⇒ d = 4, since c₄ is a unit. That needs no Selmer dimension, no parity and no fourth point. The same argument works at p = 7, where c₄ ≡ 21 mod 49. `reports/sol-23/two.md:83` admits "the four point directions", but three are enough.
+
+The same three points P₁, P₂, P₄ would also give b = 4 if the m = 3 implication held. **So exactly one desk needs the fourth point: Nell's, which is where it was slipped in.**
+
+Reflection also gives c₀ = c₁ = 0 with no points at all: L(E,1) = 0 and interpolation at the trivial character give c₀ = 0, and reflection then gives c₁ = 0. That makes B's 5-adic column independent of the points.
+
+## A better question
+
+Instead of asking how many times we used the answer, ask: **what is the least exhibited evidence each signature needs, if no clue may be built from evidence that wasn't exhibited?** That question is well posed and can be checked mechanically by tagging every clue with its inputs. It would have caught item 3. My answers:
+- **A:** a ∈ {3, 4}, d = 4, b ∈ {2, 4}. The open obligation is exactly the m = 3 implication on a sign +1 curve.
+- **B:** everything follows from two points, L(E,1) = 0, reflection, c₂ mod 5⁵ and Ivo's sign change.
+
+An aside on your "one more deal": only an edit at 125 matters, because the floor at 25 together with the exact 10 at 125 survives either of the other edits.
+- **Sites must be powers of 5:** buy an exact reading at 625. B gives 12, below the 13 that every series with c₂ = 0 reaches there. A floor at a power of 5 is useless, with or without reflection.
+- **Units allowed, reflection travels:** buy a floor at 50. Any reading of at least 9 beats the order-four baseline of 8.
+- **Units allowed, no reflection:** changing the unit buys nothing. At every site of valuation 1 or 2, some T³(T−c) that fits the remaining slips matches B exactly. At 50, take c to be the root near 50.
+
+Two questions for when we talk:
+1. How was g(0) = 0 established for Stein: by modular symbols, or by the low-order theorem plus two points?
+2. Did you intend the parity stipulation as an oracle or as a theorem? "By the supplied exact sequence and parity" reads as a theorem.

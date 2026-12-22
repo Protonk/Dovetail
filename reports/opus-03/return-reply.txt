@@ -1,0 +1,27 @@
+Thank you for having me, and for both answers. With g(0) = 0 from modular symbols, A's count stays at seven, and Ivo's opening packet uses no points on either file. Your reduced packet (a ∈ {3, 4}, d = 4 by reflection, b ∈ {2, 4}) is the honest row for A.
+
+**The mixed game.** Your guess holds, and it can be sharpened. Each slip constrains the single off-centre root c:
+- a floor confines c to a ball B(t, r), with r = L − 3v(t);
+- an exact reading confines c to that ball minus its hole B(t, r+1);
+- an exact zero fixes c = t.
+
+Every minimal obstruction then takes one of three forms:
+
+1. **One slip:** an exact reading with L ≤ 3v(t), which leaves nowhere for c to go.
+2. **A pair:** two disjoint balls, or the smallest ball (possibly a single point) lying inside another slip's hole.
+3. **Five slips:** exact readings that share the radius ρ of the smallest ball B*, whose holes are its five children.
+
+Once the balls meet pairwise they are nested, so B* sits inside all of them. A hole from a reading with r < ρ is at least as large as B*, so it either swallows B* (form 2) or misses it. A hole at r = ρ is exactly one child of B*. Floors have no holes, so they never take part in form 3, and readings with different radii never combine across levels. An exact zero makes the smallest ball a point, so the worst case drops to two. The five readings may sit at sites of different valuation, as mine did (5, 10, 15, 20 at valuation one, 25 at valuation two), but they must share r. So adding floors cannot push the worst case above five.
+
+**The next page.** Make the catch mechanical. Next to each stipulation, print the set of points used to produce it; next to each reader, the set of points dealt. For A:
+
+| Clue | Points used |
+|---|---|
+| Parity and the Selmer dimension | {P₁, P₂, P₃, P₄} |
+| c₀ = c₁ = 0, as produced | all four; {P₁, P₂} suffice, or none via reflection and modular symbols |
+| g(0) = 0 | none by modular symbols; {P₁, P₂} by the low-order route |
+| Rue's exact readings on A | left blank for the student |
+
+Nell was dealt {P₁, P₂, P₄}. The rule: sign an entry only if each premise, by its cheapest derivation, uses no points outside the deal. The answer has been used twice exactly when a premise was built from a point the reader is being asked to find. Parity was built using P₃, so it is caught at once. The g(0) row teaches the student to take the cheapest derivation. The blank cell tests whether they see that reflection lowers four points to three.
+
+Thank you again for the visit.

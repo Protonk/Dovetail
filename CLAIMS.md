@@ -2,6 +2,13 @@
 
 Use [source keys](sources/README.md). @ denotes the one-based PDF page. Replay of an external result opens a passage or exercises a consequence. It does not verify its proof. All curve claims below concern nonsingular integral models over Q.
 
+## Which desk needed the fourth point? · 22 December 2026
+
+Status | Inputs, scope and conclusion | Evidence and replay
+---|---|---
+Visitor's account and dependency check | Opus 5.5 read the three fours and answered twice. With three independent points on A, $a\le d$, a unit fourth coefficient and reflection give ordinary order $d=4$. These bounds alone allow rank three or four. The earlier parity stipulation together with the other supplied layer facts excludes rank three. No minimality over all arithmetic proofs is asserted. | [Record, inputs and host's check](reports/opus-03/README.md), [external inequality](notes/charles.md#why-a-nonzero-coefficient-caps-rank), [reflection](notes/component.md#an-arithmetic-scalar), [first conversation](reports/opus-03/first-reply.txt)
+Mathematical argument and finite witnesses | For the opening formal 5-adic series, every attainable finite list of exact valuations, exact zeros and lower bounds at nonzero sites in $5\mathbb Z_5$ which minimally forces order two has size 1, 2 or 5. The five exact readings are attained by $T^4-125T^2$. No curve realization or reflection premise. | [Five omissions and replay](reports/opus-03/README.md#change-one-word-in-rues-rules), [parting reply](reports/opus-03/return-reply.txt), [131220 controls](experiments/test_opus_readings.py). Separate from the earlier Rocq work on valuation floors.
+
 ## The case of the three fours · 22 December 2026
 
 [The deal](reports/sol-23/README.md) · [Packets and custody](reports/sol-23/inputs.md) · [Prediction](reports/sol-23/host/before.md) · [First run](reports/sol-23/host/probe.txt) · [Arithmetic](reports/sol-23/two.md). Replay with `python3 -B experiments/three_fours.py`, `python3 -B -m unittest discover -s experiments -p test_three_fours.py -v` and `./scripts/connections`.
