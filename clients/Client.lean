@@ -1,4 +1,5 @@
 import Client.ActiveRows
+import Client.Join
 import Client.Completeness
 import Client.Connections
 import Client.Depth
