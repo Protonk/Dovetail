@@ -12,6 +12,8 @@ Dovetail teaches the Birch and Swinnerton-Dyer rank problem through three papers
 
 ## The papers
 
+**[What must the review give away?](paper/README.md#the-third-printing)** A critic's route fits the first book. The next line rules it out. Can you still use the review? Try one question in each paper, then give all three to [one editor](paper/which-ten.md#what-if-one-critic-reads-all-three-papers).
+
 *Which Ten?* asks whether four prescribed reductions at four primes can come from **one rational point**. On Stein’s curve, ask for the point at infinity modulo 5 and 11. Ask for $(7,7)$ modulo 17. Exactly ten points are possible modulo 13. Change the request at 17 to $(8,2)$ and you get the other ten.
 
 On the quadratic twist by 118081, descent through 8 certifies rank two. Yet one impossible request at 5, 19 and 13 still has 2,048 matching Selmer classes through 16. At 32 it has none. The paper constructs a rational point for each of the fifteen surviving records. [Manuscript](paper/which-ten.md) · [Calculations and sources](paper/README.md) · [Claims and hypotheses](CLAIMS.md)

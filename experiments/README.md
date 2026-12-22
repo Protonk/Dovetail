@@ -4,6 +4,7 @@ Run these from the repository root with Python 3.9 or later. Each command prints
 
 | Question | Command | Work with the answer |
 |---|---|---|
+| What must the review tell me? | `python3 -B experiments/printing.py` | [Three separate trials and a joint publication](#one-review-for-three-files) |
 | Can the same sound tell two stories? | `python3 -B experiments/album.py` | [Play Seven Beats](https://protonk.github.io/Dovetail/) or [rebuild the score](#seven-beats). |
 | Can you hear where the count turned? | `python3 -B experiments/tuning.py demo` | [Give the reader a strip](#listen-to-the-turn) and keep only the opening beat. |
 | Can I name the square without knowing the step? | `python3 -B experiments/three_visits.py 35` | [Try shifting the offer or dropping arrivals](../Dovetail/Connections.md#boundary). |
@@ -34,6 +35,24 @@ python3 -B -m unittest discover -s experiments -p test_sheets.py -v
 ~~~
 
 [Proofs and Lean examples](../paper/README.md#using-an-operation) · [Other replays](../paper/README.md#what-to-replay) · [Full offline check](../README.md#reproduce)
+
+## One review for three files
+
+Try the [three questions](../reports/sol-22/README.md) separately before asking what the editor owes them together. These commands run from the checkout without Git or private sources.
+
+~~~sh
+python3 -B experiments/reprint.py
+python3 -B experiments/review_slope.py --missing 1/2 --at -1 1 3/2
+python3 -B experiments/seven_review.py --curve
+python3 -B experiments/printing.py
+~~~
+
+* [Reprint](reprint.py) counts each original label and two-letter word once. The second calculation counts possible sets of first records under one fixed review. Compare 15, 6 and 0 with [the host's argument](../reports/third-printing/README.md).
+* [The fifth gap](review_slope.py) accepts a nonzero missing rational site. Change it to `-1`. For each row the program prints the impulse list, the first change, your requested changes and the change at the excluded site. That last value lets you check the collision. The later reader never sees it.
+* [Seven beats with two origins](seven_review.py) prints two stories with the same later pair. The flag adds an independent search for the turns using [height enclosures](tuning.py). It never expands the large abscissas. The reader receives only the specified residues.
+* [One publication](printing.py) tries each choice of three moves and all four. Each tuple lists the colours of residues 0 through 6. It then checks a joint review on all first letters, moves, curvature verdicts and next moves. In the lower bound the common observation can differ from pair to pair.
+
+Run `python3 -B -m unittest discover -s experiments -p 'test_*review*.py' -v` for the slope and beat controls. Use `test_reprint.py` and `test_printing.py` in the same command for the archive and the combined calculation. [The joint client](../Dovetail/Connections.md#one-review-for-three-papers) uses real coefficients and real queries.
 
 ## Seven Beats
 

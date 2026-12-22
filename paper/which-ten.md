@@ -2957,9 +2957,129 @@ For any positive period $d$, the beat of the turn determines the movements for e
 
 <!-- page -->
 
+## 17. A critic and the next opening
+
+**22 December 2026.** [Kit's first account](https://github.com/Protonk/Dovetail/blob/main/reports/sol-22/return/first.md) used just the question, rules and four-row instrument. Book two opened with 0 and closed with 1. The critic's entire review was “6 T fitted all the printed marks in book one.” The words *fitted all* matter.
+
+Use the classes of pp.50–52 on the twist by 118081. Start at $x+\iota_{1,4}(w)$, with $w=\sum w_iP_i$ in $W$. Label this offset by $w_1+2w_2+4w_3+8w_4$. One common step goes to the row of $y$. The return replaces the offset $w$ by $w+eP_2$, with $e=0$ for $R$ and $e=1$ for $T$. On every book print the 263 comparison at the odd visit and the 1321 comparison at the return, with the same references. Call them $s,r$. Put $c=w_3$. Modulo two,
+$$
+r=s+c+e,\qquad s_{\rm next}=s+e,\qquad r_{\rm next}=r+e_{\rm next}.
+$$
+
+To check the critic, add the four departure bits at 263. At 1321 add the first, second and fourth bits of the returned label. These are the abscissa comparisons after multiplication by 15 and 81 respectively. Score agreement by zero and keep $O$ distinct.
+
+The proposed start $P_2+P_3$ and return by $T$ give the offset $P_3$. Both comparisons are zero. Trusting the report of fit therefore fixes the first printed pair at $(0,0)$. The proposed next opening is 1. When book two opens at 0, that history is out. We now know the first return was $R$ and $c=0$. At the second close we can call $T$. The critic's claim of fit remains true.
+
+Had the critic said only “I tried 6 T”, compare these complete accounts.
+
+| Start | Returns | First pair | Second pair |
+|---|---|---|---|
+| $0$ | $RT$ | $0,0$ | $0,1$ |
+| $P_2+P_3$ | $RR$ | $0,1$ | $0,1$ |
+
+Neither is excluded. See [Kit's subsequent test](https://github.com/Protonk/Dovetail/blob/main/reports/sol-22/return/test.md). The fit claim gave the value of a mark even after its witness was discarded. Once we have the next opening, the first closing mark gives $c$ for the actual journey. Keep that bit and skip any number of books. It determines the return from the two printed marks when we resume.
+
+**When was the next opening known?** [Hazel's original review](https://github.com/Protonk/Dovetail/blob/main/reports/sol-18/sitting.md#when-did-we-know) also supplied the first solution $R$. With the first opening already printed, that reader could predict the next opening. The critic here published only the fit. Until the next opening either $0\ R$ or $6\ T$ was possible.
+
+<!-- page -->
+
+## What must the publisher reveal?
+
+In [the third printing](https://github.com/Protonk/Dovetail/blob/main/reports/third-printing/the-third-printing.md), Cedar proposed publishing just $r_1$, the first closing mark. Publish after the first solution, before choosing a continuation. Readers know the method. The first receives review and first pair, leaving both answers possible. The second receives review and second pair, and must deduce the second return for every history.
+
+Cedar's offer works. Changing both $w_2,w_3$ and the first instruction preserves the first pair. The second reader subtracts $r_1$ from $r_2$. Kit also proved the **converse**. Every such review by itself determines $r_1$.[^reprint_close_necessary]
+
+Fix an attained review $m$. Two first histories with this review and the same second opening must have the same $c$. Otherwise we can independently choose each second return to give closing mark zero, requiring opposite answers on identical pages. The first reader's right supplies a rival for every first history with the same review and first pair but opposite return. This changes both the second opening and $c$. Consequently both second openings occur under $m$, and they have opposite $c$. The sum $s_2+c=r_1$ must be constant under $m$. If the publication method is computable and reviews are finite strings, try all sixteen starts and both letters against the printed text.
+
+**Try an invented page.** Feed the promised second reader the review and $(0,0)$. For each compatible first pair we can choose the first letter to give second opening zero without changing the review. Then choose the second letter to close at zero. The second reader must answer $R$ if $r_1=0$ and $T$ if $r_1=1$. One call reads the closing mark out of the review.
+
+**Replace book two by book three.** The host of the third printing proposed a reprint. Whatever my first instruction was, I may give it twice more. Two identical instructions restore the original offset, so book three prints the same pair as book one. Anyone with the first pair and review can therefore call the procedure for book three on that very pair. It would solve book one, against the publisher's promise.[^reprint_third_impossible] Both continuations are permitted at publication. I need never write the other books.
+
+[^reprint_close_necessary]: Any public first review that preserves both first answers and lets the second reader recover the return for every continuation determines the first closing mark. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#reprint_close_necessary)
+
+[^reprint_third_impossible]: A public first review preserving both first answers cannot let the third reader recover the return for every continuation. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#reprint_third_impossible)
+
+<!-- page -->
+
+## Let the bookseller change the binding
+
+The publisher issues a correction after the opening of book two. Print $c=r_1+s_2$. Add it to both marks of any later book to read the return. The first reader still has only the original review and first pair, with both answers possible.
+
+Now let the bookseller put the correction in every copy of book one. Its reader adds $c$ to $s_1+r_1$ and reads the first instruction. The new promise fails even if the correction does not report the second opening explicitly. Allow any correction computed solely from the first history and the second opening. Both are fixed independently of the second letter. If the combined publication promises success on book three for every continuation, the reprint argument applies to it unchanged.
+
+**Which single mark of book two should we save?** [The turn reader's test](https://github.com/Protonk/Dovetail/blob/main/reports/sol-22/turn/test.md) concerned a different clock. On our curve the opening is enough, with Cedar's review, to handle every later gap. The second close alone gives the third return by comparison with the third close. Try giving the fourth reader just that second close along with the original review and fourth pair.
+
+| Start | Returns | First pair | Second close | Fourth pair |
+|---|---|---|---|---|
+| $0$ | $RRRR$ | $0,0$ | $0$ | $0,0$ |
+| $P_2+P_3$ | $TRTT$ | $0,0$ | $0$ | $0,0$ |
+
+For an arbitrary review, privacy supplies a rival for the first row. The rival's first letter is $T$. Continue with $RTT$ as in the table. Both second letters stay put and both third letters undo the first movement. The fourth pairs thus duplicate the first pairs while the fourth letters disagree. No such review can serve the fourth reader.[^reprint_fourth_impossible] Insert stays between the second and third returns to extend the obstruction to any later book. With Cedar’s review the second opening supplies $w_3$ for all later books.
+
+**Kit asks for two lines from different books.** Keep just the second opening and the third close alongside the review. Try $0$ with $RRR$ or $RTT$. Both lines read zero in both histories. The same first history can have either continuation, so even giving the entire first file away would fail to settle the third return.
+
+[^reprint_fourth_impossible]: Even giving the fourth reader the second closing mark in addition to the public first review and the fourth pair cannot guarantee the fourth return while preserving both first answers. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#reprint_fourth_impossible)
+
+<!-- page -->
+
+## What if one critic reads all three papers?
+
+An editor receives three independent files. Take every combination. We use the [two instruments](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#30-can-you-write-the-review-before-i-choose-again) of *How Deep?* and the [unrestricted rational gaps](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#23-the-editor-has-both-sheets) of *Start at the Other End*.
+
+| File | First reader sees | First mystery | Second reader sees |
+|---|---|---|---|
+| Return | $s,r$ modulo two | first letter $e$ | $s+e,r+f$ |
+| Turns | $x,y$ modulo seven | first move $k$ | $x+k,y+j$ |
+| Fifth gap | first change $d$ | is $C=0$? | $t,d+Ct$ |
+
+The letters $e,f$ are bits. The moves $k,j$ belong to $K=\{-2,-1,0,1\}$. The second reader must find $f,j$ and decide whether $C=0$. One public review goes to both readers. The editor knows everything about the first files. Only afterwards are $f,j$ and the nonzero rational site $t$ chosen freely.
+
+Give the first reader the right to **all sixteen combinations**. For every review and set of first readings that occur, either curvature verdict must fit with every letter and every move. Publishing $(r,y,d)$ works. Subtract to read the new letter and move. Subtract and divide by $t$ to recover even the curvature. Can a review conceal any of those three published numbers?
+
+**Can I always prepare the files?** Fix $s,r,e$. Set $w_1=w_4=0$, $w_2=r+e$ and $w_3=s+r+e$. On the seven-beat instrument take transport $x$ and offsets $0,y-x-k$. For either verdict choose $C=0$ or 1, then take linear coefficient $d-C/2$. These choices show why publishing the three numbers leaves every first answer available.
+
+Fix two first records under the same review. Make both next binary marks zero by taking $e=s,f=r$ in each. Make the two new seven-beat openings agree by intersecting the two translates of $K$, then do the same for the closes. These choices fix both first moves and both new moves.
+
+If the first changes differ, use a straight sheet at $d$ and a curved sheet at $d'$ with curvature $C'\ne0$. The promised combinations supply them with our chosen first letters and moves. At $t=(d-d')/C'$ all the second observations now agree. The curvature verdicts disagree. Hence $d=d'$. Take two straight sheets at $t=1$ instead. Success forces equal $f$ and equal $j$, hence equal $r$ and equal $y$.
+
+The review alone determines $(r,y,d)$. No finite list of reviews suffices.
+
+<!-- page -->
+
+## May I promise you any two answers?
+
+You can still demand any letter and move together, any letter and curvature verdict, or any move and verdict. I withdraw only the right to choose all three together. How many different reviews must I print?
+
+**Twenty-eight suffice.** Let $h=1$ for nonzero curvature and $0$ otherwise. Take $P$ to be the parity of the representative from 0 to 6. Print $r,y$ and the bit
+$$
+ z=h+(s+e)+P(x+k)\pmod2 .
+$$
+The two new openings are already determined. At publication the editor can form this bit. The second reader gets both openings on paper, recovers $h$ and uses the two closes as before. We need no fifth gap measurement from the second reader!
+
+Fix all the first readings and the review. Choosing $e,k$ leaves one required $h$. Choosing $k,h$ leaves one required $e$. Choosing $e,h$ prescribes a parity in $x+K$. Four consecutive positions on the seven-beat circle always include both parities, even across the join from 6 to 0. The first reader retains every promised pair. For either verdict at any $d$, take $C=h$ and linear coefficient $d-h/2$.
+
+Try first readings all zero, with $z=0$. The table gives the required $h$. Every row and column contains both verdicts. Cover a cell and try to change just that entry while keeping the review.
+
+| First letter | $k=-2$ | $k=-1$ | $k=0$ | $k=1$ |
+|---|---:|---:|---:|---:|
+| $R$ | 1 | 0 | 0 | 1 |
+| $T$ | 0 | 1 | 1 | 0 |
+
+**Try twenty-seven.** Take $s=x=0$ with $e=k=0$. Let $r,y,h$ vary freely. Use the two sheets $d=C=h$. At $t=-1$ the later change is zero on both. These are twenty-eight possible first histories.
+
+If two get the same review, put $f=r$ in each and choose new moves giving a common seven-beat close. Both second openings are zero. Now identical evidence requires identical $f,j,h$. This forces the original $r,y,h$ to agree. Any two of the twenty-eight histories therefore need different reviews. The common close may depend on the pair being tested.
+
+~~~sh
+python3 -B experiments/printing.py
+~~~
+
+[Proof and tests](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#one-review-for-three-papers). This calculation lets the editor vary three files independently. It supplies no such freedom on one elliptic curve.
+
+<!-- page -->
+
 ## Verification and provenance
 
-**Draft of 21 December 2026.** The [Dovetail working files](https://github.com/Protonk/Dovetail) include inputs and corrections. With Python 3.9+ replay the finite arithmetic, descent and interval calculations.
+**Draft of 22 December 2026.** The [Dovetail working files](https://github.com/Protonk/Dovetail) include inputs and corrections. With Python 3.9+ replay the finite arithmetic, descent and interval calculations.
 
 ~~~sh
 for name in directions cover_primes parents parent_character half_ideal \

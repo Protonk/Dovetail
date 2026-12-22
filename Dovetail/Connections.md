@@ -419,6 +419,80 @@ A code from $-2$ through 1 can be read from $qm+k$ with any integer $q\ge4$. At 
 
 For a repeating label of period $d>0$, all possible turns with a given label have the same code exactly when $4$ divides $d$, with the condition required for every label. Otherwise some multiple of $d$ is two modulo four. The proof constructs a collision of codes zero and $-2$. With period four every phase is used, so the absolute label's spare residues can no longer detect a bad report.
 
+## One review for three papers
+
+[Two pages to try](../paper/which-ten.md#what-if-one-critic-reads-all-three-papers) · [Joint client](../clients/Printing.v) · [Exact controls](../experiments/test_printing.py)
+
+Give one editor the three files. In the first the printed pair is $(s,r)$ modulo two. In the second it is $(x,y)$ modulo seven. In the third it is a single signed change $d$. The later readings are
+$$
+ (s+e,r+f),\qquad (x+k,y+j),\qquad (t,d+Ct).
+$$
+The first mysteries are $e$, $k$ and whether $C$ vanishes. The later reader owes $f,j$ and the same vanishing verdict. All letters and all four moves are free. The site $t$ can be any nonzero element of the field of the coefficients.
+
+**Can the editor gain by mixing the files?** Inside a single review, `fits` records every possible first page with its letter, move and curvature. It can contain arbitrary correlations. Only the first reader's right to all sixteen combinations lets us first match the two new openings and then prescribe either curvature verdict. For a fixed pair of first pages we use [the seven-beat intersection](SevenReview.v) twice. At the binary visits set both later marks to zero. Use [the change of slope](ReviewSlope.v) to force one last collision.
+
+[`printing_criterion`](../clients/Printing.v) says that success is equivalent to $r,y,d$ being constant within this review. Here $y$ is read modulo seven. Publishing those three entries is possible. [`printing_label`](../clients/Printing.v) constructs the binary label, [§30](../paper/how-deep.md#30-can-you-write-the-review-before-i-choose-again) constructs the integer transport and [§24](../paper/start-at-the-other-end.md#24-cross-out-just-one-request) supplies the signal. For an attained finite review from a total computable method on these rational inputs, enumerate the inputs until the method prints it. This recovers the entries, provided review equality is decidable. An unattained string can send this search on forever. The Rocq client works with real sheets and real sites and asserts a relation between observations, with no real search procedure assumed.
+
+**Keep any two answers open.** Try $s=x=r=y=d=0$. Suppose the extra bit in [the new edition](../paper/which-ten.md#may-i-promise-you-any-two-answers) is zero. With $e=0,k=0$, the sheet must be straight. With $e=0,k=1$, it must be curved. Each verdict and letter can still be paired with one another. The same is true for the other two choices of answers. [`printing_pairs` and `printing_read_ink`](../clients/Printing.v) check the three projections and the later recovery. The two later openings do all the work of recovering the verdict. Neither editor nor reader needs to predict a later move.
+
+[`printing_separates`](../clients/Printing.v) gives the lower bound. Fix the two first openings and first moves to zero, and use $d=C$ equal to zero or one. The later site $-1$ masks this change. Any two such histories that share a successful review must have the same bit, residue and verdict. That gives $2\cdot7\cdot2=28$ distinct reviews even without a promise to the first reader. The [replay](../experiments/printing.py) checks all 378 pairs individually. There is no single seven-beat close shared by all these histories.
+
+The independence of these three files is an input. The synthetic impulse attached to a movement has no obligation to agree with the analytic signal of the curve. Making that identification would spend a new mathematical hypothesis.
+
+## reprint_close_necessary
+
+[Statement and proof in Rocq](Reprint.v#L69) · [paper](../paper/which-ten.md#17-a-critic-and-the-next-opening)
+
+Kit uses the first reader’s right to exchange the first letter. This makes either second opening attainable with the very same review. To read the first close, give the promised second reader the invented pair $(0,0)$.
+
+## reprint_third_impossible
+
+[Statement and proof in Rocq](Reprint.v#L89) · [paper](../paper/which-ten.md#17-a-critic-and-the-next-opening)
+
+Try three copies of the first letter. After two copies we start again where we began. Even the original reader can submit the first marks to the promised third reader.
+
+## reprint_fourth_impossible
+
+[Statement and proof in Rocq](Reprint.v#L121) · [paper](../paper/which-ten.md#17-a-critic-and-the-next-opening)
+
+Insert a stay before the last two letters of the reprint. The second closing mark is then the first one again. The proof uses an arbitrary rival guaranteed by the first contract.
+
+## review_slope_all_sites
+
+[Statement and proof in Rocq](ReviewSlope.v#L23) · [paper](../paper/start-at-the-other-end.md#23-the-editor-has-both-sheets)
+
+At the collision site two different first changes produce the same later change on a straight and a curved sheet. The site must be permitted. The paper works over the rationals and the formal version over the reals, each with queries from the same field.
+
+## review_slope_missing_site
+
+[Statement and proof in Rocq](ReviewSlope.v#L87) · [paper](../paper/start-at-the-other-end.md#23-the-editor-has-both-sheets)
+
+Mira’s exceptional review uses two straight and two curved possibilities. The two curved changes exchange the straight ones at the omitted site. The real construction uses classical equality. The rational replay decides all its comparisons exactly.
+
+## review_slope_reflection
+
+[Statement and proof in Rocq](ReviewSlope.v#L147) · [paper](../paper/start-at-the-other-end.md#23-the-editor-has-both-sheets)
+
+With reflection the first change already decides whether curvature vanishes. At the centred strip even the new measurement is blind. On Stein’s curve the available interval for the first change still contains zero.
+
+## seven_review_close
+
+[Statement and proof in Rocq](SevenReview.v#L37) · [paper](../paper/how-deep.md#30-can-you-write-the-review-before-i-choose-again)
+
+Choose a common second opening in two translates of four beats. Then choose a common second close in two other translates. This makes any difference in the first closes visible to a reader who can always recover the second move.
+
+## seven_review_gap
+
+[Statement and proof in Rocq](SevenReview.v#L56) · [paper](../paper/how-deep.md#30-can-you-write-the-review-before-i-choose-again)
+
+Compare first moves $-1,0$. Insert a zero and exchange the first and third moves between histories. The second closes match, yet the fourth pair cannot separate the fourth moves.
+
+## seven_review_recover
+
+[Statement and proof in Rocq](SevenReview.v#L68) · [paper](../paper/how-deep.md#30-can-you-write-the-review-before-i-choose-again)
+
+A difference of consecutive closes gives one movement. A close followed by the next opening gives the difference of the two instrument origins. It works for every later pair.
+
 ## Use the proofs
 
 Use Rocq 9.3.0 with its standard library. In a local file import the module and try a new interval.
@@ -453,8 +527,12 @@ Check unmarked_duet.
 Check before_the_moves.
 Check recover_bass.
 Eval compute in ((6-1+1+2) mod 7 - 2)%Z.
+Require Import Printing.
+Check printing_criterion.
+Check printing_pairs.
+Check printing_separates.
 ~~~
 
-Run `./scripts/connections --use myfile.v` from the root. The script compiles in a temporary directory. The clients [ThreeVisits](../clients/ThreeVisits.v), [HalfStep](../clients/HalfStep.v), [Carry](../clients/Carry.v), [Listen](../clients/Listen.v) and [Album](../clients/Album.v) are checked even without your file. The integer results are closed under the global context. The real results use the standard library's classical Dedekind reals. The audit reports dependent functional extensionality and `sig_forall_dec`. No experiment uses a decision procedure for equality of real numbers.
+Run `./scripts/connections --use myfile.v` from the root. The script compiles in a temporary directory. The clients [ThreeVisits](../clients/ThreeVisits.v), [HalfStep](../clients/HalfStep.v), [Carry](../clients/Carry.v), [Listen](../clients/Listen.v), [Album](../clients/Album.v) and [Printing](../clients/Printing.v) are checked even without your file. The integer results are closed under the global context. The real results use the standard library's classical Dedekind reals. The audit reports dependent functional extensionality and `sig_forall_dec`. No experiment uses a decision procedure for equality of real numbers.
 
 For Lean run `lake build Client.Connections`. [Import the operations](Connections.lean) or change [the offer and the requested measurement](../clients/Client/Connections.lean). Lean uses exact integer units. The two systems check separate proofs. We compare the operations by hand and on common examples. Neither kernel verifies the translation into the other or the English. The source of the local periods, the height law, the numerical bounds and the analytic gap equation remains visible in the [ledger](../CLAIMS.md).

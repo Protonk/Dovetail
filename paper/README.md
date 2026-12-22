@@ -2,6 +2,18 @@
 
 [Which Ten?](which-ten.pdf) · [Start at the Other End](start-at-the-other-end.pdf) · [How Deep?](how-deep.pdf)
 
+## The third printing
+
+A critic offers a route that fits the first book. The opening of the sequel rules it out. Can you still use the review? [The web host's account](../reports/third-printing/the-third-printing.md) led to [three new readings](../reports/sol-22/README.md).
+
+| Give this page first | Then change one condition |
+|---|---|
+| [Which Ten? p.92](which-ten.md#17-a-critic-and-the-next-opening) | Keep the conjecture, lose the claim that it fitted. Try the [bookseller's edition](which-ten.md#let-the-bookseller-change-the-binding). |
+| [Start at the Other End p.24](start-at-the-other-end.md#23-the-editor-has-both-sheets) | Exclude one nonzero site. Try the [four special sheets](start-at-the-other-end.md#24-cross-out-just-one-request) before restoring reflection. |
+| [How Deep? p.31](how-deep.md#30-can-you-write-the-review-before-i-choose-again) | Lose one move. Decide which [three-move rule](how-deep.md#33-which-move-may-i-withdraw) still needs seven reviews. |
+
+Now give all three files to one editor. In [Which Ten? pp.95–96](which-ten.md#what-if-one-critic-reads-all-three-papers) promise every pair of answers instead of every triple. Try to get by with 27 different reviews. [Checked proof](../Dovetail/Connections.md#one-review-for-three-papers) · [Replay](../experiments/README.md#one-review-for-three-files)
+
 ## Three visits
 
 Begin with [two dials](../Dovetail/Connections.md), or give two readers [one page each](../reports/sol-20/README.md). The traveller takes the same signed step at every visit. Ask what one arrival can tell us about three heights. To try the converse, print pp.18–21 of *How Deep?* separately. Keep pp.20–21 until the reader has settled what they know about the departure.
@@ -129,7 +141,10 @@ The [figure readings](other-end-389.txt) are pass, position, left, right and gap
 | 85 | [Must a false answer come along when I double?](which-ten.md#must-a-false-answer-come-along-when-i-double) Try an odd multiple. |
 | 86 | [What must the two answers carry together?](which-ten.md#what-must-the-two-answers-carry-together) Can both claims be false? |
 | 87 | [Have you changed the meaning of move?](which-ten.md#have-you-changed-the-meaning-of-move) Which question recovers the convention? |
-| 88–89 | What can be replayed independently? |
+| 88–91 | [Can you hear where the count turned?](which-ten.md#can-you-hear-where-the-count-turned) Why take eight copies and count to four? |
+| 92–94 | [A critic and the next opening](which-ten.md#17-a-critic-and-the-next-opening). What survives rejection of a possible history? |
+| 95–96 | [What if one critic reads all three papers?](which-ten.md#what-if-one-critic-reads-all-three-papers) How many different reviews are needed? |
+| 97–98 | What can be replayed independently? |
 
 ## What to replay
 

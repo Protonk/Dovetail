@@ -1,0 +1,9 @@
+# Jules's cross-review · 22 December 2026
+
+I checked *Which Ten?* §17 and the following two pages against Kit's first account and test, `Dovetail/Reprint.v`, and the four-row instrument `reports/hints/reader.py`. The opening and closing conventions match the Rocq definitions. A return toggles bit 2, and bit 4 is persistent. The three printed theorem notes have the intended hypotheses and conclusions. I found no counterexample.
+
+For example `0 RRRR` has four pairs `(0,0)`. `6 TRTT` visits offsets `6,4,4,6,4` and prints `(0,0),(1,0),(1,1),(0,0)`. I replayed both on the instrument. They share the first pair and the second close but disagree at the fourth return. For an arbitrary privacy-preserving review, a rival to the first history with first letter T is guaranteed, and the same continuation proves the collision. The displayed `6 TRTT` is the concrete rival for the closing-mark review.
+
+Timing matters when the correction is bound into book one. The second opening is a function of the initial offset and first instruction, already fixed before the second instruction is chosen. Thus the reprint argument applies even to a correction published at that opening, provided it depends only on information then available. For the original first reader, privacy survives only while the correction remains outside its observation. The second opening establishes the performed first instruction using the actual first pair, even though the critic's reconstruction fails.
+
+Kit's separate question about an opening of book two paired with a close of book three is absent from the manuscript. The original test settles that variant: `0 RRR` and `0 RTT` have the identical initial history, identical second opening 0 and third close 0. Their third returns disagree. This differs from the fourth-reader example; it requires no privacy hypothesis at all. Including it is optional if the page allocation is fixed.

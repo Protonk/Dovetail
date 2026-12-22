@@ -939,6 +939,118 @@ These are [direct counts on rational points](https://github.com/Protonk/Dovetail
 
 <!-- page -->
 
+## 30. Can you write the review before I choose again?
+
+Return to Stein's original curve and the rational points $R,U$ of §23. Let $n$ be any signed integer. Begin with $A=O,B=nR$. Independently move either point by $U$ or stay. Every code $k=\eta-2\epsilon$ in $K=\{-2,-1,0,1\}$ is allowed. Form $X=B'-2A'=nR+kU$. Start at $8X$ and step by $-R$. Use adjacent digit comparisons to find the first upward edge.
+
+The calibration in [*Which Ten?*, Will a digit go the wrong way?](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#will-a-digit-go-the-wrong-way) gives $c>126$, $|8v-c|<9$ and error in each scaled difference less than $13.105$ (full logarithmic heights, natural units). It uses nine doublings and bounds the full-height tail by $8/4^9$. The logarithms use 70 leading bits, 21 odd terms and the geometric tail in that calculation. At site $M+t$ the next height change is $c(2t+1)/4-k(8v-c)/2$. Its magnitude exceeds $126/4-9=22.5$. Its sign is that of $2t+1$, even after rounding to counts. Bracket the sign change by doubling distances from zero, then bisect. This search halts at the actual turn
+$$
+M=8(n-133k)+k=8n-1063k.
+$$
+For the next round set $n=M$ and start afresh at $O,MR$. We use the index of the turn. We need no identity $8X=MR$. Both bits are free again.
+
+Two instruments publish the old number and the new turn modulo seven, adding fixed unknown integers $a,b$ respectively. In *Seven Beats* they shared an origin. Here the origins can differ. Print the opening before choosing the move. Write the printed pair $(x_i,y_i)$ and put $d=b-a$ modulo seven. Since $M\equiv n+k$, the relations are
+$$
+y_i-x_i=d+k_i,\quad x_{i+1}=x_i+k_i,\quad y_{i+1}=y_i+k_{i+1}.
+$$
+All reading arithmetic henceforth is modulo seven. There is no restriction on how far the hidden departures travel.
+
+**The editor's contract.** Write a public review after the first round, before any more moves are chosen. Every reader of that review and the first printed pair must still admit all four first moves. A reader of the same review and only the second pair must always be able to name the second move. Both know the method and the rules. What do you write?
+
+Publish $y_1$. Set $n=x_1,a=0,b=y_1-x_1-k_1$ to construct a rival for any first move. The second reader subtracts $y_1$ from $y_2$ and reads the unique code in $K$.
+
+<!-- page -->
+
+## 31. Could you send a different review?
+
+[Jules](https://github.com/Protonk/Dovetail/blob/main/reports/sol-22/turn/first.md) tested what every successful review must reveal. Fix one such review and two possible first pairs $(x,y),(x',y')$. Privacy gives all four possible second openings in each of $x+K,x'+K$. Each contains four of the seven residues, so they intersect. Choose first moves to bring both histories to the same second opening.
+
+Now the possible second closes are $y+K,y'+K$. Those four-element sets intersect too. Choose second moves landing at a common close. If $y\ne y'$ those moves must differ. The second reader would receive identical material and owe two different answers. Consequently $y=y'$ and the review determines the first close all by itself.[^seven_review_close] Even if the review is a long story, the reader can recover that number by enumerating integer histories until the same review appears, for a computable method with decidable equality on reviews.
+
+**Lose the second round.** Can another review solve round three? Privacy permits two histories for any review accompanying the first pair $(0,0)$, with first moves $-1,0$ and corresponding offsets $d=1,0$. The subsequent moves below are free.
+
+| $d$ | Moves | Round 1 | Round 2 | Round 3 |
+|---:|---|---|---|---|
+| 1 | $-1,0,-1$ | $(0,0)$ | $(6,0)$ | $(6,6)$ |
+| 0 | $0,-1,0$ | $(0,0)$ | $(0,6)$ | $(6,6)$ |
+
+The third reader gets one review and $(6,6)$. Which move? With our review $y_1=0$ the actual starts may be $n=0,a=0,b=1$ and $n=0,a=0,b=0$. For another review use the integer representatives supplied by its privacy promise.
+
+With the indicated starts, try following the signed turns themselves.
+
+| First move | Departure | First turn | Second turn | Third turn |
+|---|---:|---:|---:|---:|
+| $-1$ | 0 | 1063 | 8504 | 69095 |
+| $0$ | 0 | 0 | 1063 | 8504 |
+
+The listener gets neither list. An absolute turn would already disclose the move by its residue modulo eight.
+
+~~~sh
+python3 -B experiments/seven_review.py
+python3 -B experiments/seven_review.py --curve
+~~~
+
+The first command tests all starting residues and triples of moves exactly. The second also finds both triples of turns by the calibrated adjacent comparisons of *Which Ten?*. No comparison across the minimum is required.
+
+[^seven_review_close]: If a public review preserves all four possible first moves at every compatible first pair, and the review with any second pair determines the second move, then the review alone determines the first closing residue modulo seven. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#seven_review_close)
+
+<!-- page -->
+
+## 32. Which line would you save on Tuesday?
+
+Jules offered just one second reading. With $y_2$ I can solve round three by $y_3-y_2$. With $x_2$ and the first review giving $y_1$ I can instead recover the fixed offset $d=y_1-x_2$. Now every pair at any later round gives $k_i=y_i-x_i-d$.[^seven_review_recover]
+
+Change the timings of the rivals on the previous page.
+
+| $d$ | Moves | Round 1 | Round 2 | Round 3 | Round 4 |
+|---:|---|---|---|---|---|
+| 1 | $-1,0,0,-1$ | $(0,0)$ | $(6,0)$ | $(6,0)$ | $(6,6)$ |
+| 0 | $0,0,-1,0$ | $(0,0)$ | $(0,0)$ | $(0,6)$ | $(6,6)$ |
+
+Both have second close zero. Insert zero moves after round two to fool any later reader.[^seven_review_gap]
+
+**Monday.** Round one prints $(0,0)$. Publish $0$. The critic proposes $k_1=-1$, one of four possibilities.
+
+**Tuesday.** The next opening is $6$. Recover $d=1$ and the first move $-1$, before the second move is made.
+
+**Friday.** Lose the second and third closes. The fourth pair is $(6,6)$. Tuesday's opening certifies the fourth move $-1$. Monday's review and Friday's pair alone admit both rows.
+
+**What did Tuesday give away?** Monday’s review and Tuesday’s opening together determine the first move for someone with Monday’s pair. Friday’s verdict needs only the fixed offset and Friday’s pair. If Friday’s two instruments exchange their offsets without notice, the old correction can fail. In the top row the new Friday pair would be $(0,5)$. Subtracting Tuesday’s offset of 1 would give 4, outside the list of permitted residues.
+
+Which day saw the first move and which supplied its proof? Bind Tuesday's note into Monday's volume and the privacy contract fails. For Alice and Bob a later certificate may date an earlier report. Both future amendments to their bounds must still be excluded.
+
+[^seven_review_gap]: Given a compatible first pair and a review preserving all four moves, two continuations share their second closing residue and their fourth printed pair while having different fourth moves. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#seven_review_gap)
+
+[^seven_review_recover]: For legal moves, knowing the previous closing residue determines the current move from the current closing residue. Knowing the initial closing residue and the next opening residue determines the permanent offset modulo seven. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#seven_review_recover)
+
+<!-- page -->
+
+## 33. Which move may I withdraw?
+
+Withdraw one of the four moves in every round. Promise the first reader every remaining move. What is the smallest number of review texts that will let the second reader recover the second move?
+
+Try dropping $1$. Now $K=\{-2,-1,0\}$. Any two translates of $K$ whose starting positions differ by three are disjoint. Print only the name of the packet containing the first close.
+$$
+ \{0,3\}\qquad\{1,4\}\qquad\{2,5\}\qquad\{6\}.
+$$
+The second close lies in exactly one of the translates belonging to that packet. It gives back the first close and hence the second move. At publication the first reader merely learns the packet of a number already visible.
+
+Take the packet $\{0,3\}$. If the next close is 1, the earlier close was 3 and the move was $-2$. If it is 6, the earlier close was 0 and the move was $-1$. A close of 4 would exclude both accounts.
+
+**Why four packets?** Draw one vertex for each possible first close $y$. Join different vertices if $y+K$ and $y'+K$ meet. Fix the first opening. If two joined vertices could give the same review, the promise would permit the same first move at both. Choose second moves reaching the shared close. The second openings also agree, yet the two moves differ.
+
+So choose any one attainable review at each vertex with this fixed opening. The names give a proper colouring. Conversely any proper colouring works by printing the colour of the close. The minimum number of reviews equals the minimum number of colours, even when a review may depend on the whole first history.
+
+In our example a colour can group at most two vertices, since three disjoint translates of size three cannot fit. Withdrawing $-2$ gives the same answer. Now withdraw $0$ instead. Every residue is a difference of two members of $\{-2,-1,1\}$. Every pair of translates meets and all seven colours are needed. Likewise if we withdraw $-1$.
+
+~~~sh
+python3 -B experiments/printing.py
+~~~
+
+There are three moves in every trial. Losing an outside move lets us conceal a close. Losing an inside move keeps the whole close in the review.
+
+<!-- page -->
+
 ## What to keep with the paper
 
 **Give someone one page.** For the drawing give the first page with its grid. For the envelope give §14 with [`depth.py`](https://github.com/Protonk/Dovetail/blob/main/experiments/depth.py). Ask the reader to set you a question whose answer they can test. [Tess and Rowan](https://github.com/Protonk/Dovetail/blob/main/reports/sol-19/README.md) asked the questions in §§1 and 15. Rowan pointed out that a copy of our table giving the index of $K,4T$ would defeat the exercise even if we covered the answer for $K,T$.

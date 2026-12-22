@@ -743,6 +743,69 @@ Take $14,1,14$. The two contrasts are $-26$ and 26. Now add 100 to the first row
 
 <!-- page -->
 
+## 23. The editor has both sheets
+
+Keep the first two agreements. Allow every rational triple $(A,B,C)$. The editor reads the whole fifth gap $g(t)=A+Bt+Ct^2/2$, so $C=C_2$ is the third gap. Give a reader just the signed change from zero to one, $d=B+C/2$. The editor also publishes a review by a fixed public method. At every attainable pair of review and first change, both answers to the question "$C=0$?" must remain possible.
+
+A new reader may choose any nonzero rational $x$ after publication. Give them the review and the signed change from $x$ to $x+1$. They must decide whether $C=0$ for every input. Can the editor sign this contract?
+
+**Try an opening.** Take $12p$ from §9, with gap $1+6t^2$, and the signal from §16 with linear gap $1+6t$. Both first changes are 6. At $x=1$ they give 18 and 6 respectively. At $x=-1$ they give $-6$ and 6. The signed change is
+$$
+ g(x+1)-g(x)=d+Cx.
+$$
+Publish $d$. The second reader compares their change with the review. The first reader has learned only their own change. At every rational $d$ choose $C=0$ or $C=1$, with $B=d-C/2$. Both gaps are realizable by the impulse construction of §16.
+
+**Must the review give away this number?** Suppose a review could occur with different first changes $d_0,d_1$. The first reader's promise gives us a constant-slope witness at $d_0$ with $C=0$ and a curved witness at $d_1$ with $C=c\ne0$. Ask at $x=(d_0-d_1)/c$. This nonzero rational produces the same signed change $d_0$ in both cases. The second reader cannot distinguish them. Hence every successful review itself determines $d$.[^review_slope_all_sites] For an effectively computable review with decidable equality of outputs, enumerate rational triples until one produces the given review. This terminates for every attained review and yields its unique $d$. An invented message outside the range can keep the search running forever.
+
+**Can I choose the site first?** The collision argument uses a site chosen to fit the two sheets. It defeats a method promising to work at every site. The next page asks how little choice of site we can afford to lose.
+
+[^review_slope_all_sites]: For real quadratics, suppose each review and first unit change $d$ allow both zero and nonzero curvature. If the review with a signed unit change at any nonzero real site settles vanishing of curvature, the review alone determines $d$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#review_slope_all_sites)
+
+<!-- page -->
+
+## 24. Cross out just one request
+
+Mira, a Sol reader, tried leaving just one nonzero rational $y$ off the list of permitted starting sites. Give a special review to the curved gaps with $(d,C)=(0,1/y),(1,-1/y)$ for any $A$, and to the straight gaps with $d=0$ or 1, $A=C=0$. Otherwise publish the ordinary review tagged with $d$. Each special first change admits both answers. Each ordinary review allows $A=1,C=0$ or $A=1,C=2/y$.
+
+For the missing request $y=1/2$, here are four realizable special gaps and their signed unit changes.
+
+| Fifth gap | First | At 1 | At $1/2$ |
+|---|---:|---:|---:|
+| $0$ | 0 | 0 | 0 |
+| $t$ | 1 | 1 | 1 |
+| $-t+t^2$ | 0 | 2 | 1 |
+| $2t-t^2$ | 1 | $-1$ | 0 |
+
+To make any of these signals, combine $12p$, its unit translate and $p*p$ with the respective weights $(C+B)/12,-B/12,A-C/12+B/2$. Their gaps have exactly the stated coefficients and their first two gaps vanish. For the third row the impulse weights at $-2,-1,0,1,2$ are $-2/3,11/3,-5,5/3,1/3$.
+
+The curved unit changes in the special edition are $x/y,1-x/y$. Neither can equal 0 or 1 except at $x=0$ or $y$. Decide by membership in $\{0,1\}$ for the special edition. The ordinary editions use the published first change as before. The missing request would exchange the two straight changes on the curved sheets. All other nonzero requests work.[^review_slope_missing_site]
+
+~~~sh
+python3 -B experiments/review_slope.py --missing 1/2
+~~~
+
+The same construction works for any proper subset of nonzero rational sites. It needs just one omitted rational, fixed before publication, without a membership oracle for the permitted set. For integer requests take $y=1/2$. For positive rational requests take $y=-1$. Keeping every nonzero rational request is precisely what forces disclosure of $d$.
+
+**Which field?** [Kit's check](https://github.com/Protonk/Dovetail/blob/main/reports/sol-22/return/review.md) asks what happens with real coefficients and only rational requests. Take the omitted $y=\sqrt2$ in the real construction. Every allowed request works and the review still conceals the first change. The real theorem requires real requests. It states an implication about exact values. The program uses only rational operations.
+
+[^review_slope_missing_site]: Omitting any one nonzero real site permits a review preserving both first answers and settling vanishing of curvature at every remaining nonzero site, while leaving two first changes possible. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#review_slope_missing_site)
+
+<!-- page -->
+
+## 25. Let reflection be public
+
+Return to the reflected analytic signal of §13, where $B=0$ follows from the even functional equation and the two lower agreements. Now $d=C_2/2$. Merely knowing the first signed change settles the third comparison if that change is supplied exactly. No review can preserve the first reader's two possible answers. There is no privacy contract to sign on this restricted family. Even without a review, a signed unit change from $x$ to $x+1$ equals $(x+1/2)C_2$. All sites except $-1/2$ therefore settle the comparison, including zero.[^review_slope_reflection]
+
+**Take the strip from §22.** With midpoint zero the reflected inputs $p*p$ and $12p$ both give zero change. Slide half a step and the two changes are 0 and 6. The inference spends the information about reflection. The curved gap $1+6(t-1/2)^2$ from §10 has first change zero as well and defeats the inference when reflection is dropped.
+
+On Stein's curve the sign is $+1$. Given the two lower zeros, $C_2=L''(E,1)/2$ and the signed unit change beginning at zero is $C_2/2$. We only have the independent interval contained in $(-1.51\cdot10^{-268},1.51\cdot10^{-268})$, with the precision and both omitted tails of §13. It includes zero. The construction that omitted just one starting site used arbitrary synthetic gaps, some of which violate reflection. It provides no second analytic function on this curve.
+
+**Keep a different measurement.** If the review gives $d$ exactly but the observed unit change has error at most $e$, dividing their difference by $x$ gives an interval for $C$ with radius $e/|x|$. If the review has error at most $f$, use $(e+f)/|x|$ instead. An interval excluding zero settles nonvanishing. No positive error tolerance alone recovers exact vanishing on all rational quadratics, since arbitrarily small nonzero curvatures are permitted. Try a straight gap and a curved rival with the same $d$, with $0<|Cx|\le e$.
+
+[^review_slope_reflection]: For an even quadratic gap the signed unit change at site $x$ settles whether curvature vanishes exactly when $x$ is different from $-1/2$, and the first change at zero already settles it. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#review_slope_reflection)
+
+<!-- page -->
+
 ## What to keep with the sheets
 
 **For the hand calculation.** The [first replay](https://github.com/Protonk/Dovetail/blob/main/paper/other-end-first.txt) includes the twelve rational visits reduced at four primes and the four finite signals. In the [program](https://github.com/Protonk/Dovetail/blob/main/experiments/other_end.py), `pair` takes a list of positions and weights, a pass and a position. The two answers are fractions. Try the shifted signal on page five. First ask for the two changes beginning at zero. Then give both observers the earlier position too.

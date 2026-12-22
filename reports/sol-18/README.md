@@ -54,6 +54,8 @@ The [published review](sitting.md#the-published-review) said the next opening wa
 
 I would keep the two different times in the next sitting. Ask the reviewer to date a claim in their own review before giving any correction. Hazel [left an earlier deadline to try](sitting.md#an-open-move). Give 1321 at return as a hint and close one step later at 263. Who could supply the extra bit in time for the early call?
 
+**22 December, after this account.** A [web host](../third-printing/README.md) has now given the original review to Cedar. Two other newcomers received different texts. The records above describe the earlier sitting.
+
 ## Replay
 
 The arithmetic inputs are the [fixed model, signs and representatives](../hints/inputs.md). The finite checks take the descent and local identifications as given. The author file contains spoilers. To continue, copy the desk first.
