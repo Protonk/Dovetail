@@ -1,0 +1,5 @@
+# Kit's test
+
+The prediction survives. For `0 RRR` the departure offsets are 0,0,0,0 and the book-two opening and book-three close are both 0. For `0 RTT` the offsets are 0,0,2,0 and those printed marks are again both 0. These are also the instrument's outputs. The first book has exactly the same hidden start and first instruction, so every allowed review can be identical. The third instructions differ. This defeats deduction even if the review reveals the whole first history. Algebraically y3 = x2 + t2 + t3 + c, and changing both continuation instructions leaves this observation fixed. The indirect observation of the third close loses the individual third instruction.
+
+My earlier `0 T` and `6 R` were local book-two histories. They can be extended backwards to full two-book histories when the critic only says that 6 T was tried. Take `0 RT` and `6 RR` respectively. Their first openings are both 0, but their first closes differ (0 and 1). Book two prints (0,1) for both while its instructions differ. The critic's report of trying 6 T does not exclude either because it says nothing about the printed marks of book one.

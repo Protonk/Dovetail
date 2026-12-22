@@ -1,0 +1,1 @@
+I predict no, even without the first reader's protection. Fix 0 R in book one, hence fix its review. Continue by RR or TT. The same opening of book two and close of book three survive, while the third return differs. Even knowing the full start and the first letter cannot repair this particular loss. I assume the second reader has no other pages or solutions.

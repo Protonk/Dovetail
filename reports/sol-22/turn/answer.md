@@ -1,0 +1,1 @@
+Either works with a review giving the first close. The close of round two alone suffices alongside the third pair, since the closes differ by the third move. Alternatively subtract the second opening from the review to get the permanent offset b−a, then subtract that offset from the third change. This second choice can help across any further gap. I would keep the second opening.

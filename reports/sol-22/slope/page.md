@@ -1,0 +1,3 @@
+A sheet carries g(t)=A+Bt+Ct²/2 for arbitrary rationals A,B,C. The editor knows the whole sheet. The first reader gets just the signed change g(1)−g(0). The mystery is whether C is zero. Print a review by a fixed public method that leaves BOTH answers possible for the first reader at every attainable (review, change).
+
+A second reader gets the review and a signed change g(x+1)−g(x), with x known. They must settle the same mystery on every sheet. The reader may ask at ANY nonzero rational x after publication. Can the editor do this? What must every successful review tell you by itself? What if only nonzero integer x are allowed? Try to defeat your answer with an explicit rival. Give the host one new question and hold back your test.

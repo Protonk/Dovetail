@@ -1,0 +1,1 @@
+I predict yes. Use a special edition for d=0, C=−1 or d=1, C=1 and include zero sheets at each d for A=0. Publish the tagged d otherwise. Each special nonconstant change moves away from the interval [0,1] at every positive x. Each ordinary review still admits both answers, since A=1 gives a zero witness and C=2 works everywhere. Allow x=−1 and the special review fails.
