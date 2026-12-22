@@ -2,6 +2,18 @@
 
 Use [source keys](sources/README.md). @ denotes the one-based PDF page. Replay of an external result opens a passage or exercises a consequence. It does not verify its proof. All curve claims below concern nonsingular integral models over Q.
 
+## When may I pretend a lower bound is exact? · 22 December 2026
+
+[Three Sol investigations and first accounts](reports/through/README.md#who-saw-what) · [Survey at 562ea9d](reports/through/survey.md) · [Prediction](reports/through/before.md) · [Failed lifts and first measurements](reports/through/calculation.md#three-attempts) · [Replay commands](reports/through/README.md#replay). These are open investigations. The substitution came after the numerical evidence. Use $v(5)=1$, $v(0)=\infty$ throughout the ordinary calculations.
+
+Status | Inputs, scope and conclusion | Evidence and replay
+---|---|---
+Formal deduction with integer steps in Rocq | In the broad order-at-least-two class with first unit at index four, floors 5 at 5 and 10 force exact 6 at 25. Reflected averaging preserves its leading digit although reflection excludes the original floors. The joint law of two digits depends on the weights and the map. | [Proof, omitted terms and 500-row experiment](reports/through/change.md), [finite counts](reports/through/finite.txt), [Rocq](clients/ThreeFours.v#L46).
+All formal completions | Give the exact 3125 masses of 53771 at 5, reflection, integrality and the first two vanishings. The possible valuation functions on $5\mathbb Z_5$ are in bijection with $d\in\mathbb Z_5$. Giving any attainable refinement to $5^L$ exact masses, $L\ge5$, cuts this down to one entire class modulo $5^{L-5}$. Uniform site counts need only two floors. The capped law is independent of completion exactly under the stated pair balances. No prior over completions or second curve. | [Construction and both implications](reports/through/digits.md), [site weights](reports/through/digits.md#how-much-uniformity-do-we-need), [reflection](notes/component.md#an-arithmetic-scalar), [Rocq on last digits and permutations](Dovetail/Receipts.v#L243).
+Calculation with external arithmetic | 53771, sign $+1$, generator 6, $p=5$. Denominators $5^7,5^8$ give $d=5\bmod25$. At $t=25u$ for unit $u$ the only classes modulo 125 still unresolved at precision 11 are 3 and 97. At 50, −50 and 175 the valuation is 9. At 550 it is 10. | [Symbols, error budget, two checks on each repair](reports/through/calculation.md), [record](reports/through/digits.txt), [NUMSYM@13] [NUMSYM@14] [IWASAWA@6] [IWASAWA@7] [IWASAWA@20] [IWASAWA@22].
+Conditional count | With conductor 234446, modularity, GRH and the first 37 positive witnesses, exactly 24 simple zeros lie at positive heights in the closed band $[3.5,15.2]$. No sign, prime trace or centre input to the reader. At 36 this cover fails to certify completeness. | [Prices, normalization and hypotheses](reports/through/zeros.md), [all 117 prices](reports/through/zeros.txt), [BOBER@4–5], [Rocq on spare capacity](Dovetail/Receipts.v#L257).
+Deduction from the earlier layer inputs | On 53771 at 5 for every $n,r\ge0$ the restriction image of $A_n$ in $A_{n+r}$ is $5^r A_{n+r}$. With the restriction–corestriction identity the reverse map is onto. The reductions at 5 and 29 certify the two point classes. The base offset $m$ remains unknown. | [Proof and finite precision controls](reports/through/layers.md), [arithmetic dependencies](notes/layers.md), [finite tests](experiments/test_through.py).
+
 ## Which desk needed the fourth point? · 22 December 2026
 
 Status | Inputs, scope and conclusion | Evidence and replay

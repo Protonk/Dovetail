@@ -1,0 +1,30 @@
+m 15625 recovered by lift sum [699, 919, 1398, 7353, 8272, 14227, 14706, 14926]
+unit root mod 3125 1066
+coefficients mod 3125 [0, 0, 625, 1250, 2401]
+25 781250 v 8
+50 0 v>= 9
+75 0 v>= 9
+100 781250 v 8
+150 781250 v 8
+175 0 v>= 9
+200 0 v>= 9
+225 781250 v 8
+275 781250 v 8
+300 0 v>= 9
+325 0 v>= 9
+350 781250 v 8
+400 781250 v 8
+425 0 v>= 9
+450 0 v>= 9
+475 781250 v 8
+525 781250 v 8
+550 0 v>= 9
+575 0 v>= 9
+600 781250 v 8
+-50 0 v>= 9
+Traceback (most recent call last):
+  File "probe.py", line 10, in <module>
+    w,cs=extend(edges,tables,n,c)
+  File "experiments/segments.py", line 120, in extend
+    raise ValueError("unresolved lift", a, unknown)
+ValueError: ('unresolved lift', 699, [16324, 31949])

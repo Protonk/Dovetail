@@ -42,3 +42,38 @@ Proof.
   intro zero. specialize (reflection zero).
   destruct plus as [k e]. apply unit. exists (d-k). lia.
 Qed.
+
+(** The two old floors specify both leading coefficients. *)
+Theorem five_ten_digits a b c
+    (first : (125 | a+5*b+25*c))
+    (second : (125 | a+10*b+100*c)) :
+    (125 | a-50*c) /\ (25 | b+15*c).
+Proof.
+  destruct first as [k e], second as [l f]. split.
+  - exists (2*k-l). lia.
+  - exists (l-k). lia.
+Qed.
+
+(** y may represent G(25) after changing the series. *)
+Theorem through_twenty_five a b c y
+    (unit : ~ (5 | c))
+    (first : (125 | a+5*b+25*c))
+    (second : (125 | a+10*b+100*c))
+    (join : (125 | y-a)) :
+    last_digit 5 25 y /\ ~ (25 | b).
+Proof.
+  destruct (five_ten_digits a b c first second) as [[k e] [l f]].
+  split.
+  - apply (keep_digit 5 25 a y); [|exact join]. split.
+    + exists (5*k+2*c). lia.
+    + intros [j h]. apply unit. exists (3*(j-k)-c). lia.
+  - intros [j h]. apply unit. exists (2*(l-j)-c). lia.
+Qed.
+
+Theorem signed_linear_digit a b c
+    (plus : (3125 | a + 50*b + 2500*c))
+    (minus : (3125 | a - 50*b + 2500*c)) : (125 | b).
+Proof.
+  destruct plus as [k e], minus as [l f].
+  exists (94*(k-l)-3*b). lia.
+Qed.

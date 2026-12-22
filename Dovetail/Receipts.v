@@ -237,3 +237,41 @@ Proof.
   - right. exists i,j. rewrite Z.min_l by now apply best. auto.
 Qed.
 End Precision.
+
+(** An exact last digit is stable under an error divisible by one
+    further power. Take m = p^r for a valuation at a prime p. *)
+Definition last_digit (p m x : Z) := (m | x) /\ ~ (p*m | x).
+
+Theorem keep_digit p m x y
+    (old : last_digit p m x) (error : (p*m | y-x)) :
+    last_digit p m y.
+Proof.
+  destruct old as [[k e] strict], error as [l f]. split.
+  - exists (k+l*p).
+    nia.
+  - intros [j h]. apply strict. exists (j-l). nia.
+Qed.
+
+(** Charge the chosen witnesses once. Every occurrence left over has
+    nonnegative weight. An additional occurrence here is too expensive. *)
+Theorem no_spare_copy (paid limit price extras rest : Z)
+    (counts : 0 <= extras) (tail : 0 <= rest) (fits : paid <= limit)
+    (budget : paid + extras*price + rest <= limit)
+    (gap : limit - paid < price) : extras = 0.
+Proof. nia. Qed.
+
+(** A finite change of coordinates can preserve the list of answers
+    with multiplicities, even when it changes each named input. The
+    answer can itself be a pair of a reading and its assigned weight. *)
+From Stdlib Require Import Sorting.Permutation.
+
+Theorem same_reading_counts {A B C : Type} (old : list A) (fresh : list B)
+    (move : A -> B) (f : A -> C) (g : B -> C)
+    (covers : Permutation (map move old) fresh)
+    (agrees : forall x, In x old -> f x = g (move x)) :
+    Permutation (map f old) (map g fresh).
+Proof.
+  eapply Permutation_trans; [|exact (Permutation_map g covers)].
+  rewrite map_map. apply Permutation_refl'.
+  apply map_ext_in. exact agrees.
+Qed.

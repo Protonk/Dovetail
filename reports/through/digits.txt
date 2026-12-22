@@ -1,0 +1,435 @@
+N 53771 sign +1, a5 -4 edges 50592
+denominator 625 direct failures 0
+denominator 3125 direct failures 0
+unit root mod 625 441
+denominator 15625 direct failures 8
+repair 699 10 via 3 7
+repair 919 10 via 2 3
+repair 1398 -4 via 2 3
+repair 7353 -4 via 3 7
+repair 8272 -4 via 3 7
+repair 14227 -4 via 2 3
+repair 14706 10 via 2 3
+repair 14926 10 via 3 7
+unit root mod 3125 1066
+coefficients 0..4 mod 3125 0 0 625 1250 2401 c5 mod 5 1
+old masses only, raw 0..5 mod 78125 0 37500 6875 51250 77401 4261 d 4
+stand-in 0..4 mod 78125 0 0 38125 51250 46151 c5 mod 5 1
+stand-in test valuations 9 9 9 9 9
+root parameter mod 25 for u = 2 + 5j 11 2 8 4 15 16 7 13 9 20 21 12 18 14 0 1 17 23 19 5 6 22 3 24 10
+root parameter mod 25 for u = 3 + 5j 5 19 23 17 1 0 14 18 12 21 20 9 13 7 16 15 4 8 2 11 10 24 3 22 6
+actual valuation parameter 0 mod 1
+match mod 5 stand-in 2 3 actual 2 3 shift 0
+unit modulus 5 last row is a floor
+v = 8 u 1 4
+v >= 9 u 2 3
+t 50 residue 0 mod 1953125 v >= 9
+t -50 residue 0 mod 1953125 v >= 9
+t 175 residue 0 mod 1953125 v >= 9
+t 75 residue 0 mod 1953125 v >= 9
+t 550 residue 0 mod 1953125 v >= 9
+denominator 78125 direct failures 16
+repair 14227 4 via 2 3
+repair 16324 -4 via 3 7
+repair 22978 4 via 3 7
+repair 23897 10 via 3 7
+repair 30331 -4 via 2 3
+repair 31949 -12 via 3 7
+repair 32169 -12 via 2 3
+repair 32648 10 via 2 3
+repair 45477 10 via 2 3
+repair 45956 -12 via 2 3
+repair 46176 -12 via 3 7
+repair 47794 -4 via 2 3
+repair 54228 10 via 3 7
+repair 55147 4 via 3 7
+repair 61801 -4 via 3 7
+repair 63898 4 via 2 3
+unit root mod 15625 1066
+coefficients 0..4 mod 15625 0 0 10000 10625 11776 c5 mod 5 1
+actual valuation parameter 0 mod 5
+match mod 25 stand-in 8 17 actual 3 22 shift 5
+unit modulus 25 last row is a floor
+v = 8 u 1 4 6 9 11 14 16 19 21 24
+v = 9 u 2 7 8 12 13 17 18 23
+v >= 10 u 3 22
+t 50 residue 1953125 mod 9765625 v 9
+t -50 residue 1953125 mod 9765625 v 9
+t 175 residue 3906250 mod 9765625 v 9
+t 75 residue 0 mod 9765625 v >= 10
+t 550 residue 0 mod 9765625 v >= 10
+denominator 390625 direct failures 360
+repair 247 2 via 2 7
+repair 741 -2 via 2 3
+repair 3829 -4 via 7 11
+repair 6763 6 via 2 11
+repair 7657 4 via 2 7
+repair 7658 2 via 2 7
+repair 7659 4 via 2 7
+repair 8861 -6 via 3 7
+repair 9689 0 via 2 3
+repair 11486 4 via 3 7
+repair 11487 -6 via 3 7
+repair 11488 0 via 3 7
+repair 11489 2 via 7 13
+repair 13004 2 via 3 11
+repair 16487 2 via 7 11
+repair 16554 0 via 7 11
+repair 17722 0 via 3 7
+repair 20289 -4 via 2 3
+repair 22029 6 via 7 11
+repair 22971 0 via 2 3
+repair 22972 0 via 2 3
+repair 22973 -2 via 2 3
+repair 22974 2 via 2 3
+repair 22976 4 via 2 3
+repair 22977 -2 via 2 3
+repair 22978 0 via 13 19
+repair 23897 0 via 3 7
+repair 24919 4 via 7 11
+repair 26008 0 via 2 3
+repair 28281 8 via 2 3
+repair 32233 2 via 7 11
+repair 32974 -2 via 2 7
+repair 33108 -2 via 2 7
+repair 33402 0 via 3 11
+repair 33468 0 via 3 7
+repair 34467 8 via 3 7
+repair 34703 0 via 3 7
+repair 35197 6 via 2 3
+repair 35444 10 via 7 13
+repair 35691 6 via 7 11
+repair 38137 2 via 7 11
+repair 43601 8 via 3 11
+repair 44058 2 via 7 11
+repair 45956 8 via 11 13
+repair 47341 -2 via 7 11
+repair 47392 -6 via 3 7
+repair 47794 0 via 2 3
+repair 49461 6 via 3 7
+repair 49662 10 via 3 7
+repair 49838 -2 via 2 7
+repair 50264 -4 via 3 7
+repair 50889 2 via 7 11
+repair 51943 2 via 7 11
+repair 52521 0 via 2 3
+repair 52919 -4 via 7 13
+repair 57793 -2 via 2 7
+repair 60951 4 via 7 11
+repair 64466 -2 via 7 11
+repair 66087 2 via 3 7
+repair 66508 4 via 3 7
+repair 66581 -8 via 7 11
+repair 66719 4 via 7 13
+repair 66804 4 via 2 3
+repair 66936 2 via 2 3
+repair 67019 4 via 7 11
+repair 68933 -2 via 7 11
+repair 68934 -2 via 3 13
+repair 69406 0 via 3 7
+repair 70888 -6 via 7 11
+repair 71382 -6 via 2 7
+repair 73111 0 via 2 3
+repair 74757 2 via 3 7
+repair 76274 0 via 7 11
+repair 77003 4 via 2 3
+repair 78967 -6 via 3 7
+repair 85291 -6 via 3 7
+repair 85418 -4 via 3 7
+repair 85529 -2 via 7 11
+repair 85821 0 via 7 11
+repair 87202 -12 via 2 3
+repair 88116 -6 via 7 11
+repair 91028 -2 via 3 7
+repair 91912 -4 via 11 13
+repair 91913 6 via 3 7
+repair 92584 0 via 3 11
+repair 94682 8 via 2 7
+repair 94784 6 via 3 7
+repair 95441 4 via 3 7
+repair 96699 4 via 7 11
+repair 98922 2 via 2 3
+repair 99324 -4 via 2 3
+repair 99347 -2 via 11 13
+repair 99571 -6 via 7 11
+repair 100528 4 via 3 7
+repair 101778 0 via 7 11
+repair 103886 -4 via 7 11
+repair 105838 10 via 2 7
+repair 106332 2 via 3 7
+repair 106579 2 via 11 19
+repair 106826 10 via 3 11
+repair 107073 0 via 7 11
+repair 107567 -4 via 2 3
+repair 108039 0 via 7 13
+repair 108623 2 via 3 7
+repair 110773 0 via 2 3
+repair 112894 2 via 7 11
+repair 113248 4 via 3 11
+repair 114411 0 via 7 11
+repair 114889 0 via 2 3
+repair 121902 4 via 7 11
+repair 122549 10 via 7 11
+repair 124301 8 via 7 13
+repair 126277 0 via 3 7
+repair 126379 0 via 7 11
+repair 128932 -6 via 7 11
+repair 132174 -2 via 3 7
+repair 132761 -2 via 2 7
+repair 133016 -8 via 2 3
+repair 133162 -4 via 7 11
+repair 133438 0 via 2 7
+repair 134038 -6 via 7 11
+repair 137866 0 via 2 7
+repair 137867 -8 via 2 7
+repair 137868 0 via 3 11
+repair 138071 2 via 2 3
+repair 138812 2 via 2 3
+repair 139926 0 via 3 7
+repair 141529 0 via 3 11
+repair 141776 4 via 7 11
+repair 142023 0 via 19 29
+repair 145527 0 via 7 11
+repair 146821 -4 via 2 7
+repair 146963 -2 via 7 11
+repair 149514 -4 via 2 3
+repair 152548 0 via 7 11
+repair 152667 -4 via 3 7
+repair 155829 -2 via 3 7
+repair 156811 -6 via 3 7
+repair 157934 -2 via 3 7
+repair 158757 -2 via 3 7
+repair 160846 -4 via 7 11
+repair 161803 0 via 7 11
+repair 162022 -2 via 7 11
+repair 162269 -2 via 3 7
+repair 164129 -6 via 2 3
+repair 164837 -6 via 7 11
+repair 166416 -2 via 7 13
+repair 169052 6 via 3 11
+repair 170582 2 via 3 7
+repair 170836 0 via 2 3
+repair 171058 2 via 2 7
+repair 171642 0 via 7 11
+repair 173379 2 via 2 3
+repair 174547 -8 via 2 7
+repair 176232 -4 via 2 7
+repair 176479 0 via 2 7
+repair 176973 -2 via 2 3
+repair 177467 -6 via 7 11
+repair 177714 0 via 3 7
+repair 177961 -2 via 3 7
+repair 179196 -4 via 7 11
+repair 181172 -12 via 3 7
+repair 182056 10 via 2 3
+repair 182853 0 via 7 11
+repair 183824 -8 via 3 7
+repair 183826 -12 via 3 7
+repair 183827 -8 via 3 7
+repair 184298 2 via 7 11
+repair 185168 -2 via 3 11
+repair 187069 -2 via 7 11
+repair 189568 -6 via 3 7
+repair 189569 4 via 3 7
+repair 190468 -8 via 3 7
+repair 190882 -4 via 3 7
+repair 191483 -4 via 7 11
+repair 191484 -8 via 7 11
+repair 191931 -12 via 11 13
+repair 193398 0 via 7 11
+repair 194942 -2 via 3 7
+repair 195189 2 via 7 11
+repair 195436 2 via 7 11
+repair 195683 -2 via 3 7
+repair 197227 0 via 7 11
+repair 198694 -12 via 11 13
+repair 199141 -8 via 7 11
+repair 199142 -4 via 7 11
+repair 199743 -4 via 3 7
+repair 200157 -8 via 3 7
+repair 201056 4 via 3 7
+repair 201057 -6 via 3 7
+repair 203556 -2 via 7 11
+repair 205457 -2 via 3 11
+repair 206327 2 via 7 11
+repair 206798 -8 via 3 7
+repair 206799 -12 via 3 7
+repair 206801 -8 via 3 7
+repair 207772 0 via 7 11
+repair 208569 10 via 2 3
+repair 209453 -12 via 3 7
+repair 211429 -4 via 7 11
+repair 212664 -2 via 3 7
+repair 212911 0 via 3 7
+repair 213158 -6 via 7 11
+repair 213652 -2 via 2 3
+repair 214146 0 via 2 7
+repair 214393 -4 via 2 7
+repair 216078 -8 via 2 7
+repair 217246 2 via 2 3
+repair 218983 0 via 7 11
+repair 219567 2 via 2 7
+repair 219789 0 via 2 3
+repair 220043 2 via 3 7
+repair 221573 6 via 3 11
+repair 224209 -2 via 7 13
+repair 225788 -6 via 7 11
+repair 226496 -6 via 2 3
+repair 228356 -2 via 3 7
+repair 228603 -2 via 7 11
+repair 228822 0 via 7 11
+repair 229779 -4 via 7 11
+repair 231868 -2 via 3 7
+repair 232691 -2 via 3 7
+repair 233814 -6 via 3 7
+repair 234796 -2 via 3 7
+repair 237958 -4 via 3 7
+repair 238077 0 via 7 11
+repair 241111 -4 via 2 3
+repair 243662 -2 via 7 11
+repair 243804 -4 via 2 7
+repair 245098 0 via 7 11
+repair 248602 0 via 19 29
+repair 248849 4 via 7 11
+repair 249096 0 via 3 11
+repair 250699 0 via 3 7
+repair 251813 2 via 2 3
+repair 252554 2 via 2 3
+repair 252757 0 via 3 11
+repair 252758 -8 via 2 7
+repair 252759 0 via 2 7
+repair 256587 -6 via 7 11
+repair 257187 0 via 2 7
+repair 257463 -4 via 7 11
+repair 257609 -8 via 2 3
+repair 257864 -2 via 2 7
+repair 258451 -2 via 3 7
+repair 261693 -6 via 7 11
+repair 264246 0 via 7 11
+repair 264348 0 via 3 7
+repair 266324 8 via 7 13
+repair 268076 10 via 7 11
+repair 268723 4 via 7 11
+repair 275736 0 via 2 3
+repair 276214 0 via 7 11
+repair 277377 4 via 3 11
+repair 277731 2 via 7 11
+repair 279852 0 via 2 3
+repair 282002 2 via 3 7
+repair 282586 0 via 7 13
+repair 283058 -4 via 2 3
+repair 283552 0 via 7 11
+repair 283799 10 via 3 11
+repair 284046 2 via 11 19
+repair 284293 2 via 3 7
+repair 284787 10 via 2 7
+repair 286739 -4 via 7 11
+repair 288847 0 via 7 11
+repair 290097 4 via 3 7
+repair 291054 -6 via 7 11
+repair 291278 -2 via 11 13
+repair 291301 -4 via 2 3
+repair 291703 2 via 2 3
+repair 293926 4 via 7 11
+repair 295184 4 via 3 7
+repair 295841 6 via 3 7
+repair 295943 8 via 2 7
+repair 298041 0 via 3 11
+repair 298712 6 via 3 7
+repair 298713 -4 via 11 13
+repair 299597 -2 via 3 7
+repair 302509 -6 via 7 11
+repair 303423 -12 via 2 3
+repair 304804 0 via 7 11
+repair 305096 -2 via 7 11
+repair 305207 -4 via 3 7
+repair 305334 -6 via 3 7
+repair 311658 -6 via 3 7
+repair 313622 4 via 2 3
+repair 314351 0 via 7 11
+repair 315868 2 via 3 7
+repair 317514 0 via 2 3
+repair 319243 -6 via 2 7
+repair 319737 -6 via 7 11
+repair 321219 0 via 3 7
+repair 321691 -2 via 3 13
+repair 321692 -2 via 7 11
+repair 323606 4 via 7 11
+repair 323689 2 via 2 3
+repair 323821 4 via 2 3
+repair 323906 4 via 7 13
+repair 324044 -8 via 7 11
+repair 324117 4 via 3 7
+repair 324538 2 via 3 7
+repair 326159 -2 via 7 11
+repair 329674 4 via 7 11
+repair 332832 -2 via 2 7
+repair 337706 -4 via 7 13
+repair 338104 0 via 2 3
+repair 338682 2 via 7 11
+repair 339736 2 via 7 11
+repair 340361 -4 via 3 7
+repair 340787 -2 via 2 7
+repair 340963 10 via 3 7
+repair 341164 6 via 3 7
+repair 342831 0 via 2 3
+repair 343233 -6 via 3 7
+repair 343284 -2 via 7 11
+repair 344669 8 via 11 13
+repair 346567 2 via 7 11
+repair 347024 8 via 3 11
+repair 352488 2 via 7 11
+repair 354934 6 via 7 11
+repair 355181 10 via 7 13
+repair 355428 6 via 2 3
+repair 355922 0 via 3 7
+repair 356158 8 via 3 7
+repair 357157 0 via 3 7
+repair 357223 0 via 3 11
+repair 357517 -2 via 2 7
+repair 357651 -2 via 2 7
+repair 358392 2 via 7 11
+repair 362344 8 via 2 3
+repair 364617 0 via 2 3
+repair 365706 4 via 7 11
+repair 366728 0 via 3 7
+repair 367647 0 via 13 19
+repair 367648 -2 via 2 3
+repair 367649 4 via 2 3
+repair 367651 2 via 2 3
+repair 367652 -2 via 2 3
+repair 367653 0 via 2 3
+repair 367654 0 via 2 3
+repair 368596 6 via 7 11
+repair 370336 -4 via 2 3
+repair 372903 0 via 3 7
+repair 374071 0 via 7 11
+repair 374138 2 via 7 11
+repair 377621 2 via 3 11
+repair 379136 2 via 7 13
+repair 379137 0 via 3 7
+repair 379138 -6 via 3 7
+repair 379139 4 via 3 7
+repair 380936 0 via 2 3
+repair 381764 -6 via 3 7
+repair 382966 4 via 2 7
+repair 382967 2 via 2 7
+repair 382968 4 via 2 7
+repair 383862 6 via 2 11
+repair 386796 -4 via 7 11
+repair 389884 -2 via 2 3
+repair 390378 2 via 2 7
+unit root mod 78125 32316
+coefficients 0..4 mod 78125 0 0 41250 10625 11776 c5 mod 5 1
+actual valuation parameter 5 mod 25
+match mod 125 stand-in 17 83 actual 3 97 shift 80
+unit modulus 125 last row is a floor
+v = 8 u 1 4 6 9 11 14 16 19 21 24 26 29 31 34 36 39 41 44 46 49 51 54 56 59 61 64 66 69 71 74 76 79 81 84 86 89 91 94 96 99 101 104 106 109 111 114 116 119 121 124
+v = 9 u 2 7 8 12 13 17 18 23 27 32 33 37 38 42 43 48 52 57 58 62 63 67 68 73 77 82 83 87 88 92 93 98 102 107 108 112 113 117 118 123
+v = 10 u 22 28 47 53 72 78 103 122
+v >= 11 u 3 97
+t 50 residue 1953125 mod 48828125 v 9
+t -50 residue 41015625 mod 48828125 v 9
+t 175 residue 42968750 mod 48828125 v 9
+t 75 residue 0 mod 48828125 v >= 11
+t 550 residue 19531250 mod 48828125 v 10

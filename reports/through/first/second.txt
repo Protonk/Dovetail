@@ -1,0 +1,17 @@
+m 15625 8 [699, 919, 1398, 7353, 8272, 14227, 14706, 14926]
+unresolved after inverse 8
+unresolved after Hecke 0
+unit root mod 3125 1066
+coefficients [0, 0, 625, 1250, 2401]
+m 78125 16 [14227, 16324, 22978, 23897, 30331, 31949, 32169, 32648, 45477, 45956, 46176, 47794, 54228, 55147]
+unresolved after inverse 16
+unresolved after Hecke 0
+unit root mod 15625 1066
+coefficients [0, 0, 10000, 10625, 11776]
+m 390625 360 [247, 741, 3829, 6763, 7657, 7658, 7659, 8861, 9689, 11486, 11487, 11488, 11489, 13004]
+unresolved after inverse 360
+unresolved after Hecke 2
+Traceback (most recent call last):
+  File "second.py", line 26, in <module>
+    assert all(z[a]==z[m-a]==z[pow(N*a,-1,m)] for a in z)
+AssertionError
