@@ -3485,7 +3485,7 @@ The clerk could even have given you $(n-1)/n$ for each product $n$. In lowest te
 
 What did the trick cost? I had to know that zero was a mark, to choose a special multiplier and to have the products made **before** the names came off. At 11 we did have the name. Who supplied it?
 
-[^origin_factor]: For a block of $d$ visits the integers $9\cdot16^d$ at start zero and $16^d$ at positive starts are distinguished exactly by divisibility by three. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#origin_factor) · [Other End p.38](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#what-if-the-attendant-moves-the-zero) · [How Deep? p.46](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#how-much-for-a-postmark) · [String p.20](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#one-change-on-the-first-visit)
+[^origin_factor]: For a block of $d$ visits the integers $9\cdot16^d$ at start zero and $16^d$ at positive starts are distinguished exactly by divisibility by three. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#origin_factor) · [Other End p.38](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#what-if-the-attendant-moves-the-zero) · [How Deep? p.47](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#turn-over-one-factor) · [String p.20](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#one-change-on-the-first-visit)
 
 <!-- page -->
 

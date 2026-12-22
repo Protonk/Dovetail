@@ -80,6 +80,29 @@ The entire distance bag permits four lists. Sorting the adjacent runs separately
 
 The target is a mark in visits. Against a known list the best marked centres are 10 and 8, with respective charges 10 and 9. A reader permitted to exhibit **some** compatible list and one of its marks can bring the second list with 8 against both for 9. A reader required to quote a mark on **every** compatible list needs 10. A reader owing only a number can quote $17/2$ at cost $17/2$. The two checks alone cannot certify the bill on the author's actual list. [The two bills](../../paper/how-deep.md#how-much-for-a-postmark) are checked by finite computation in Rocq. The count of surviving lists is an exhaustive Python replay.
 
+## Turn over one factor
+
+[Question](factors-question.md) · [First replay](factors.txt) · [The calculation on p.47](../../paper/how-deep.md#turn-over-one-factor) · [IMA preprint 453](https://conservancy.umn.edu/server/api/core/bitstreams/128a8e7d-c6e8-4042-a30e-dd4aa99aa955/content#page=3)
+
+The scan called 453.pdf is Paul Lemke and Michael Werman's October 1988 preprint. The title is on PDF 1. Printed pp.2–3, PDF 3–4, give the autocorrelation product and the choice of reciprocal factors. Both scans used here matched the public files byte for byte. The [reading room](../../sources/README.md) records the editions and checksums. Only the polynomial identity is used. The following family came from factoring the two 17-visit files after finding them by enumeration.
+
+For integers $a,b>0$ write $c=3a+b$. Begin at zero, start on the left and take either row of successive run lengths.
+
+~~~text
+a   b   a    a    c   b   2a   a+b
+a   b   c   2a    b   a    a   a+b
+~~~
+
+Call the sum of $z^i$ over the resulting marks $P(z)$. Write
+$$
+G=1+z^a+z^c,\qquad H=(1+z^{a+b})(1+z^{5a+2b}).
+$$
+The first sum is $G(H-z^{4a+2b})$. The second is $G(H-z^{2a+b})$. The subtractions cancel three terms apiece in $GH$ and both products have only zero and one as coefficients. Replacing $z$ by $1/z$ in the second factor and multiplying by $z^{6a+3b}$ exchanges those factors. For every positive $d$, the coefficient of $z^d$ in $P(z)P(1/z)$ counts pairs a distance $d$ apart. Reversing just this factor leaves the product unchanged. In particular all 36 distances survive, counting repetitions.
+
+The pooled run lengths always agree. Remove $a,a,c$ from both left inventories. The remaining entries are $2a$ and $b$. They coincide exactly for $b=2a$, and then the right inventories agree too. At duration $T=9a+4b$ the first row has a gap around $T/2$ from $c$ to $2c$. The latter mark charges $6a+2b$ and its rival charges $6a+3b$. The second gap runs from $4a+2b$ to $2c$. Now the earlier mark charges $5a+2b$. Every other mark is farther from the middle. With $b=2a$ the two charges differ by $a$ even after giving out both inventories. This gives arbitrarily large absolute differences by scaling. In units of the duration the difference stays $1/17$ on that ray.
+
+[Rocq](../../Dovetail/RunMarks.v) matches each occurrence by an explicit permutation, cancels the common runs and checks both optimal costs. [Lean](../../clients/Client/OrderSlip.lean) independently multiplies out the factors with $x=z^a$ and $y=z^b$. The proof of the coefficient interpretation above is on paper. The example concerns the indicator of the boundary positions. A one in this polynomial marks a boundary. It says nothing by itself about which envelope received that cut.
+
 ## Replay
 
 ~~~sh
@@ -87,13 +110,14 @@ python3 -B experiments/commission.py
 python3 -B experiments/run_share.py
 python3 -B experiments/run_distances.py
 python3 -B experiments/run_distances.py --first-step
+python3 -B experiments/run_distances.py --factors
 python3 -B -m unittest discover -s experiments -p 'test_commission.py'
 python3 -B experiments/printed.py
 ./scripts/check.sh
 ~~~
 
-The [tests](../../experiments/test_commission.py) compare all four files byte for byte. They repeat the two searches for nine marks, try all 1,023 positive words of length through ten with the first side fixed, check both 17-visit mesh histories and exercise the counterexamples. The frozen questions distinguish known answers and exploratory hits from first combined runs. No fresh reader saw this sitting.
+The [tests](../../experiments/test_commission.py) compare all five files byte for byte. They repeat the two searches for nine marks, try all 1,023 positive words of length through ten with the first side fixed, check both 17-visit mesh histories and exercise the counterexamples. The frozen questions distinguish known answers and exploratory hits from first combined runs. No fresh reader saw this sitting.
 
-[Lean](../../Dovetail/Commission.lean) checks the interval, the cost of a block and the effect of removing eligible readings. [The joint proof](../../clients/Client/FourSlips.lean) uses the actual feasibility predicates in each of the four clients. The printed symbol $\mathcal{R}(c)$ expands to the local predicate selected by the manuscript. The string client proves the result for every normalized terminal set with both endpoints and no values outside them. In particular the apparent interval enclosing the tail need not be filled. The [print checker](../../experiments/printed.py) compares 45 displayed propositions with the assigned theorem types. Its [controls](../../experiments/test_printed.py) change individual statements and require a type mismatch.
+[Lean](../../Dovetail/Commission.lean) checks the interval, the cost of a block and the effect of removing eligible readings. [The joint proof](../../clients/Client/FourSlips.lean) uses the actual feasibility predicates in each of the four clients. The printed symbol $\mathcal{R}(c)$ expands to the local predicate selected by the manuscript. The string client proves the result for every normalized terminal set with both endpoints and no values outside them. In particular the apparent interval enclosing the tail need not be filled. The [print checker](../../experiments/printed.py) compares 46 displayed propositions with the assigned theorem types. Its [controls](../../experiments/test_printed.py) change individual statements and require a type mismatch.
 
 [Rocq](../../Dovetail/StringCuts.v) treats the infinite cut values in the real numbers. [The connection guide](../../Dovetail/Connections.md) links the printed claims to their proofs. The two kernels check their own statements. The attribution of slips to a curve or an instrument, the interpretation of the receipt text and the match between those statements remain reviewable inputs. Controlling the numerical tail still leaves the date of a last one open.

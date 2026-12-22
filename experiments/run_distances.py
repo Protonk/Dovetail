@@ -2,7 +2,7 @@
 from argparse import ArgumentParser
 from collections import Counter
 from fractions import Fraction as F
-from itertools import combinations
+from itertools import accumulate, combinations, product
 from math import isqrt
 
 BLOOM = (0, 1, 4, 10, 12, 17), (0, 1, 8, 11, 13, 17)
@@ -125,6 +125,39 @@ def first_step():
                 assert result is None
 
 
+def family(a, b):
+    """Reverse one factor. Check the cancellations as well as the run lists."""
+    if min(a, b) <= 0:
+        raise ValueError("positive run lengths required")
+    c = 3*a+b
+    u, v = (a,b,a,a,c,b,2*a,a+b), (a,b,c,2*a,b,a,a,a+b)
+    p, q = tuple(accumulate(u, initial=0)), tuple(accumulate(v, initial=0))
+    # G = 1+z^a+z^c. H = (1+z^(a+b))(1+z^(5a+2b)).
+    g = (0,a,c)
+    h = (0,a+b,5*a+2*b,6*a+3*b)
+    for z, removed in [(p, 4*a+2*b), (q, 2*a+b)]:
+        tally = Counter(i+j for i,j in product(g,h))
+        tally.subtract(i+removed for i in g)
+        assert all(v >= 0 for v in tally.values()) and +tally == Counter(z)
+    assert sorted(u) == sorted(v) and distances(p) == distances(q)
+    assert (sorted_runs(p) == sorted_runs(q)) == (b == 2*a)
+    assert (charge(p), charge(q)) == (6*a+2*b, 5*a+2*b)
+    return p, q
+
+
+def factors():
+    same = []
+    for a, b in product(range(1,13), repeat=2):
+        p, q = family(a, b)
+        if sorted_runs(p) == sorted_runs(q):
+            same.append((a,b))
+    print('144 pairs. Equal distances and pooled runs throughout. Equal envelopes at', same)
+    for a,b in [(1,1),(1,2),(2,4),(7,3)]:
+        print('a', a, 'b', b)
+        for z in family(a,b):
+            print(' ', z, 'price', charge(z), 'runs L R', *sorted_runs(z))
+
+
 def report():
     for name, (a, b) in [('Bloom', BLOOM), ('one pile', UNSORTED),
                          ('two envelopes', ENVELOPES)]:
@@ -155,8 +188,13 @@ def report():
 
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--first-step", action="store_true", help="move the multiplier of twelve")
-    if parser.parse_args().first_step:
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--first-step", action="store_true", help="move the multiplier of twelve")
+    mode.add_argument("--factors", action="store_true", help="reverse one factor")
+    args = parser.parse_args()
+    if args.first_step:
         first_step()
+    elif args.factors:
+        factors()
     else:
         report()

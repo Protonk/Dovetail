@@ -1184,7 +1184,7 @@ If $2e<u$, one report can have at most one pair of names. Compare it with the ta
 
 This may be an expensive kindness. Halve the last height and my guarantee asks for twice the precision. Take one more reading with the first strip still on the desk. Have I asked you to sharpen your pencil?
 
-[^marked_precision]: On the same positive schedule through visit $N$, with each reserve at least twice the next, a reading within $e$ of two lengths identifies the same endpoints if $2e$ is below the last reserve. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#marked_precision) · [Which Ten? p.107](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#can-i-put-back-the-names) · [How Deep? p.46](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#how-much-for-a-postmark) · [String p.19](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#who-kept-the-ruler)
+[^marked_precision]: On the same positive schedule through visit $N$, with each reserve at least twice the next, a reading within $e$ of two lengths identifies the same endpoints if $2e$ is below the last reserve. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#marked_precision) · [Which Ten? p.107](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#can-i-put-back-the-names) · [How Deep? p.46](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#how-much-for-a-postmark) · [String p.21](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#how-close-can-i-get-to-the-last-date)
 
 <!-- page -->
 

@@ -67,7 +67,11 @@ class Footnotes(unittest.TestCase):
             self.assertEqual([p for p in self.papers if f'/{p}.md#' in destinations],
                              [p for p in self.papers if p != start[0]])
         self.assertEqual(starts, {(p, n) for p, (a, b) in zip(
-            self.papers, [(104, 107), (35, 38), (43, 46), (15, 21)]) for n in range(a, b+1)})
+            self.papers, [(104, 107), (35, 38), (43, 47), (15, 21)]) for n in range(a, b+1)})
+        for p, n in starts:
+            anchor = check['headings'](self.papers[p])[n-1]
+            self.assertTrue(any(f'/{p}.md#{anchor})' in links[tag][1] for tag in names),
+                            f'no incoming footnote for {p} p.{n}')
 
     def test_stale_pages(self):
         routes = check['ROUTES'].read_text()

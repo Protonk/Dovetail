@@ -160,9 +160,11 @@ two_estimates                  105 36 43 *16
 earliest_cut                   103 35 45 *16
 two_pile_price                 106 37 44 *17
 run_share                      105 33 43 *18
-origin_factor                 *107 38 46 20
-marked_precision               107 *38 46 19
+origin_factor                 *107 38 47 20
+marked_precision               107 *38 46 21
 postmark_price                 107 38 *46 19
+matched_blocks                 107 38 *47 19
+priced_runs                    105 38 *47 20
 marked_separation              107 38 46 *19
 first_row                      107 38 46 *20
 cantor_diagonal                99 31 38 *21

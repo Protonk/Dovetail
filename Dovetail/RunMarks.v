@@ -1,6 +1,6 @@
 (** Cut a string between numbered visits. Delete the names of both
     endpoints before giving the amount to the reader. *)
-From Stdlib Require Import Reals Lra List Lia PeanoNat.
+From Stdlib Require Import Reals Lra List Lia PeanoNat Permutation.
 Import ListNotations.
 Open Scope R_scope.
 
@@ -122,20 +122,122 @@ Fixpoint run_intervals (xs:list nat) :=
   | x::ys => map (fun y => y-x) ys ++ run_intervals ys
   end.
 
-Fixpoint by_envelope (xs:list nat) : list nat * list nat :=
+Fixpoint alternating_gaps (xs:list nat) : list nat * list nat :=
   match xs with
   | x::((y::_) as ys) =>
-    let '(r,l) := by_envelope ys in (run_insert (y-x) l, r)
+    let '(r,l) := alternating_gaps ys in ((y-x)::l, r)
   | _ => ([],[])
   end.
 
-Definition postmark_cost (xs:list nat) :=
-  fold_right Nat.min 17 (map (fun i => Nat.max i (17-i)) xs).
+Definition by_envelope xs :=
+  let '(l,r) := alternating_gaps xs in (run_sort l, run_sort r).
+
+Definition postmark_cost n (xs:list nat) :=
+  fold_right Nat.min n (map (fun i => Nat.max i (n-i)) xs).
 
 (** Note: The two lists of nine marks give equal bags of all 36 distances and equal sorted runs for each envelope. Their least errors using a mark are 10 and 9. *)
 Theorem postmark_price :
   run_sort (run_intervals first_marks) = run_sort (run_intervals next_marks) /\
   by_envelope first_marks = ([1;1;2;5],[1;2;2;3]) /\
   by_envelope next_marks = by_envelope first_marks /\
-  postmark_cost first_marks = 10 /\ postmark_cost next_marks = 9.
+  postmark_cost 17 first_marks = 10 /\ postmark_cost 17 next_marks = 9.
 Proof. vm_compute. repeat split. Qed.
+
+(** Each list begins at zero. The two totals are both 9a+4b.
+    Adjacent gaps are (a,b,a,a,3a+b,b,2a,a+b) and
+    (a,b,3a+b,2a,b,a,a,a+b). *)
+Definition early_marks a b :=
+  [0; a; a+b; 2*a+b; 3*a+b; 6*a+2*b; 6*a+3*b; 8*a+3*b; 9*a+4*b].
+Definition late_marks a b :=
+  [0; a; a+b; 4*a+2*b; 6*a+2*b; 6*a+3*b; 7*a+3*b; 8*a+3*b; 9*a+4*b].
+
+(** Match the first remaining length to one equal length in the other
+    file. Removing precisely that occurrence preserves multiplicity. *)
+Local Ltac find_amount x l r :=
+  lazymatch r with
+  | ?y :: ?ys =>
+    first [ let h := fresh in
+            assert (h:x=y) by lia;
+            let tail := eval cbv [app] in (l ++ ys) in
+            eapply Permutation_trans with (l':=y::tail);
+            [ try rewrite h at 1; clear h; apply perm_skip
+            | exact (Permutation_middle l ys y) ]
+          | let next := eval cbv [app] in (l ++ [y]) in find_amount x next ys ]
+  end.
+
+Local Ltac match_amounts :=
+  repeat lazymatch goal with
+  | |- Permutation (?x::_) ?ys => find_amount x (@nil nat) ys
+  end; apply Permutation_refl.
+
+(** Note: For all positive integers $a,b$ the two lists of nine marks in the family have the same 36 distances, counting repetitions. *)
+Theorem matched_blocks a b (pa:0<a) (pb:0<b) :
+  Permutation (run_intervals (early_marks a b)) (run_intervals (late_marks a b)).
+Proof.
+  cbv beta iota delta [early_marks late_marks run_intervals map app].
+  match_amounts.
+Qed.
+
+Lemma early_gaps a b :
+  alternating_gaps (early_marks a b) =
+    ([a;a;3*a+b;2*a],[b;a;b;a+b]).
+Proof.
+  cbv beta iota delta [alternating_gaps early_marks].
+  repeat (first [ solve [lia] | progress f_equal ]).
+Qed.
+
+Lemma late_gaps a b :
+  alternating_gaps (late_marks a b) =
+    ([a;3*a+b;b;a],[b;2*a;a;a+b]).
+Proof.
+  cbv beta iota delta [alternating_gaps late_marks].
+  repeat (first [ solve [lia] | progress f_equal ]).
+Qed.
+
+Definition paired_runs xs ys :=
+  Permutation (fst (alternating_gaps xs)) (fst (alternating_gaps ys)) /\
+  Permutation (snd (alternating_gaps xs)) (snd (alternating_gaps ys)).
+
+Lemma both_inventories a b :
+  paired_runs (early_marks a b) (late_marks a b) <-> b=2*a.
+Proof.
+  unfold paired_runs. rewrite early_gaps, late_gaps. cbn [fst snd].
+  split.
+  - intros [e _]. apply Permutation_cons_inv in e.
+    pose proof (Permutation_trans (perm_swap _ _ _) e) as f.
+    apply Permutation_cons_inv in f.
+    pose proof (Permutation_trans f (perm_swap _ _ _)) as g.
+    apply Permutation_cons_inv in g. symmetry. now apply Permutation_length_1.
+  - intros ->. split; match_amounts.
+Qed.
+
+Lemma postmark_exact n xs r (cap:r<=n)
+  (small:forall x, In x xs -> r<=x \/ r<=n-x)
+  (attain:exists x, In x xs /\ x<=r /\ n-x<=r) :
+  postmark_cost n xs=r.
+Proof.
+  unfold postmark_cost. apply Nat.le_antisymm.
+  - destruct attain as [x [mem [lo hi]]].
+    clear small. induction xs as [|y ys ih]; [contradiction|].
+    destruct mem as [e|mem]; cbn [fold_right map].
+    + eapply Nat.le_trans; [apply Nat.le_min_l|]. subst y. lia.
+    + eapply Nat.le_trans; [apply Nat.le_min_r|now apply ih].
+  - clear attain. induction xs as [|x ys ih]; [assumption|].
+    cbn [fold_right map]. apply Nat.min_glb.
+    + specialize (small x (or_introl eq_refl)). lia.
+    + apply ih. intros y hy. apply small. now right.
+Qed.
+
+(** Note: The separate run inventories agree precisely for $b=2a$. The two least marked errors for positive $a,b$ are $6a+2b$ and $5a+2b$. *)
+Theorem priced_runs a b (pa:0<a) (pb:0<b) :
+  (paired_runs (early_marks a b) (late_marks a b) <-> b=2*a) /\
+  postmark_cost (9*a+4*b) (early_marks a b)=6*a+2*b /\
+  postmark_cost (9*a+4*b) (late_marks a b)=5*a+2*b.
+Proof.
+  split; [apply both_inventories|].
+  split; apply postmark_exact; try lia.
+  - cbn [early_marks In]. intros x h. intuition lia.
+  - exists (6*a+2*b). cbn [early_marks In]. intuition lia.
+  - cbn [late_marks In]. intros x h. intuition lia.
+  - exists (4*a+2*b). cbn [late_marks In]. intuition lia.
+Qed.

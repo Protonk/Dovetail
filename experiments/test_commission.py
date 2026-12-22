@@ -17,7 +17,8 @@ HERE = Path(__file__).resolve().parents[1]/'reports/commission'
 class Commission(TestCase):
     def test_replays(self):
         for report, name in ((c.report, 'first'), (run_share.report, 'ratio'),
-                             (marks.report, 'turnpike'), (marks.first_step, 'first-step')):
+                             (marks.report, 'turnpike'), (marks.first_step, 'first-step'),
+                             (marks.factors, 'factors')):
             with self.subTest(name=name):
                 out = StringIO()
                 with redirect_stdout(out):
@@ -134,6 +135,15 @@ class Commission(TestCase):
         self.assertEqual(marks.rivals(12, 9, False), marks.UNSORTED)
         self.assertEqual(marks.rivals(17, 9, True), marks.ENVELOPES)
         self.assertIsNone(marks.rivals(12, 9, True))
+
+    def test_factor_reversal(self):
+        self.assertEqual(marks.family(1, 2), marks.ENVELOPES)
+        p,q = marks.family(1, 1)
+        self.assertNotEqual(marks.sorted_runs(p), marks.sorted_runs(q))
+        p,q = marks.family(1000, 2000)
+        self.assertEqual(marks.charge(p)-marks.charge(q), 1000)
+        with self.assertRaises(ValueError):
+            marks.family(0, 1)
 
     def test_public_step(self):
         for z in marks.ENVELOPES:

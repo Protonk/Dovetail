@@ -2795,6 +2795,26 @@
           "pages": 2
         }
       ]
+    },
+    "LEMKEW": {
+      "author": "Paul Lemke and Michael Werman",
+      "title": "On the complexity of inverting the autocorrelation function of a finite integer sequence, and the problem of locating n points on a line, given the binomial(n,2) unlabelled distances between them",
+      "version": "IMA Preprint Series 453, October 1988, University of Minnesota, handle 11299/4901",
+      "url": "https://conservancy.umn.edu/server/api/core/bitstreams/128a8e7d-c6e8-4042-a30e-dd4aa99aa955/content#page=3",
+      "passage": "Title PDF 1. Printed pp.2–3 = PDF 3–4, equations (2) and (3) and the reciprocal factor choice",
+      "pdf_page": 3,
+      "question": "What happens to the distance counts if we reverse just one factor of the marking polynomial?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/LEMKEW.pdf",
+          "url": "https://conservancy.umn.edu/server/api/core/bitstreams/128a8e7d-c6e8-4042-a30e-dd4aa99aa955/content",
+          "sha256": "abcc9dde32653787917392ed40f31ecab351c52e58f124dba771fa0a84293e50",
+          "role": "text",
+          "pages": 13,
+          "ocr": true
+        }
+      ]
     }
   }
 }

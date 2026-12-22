@@ -1215,9 +1215,21 @@ In any file of blocks using these denominators, $9\cdot16^d$ occurs exactly when
 
 ## postmark_price
 
-[Statement and proof in Rocq](RunMarks.v#L136) · [Use on p.46](../paper/how-deep.md#how-much-for-a-postmark)
+[Statement and proof in Rocq](RunMarks.v#L139) · [Use on p.46](../paper/how-deep.md#how-much-for-a-postmark)
 
 The two lists of nine marks give equal bags of all 36 distances and equal sorted runs for each envelope. Their least errors using a mark are 10 and 9.
+
+## matched_blocks
+
+[Statement and proof in Rocq](RunMarks.v#L174) · [Use on p.47](../paper/how-deep.md#turn-over-one-factor)
+
+For all positive integers $a,b$ the two lists of nine marks in the family have the same 36 distances, counting repetitions.
+
+## priced_runs
+
+[Statement and proof in Rocq](RunMarks.v#L232) · [Use on p.47](../paper/how-deep.md#turn-over-one-factor)
+
+The separate run inventories agree precisely for $b=2a$. The two least marked errors for positive $a,b$ are $6a+2b$ and $5a+2b$.
 
 ## Use the proofs
 

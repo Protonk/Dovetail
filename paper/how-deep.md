@@ -1443,6 +1443,43 @@ In the stranger's book two slips said 676. A clerk who could remember only the n
 
 <!-- page -->
 
+## Turn over one factor
+
+Let the two bills differ by as many visits as you like. Choose positive integers $a,b$ and put $c=3a+b$. Start both lists at zero. Write the lengths of the successive runs.
+
+| First | Second | Third | Fourth | Fifth | Sixth | Seventh | Eighth |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| $a$ | $b$ | $a$ | $a$ | $c$ | $b$ | $2a$ | $a+b$ |
+| $a$ | $b$ | $c$ | $2a$ | $b$ | $a$ | $a$ | $a+b$ |
+
+**The lengths are the same in a different order.** The odd columns have the same contents just when $b=2a$. Then the even ones agree too. Take $a=1,b=2$ for the two diaries on the preceding page.
+
+Why do **all** the distances agree, even when $b$ is different? Try [Lemke and Werman's calculation, pp.2–3](https://conservancy.umn.edu/server/api/core/bitstreams/128a8e7d-c6e8-4042-a30e-dd4aa99aa955/content#page=3). For each mark $i$ put $z^i$ in a sum $P(z)$. In $P(z)P(1/z)$ the coefficient of $z^d$ for $d>0$ counts the pairs giving distance $d$.
+
+Put $x=z^a$ and $y=z^b$. Call the sum for the seven marks common to both lists $s$. Multiply out the following two products.
+
+$$
+\begin{gathered}
+\forall x,y,g,h,s\in\mathbb R,\quad
+(g=1+x+x^3y\land h=(1+xy)(1+x^5y^2)\\
+\land s=1+x+xy+x^6y^2+x^6y^3+x^8y^3+x^9y^4)\\
+\Rightarrow (g(h-x^4y^2)=s+x^2y+x^3y\\
+\land g(h-x^2y)=s+x^4y^2+x^7y^3)
+\end{gathered}
+$$
+
+They give the two lists. Keep $g$. Reverse the other factor by replacing $z$ by $1/z$ and multiplying by $z^{6a+3b}$. This keeps $h$ and exchanges the two subtracted terms. In the distance count the two powers used for reversal cancel.[^matched_blocks]
+
+**Send me the bill.** The end is $9a+4b$. On the first line the middle lies between $c$ and $2c$. Bring $2c$. On the second it lies between $4a+2b$ and $2c$. Bring $4a+2b$. The charges are $6a+2b$ and $5a+2b$.[^priced_runs]
+
+I could have kept the whole book of distances. What would have told me which factor the clerk turned over?
+
+[^matched_blocks]: For all positive integers $a,b$ the two lists of nine marks in the family have the same 36 distances, counting repetitions. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#matched_blocks) · [Which Ten? p.107](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#can-i-put-back-the-names) · [Other End p.38](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#what-if-the-attendant-moves-the-zero) · [String p.19](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#who-kept-the-ruler)
+
+[^priced_runs]: The separate run inventories agree precisely for $b=2a$. The two least marked errors for positive $a,b$ are $6a+2b$ and $5a+2b$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#priced_runs) · [Which Ten? p.105](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#where-can-i-put-the-pin) · [Other End p.38](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#what-if-the-attendant-moves-the-zero) · [String p.20](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#one-change-on-the-first-visit)
+
+<!-- page -->
+
 ## What to keep with the paper
 
 **Give someone one page.** For the drawing give the first page with its grid. For the envelope give §14 with [`depth.py`](https://github.com/Protonk/Dovetail/blob/main/experiments/depth.py). Ask the reader to set you a question whose answer they can test. [Tess and Rowan](https://github.com/Protonk/Dovetail/blob/main/reports/sol-19/README.md) asked the questions in §§1 and 15. Rowan pointed out that a copy of our table giving the index of $K,4T$ would defeat the exercise even if we covered the answer for $K,T$.

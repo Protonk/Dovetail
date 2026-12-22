@@ -26,7 +26,7 @@ trap 'rm -f "$audit/Audit.lean" "$audit/out" "$audit/small"; rmdir "$audit"' EXI
     for n in Fits Can Ends Reversal band accept doubled keep lost unchanged pair triple single Shift EitherCut translate twoEnds enough firstCut block; do echo "#print axioms Dovetail.Commission.$n"; done
     for n in parity factor centre change window; do echo "#print axioms Client.SignSlip.$n"; done
     for n in contrast signed precision change window; do echo "#print axioms Client.GaugeSlip.$n"; done
-    for n in crossing opening marks change window; do echo "#print axioms Client.OrderSlip.$n"; done
+    for n in crossing opening marks factors change window; do echo "#print axioms Client.OrderSlip.$n"; done
     for n in reserve lastPiece gap share marked readShare stages byTail change window; do echo "#print axioms Client.CutSlip.$n"; done
     for n in window; do echo "#print axioms Client.FourSlips.$n"; done
     for n in chord remainder equalSteps actualLength endpoint whole clearance agrees last atOne atEvent productSign squareOrder bounds; do echo "#print axioms Dovetail.Lantern.$n"; done

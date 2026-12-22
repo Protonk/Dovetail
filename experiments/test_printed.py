@@ -58,6 +58,7 @@ class Printed(TestCase):
             ("how-deep", r"2\le 3c\land c<1", r"2\le 3c\land c\le1"),
             ("how-deep", r"468\le x-16", r"469\le x-16"),
             ("how-deep", r"9\le17-y", r"10\le17-y"),
+            ("how-deep", "g(h-x^4y^2)", "g(h-x^2y)"),
             ("lift-the-string", "(1-q)-p=w", "(1-q)-p=2w"),
             ("lift-the-string", r"u\le a)", "u<a)"),
             ("lift-the-string", "256c<255", r"256c\le255"),

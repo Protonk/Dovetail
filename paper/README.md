@@ -16,10 +16,10 @@ I will pay for your estimate if it comes with one possible history. Can a truthf
 |---|---|---|
 | [Which Ten? pp.104–107](which-ten.md#20-bring-me-the-point) | Count two minus signs. Bring me the point. | [SignSlip](../clients/Client/SignSlip.lean) |
 | [Start at the Other End pp.35–38](start-at-the-other-end.md#32-a-spare-ruler-in-the-drawer) | Certify a slope when three rulers give the same contrasts. | [GaugeSlip](../clients/Client/GaugeSlip.lean) |
-| [How Deep? pp.43–46](how-deep.md#39-the-clerk-brings-back-my-slip) | Make a single purse last through four deliveries. | [OrderSlip](../clients/Client/OrderSlip.lean) |
+| [How Deep? pp.43–47](how-deep.md#39-the-clerk-brings-back-my-slip) | Make a single purse last through four deliveries. | [OrderSlip](../clients/Client/OrderSlip.lean) |
 | [May I Lift the String? pp.15–21](lift-the-string.md#14-keep-the-pieces) | Weigh a run. Can you recover its two ends? | [CutSlip](../clients/Client/CutSlip.lean) |
 
-Try the [shuffled distances](lift-the-string.md#who-kept-the-ruler) before looking at the [two bills](how-deep.md#how-much-for-a-postmark). The [four proofs together](../clients/Client/FourSlips.lean) give the exact range of allowances. [Replays and limits](../reports/commission/README.md).
+Try the [shuffled distances](lift-the-string.md#who-kept-the-ruler) before looking at the [two bills](how-deep.md#how-much-for-a-postmark). Try [reversing one factor](how-deep.md#turn-over-one-factor) to change the bill by any number of visits. The [four proofs together](../clients/Client/FourSlips.lean) give the exact range of allowances. [Replays and limits](../reports/commission/README.md).
 
 ## Two readings
 
@@ -31,7 +31,7 @@ Try the [shuffled distances](lift-the-string.md#who-kept-the-ruler) before looki
 
 Each opening uses results that earlier appeared in footnotes. In particular [two clocks](../Dovetail/Connections.md#clock_pair) and [two residues](../Dovetail/Connections.md#paired_residues) now recover two slips. The [fifth gap](../Dovetail/Connections.md#fifth) and [unit reading](../Dovetail/Connections.md#unit_probe) set a price. [Sixteen](../Dovetail/Connections.md#scale_area) turns up when both the arrows and ruler change.
 
-Run `python3 -B experiments/printed.py` to check the sixteen displayed propositions on these pages, ten on the lantern and nineteen in *Bring the slip* against independently written Lean theorems. Add `--show lift-the-string` to see the generated goals for one paper. The [joint client](../clients/Client/Join.lean) composes the three proofs. [What is checked, what is supplied and how the tests fail](../reports/split/README.md#reading-the-print).
+Run `python3 -B experiments/printed.py` to check the sixteen displayed propositions on these pages, ten on the lantern and twenty in *Bring the slip* against independently written Lean theorems. Add `--show lift-the-string` to see the generated goals for one paper. The [joint client](../clients/Client/Join.lean) composes the three proofs. [What is checked, what is supplied and how the tests fail](../reports/split/README.md#reading-the-print).
 
 ## Seven receipts
 

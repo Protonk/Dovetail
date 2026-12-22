@@ -29,7 +29,7 @@ SLIPS = {
     "start-at-the-other-end": ("GaugeSlip", {35: ("contrast",), 36: ("signed",), 37: ("window",),
                                              38: ("precision",)}),
     "how-deep": ("OrderSlip", {43: ("crossing",), 44: ("window",), 45: ("opening",),
-                                46: ("marks",)}),
+                                46: ("marks",), 47: ("factors",)}),
     "lift-the-string": ("CutSlip", {15: ("reserve",), 16: ("lastPiece",),
                                    17: ("window",), 18: ("share",), 19: ("marked",),
                                    20: ("readShare",), 21: ("gap",)}),
