@@ -49,7 +49,9 @@ Write the number of the visit you are making. That gives two more zeros.
 
 On a line the instruction “add one” will obey the second test forever and fail the first test at every step.
 
-I should like to write 10 under that second $O$ without keeping a count of my visits. May I get the 10 from the point itself?
+I should like to write 10 under that second $O$ without keeping a count of my visits. May I get the 10 from the point itself?[^period_rival]
+
+[^period_rival]: A common period permits two distinct steps with identical records at every visit. With steps 1 and $1+m$ for period $m>0$, even their squares differ. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#period_rival) · [Which Ten? p.1](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#which-ten) · [How Deep? p.18](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#17-which-way-did-i-go)
 
 <!-- page -->
 
@@ -120,9 +122,11 @@ Approaching 0 from the left, you have accumulated a rectangle of area 1. Approac
 
 I propose that we meet somewhere else.
 
-Suppose we meet at $x$. You have the area of the tent to the left of $x$. I have the negative of the area to its right. The difference is the area of the whole tent, wherever you put $x$.
+Suppose we meet at $x$. You have the area of the tent to the left of $x$. I have the negative of the area to its right. The difference is the area of the whole tent, wherever you put $x$.[^equal_changes]
 
 If we go all the way through, you finish with 1 and I finish with $-1$. Can either of us still make a fourth pass? At my starting end my own third total is still zero. At yours so is yours. We can both start again.
+
+[^equal_changes]: Adding the same amount to two readings preserves their difference. Every pair with the same difference arises this way. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#equal_changes) · [Which Ten? p.98](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#how-much-did-the-thirty-seventh-line-say) · [How Deep? p.27](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#26-can-both-of-your-measurements-be-wrong)
 
 <!-- page -->
 
@@ -200,7 +204,7 @@ For an elliptic curve $C/\mathbb Q$ of conductor $N$, at each good prime $p$ put
 | 13 | 20 | $-6$ | 23 |
 | 17 | 24 | $-6$ | 19 |
 
-Can we interchange the two sixes? We still need to know which prime to subtract when computing $a_{p^2}=a_p^2-p$.
+Can we interchange the two sixes? We still need to know which prime to subtract when computing $a_{p^2}=a_p^2-p$.[^prime_square]
 
 Start with $a_1=1$. Multiply on coprime arguments, so $a_{13\cdot17}=36$. For $j\ge1$ at a good prime use
 $$
@@ -222,6 +226,8 @@ $$
 Indeed take $y=e^u$. At $-u$ we get $(c/y)f(1/y)=wcyf(y)$. The factor $t$ has absorbed both powers of $y$ in the reflection. To calculate far to the left we may start at the other end.
 
 Indeed $|a_n|\le d(n)\sqrt n\le 2n$ by the Euler factors and Hasse's bound, with $d(n)$ the number of divisors. On the right $|H_C(u)|\le 2t e^{-t}/(1-e^{-t})^2$. Reflection supplies the other tail. Even after multiplication by $e^{b|u|}$ for any fixed real $b$, both tails are integrable.
+
+[^prime_square]: With a common trace $a$, moving from prime $p$ to $q$ changes the square-index coefficient $a^2-p$ by $p-q$ and the power trace $a^2-2p$ by $2(p-q)$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#prime_square) · [Which Ten? p.3](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#what-does-the-l-series-count) · [How Deep? p.36](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#35-were-the-receipts-really-that-expensive)
 
 <!-- page -->
 
@@ -311,9 +317,11 @@ The answer is $x=1$. At $-1$ we have the opposite difference. At zero each total
 
 The [drawing](https://github.com/Protonk/Dovetail/blob/main/experiments/other_end_figures.py) uses 128 terms, log positions from $-6$ to 6, binary64 arithmetic and Simpson quadrature at step $1/400$. The two sides were integrated separately. The bounds in §7 come from a different calculation.
 
-Twist the curve on the first page by 118081. Its first two gaps vanish, its sign is positive and [its third gap](https://github.com/Protonk/Dovetail/blob/main/reports/one/bounds.md) lies between $145.759190$ and $196.293512$. At the centre on pass four we get exactly the same report of equality. At one the erased gap returns in full.
+Twist the curve on the first page by 118081. Its first two gaps vanish, its sign is positive and [its third gap](https://github.com/Protonk/Dovetail/blob/main/reports/one/bounds.md) lies between $145.759190$ and $196.293512$. At the centre on pass four we get exactly the same report of equality. At one the erased gap returns in full.[^slope_site]
 
 Now take away that page too.
+
+[^slope_site]: For a gap $tx$ at site $x$, knowing it at one nonzero site determines $t$. At zero all slopes agree. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#slope_site) · [Which Ten? p.26](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#can-the-coefficient-force-the-first-failure) · [How Deep? p.12](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#11-two-mistakes-that-fit)
 
 <!-- page -->
 
@@ -385,7 +393,7 @@ $$
 $$
 For the shifted signal we get $77/32$ and $-307/32$. Their difference is 12. Neither $K$ nor $M$ was needed.[^bend] If we want $M$ as well, take half the difference of the gaps at 1 and $-1$.
 
-[^bend]: For $q(t)=a+bt+ct^2$ the weights $1,-2,1$ at $x-h,x,x+h$ give $2ch^2$, independently of $x$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#bend)
+[^bend]: For $q(t)=a+bt+ct^2$ the weights $1,-2,1$ at $x-h,x,x+h$ give $2ch^2$, independently of $x$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#bend) · [Which Ten? p.1](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#which-ten) · [How Deep? p.12](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#11-two-mistakes-that-fit)
 
 Adam Hyland's *The Watched Pot* (working draft, §2, p.2) asks a second difference to distinguish a quadratic from a line. Here even a very steep line must be allowed to pass for zero. Only the quadratic term is wanted.
 
@@ -463,12 +471,12 @@ Both degrees are at most $d$, so the first $j-1$ gaps vanish identically by diff
 
 Use the curve on the first page. We know the first two comparisons. Already $P_1,P_2$ are independent. The [low-order theorem on Wiles's p.4](https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf#page=4) would give rank at most one if $\rho\le1$. Thus $\rho\ge2$. The sign is $+1$. We may use the three formulas of §10 with $M=0$.
 
-The [independent coefficient bounds](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#the-next-two-coefficients) give
+The [independent coefficient bounds](https://github.com/Protonk/Dovetail/blob/main/notes/strip.md) give
 $$
  C_2=\frac{g''(0)}{2}=\frac{L''(E,1)}{2},\qquad
  |C_2|<3.02\cdot10^{-268},\qquad K=\frac{g^{(4)}(0)}{24}>8 .
 $$
-The equality of the ordinary and completed second derivatives uses the two lower zeros. The interval for $C_2$ contains zero.
+The equality of the ordinary and completed second derivatives uses the two lower zeros. The interval for $C_2$ contains zero.[^unit_probe]
 
 Here are four requests. Make each on a fresh copy with the third page missing.
 
@@ -491,11 +499,13 @@ Read $P_1,P_2,R$ at 17 and 11 in §1. At 17 the first two give $A,B$ and $R$ giv
 
 **Admit one more result.** Take [OpenAI, Theorem 1.2, p.2](https://github.com/openai/math/blob/da599f2cecbc41da346df8a6f7af76ef37f27771/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf#page=2) as an external input. Three independent points modulo torsion force the first three Taylor coefficients of $L(E,1+z)$ to vanish. Applying it to $P_1,P_2,D$ gives $C_2=0$. Reflection gives agreement through pass four. Pass five has constant gap $K>8$. Remove this input and the calculations leave three and five as possible first failures.
 
-**Give me the rational point.** Independently, the fourth direction and the [cubic descent](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#what-did-the-four-points-measure) give rank exactly four. So the four points in §1 generate a subgroup of finite index. Given $P$, enumerate integer tuples in increasing sum of absolute values until
+**Give me the rational point.** Independently, the fourth direction and the [rank cap](https://github.com/Protonk/Dovetail/blob/main/notes/charles.md) give rank exactly four. So the four points in §1 generate a subgroup of finite index. Given $P$, enumerate integer tuples in increasing sum of absolute values until
 $$
  mP=iP_1+jP_2+kU+\ell V,\qquad m>0 .
 $$
 Some multiple must work. Applying $F$ shows every success gives the same $F(P)=\ell/(2m)$. For $S+10D$ we have $-25P_1-70P_2+10V$. Read $10/2+5=10$.
+
+[^unit_probe]: For an even fifth gap $K+Cx^2/2$ the difference from the value at zero vanishes at $x=1$ exactly when $C=0$. At $x=0$ every $C$ gives the same value. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#unit_probe) · [Which Ten? p.22](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#the-next-two-coefficients) · [How Deep? p.12](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#11-two-mistakes-that-fit)
 
 <!-- page -->
 
@@ -514,7 +524,7 @@ $$
 $$
 The constant reading has disappeared. Thus for distinct indices we must have $F+(i+j)B=0$, and that is sufficient.[^grid_tie]
 
-[^grid_tie]: For a quadratic gap $g$, set $F=g(x+h)-g(x-h)$ and $B=g(x-h)-2g(x)+g(x+h)$. Distinct integer indices $i,j$ give equal gaps at $x+hi,x+hj$ exactly when $F+(i+j)B=0$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#grid_tie)
+[^grid_tie]: For a quadratic gap $g$, set $F=g(x+h)-g(x-h)$ and $B=g(x-h)-2g(x)+g(x+h)$. Distinct integer indices $i,j$ give equal gaps at $x+hi,x+hj$ exactly when $F+(i+j)B=0$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#grid_tie) · [Which Ten? p.79](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#can-you-make-the-marks-add) · [How Deep? p.22](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#21-which-three-readings-must-i-keep)
 
 If $B=0$ and $F=0$, all pairs have equal gaps. If $B=0$ and $F\ne0$, none do. If $B\ne0$, write $s=-F/B$. A pair exists exactly when $s$ is an integer. When it is, the reflection $i\mapsto s-i$ gives every partner apart from a visit paired with itself. For example use $0,s$ when $s\ne0$, or $-1,1$ when $s=0$. If only nonnegative indices are offered, a distinct pair exists exactly when $s$ is a positive integer.
 
@@ -542,7 +552,7 @@ Both individual readings have changed. Keep only the even visits and no two tie.
 
 **Move half a step.** Keep $h$ but change the central visit to $x+h/2$. Now the signed differences are $F+B,B$.[^reflection_half_step] For $B\ne0$ the required sum changes from $s$ to $s-1$. Each of the two separate grids has a tie exactly when $s$ is an integer. With $B=0$ the constant and linear cases stay as they were. If we join the two grids, the new step is $h/2$. For nonzero $B$ the required sum is $2s$. When $s\in\mathbb Z+1/2$, a tie now joins one visit from each old grid. For instance the signal $12p$ shifted by $1/4$, with $x=0,h=1$, has $s=1/2$. Neither old grid admits a tie. In their union $0$ and $1/2$ tie.
 
-[^reflection_half_step]: For a quadratic gap, moving the common centre from $x$ to $x+h/2$ while keeping the spacing $h$ changes the signed outside difference $F$ and second difference $B$ to $F+B$ and $B$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#reflection_half_step)
+[^reflection_half_step]: For a quadratic gap, moving the common centre from $x$ to $x+h/2$ while keeping the spacing $h$ changes the signed outside difference $F$ and second difference $B$ to $F+B$ and $B$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#reflection_half_step) · [Which Ten? p.78](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#16-can-eight-marks-replace-forty-rows) · [How Deep? p.23](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#22-may-i-keep-the-half-step-secret)
 
 The two earlier agreements are essential inputs. Take the fifth gap for a single impulse at zero, $t^4/24$, and choose $x=1,h=1$. Then $F=2/3$, $B=7/12$. Their ratio predicts no integer sum, yet visits $i=-2,0$ tie.
 
@@ -566,7 +576,7 @@ $$
 $$
 The difference has two distinct roots and the indicated quadratic coefficient.[^two_anchors] If I change that coefficient, the error vanishes exactly at the two sites. Outside the anchors the error has the sign of $c'-c$. Between them it has the opposite sign.
 
-[^two_anchors]: If two quadratic rulers have quadratic coefficients $c,c'$ and agree at two distinct sites $r,s$, their difference (second ruler less first) at every site $t$ is $(c'-c)(t-r)(t-s)$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#two_anchors)
+[^two_anchors]: If two quadratic rulers have quadratic coefficients $c,c'$ and agree at two distinct sites $r,s$, their difference (second ruler less first) at every site $t$ is $(c'-c)(t-r)(t-s)$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#two_anchors) · [How Deep? p.22](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#21-which-three-readings-must-i-keep)
 
 Take any two new sites $x,y$ and request the signed change between them. The error in that change is
 $$
@@ -592,7 +602,7 @@ $$
 $$
 If $c'\ne c$, every site outside the authenticated radius has a false reading. Two sites of the same absolute value still give the same reading within either ruler. Their signed change is zero on both. More generally the error in a signed change from $x$ to $y$ is $(c'-c)(y^2-x^2)$.[^even_anchor]
 
-[^even_anchor]: If two even quadratic rulers have different quadratic coefficients and agree at a site $r$, they agree exactly at the sites with square $r^2$. The signed differences taken between sites $x,y$ on the two rulers agree exactly when $x^2=y^2$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#even_anchor)
+[^even_anchor]: If two even quadratic rulers have different quadratic coefficients and agree at a site $r$, they agree exactly at the sites with square $r^2$. The signed differences taken between sites $x,y$ on the two rulers agree exactly when $x^2=y^2$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#even_anchor) · [Which Ten? p.85](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#must-a-false-answer-come-along-when-i-double) · [How Deep? p.25](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#24-tell-me-only-the-magnitude)
 
 The outside difference in §14 is an example of what can survive a common change of sign in both readings. Its magnitude survives a common reversal. For the distinct readings 1 and 7, the signed change is 6, and negating both gives $-6$. Negating only the first gives 8. A witness who is free to reverse the two readings independently gives us no such invariant.
 
@@ -645,7 +655,7 @@ Every reading has changed, at the two anchor sites by five each. At $-1,1$ the g
 
 For a quadratic $g(t)=a+bt+ct^2$, the change between $-r$ and $r$ is $2rb$. A report that keeps the two genuine values up to a common additive shift and an exchange must preserve the magnitude of this change. When $r\ne0$ this fixes $|b|$ and hence the magnitude of the outside change at every other radius $h$.[^outside_anchored]
 
-[^outside_anchored]: If two quadratic rulers give the same pair of readings at $-r,r$ up to a common additive shift and possible exchange, with $r\ne0$, the magnitudes of their signed changes from $-h$ to $h$ agree for every real $h$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#outside_anchored)
+[^outside_anchored]: If two quadratic rulers give the same pair of readings at $-r,r$ up to a common additive shift and possible exchange, with $r\ne0$, the magnitudes of their signed changes from $-h$ to $h$ agree for every real $h$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#outside_anchored) · [Which Ten? p.85](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#must-a-false-answer-come-along-when-i-double) · [How Deep? p.27](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#26-can-both-of-your-measurements-be-wrong)
 
 Try moving the midpoint to one. Between 0 and 2 the extra term $1+t^2$ adds four to the change. Separately changing the two anchor values also breaks the guarantee. If the addition is common, its size is immaterial. If it is separate, even its difference could be an entirely false signed change.
 
@@ -675,11 +685,11 @@ $$
 $$
 At centre zero we measure $B$ after dividing by $4r$. When reflection gives $B=0$, move the centre. For our fifth gap $C=C_2/2$, so at any $x\ne0$ we recover $C_2=D/(4rx)=12$. At centre two and distance one the contrast is 96. We can leave every faulty zero where it was.
 
-[^diagonal_contrast_invariant]: Adding arbitrary row and column offsets to a two-by-two table preserves its diagonal contrast $a-b-c+d$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#diagonal_contrast_invariant)
+[^diagonal_contrast_invariant]: Adding arbitrary row and column offsets to a two-by-two table preserves its diagonal contrast $a-b-c+d$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#diagonal_contrast_invariant) · [Which Ten? p.89](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#will-a-digit-go-the-wrong-way) · [How Deep? p.27](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#26-can-both-of-your-measurements-be-wrong)
 
-[^diagonal_residual_sharp]: For any real two-by-two table with diagonal contrast $D$, row and column offsets can bring every entry to magnitude at most $e$ exactly when $|D|/4\le e$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#diagonal_residual_sharp)
+[^diagonal_residual_sharp]: For any real two-by-two table with diagonal contrast $D$, row and column offsets can bring every entry to magnitude at most $e$ exactly when $|D|/4\le e$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#diagonal_residual_sharp) · [How Deep? p.27](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#26-can-both-of-your-measurements-be-wrong)
 
-[^shifted_quadratic_contrast]: For a quadratic ruler $a+bt+ct^2$, the diagonal contrast of the four readings at $x+\sigma\tau r$ for all four sign choices is $4r(b+2cx)$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#shifted_quadratic_contrast)
+[^shifted_quadratic_contrast]: For a quadratic ruler $a+bt+ct^2$, the diagonal contrast of the four readings at $x+\sigma\tau r$ for all four sign choices is $4r(b+2cx)$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#shifted_quadratic_contrast) · [Which Ten? p.88](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#can-you-change-the-journey-before-you-count) · [How Deep? p.29](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#28-can-the-bottom-survive-the-rounding)
 
 <!-- page -->
 
@@ -709,7 +719,7 @@ Write $E_r,E_s$ for the two contrast errors. If we can bound their discrepancy b
 
 Suppose instead we could certify an absolute error at most $e$ per entry after row and column offsets, uniformly at the new sites. The observed contrast $\widehat D$ would determine $C_2$ to within $e/|rx|$ of $\widehat D/(4rx)$ for $rx\ne0$. A reading with $|\widehat D|>4e$ would then prove nonvanishing. The calculation in §13 gives us no such reading.
 
-[^matched_contrast_drift]: With two distinct radii $r,s$, if their reported diagonal contrasts equal $4rM+E_r$ and $4sM+E_s$, subtracting and dividing by $4(r-s)$ returns $M$ within $|E_r-E_s|/(4|r-s|)$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#matched_contrast_drift)
+[^matched_contrast_drift]: With two distinct radii $r,s$, if their reported diagonal contrasts equal $4rM+E_r$ and $4sM+E_s$, subtracting and dividing by $4(r-s)$ returns $M$ within $|E_r-E_s|/(4|r-s|)$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#matched_contrast_drift) · [Which Ten? p.90](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#which-part-did-you-multiply-by-eight) · [How Deep? p.27](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#26-can-both-of-your-measurements-be-wrong)
 
 <!-- page -->
 
@@ -739,7 +749,7 @@ Try the strip on a list of consecutive counts. Put the next count on the diagona
 
 Take $14,1,14$. The two contrasts are $-26$ and 26. Now add 100 to the first row of the first table and subtract 300 from the second column of the next table. The shared site carries different offsets on different visits. Can you still locate the smaller count? What happens if you interchange the two columns of just the first table?
 
-[^site_threshold]: Put $b$ on the diagonal and $a$ off it. With arbitrary row and column offsets and one error of magnitude at most $e\ge0$ per site, reused at both visits, the contrast always has the strict sign of $b-a$ exactly when $|b-a|>2e$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#site_threshold)
+[^site_threshold]: Put $b$ on the diagonal and $a$ off it. With arbitrary row and column offsets and one error of magnitude at most $e\ge0$ per site, reused at both visits, the contrast always has the strict sign of $b-a$ exactly when $|b-a|>2e$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#site_threshold) · [Which Ten? p.89](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#will-a-digit-go-the-wrong-way) · [How Deep? p.29](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#28-can-the-bottom-survive-the-rounding)
 
 <!-- page -->
 
@@ -759,7 +769,7 @@ Publish $d$. The second reader compares their change with the review. The first 
 
 **Can I choose the site first?** The collision argument uses a site chosen to fit the two sheets. It defeats a method promising to work at every site. The next page asks how little choice of site we can afford to lose.
 
-[^review_slope_all_sites]: For real quadratics, suppose each review and first unit change $d$ allow both zero and nonzero curvature. If the review with a signed unit change at any nonzero real site settles vanishing of curvature, the review alone determines $d$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#review_slope_all_sites)
+[^review_slope_all_sites]: For real quadratics, suppose each review and first unit change $d$ allow both zero and nonzero curvature. If the review with a signed unit change at any nonzero real site settles vanishing of curvature, the review alone determines $d$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#review_slope_all_sites) · [Which Ten? p.95](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#what-if-one-critic-gets-all-three-files) · [How Deep? p.32](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#31-could-you-send-a-different-review)
 
 <!-- page -->
 
@@ -788,7 +798,7 @@ The same construction works for any proper subset of nonzero rational sites. It 
 
 **Which field?** [Kit's check](https://github.com/Protonk/Dovetail/blob/main/reports/sol-22/return/review.md) asks what happens with real coefficients and only rational requests. Take the omitted $y=\sqrt2$ in the real construction. Every allowed request works and the review still conceals the first change. The real theorem requires real requests. It states an implication about exact values. The program uses only rational operations.
 
-[^review_slope_missing_site]: Omitting any one nonzero real site permits a review preserving both first answers and settling vanishing of curvature at every remaining nonzero site, while leaving two first changes possible. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#review_slope_missing_site)
+[^review_slope_missing_site]: Omitting any one nonzero real site permits a review preserving both first answers and settling vanishing of curvature at every remaining nonzero site, while leaving two first changes possible. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#review_slope_missing_site) · [Which Ten? p.40](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#can-we-strike-out-a-prime) · [How Deep? p.34](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#33-which-move-may-i-withdraw)
 
 <!-- page -->
 
@@ -802,7 +812,143 @@ On Stein's curve the sign is $+1$. Given the two lower zeros, $C_2=L''(E,1)/2$ a
 
 **Keep a different measurement.** If the review gives $d$ exactly but the observed unit change has error at most $e$, dividing their difference by $x$ gives an interval for $C$ with radius $e/|x|$. If the review has error at most $f$, use $(e+f)/|x|$ instead. An interval excluding zero settles nonvanishing. No positive error tolerance alone recovers exact vanishing on all rational quadratics, since arbitrarily small nonzero curvatures are permitted. Try a straight gap and a curved rival with the same $d$, with $0<|Cx|\le e$.
 
-[^review_slope_reflection]: For an even quadratic gap the signed unit change at site $x$ settles whether curvature vanishes exactly when $x$ is different from $-1/2$, and the first change at zero already settles it. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#review_slope_reflection)
+[^review_slope_reflection]: For an even quadratic gap the signed unit change at site $x$ settles whether curvature vanishes exactly when $x$ is different from $-1/2$, and the first change at zero already settles it. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#review_slope_reflection) · [Which Ten? p.95](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#what-if-one-critic-gets-all-three-files) · [How Deep? p.12](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#11-two-mistakes-that-fit)
+
+<!-- page -->
+
+## 26. Can I make the signal run backwards?
+
+On p.6 you gave me the counts at 13 and 17. I made two sixes out of them. From the coefficients I made a signal. At frequency $t$ its integral against $e^{itu}$ is $g(it)$. Suppose all I kept were some places where that last reading was zero. Could I give you back the sixes?
+
+**Take even the middle away.** Keep the conductor 234446. An interval $(l,r)$ promises at least one positive ordinate $t$ in it with $g(it)=0$. Intervals are disjoint. Give the reader no counts, no indices in a list of zeros and no information about $g(0)$. Any number of intervals can have gone missing. We shall make a first trial with three counts restored, then take them away again.
+
+Use the completion of §6, with centre $z=0$ and positive Fourier sign. Assume GRH for each input, so its zeros have real ordinates. A positive ordinate brings its negative along. Count multiplicities in a total over zeros, but spend each printed interval just once on each side of the origin.
+
+I can give the two observers a new pair of weights. For $w>0$ take
+$$
+ W(t)=(t/9)^2\left(\frac{\sin(t/9)}{t/9}\right)^6,\quad
+ G(t)=W(t)\cos(wt),\quad F_\pm=W\pm G.
+$$
+At zero use the continuous value. What have we arranged?
+
+* Each observer receives a nonnegative contribution from every real ordinate.[^complementary_cost] Omissions can only lower the reported totals.
+* Any number of central zeros contribute exactly zero.
+* The two observers together receive $2W(t)$, independent of $w$. Move the frequency and a contribution can pass from one observer to the other.
+
+The last feature is worth trying on a single zero. Put $t=19.3489165$. Compare $w=32/20$ and $w=26/20$. Which setting puts more weight on the minus sheet?
+
+These weights decay as $O(|t|^{-4})$ on the real axis and on every fixed horizontal strip. The usual $O(T\log T)$ bound on the number of zeros up to height $T$ suffices for absolute convergence. We shall never need a promise that all the ordinates below some height have arrived.
+
+[^complementary_cost]: At a real ordinate, multiplying a nonnegative weight by one plus or minus a number in $[-1,1]$ gives two nonnegative contributions. Their sum is twice the weight. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#complementary_cost) · [Which Ten? p.97](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#18-which-count-can-i-rub-out) · [How Deep? p.35](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#34-can-i-leave-you-my-answer)
+
+<!-- page -->
+
+## 27. Where did the prime go?
+
+Write $F(t)=\int p_F(x)e^{ixt}\,dx$ and put $Q=\sqrt N/(2\pi)$. Use the [explicit formula of Bober, Lemma 2.1, pp.137–138](https://msp.org/obs/2013/1-1/obs-v1-n1-p07-s.pdf#page=4) with the arithmetic normalization of §5. For our even weights,
+$$
+ \sum_\gamma F(\gamma)=C(F)-2\sum_{q=p^k}
+       \frac{\log p}{q}\,c_q\,p_F(\log q),\qquad
+ C(F)=\frac1\pi\int_{\mathbb R}F(t)\left(\log Q+\Re\frac{\Gamma'}{\Gamma}(1+it)\right)dt .
+$$
+Here $c_q=\alpha_p^k+\beta_p^k$. At good primes the two roots have sum $a_p$ and product $p$. At bad primes use sum $a_p$ and product zero. Bober's Fourier transform is $2\pi p_F(2\pi x)$. Dividing the roots by $\sqrt p$ in his convention accounts for one of the two factors $\sqrt q$ in the denominator. At 9 the number we need is $a_3^2-6$, even though §5 used $a_3^2-3$.
+
+**Make the density on paper.** Take the sum of six independent uniform variables on $[-1/9,1/9]$. This is a convolution calculation. We assign no probabilities to the zeros. With $D=2/3$ the density on $x\ge0$ is
+$$
+ h(x)=\frac{(9/2)^6}{120}\sum_{i=0}^2(-1)^i{6\choose i}
+            (D-2i/9-x)_+^5 .
+$$
+Extend evenly. The sixth power of sinc has this density. Twice integrating by parts gives $p_W=-h''/81$. Since $D<\log 2$, the prime sum for $W$ is empty. For $G$ translate the density both ways by $w$ and average. At $\log q$ only the translate towards the right can contribute.
+
+Write $J=\sum_{q=p^k} c_q(\log p)p_W(\log q-w)/q$. The two totals are $C(W)\pm(C(G)-J)$. For lower sums $P,M$ on the plus and minus sheets we get
+$$
+ M-C(W)+C(G)\ \le J\le\ C(W)+C(G)-P .
+$$
+The width includes the weight of missing ordinates and the uncharged part of each observed contribution.[^omitted_masses] How small must it be to read an integer?
+
+[^omitted_masses]: For totals $C+D-J$ and $C-D+J$, lower sums $P,M$ put $J$ in $[M-C+D,C+D-P]$. The width is the sum of the two totals less $P+M$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#omitted_masses) · [Which Ten? p.98](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#how-much-did-the-thirty-seventh-line-say) · [How Deep? p.36](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#35-were-the-receipts-really-that-expensive)
+
+<!-- page -->
+
+## 28. What can one interval pay for?
+
+For $w=j/20$, $j=1,\ldots,49$, the support ends at $w+2/3<\log23$. Use all primes through 19 and also 4, 8, 9 and 16. Try integral $a_p$ with $a_p^2\le4p$ at the good primes and $\pm1$ at 2. A row survives if it passes all 98 inequalities. Keep equality.
+
+Keep $N=234446$ and GRH. In this trial give away $a_{13}=a_{17}=-6$ and $a_{19}=-8$. Read the first 37 lines of the [interval file](https://github.com/Protonk/Dovetail/blob/main/reports/zero-editor/positive.txt). An integer $k$ gives the open interval $(k,k+1)/10^6$. The only surviving rows have $a_2=-1$, $a_3=-3$ and $a_{11}=-6$. Decide between
+$$
+ \text{A}\quad (a_5,a_7)=(-4,-5),\qquad
+ \text{B}\quad (a_5,a_7)=(-3,-4).
+$$
+
+On the plus sheet the remaining allowance is the upper endpoint from §27 less the lower bound for the prime sum $J$. On the minus sheet subtract the lower endpoint from the upper bound for $J$. Here and below use integer units of $10^{-12}$ and round outwards. Two of the 98 tests give
+
+| | Plus at $32/20$ | Minus at $26/20$ |
+|---|---:|---:|
+| A can still pay | 286518193750 | 175954637619 |
+| B can still pay | 55788433282 | 6396526521 |
+| Line 38 costs | 61052504461 | 6974144 |
+| Line 39 costs | 48911588158 | 3548124247 |
+| Line 44 costs | 1428667220 | 5744627519 |
+
+Line 38 alone settles it.[^strict_charge] Exactly one test excludes B. Now put 38 back in the drawer. Try 39. Before writing your verdict make room for 44.
+
+**How to price a line.** For midpoint $m$, right endpoint $r$ and width $d$, lower bound $|\sin(t/9)|$ by $(|\sin(m/9)|-d/18)_+$. Raise to the sixth power and divide by $(r/9)^4$. Double for reflection. Multiply by $(1\pm\cos(wm)-wd/2)_+$, using lower bounds and rounding down at each stage. This works even across a zero of the sine. Charging the exact midpoint value could overspend.
+
+[^strict_charge]: A new charge selects the first of two rows in one inequality exactly when it exceeds the second allowance and does not exceed the first. Equality with the second still admits it. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#strict_charge) · [Which Ten? p.99](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#will-you-give-me-the-factor-or-the-interval) · [How Deep? p.35](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#34-can-i-leave-you-my-answer)
+
+<!-- page -->
+
+## 29. May I keep just two frequencies?
+
+Return to the two rows A and B after 37. In units of $10^{-12}$ B has 6396526521 left on the minus sheet at $26/20$. After 39 alone that becomes 2848402274. After 44 alone it is 651899002. In each case the other 97 tests pass too. Supply both and we have a deficit of 2896225245.[^money_left]
+
+Keep any subset of lines 38 through 44 after the first 37. With this choice we can retire 96 of the tests. Line 38 spends too much on the plus sheet at $32/20$. Lines 40 through 43 each spend too much on the minus sheet at $26/20$. The smallest of those four charges is 8271780607. Nonnegative costs make each exclusion permanent.[^spend_once] This leaves just the choices among 39 and 44. We have tried them all. The smallest remaining allowance of A over all tests with **all seven** supplied is 49470847334.
+
+**Could a different pair do it?** With 38 alone, only plus 32 rejects B. With 42 alone, only minus 26 rejects it. Both tests are compulsory.[^force_both]
+
+That is a statement about continuing from **these two rows**. We used all 98 tests to obtain them. We can keep the two balances of B together with the numbers of the lines already used. Reordering the papers cannot change either sum.
+
+**Take the sixes away again.** Erase all three disclosed traces. Start afresh with all 98 tests. With the first 167 lines, only $a_{19}$ is unsettled, at $-8$ or $-7$. The next line leaves, in increasing prime order,
+$$
+ -1,\ -3,\ -4,\ -5,\ -6,\ -6,\ -6,\ -8 .
+$$
+We can give back both sixes. We still know nothing from these tests about how many zeros we hid at the origin.
+
+**Reproduce the measurement.** The [two computations](https://github.com/Protonk/Dovetail/blob/main/reports/zero-editor/arithmetic.md) have different inputs. The producer uses the equation, positive sign and opposite signs of $g(it)$ at interval endpoints. It uses 1024 fractional bits and step $1/48$ to $|u|=10$, charging the omitted series, both grid tails and both alias tails. All 195 intervals pass. The reader uses rational enclosures of the cubic density and the gamma integral. The [replay](https://github.com/Protonk/Dovetail/blob/main/experiments/zero_seven.py) prints the 128 selections with the two balances. These exclusions need no rank hypothesis. Passing a test supplies no curve.
+
+[^money_left]: Two separately affordable charges defeat the same allowance together exactly when either one exceeds the balance left by the other. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#money_left) · [Which Ten? p.99](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#will-you-give-me-the-factor-or-the-interval) · [How Deep? p.37](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#36-three-messages-while-the-desk-is-open)
+
+[^force_both]: If two trials are each rejected by just one test and those tests differ, every selection preserving both rejections must keep both tests. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#force_both) · [Which Ten? p.40](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#can-we-strike-out-a-prime) · [How Deep? p.36](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#35-were-the-receipts-really-that-expensive)
+
+[^spend_once]: Nonnegative charges can be added in either order. Exceeding the allowance on a subset rules out every extension. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#spend_once) · [Which Ten? p.99](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#will-you-give-me-the-factor-or-the-interval) · [How Deep? p.36](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#35-were-the-receipts-really-that-expensive)
+
+<!-- page -->
+
+## 30. Can I ask for any prime?
+
+Start with a new rational elliptic curve. Give me its conductor. Keep GRH and the explicit formula. This time let every positive ordinate eventually be reported with its full multiplicity and with intervals that can be refined arbitrarily. Give lower counts, never spending an occurrence twice. Keep the centre hidden for ever.
+
+**For every finite list of initial prime powers, a finite part of this record suffices to determine all their power traces.** The reader can recognize success without being told at what height the record is complete.
+
+Put all prime powers in increasing order. Let $q$ be the first one still owed, $q'$ its successor. Recall the density on p.28. For $4/9<x<D$ it is strictly negative, since only the first term of $h$ remains and $h''(x)>0$. Choose a rational frequency between
+$$
+ \log q-D\quad\hbox{and}\quad
+ \min\{\log q-4/9,\ \log q'-D\}.
+$$
+This interval is open and nonempty. At $\log q$ the coefficient of $c_q$ in the prime sum $J$ is strictly negative. All later prime powers are out of range. Subtract the known earlier terms. We have an interval for a known nonzero multiple of an integer.[^isolate_integer]
+
+Why will it ever be narrow enough? Fix this frequency. The total weight is finite. For any positive tolerance a finite collection of zero occurrences leaves less than half that tolerance unspent. Eventually the observer has them all and can narrow their intervals until the remaining loss on them costs less than the other half. Both lower sums therefore approach their totals. Refine the known constants too. For a density $p_F$ supported on $[-b,b]$, insert the integral for the logarithmic derivative of the gamma function in §27. With Euler's constant $\gamma_E$ this gives
+$$
+ C(F)=2p_F(0)\left(\log\frac{Q}{1-e^{-b}}-\gamma_E\right)
+ +2\int_0^b\frac{p_F(0)-p_F(x)}{e^x-1}\,dx.
+$$
+The singularity at zero is removable. Integrate on the cubic pieces with increasing precision. Fixed errors as in §28 could prevent success.
+
+Enclose the negative coefficient away from zero. Divide with outward rounding, reversing the inequalities. Stop at one integer. Continue with the next prime power. We have given a stopping rule for each finite request. No date has been promised for an incomplete record. A sign change can miss an even multiplicity.
+
+**What about the comparison on the third pass?** These measurements assigned every central occurrence weight zero. Recovering as many initial coefficients as we ask for has given us no direct certificate of that comparison. Which paper could I afford to lose if it were the last one I would ever receive?
+
+[^isolate_integer]: An interval of width less than the absolute step cannot contain two different integer multiples of a nonzero real step. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#isolate_integer) · [Which Ten? p.19](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#can-a-finite-set-of-primes-see-the-whole-rank) · [How Deep? p.38](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#37-when-is-it-safe-to-forget)
 
 <!-- page -->
 

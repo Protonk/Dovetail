@@ -20,11 +20,41 @@ class Footnotes(unittest.TestCase):
         for old, new in [('by 121. [Proof]', 'by 12. [Proof]'),
                          ('#replay)', '#bend)'),
                          ('[^replay]:', '[^unknown]:'),
-                         ('#replay)\n', '#replay)\n    Extra conclusion.\n')]:
+                         ('#replay) ·', '#replay)\n    Extra conclusion. ·')]:
             bad = self.papers.copy()
             bad['which-ten'] = bad['which-ten'].replace(old, new)
+            self.assertNotEqual(self.papers, bad)
             with self.assertRaises(ValueError, msg=old):
                 check['check_notes'](self.sources, bad, self.guide)
+
+    def test_landings(self):
+        for old, new in [('#start-at-the-other-end)', '#how-deep)'),
+                         ('Other End p.1]', 'Other End p.9]'),
+                         (' · [Other End p.1]', '\n\n[Other End p.1]')]:
+            bad = self.papers.copy()
+            bad['which-ten'] = bad['which-ten'].replace(old, new, 1)
+            self.assertNotEqual(self.papers, bad)
+            with self.assertRaises(ValueError):
+                check['check_notes'](self.sources, bad, self.guide)
+        for extra in ('Ask *Which Ten?*', '[another proof](which-ten.pdf#page=99)',
+                      '[a route](../Dovetail/Connections.md#replay)'):
+            bad = self.papers.copy()
+            bad['how-deep'] += '\n\n' + extra
+            with self.assertRaisesRegex(ValueError, 'companion reference'):
+                check['check_notes'](self.sources, bad, self.guide)
+
+    def test_stale_pages(self):
+        routes = check['ROUTES'].read_text()
+        first = next(line for line in routes.splitlines() if line.startswith('replay '))
+        for fields in ('*1 1 999', '*2 1 18', '*1 - -', '1 1 18', '*1 *1 18'):
+            with self.assertRaises(ValueError):
+                check['check_notes'](self.sources, self.papers, self.guide,
+                                     routes.replace(first, 'replay '+fields))
+        changed = self.papers.copy()
+        changed['how-deep'] = changed['how-deep'].replace('## 17. Which way did I go?',
+                                                          '## 17. Another heading')
+        with self.assertRaises(ValueError):
+            check['check_notes'](self.sources, changed, self.guide)
 
     def test_missing_or_incomplete(self):
         for src, guide in [({**self.sources, 'Connections': self.sources['Connections'].replace('Theorem replay', 'Theorem lost')}, self.guide),

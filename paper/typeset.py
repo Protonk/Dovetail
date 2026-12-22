@@ -53,10 +53,25 @@ def article(source):
     return "---\n" + front + "\n---\n\n" + "\n\\clearpage\n".join(pages), len(pages), figures
 
 
+def check_footnotes(source, pdf):
+    """Require each audited link on the PDF page where it is printed.
+    Wrapped links can generate more than one annotation for the same URL."""
+    expected = set()
+    for number, page in enumerate(source.split("<!-- page -->"), 1):
+        for note in re.findall(r"^\[\^\w+\]: (.+)$", page, re.M):
+            expected.update((number, url) for url in re.findall(r"\]\(([^)]+)\)", note))
+    urls = subprocess.check_output(["pdfinfo", "-url", pdf], text=True)
+    found = {(int(n), url) for n, url in
+             re.findall(r"^ *(\d+) +Annotation +(\S+)", urls, re.M)}
+    if expected - found:
+        raise SystemExit(f"Missing footnote links by page: {sorted(expected-found)}")
+
+
 def build(work, name):
     subprocess.run([ROOT.parent / "scripts/connections", "--paper"], check=True)
     manuscript = ROOT / (name + ".md")
-    source, pages, figures = article(manuscript.read_text(encoding="utf-8"))
+    original = manuscript.read_text(encoding="utf-8")
+    source, pages, figures = article(original)
     # Fix the timestamp at noon UTC on the draft date for reproducible local builds.
     env = dict(os.environ, SOURCE_DATE_EPOCH="1797940800", FORCE_SOURCE_DATE="1", TZ="UTC")
     if "DEJAVU_FONT_DIR" in env:
@@ -93,6 +108,7 @@ def build(work, name):
     info = subprocess.check_output(["pdfinfo", pdf], text=True)
     if not re.search(rf"^Pages:\s+{pages}$", info, re.M):
         raise SystemExit(f"Check page references. Expected {pages} pages.\n{info}")
+    check_footnotes(original, pdf)
     shutil.copyfile(pdf, manuscript.with_suffix(".pdf"))
     print(f"Built {name}, {pages} pages with embedded fonts.")
 

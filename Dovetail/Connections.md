@@ -421,7 +421,7 @@ For a repeating label of period $d>0$, all possible turns with a given label hav
 
 ## One review for three papers
 
-[Two pages to try](../paper/which-ten.md#what-if-one-critic-reads-all-three-papers) · [Joint client](../clients/Printing.v) · [Exact controls](../experiments/test_printing.py)
+[Two pages to try](../paper/which-ten.md#what-if-one-critic-gets-all-three-files) · [Joint client](../clients/Printing.v) · [Exact controls](../experiments/test_printing.py)
 
 Give one editor the three files. In the first the printed pair is $(s,r)$ modulo two. In the second it is $(x,y)$ modulo seven. In the third it is a single signed change $d$. The later readings are
 $$
@@ -493,6 +493,342 @@ Compare first moves $-1,0$. Insert a zero and exchange the first and third moves
 
 A difference of consecutive closes gives one movement. A close followed by the next opening gives the difference of the two instrument origins. It works for every later pair.
 
+## Seven more receipts
+
+[Read the counts](../paper/which-ten.md#18-which-count-can-i-rub-out) · [Price an interval](../paper/start-at-the-other-end.md#28-what-can-one-interval-pay-for) · [Take over a desk](../paper/how-deep.md#34-can-i-leave-you-my-answer) · [First accounts and controls](../reports/zero-editor/seven.md)
+
+All three readings fix the first 37 lines, conductor 234446, and the traces at 13, 17 and 19. At the desk the editor can keep any of the next seven lines. The seven Booleans in [SevenSlips](../clients/SevenSlips.v) mean presence in order from 38 through 44. Try keeping only 39. Then add 44.
+
+~~~coq
+From Stdlib Require Import List ZArith.
+From Dovetail Require Import Receipts Observations.
+Require Import SevenSlips.
+Import ListNotations.
+Open Scope Z_scope.
+Eval compute in (count_reply (b_out false true false false false false false)).
+Eval compute in (count_reply (b_out false true false false false false true)).
+Check two_tests_needed.
+Check hand_on_at_39.
+Check no_two_at_39.
+Check read_two_counts.
+~~~
+
+**What crosses the page?** [The two counts](../clients/SevenSlips.v#L226) have fixed difference three on either row. Learning either true count gives the singleton. If the new reader takes over just after 39, [the three slips](../clients/SevenSlips.v#L195) return exactly the same decision as all 98 inequalities for every choice of later receipts. [Two slips cannot do it](../clients/SevenSlips.v#L205). An answer at one cut and the ability to continue after it have different prices.
+
+**Inputs to the proofs.** The [client](../clients/SevenSlips.v#L137) receives the two candidates from enumeration and the two allowances and seven charges for each of 98 inequalities. The [replay](../experiments/test_zero_seven.py) compares every entry with the computed integer. The analytic implication uses modularity and GRH. The [derivation and error bounds](../reports/zero-editor/arithmetic.md), actual point counts, synthesis of intervals and initial pruning remain outside Rocq. The ledger separates the two-curve example, where the count on the line itself is certified without GRH.
+
+## population_shift
+
+[Statement and proof in Rocq](Receipts.v#L8) · [Use on p.97](../paper/which-ten.md#18-which-count-can-i-rub-out)
+
+For fixed primes, shifting two traces by the same amount preserves the difference of their point counts, and this is the only way to preserve it.
+
+## population_pair
+
+[Statement and proof in Rocq](Receipts.v#L14) · [Use on p.98](../paper/which-ten.md#how-much-did-the-thirty-seventh-line-say)
+
+The trace pairs $(-4,-5)$ and $(-3,-4)$ at 5 and 7 give different counts at both primes. Both give three more points at 7.
+
+## trade_entry
+
+[Statement and proof in Rocq](Receipts.v#L22) · [Use on p.99](../paper/which-ten.md#will-you-give-me-the-factor-or-the-interval)
+
+If two observations differ between the only two rows, retaining either value of the first determines the second. A test accepting just the first row selects the same row as its first value.
+
+## split_count
+
+[Statement and proof in Rocq](Receipts.v#L29) · [Use on p.100](../paper/which-ten.md#could-both-answers-belong-to-curves)
+
+Equal total counts in two bins joined together and unequal counts in the first bin force unequal counts in the second.
+
+## complementary_cost
+
+[Statement and proof in Rocq](Receipts.v#L37) · [Use on p.27](../paper/start-at-the-other-end.md#26-can-i-make-the-signal-run-backwards)
+
+At a real ordinate, multiplying a nonnegative weight by one plus or minus a number in $[-1,1]$ gives two nonnegative contributions. Their sum is twice the weight.
+
+## omitted_masses
+
+[Statement and proof in Rocq](Receipts.v#L42) · [Use on p.28](../paper/start-at-the-other-end.md#27-where-did-the-prime-go)
+
+For totals $C+D-J$ and $C-D+J$, lower sums $P,M$ put $J$ in $[M-C+D,C+D-P]$. The width is the sum of the two totals less $P+M$.
+
+## isolate_integer
+
+[Statement and proof in Rocq](Receipts.v#L49) · [Use on p.31](../paper/start-at-the-other-end.md#30-can-i-ask-for-any-prime)
+
+An interval of width less than the absolute step cannot contain two different integer multiples of a nonzero real step.
+
+## strict_charge
+
+[Statement and proof in Rocq](Receipts.v#L67) · [Use on p.29](../paper/start-at-the-other-end.md#28-what-can-one-interval-pay-for)
+
+A new charge selects the first of two rows in one inequality exactly when it exceeds the second allowance and does not exceed the first. Equality with the second still admits it.
+
+## spend_once
+
+[Statement and proof in Rocq](Receipts.v#L72) · [Use on p.30](../paper/start-at-the-other-end.md#29-may-i-keep-just-two-frequencies)
+
+Nonnegative charges can be added in either order. Exceeding the allowance on a subset rules out every extension.
+
+## money_left
+
+[Statement and proof in Rocq](Receipts.v#L77) · [Use on p.30](../paper/start-at-the-other-end.md#29-may-i-keep-just-two-frequencies)
+
+Two separately affordable charges defeat the same allowance together exactly when either one exceeds the balance left by the other.
+
+## split_bill
+
+[Statement and proof in Rocq](Receipts.v#L82) · [Use on p.35](../paper/how-deep.md#34-can-i-leave-you-my-answer)
+
+At allowance $6396526521$, each of $3548124247$ and $5744627519$ fits alone. Together they leave $-2896225245$.
+
+## same_allowances
+
+[Statement and proof in Rocq](Receipts.v#L88) · [Use on p.38](../paper/how-deep.md#37-when-is-it-safe-to-forget)
+
+Equal remaining allowances for each candidate and test give identical lists after any common further charges.
+
+## future_decoder
+
+[Statement and proof in Rocq](Receipts.v#L100) · [Use on p.38](../paper/how-deep.md#37-when-is-it-safe-to-forget)
+
+A single answer function works for each attained message exactly when histories sharing that message agree on every allowed continuation.
+
+## later_choice
+
+[Statement and proof in Rocq](Receipts.v#L114) · [Use on p.99](../paper/which-ten.md#will-you-give-me-the-factor-or-the-interval)
+
+Two histories with the same present answer need different messages if one common later choice gives different answers.
+
+## present_table
+
+[Statement and proof in Rocq](Receipts.v#L121) · [Use on p.38](../paper/how-deep.md#37-when-is-it-safe-to-forget)
+
+If every future answer depends only on the present answer and the new input, reporting the present answer suffices. Each attained present answer then has one table of future answers.
+
+## three_suffice
+
+[Statement and proof in Rocq](Receipts.v#L143) · [Use on p.37](../paper/how-deep.md#36-three-messages-while-the-desk-is-open)
+
+For the rule $u\lor w\lor(v\land z)$, sending whether $u$ holds and, only if it fails, whether $v$ holds, suffices for every later $w,z$.
+
+## three_required
+
+[Statement and proof in Rocq](Receipts.v#L148) · [Use on p.37](../paper/how-deep.md#36-three-messages-while-the-desk-is-open)
+
+For $u\lor w\lor(v\land z)$, early pairs $(0,0),(0,1),(1,0)$ must receive distinct messages. The two possible later pairs $(0,0),(0,1)$ already force this.
+
+## seven_rule
+
+[Statement and proof in Rocq](Receipts.v#L162) · [Use on p.36](../paper/how-deep.md#35-were-the-receipts-really-that-expensive)
+
+A rule triggered by any of 38, 40, 41, 42, 43 or by the pair 39 and 44 fails to trigger on exactly three selections of these seven places.
+
+## count_invert
+
+[Statement and proof in Rocq](Observations.v#L8) · [Use on p.3](../paper/which-ten.md#what-does-the-l-series-count)
+
+At a fixed good prime the trace determines the group order and conversely. Equal traces at two primes give orders differing by the difference of the primes.
+
+## count_keep
+
+[Statement and proof in Rocq](Observations.v#L14) · [Use on p.15](../paper/which-ten.md#4-two-groups-of-order-492)
+
+Keeping the group order fixed forces a change of trace equal to the change of prime.
+
+## prime_square
+
+[Statement and proof in Rocq](Observations.v#L19) · [Use on p.6](../paper/start-at-the-other-end.md#5-make-the-signal-from-the-curve)
+
+With a common trace $a$, moving from prime $p$ to $q$ changes the square-index coefficient $a^2-p$ by $p-q$ and the power trace $a^2-2p$ by $2(p-q)$.
+
+## two_sheets
+
+[Statement and proof in Rocq](Observations.v#L24) · [Use on p.3](../paper/how-deep.md#2-what-went-with-the-paper)
+
+The second grid preserves the squared length of every displacement on the first. Its horizontal stops have exactly the coordinates $25t$ for integer $t$.
+
+## paired_residues
+
+[Statement and proof in Rocq](Observations.v#L34) · [Use on p.71](../paper/which-ten.md#i-kept-the-point-i-lost-the-addition)
+
+Knowing $2i+j$ and $j$ modulo eight determines $i$ modulo four. Adding four to $i$ preserves both readings.
+
+## nested_promises
+
+[Statement and proof in Rocq](Observations.v#L43) · [Use on p.73](../paper/which-ten.md#how-many-promises-must-i-remember)
+
+In a list of integer requirements, one residue modulo a multiple of every modulus suffices if its representative meets every requirement.
+
+## protected_entries
+
+[Statement and proof in Rocq](Observations.v#L54) · [Use on p.24](../paper/which-ten.md#what-would-one-failed-lift-tell-us)
+
+If eight protected entries must remain, an image promised to have size four or sixteen has size sixteen.
+
+## endpoint_sign
+
+[Statement and proof in Rocq](Observations.v#L58) · [Use on p.36](../paper/which-ten.md#what-did-the-discriminant-forget)
+
+Two signs with product $+1$ determine each other even if neither sign is fixed in advance.
+
+## move_pair
+
+[Statement and proof in Rocq](Observations.v#L62) · [Use on p.33](../paper/which-ten.md#where-does-the-minus-sign-come-from)
+
+If the secret labels are bits, changing both by the same bit preserves their sum modulo two and changing just one reverses it.
+
+## doubled_residue
+
+[Statement and proof in Rocq](Observations.v#L68) · [Use on p.56](../paper/which-ten.md#what-if-we-have-to-keep-47-fixed)
+
+If twice each of two residues agrees modulo eight, the residues coincide or differ by four. Both cases occur.
+
+## isolate_by_tests
+
+[Statement and proof in Rocq](Observations.v#L86) · [Use on p.19](../paper/which-ten.md#can-a-finite-set-of-primes-see-the-whole-rank)
+
+A list isolates a specified admissible candidate exactly when every rival fails some retained test, for a finite list with decidable tests and candidate equality.
+
+## essential_test
+
+[Statement and proof in Rocq](Observations.v#L109) · [Use on p.40](../paper/which-ten.md#can-we-strike-out-a-prime)
+
+If a rival fails just one test, any selection isolating the target must retain that test.
+
+## keep_candidates
+
+[Statement and proof in Rocq](Observations.v#L123) · [Use on p.15](../paper/how-deep.md#14-keep-the-date)
+
+For tests applied separately to each candidate, remembering the full surviving set preserves every later intersection.
+
+## no_common_lift
+
+[Statement and proof in Rocq](Observations.v#L130) · [Use on p.45](../paper/which-ten.md#which-difference-reaches-16)
+
+A common reply cannot determine an entry if two different entries give it. Even a continuation of each entry cannot be chosen from that reply if the continuation must project back to it.
+
+## sandwiched
+
+[Statement and proof in Rocq](Observations.v#L137) · [Use on p.57](../paper/which-ten.md#what-permits-us-to-stop)
+
+Once the witnessed and permitted sets agree, any intermediate set of answers agrees with both.
+
+## equal_changes
+
+[Statement and proof in Rocq](Observations.v#L147) · [Use on p.3](../paper/start-at-the-other-end.md#2-use-the-three-weights-again)
+
+Adding the same amount to two readings preserves their difference. Every pair with the same difference arises this way.
+
+## slope_site
+
+[Statement and proof in Rocq](Observations.v#L152) · [Use on p.9](../paper/start-at-the-other-end.md#8-move-the-meeting-place)
+
+For a gap $tx$ at site $x$, knowing it at one nonzero site determines $t$. At zero all slopes agree.
+
+## meeting_site
+
+[Statement and proof in Rocq](Observations.v#L157) · [Use on p.95](../paper/which-ten.md#what-if-one-critic-gets-all-three-files)
+
+A straight and a curved change $d$ and $d'+Ct$ with $d\ne d'$ and $C\ne0$ meet at a nonzero request.
+
+## scale_area
+
+[Statement and proof in Rocq](Observations.v#L165) · [Use on p.13](../paper/how-deep.md#12-what-else-comes-in-pairs)
+
+Multiplying a proposed generator by four multiplies the two-by-two Gram determinant by sixteen, which can exactly replace a missing factor of sixteen.
+
+## period_rival
+
+[Statement and proof in Rocq](Observations.v#L171) · [Use on p.1](../paper/start-at-the-other-end.md#start-at-the-other-end)
+
+A common period permits two distinct steps with identical records at every visit. With steps 1 and $1+m$ for period $m>0$, even their squares differ.
+
+## flip_two
+
+[Statement and proof in Rocq](Observations.v#L177) · [Use on p.68](../paper/which-ten.md#which-movements-are-forbidden)
+
+Knowing three bits whose sum modulo two is fixed, one can flip any two together and preserve the sum. Flipping all three reverses it.
+
+## grid_marks
+
+[Statement and proof in Rocq](Observations.v#L186) · [Use on p.5](../paper/how-deep.md#4-let-a-prime-tell-the-sheets-apart)
+
+A displacement on the second grid determines both counts. Modulo five, mapping the east and north steps to 2 and 1 kills both arrows, while 3 and 1 returns 3 and 1.
+
+## common_line
+
+[Statement and proof in Rocq](Observations.v#L193) · [Use on p.11](../paper/how-deep.md#10-four-receipts)
+
+For two marks $3i+j$ and $2i+j$ modulo five, vanishing of both forces each coefficient to vanish modulo five.
+
+## shared_offset
+
+[Statement and proof in Rocq](Observations.v#L198) · [Use on p.31](../paper/how-deep.md#30-can-you-write-the-review-before-i-choose-again)
+
+If the same number is added to two readings modulo seven, their difference still determines the signed move in $[-2,1]$. Independent changes need not preserve it.
+
+## opposite_step
+
+[Statement and proof in Rocq](Observations.v#L204) · [Use on p.49](../paper/which-ten.md#keep-one-ordinate)
+
+If two residues are opposite both before and after the same step, twice the step is zero modulo the period.
+
+## common_bit
+
+[Statement and proof in Rocq](Observations.v#L209) · [Use on p.54](../paper/which-ten.md#who-moves-first)
+
+A shared bit can be removed from a sum modulo two by adding it once more. If the changes are independent, the same sum allows either first bit.
+
+## four_in_two
+
+[Statement and proof in Rocq](Observations.v#L217) · [Use on p.64](../paper/which-ten.md#what-else-will-fit-in-one-bit)
+
+If two possible authors can each give either answer with the same visible record, one further bit cannot identify both the author and the answer.
+
+## masked_bit
+
+[Statement and proof in Rocq](Observations.v#L229) · [Use on p.96](../paper/which-ten.md#may-i-promise-you-any-two-answers)
+
+Given the sum modulo two of three bits, knowing the last two recovers the first. If either added bit is free, both original bits fit.
+
+## clock_pair
+
+[Statement and proof in Rocq](Observations.v#L239) · [Use on p.7](../paper/which-ten.md#from-signs-back-to-points)
+
+Two positions modulo 18 and 20 can come from one integer exactly when their parities agree.
+
+## pair_label
+
+[Statement and proof in Rocq](Observations.v#L248) · [Use on p.29](../paper/which-ten.md#which-of-the-four-moves)
+
+If the entries for a mark are exactly two specified choices, a bit that differs on them resolves the entry.
+
+## two_coordinates
+
+[Statement and proof in Rocq](Observations.v#L259) · [Use on p.34](../paper/which-ten.md#what-does-19-decide)
+
+For a linear reading $x_2y_3+x_3y_2$ modulo two, agreement against both coordinate vectors is equivalent to agreement against every pair.
+
+## unit_probe
+
+[Statement and proof in Rocq](Observations.v#L270) · [Use on p.14](../paper/start-at-the-other-end.md#13-put-the-third-page-of-steins-curve-away)
+
+For an even fifth gap $K+Cx^2/2$ the difference from the value at zero vanishes at $x=1$ exactly when $C=0$. At $x=0$ every $C$ gives the same value.
+
+## coarse_enough
+
+[Statement and proof in Rocq](Observations.v#L275) · [Use on p.17](../paper/how-deep.md#16-which-class-went-missing)
+
+All pairs of bits and just those ending in zero give identical first coordinates. A request ending in one separates the two sets.
+
+## force_both
+
+[Statement and proof in Rocq](Receipts.v#L176) · [Use on p.30](../paper/start-at-the-other-end.md#29-may-i-keep-just-two-frequencies) · [The two indispensable tests](../clients/SevenSlips.v)
+
+If two trials are each rejected by just one test and those tests differ, every selection preserving both rejections must keep both tests. The client uses the single receipts 38 and 42. The indices of their only rejecting tests are 81 and 26, counting minus tests before plus tests. It also checks the choice of these two tests on all 128 continuations.
+
 ## Use the proofs
 
 Use Rocq 9.3.0 with its standard library. In a local file import the module and try a new interval.
@@ -533,6 +869,6 @@ Check printing_pairs.
 Check printing_separates.
 ~~~
 
-Run `./scripts/connections --use myfile.v` from the root. The script compiles in a temporary directory. The clients [ThreeVisits](../clients/ThreeVisits.v), [HalfStep](../clients/HalfStep.v), [Carry](../clients/Carry.v), [Listen](../clients/Listen.v), [Album](../clients/Album.v) and [Printing](../clients/Printing.v) are checked even without your file. The integer results are closed under the global context. The real results use the standard library's classical Dedekind reals. The audit reports dependent functional extensionality and `sig_forall_dec`. No experiment uses a decision procedure for equality of real numbers.
+Run `./scripts/connections --use myfile.v` from the root. The script compiles in a temporary directory. The clients [ThreeVisits](../clients/ThreeVisits.v), [HalfStep](../clients/HalfStep.v), [Carry](../clients/Carry.v), [Listen](../clients/Listen.v), [Album](../clients/Album.v), [Printing](../clients/Printing.v) and [SevenSlips](../clients/SevenSlips.v) are checked even without your file. The integer results are closed under the global context. The real results use the standard library's classical Dedekind reals. The audit reports dependent functional extensionality and `sig_forall_dec`. No experiment uses a decision procedure for equality of real numbers.
 
 For Lean run `lake build Client.Connections`. [Import the operations](Connections.lean) or change [the offer and the requested measurement](../clients/Client/Connections.lean). Lean uses exact integer units. The two systems check separate proofs. We compare the operations by hand and on common examples. Neither kernel verifies the translation into the other or the English. The source of the local periods, the height law, the numerical bounds and the analytic gap equation remains visible in the [ledger](../CLAIMS.md).

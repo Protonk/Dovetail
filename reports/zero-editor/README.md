@@ -1,6 +1,6 @@
 # Which factors may the editor erase?
 
-22 December 2026 · Local experiment · [Fixed inputs](inputs.md) · [Derivation and errors](arithmetic.md) · [Full results](ledger.txt) · [Deletion certificate](cuts.txt)
+22 December 2026 · [Seven further receipts and the three readings](seven.md) · [Fixed inputs](inputs.md) · [Derivation and errors](arithmetic.md) · [Full results](ledger.txt) · [Deletion certificate](cuts.txt)
 
 Erase the equation, the entire Euler product and every central zero from the reader's copy. Leave the conductor 234446. Hand over intervals on the positive half of the critical line. Each contains at least one zero of the original completed $L$-function. The editor can leave gaps anywhere and does not say how many entries are missing.
 
@@ -70,4 +70,4 @@ In a second experiment erase all factors throughout. Keeping the first 102 inter
 * [How much survives in the limit?](end/README.md) Under GRH, arbitrarily refined, exhausting observations of positive zeros with multiplicity suffice for each finite prefix, even with the centre erased. A separate infinite-record argument shows that deleting $o(T)$ ordinates to absolute height $T$ from each of two multisets cannot make different Euler products agree. No finite date is deduced from a promise about a limit. [First account](end/first.md)
 * [Which receipts?](depth/README.md) On the earlier one-factor protocol with four central witnesses, carefully selecting 17 out of 29 works. One ill-chosen deletion can fail. [First account](depth/first.md)
 
-These are three mathematical investigations, with access to earlier work. They are not blind reader trials. No manuscript has been changed. The finite eight-factor experiment does not identify the entire curve. The infinite result identifies its rational isogeny class, with the additional [Stein argument](../../notes/euler.md#with-the-conductor) needed for identification up to rational isomorphism in this example.
+These are three mathematical investigations, with access to earlier work. They are not blind reader trials. The investigations preceded the manuscript revisions. The finite eight-factor experiment does not identify the entire curve. The infinite result identifies its rational isogeny class, with the additional [Stein argument](../../notes/euler.md#with-the-conductor) needed for identification up to rational isomorphism in this example.

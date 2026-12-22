@@ -72,7 +72,7 @@ Take any word. Start counting again at the earlier of any two visits. On the fir
 $$
  (3i-4j)^2+(4i+3j)^2=25i^2+25j^2.
 $$
-The two cross terms have cancelled. This includes a visit to a place seen before. Trace one journey and turn the tracing until $A$ points along the other $A$. The whole drawing fits.
+The two cross terms have cancelled.[^two_sheets] This includes a visit to a place seen before. Trace one journey and turn the tracing until $A$ points along the other $A$. The whole drawing fits.
 
 **What must we put back?** A single dot will do. Mark the place one unit east of home. From the tip of $A$ the squared distance to that dot is 16 on one sheet and $2^2+4^2=20$ on the other. Neither traveller can stop on that dot.
 
@@ -99,6 +99,8 @@ python3 -B experiments/two_squares.py 3 -4
 ~~~
 
 For any two independent integer arrows use [`Dovetail.Depth.reaches`](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Depth.lean). It gives both divisibility tests, including the reverse implication.
+
+[^two_sheets]: The second grid preserves the squared length of every displacement on the first. Its horizontal stops have exactly the coordinates $25t$ for integer $t$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#two_sheets) · [Which Ten? p.1](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#which-ten) · [Other End p.11](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#10-before-you-show-me-anything-move-one-place)
 
 <!-- page -->
 
@@ -129,7 +131,7 @@ There are $uw=|ad-bc|$ classes. On both sheets the area of the square counted th
 
 ## 4. Let a prime tell the sheets apart
 
-Use $K$ for one step east and $T$ for one step north. Both are [rational points on a twist](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#11-can-we-keep-47-fixed). Put $d=118081$. The equation and the points are
+Use $K$ for one step east and $T$ for one step north. Both are [rational points on a twist](https://github.com/Protonk/Dovetail/blob/main/reports/keep47/README.md). Put $d=118081$. The equation and the points are
 $$
 \begin{aligned}
  Y'^2&=X'^3-3dX'^2-1264d^2X'+18496d^3,\\
@@ -157,9 +159,11 @@ To check the table, put $f(X)=X^3-3dX^2-1264d^2X+18496d^3$. With two distinct ab
 $$
  Z=l^2+3d-X-X_2,\qquad l(X-Z)-Y .
 $$
-For instance, at 43, doubling $U$ gives $(42,2)=-mK$. Doubling again gives $-U$. So the second sheet returns exactly $(mK,mT)$ while the first gives $(O,O)$.
+For instance, at 43, doubling $U$ gives $(42,2)=-mK$. Doubling again gives $-U$. So the second sheet returns exactly $(mK,mT)$ while the first gives $(O,O)$.[^grid_marks]
 
 Can two different pairs of counts give the same rational point? Even if we can rule that out, we will still have to ask whether every rational point occurs.
+
+[^grid_marks]: A displacement on the second grid determines both counts. Modulo five, mapping the east and north steps to 2 and 1 kills both arrows, while 3 and 1 returns 3 and 1. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#grid_marks) · [Which Ten? p.28](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#11-can-we-keep-47-fixed)
 
 <!-- page -->
 
@@ -292,7 +296,7 @@ For §7 we took five doublings, keeping both ends of the interval. On the curve 
 
 ## 9. How close could the next point be?
 
-Take rank two as an input on both curves. The proofs use [reductions and a cubic field bound](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#7-a-curve-we-can-finish-twice) on $C$ and a [descent](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#what-does-19-decide) on the twist. Both calculations are independent of the leading-coefficient formula. We shall have an occasion to cover up the second one.
+Take rank two as an input on both curves. The proofs use [reductions and a cubic field bound](https://github.com/Protonk/Dovetail/blob/main/notes/small.md#can-either-side-finish) on $C$ and a [descent](https://github.com/Protonk/Dovetail/blob/main/reports/keep47/pairing.md#consequences-for-the-rational-points) on the twist. Both calculations are independent of the leading-coefficient formula. We shall have an occasion to cover up the second one.
 
 Suppose every point other than $O$ has squared length at least $m>0$. This excludes torsion. It also puts a ceiling on $I$.
 
@@ -340,11 +344,13 @@ But $K,T,K+T$ give $(10,4),(15,13),(14,16)$. These are the three nonzero choices
 |7|3|1|$(2,1)$|$(0,2)$|$(1,4)$|
 |7|47|8|$(16,11)$|$(35,43)$|$(1,1)$|
 
-At 5, §4 gave $K=2T$ locally with $T$ of order five. Doubling leaves this relation intact. At 43 after multiplying by eight we have $3U,U$. That is why these two rows disagree. At 47 the relation $K=34T$ gives $34+1=0\bmod7$.
+At 5, §4 gave $K=2T$ locally with $T$ of order five. Doubling leaves this relation intact. At 43 after multiplying by eight we have $3U,U$. That is why these two rows disagree.[^common_line] At 47 the relation $K=34T$ gives $34+1=0\bmod7$.
 
 For each receipt **the same combination** would have to succeed at both primes. No line survives twice. We have all four receipts, so $I=1$. Every rational point on the twist has a unique expression $iK+jT$.
 
 Can we leave some of the receipts at home? That depends on the question we have agreed to answer.
+
+[^common_line]: For two marks $3i+j$ and $2i+j$ modulo five, vanishing of both forces each coefficient to vanish modulo five. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#common_line) · [Which Ten? p.40](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#can-we-strike-out-a-prime)
 
 <!-- page -->
 
@@ -354,9 +360,9 @@ On both curves the full $L$-function, including the bad factors, has order two a
 $$
  b=L''(E,1)/2 .
 $$
-This $b$ is also the [third gap between running integrals](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#6-how-many-passes), left less right. The [fifth gap](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#10-before-you-show-me-anything-move-one-place) has the form $K+Mt+bt^2/2$.[^fifth]
+For the [completed signal](https://github.com/Protonk/Dovetail/blob/main/notes/389.md), successive gaps of the running integrals have derivative equal to the preceding gap. The first two vanish, the third is $b$ by the moment formula. Hence the fifth is $K+Mt+bt^2/2$.[^fifth]
 
-[^fifth]: If two readings differ by $K+Mt+Ct^2/2$ at every $t$, applying the weights $1,-2,1$ to each at $x-h,x,x+h$ and subtracting gives $Ch^2$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#fifth)
+[^fifth]: If two readings differ by $K+Mt+Ct^2/2$ at every $t$, applying the weights $1,-2,1$ to each at $x-h,x,x+h$ and subtracting gives $Ch^2$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#fifth) · [Which Ten? p.26](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#can-the-coefficient-force-the-first-failure) · [Other End p.11](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#10-before-you-show-me-anything-move-one-place)
 
 For the two points we have been offered put
 $$
@@ -388,20 +394,22 @@ $$
  b=|\mathcal X|\cdot\operatorname{Reg}(E)\cdot\Omega\prod_p c_p,
  \qquad \frac bA=\frac{|\mathcal X|}{I^2}.
 $$
-If we use a pair of index four and leave out a factor of sixteen in $|\mathcal X|$, our two errors cancel exactly.
+If we use a pair of index four and leave out a factor of sixteen in $|\mathcal X|$, our two errors cancel exactly.[^scale_area]
 
 **What does the group measure?** Write $S_n$ for the $2^n$-Selmer group. Its entries pass the local tests for division by $2^n$. The rational points supply entries. The [Kummer sequence](https://antsmath.org/ANTSXV/papers/ANTS-XV_fisher.pdf#page=1) says what remains,
 $$
  0\longrightarrow E(\mathbb Q)/2^nE(\mathbb Q)
  \longrightarrow S_n\longrightarrow\mathcal X[2^n]\longrightarrow0 .
 $$
-Here brackets mean killed by the indicated integer. On our twist [the first descent](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#10-which-prime-sees-only-doubles) gives $|S_1|=16$. Rank two and trivial torsion give four rational classes. For every rational class exactly one entry is supplied, since two points give the same entry precisely when they differ by a double. Hence $|\mathcal X[2]|=4$. This count needs no leading-coefficient formula.
+Here brackets mean killed by the indicated integer. On our twist [the first descent](https://github.com/Protonk/Dovetail/blob/main/reports/three/descent.md#the-common-space) gives $|S_1|=16$. Rank two and trivial torsion give four rational classes. For every rational class exactly one entry is supplied, since two points give the same entry precisely when they differ by a double. Hence $|\mathcal X[2]|=4$. This count needs no leading-coefficient formula.
 
 **Could $|\mathcal X|$ tell us how many doublings it takes to kill the part of 2-power order?** The two squares in §3 object. Knowing the order of a group need not give its exponent.
 
 We get one more instrument. For elliptic curves the [Cassels–Tate pairing](https://arxiv.org/abs/math/9911267) is alternating and nondegenerate modulo the divisible subgroup. Under finiteness that subgroup is zero. Thus an element of maximal order $m$ pairs with some other element to give a value of order $m$ in $\mathbb Q/\mathbb Z$. Indeed the map to the character group is injective, so the character has order $m$. Its finite image is cyclic.
 
 The two elements span a copy of $(\mathbb Z/m)^2$. Test a relation by pairing with each in turn. Subtract a suitable combination of them from any element to cancel both pairings. This splits off the pair, leaving its orthogonal complement. Repeat there.
+
+[^scale_area]: Multiplying a proposed generator by four multiplies the two-by-two Gram determinant by sixteen, which can exactly replace a missing factor of sixteen. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#scale_area) · [Which Ten? p.34](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#what-does-19-decide) · [Other End p.9](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#8-move-the-meeting-place)
 
 <!-- page -->
 
@@ -414,7 +422,7 @@ $$
 $$
 The squares measured the index of the chosen movements in a grid. Here we have taken the locally admissible entries modulo the rational ones at each level. What ruled out the unpaired alternative was a pairing **on the obstruction group itself**.
 
-**Give me an entry at the first level.** How long can I keep producing a single entry at a higher level projecting to it? Write $W_n$ for the image of $S_n$ in $S_1$, and $R$ for the four rational classes in $S_1$. The [projection](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#what-would-one-failed-lift-tell-us) is induced by multiplication by $2^{n-1}$ on torsion. On rational classes it reduces a representative modulo doubles. Every rational class is still there.
+**Give me an entry at the first level.** How long can I keep producing a single entry at a higher level projecting to it? Write $W_n$ for the image of $S_n$ in $S_1$, and $R$ for the four rational classes in $S_1$. The [projection](https://github.com/Protonk/Dovetail/blob/main/reports/one/README.md#what-happens-if-we-keep-lifting) is induced by multiplication by $2^{n-1}$ on torsion. On rational classes it reduces a representative modulo doubles. Every rational class is still there.
 
 The Kummer sequences at the two levels give
 $$
@@ -449,7 +457,7 @@ You can begin on this page. I wrote three positive integers $I,s,k$ on a slip of
 
 The number I want you to recover is $2^{k+1}$. Call it the date. You might also like to recover the number I had just after squaring. Call this the order.
 
-I have four receipts. They bear the numbers 2, 3, 5 and 7. A receipt for 3 certifies that 3 does not divide $I$. All four claims are true. The stranger who will check my work knows only the three rules and the claims on the receipts you send. No other evidence travels. The stranger must allow every slip satisfying that information. A missing receipt tells the stranger nothing.
+I have four receipts. They bear the numbers 2, 3, 5 and 7. A receipt for 3 certifies that 3 does not divide $I$. All four claims are true. The stranger who will check my work knows only the three rules and the claims on the receipts you send. No other evidence travels. The stranger must allow every slip satisfying that information. A missing receipt tells the stranger nothing.[^keep_candidates]
 
 **Which receipts must go in the envelope if the stranger must recover the date?** Suppose you have to send the order as well.
 
@@ -471,6 +479,8 @@ python3 -B depth.py 13 19 --below 8 --exclude 3
 The columns are $I,s,k$, the ratio and the date. Give as many receipts as you like after `--exclude`. Try sending all four, then removing one at a time.
 
 If two slips give different dates, can they still give **exactly the same ratio**?
+
+[^keep_candidates]: For tests applied separately to each candidate, remembering the full surviving set preserves every later intersection. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#keep_candidates) · [Which Ten? p.40](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#can-we-strike-out-a-prime) · [Other End p.25](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#24-cross-out-just-one-request)
 
 <!-- page -->
 
@@ -516,13 +526,15 @@ $$
 $$
 The independent enclosure $(145,197)$ contains this interval. It does not certify the improvement.
 
-**Check the prediction.** In the [independent descent](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#what-does-19-decide) the first pairing vanishes and the second does not. The images have sizes $16,16,4$ as predicted. The group of elements of 2-power order in $\mathcal X$ is $(\mathbb Z/4)^2$. Its sixteen elements supply exactly the factor that pays for my change from $T$ to $4T$ in §11 of this paper.
+**Check the prediction.** In the [independent descent](https://github.com/Protonk/Dovetail/blob/main/reports/keep47/pairing.md#consequences-for-the-rational-points) the first pairing vanishes and the second does not. The images have sizes $16,16,4$ as predicted. The group of elements of 2-power order in $\mathcal X$ is $(\mathbb Z/4)^2$. Its sixteen elements supply exactly the factor that pays for my change from $T$ to $4T$ in §11 of this paper.
 
 We knew that calculation before asking for the date. Now withdraw rank equality, finiteness and the leading-coefficient formula. The descent still gives the date and rank two. With all four receipts we still have the generators. Under the formula, restoring the other two receipts fixes the order at sixteen and rules out an odd part. Neither that last exclusion nor the improved interval follows from the date alone.
 
-**May we stop testing replies at 8?** At 5 and 19 ask for $O$. At 13 ask for $(4,0)$. Every initial class that made it through 8 has a rational representative. Yet [2,048 entries through 16](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#13-back-to-13) can still give all three replies. At 32 none can.
+**May we stop testing replies at 8?** At 5 and 19 ask for $O$. At 13 ask for $(4,0)$. Every initial class that made it through 8 has a rational representative. Yet [2,048 entries through 16](https://github.com/Protonk/Dovetail/blob/main/reports/sol-13/readings.md#why-does-the-last-generation-have-so-many-children) can still give all three replies. At 32 none can.
 
-We asked when a class would be lost. The person who handed us three points has been waiting for a different date.
+We asked when a class would be lost.[^coarse_enough] The person who handed us three points has been waiting for a different date.
+
+[^coarse_enough]: All pairs of bits and just those ending in zero give identical first coordinates. A request ending in one separates the two sets. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#coarse_enough) · [Which Ten? p.41](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#13-back-to-13)
 
 <!-- page -->
 
@@ -546,7 +558,7 @@ Each halfway point equals its own negative $(x,-x-y)$ locally. The double is non
 
 Only the endpoints are 70 apart. Both put us halfway round both clocks. Either gives $35^2$ units. [Kit](https://github.com/Protonk/Dovetail/blob/main/reports/sol-20/clock/reply-2.md) moved the offer one place to the right. Now the tie is between $-34$ and $36$. We have lost the squared length as well.[^boundary]
 
-[^boundary]: If steps agree in the record exactly modulo $m>0$, the record determines $k^2$ throughout a nonempty integer interval $[a,b]$ precisely when $b-a<m$, or $b-a=m$ and $a=-b$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#boundary)
+[^boundary]: If steps agree in the record exactly modulo $m>0$, the record determines $k^2$ throughout a nonempty integer interval $[a,b]$ precisely when $b-a<m$, or $b-a=m$ and $a=-b$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#boundary) · [Which Ten? p.13](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#which-fourteen) · [Other End p.1](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#start-at-the-other-end)
 
 **Measure the journey.** For this departure write
 $$
@@ -596,7 +608,7 @@ Take integers $i<j$. Subtract the readings.
 $$
  q(j)-q(i)=(j-i)\big(b+c(i+j)\big).
 $$
-If $i+j\le0$ the second factor is less than $-197$. If $i+j\ge3$ it exceeds 172. At $i+j=2$ it exceeds 47 and $j-i$ is even. At $i+j=1$ its magnitude is between 69 and 78. Here $j-i$ is odd. The [closest pair](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#a-single-height) is therefore 0 and 1.
+If $i+j\le0$ the second factor is less than $-197$. If $i+j\ge3$ it exceeds 172. At $i+j=2$ it exceeds 47 and $j-i$ is even. At $i+j=1$ its magnitude is between 69 and 78. Here $j-i$ is odd. The closest pair is therefore 0 and 1.
 
 **Tell me an interval of width at most 64 containing the reading.** For $|k|\ge2$ we have $q(k)>20k^2$. The upper endpoint gives a finite list. Refine the six bounds, increasing the doublings and logarithm precision together. Discard a candidate when its interval misses yours. Every wrong one eventually goes. We can keep the last without deciding equality at an endpoint.
 
@@ -635,7 +647,7 @@ Try the subtraction of §18. A tie for two distinct integers $i,j$ requires $i+j
 | 7 | 132.743834 | 133.016375 |
 | 8 | 132.846007 | 132.914144 |
 
-At seven we still have to allow 133. At eight the number is more than $0.08$ from every integer. Since $c>125$, the readings at any two distinct integers are [separated by more than ten](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#a-change-of-departure). This uses the same six points. At stages seven and eight keep 66 and 68 leading bits, 19 and 20 terms of the logarithm series, and round the half-heights out to 13 and 14 decimal places before doubling them.
+At seven we still have to allow 133. At eight the number is more than $0.08$ from every integer. Since $c>125$, the readings at any two distinct integers are separated by more than ten. This uses the same six points. At stages seven and eight keep 66 and 68 leading bits, 19 and 20 terms of the logarithm series, and round the half-heights out to 13 and 14 decimal places before doubling them.
 
 ~~~sh
 python3 -B experiments/one_height.py --departure
@@ -671,7 +683,7 @@ $$
 $$
 Subtract. We get $|u+c(s-r)|\le10$. But $-u/c$ is more than $0.08$ from every integer and $c>125$. Thus at least one departure passes. The two failures were allowed different witnesses.
 
-**Which one shall we use?** For each linear coefficient $L$ [look for a single integer](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#choose-before-moving) $z$ giving
+**Which one shall we use?** For each linear coefficient $L$ look for a single integer $z$ giving
 $$
  L+cz<-5,\qquad L+c(z+1)>5 .
 $$
@@ -705,7 +717,7 @@ $$
 $$
 When $i+j\le-1$ this is at least $c-L$. When $i+j\ge1$ it is at least $c+L$. At sum zero the positive difference $j-i$ is even, hence at least two. So **the least of the three gaps is the least among all distinct integer positions.**[^three_gaps] For the two strips above the answers are six and three. A gap of exactly five fails the promise.
 
-[^three_gaps]: For a quadratic ruler with positive quadratic coefficient and an integer position $m$ whose reading is at most either neighbour, every gap between distinct integer positions exceeds a given real threshold if and only if all three pairwise gaps among $m-1$, $m$ and $m+1$ exceed that threshold. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#three_gaps)
+[^three_gaps]: For a quadratic ruler with positive quadratic coefficient and an integer position $m$ whose reading is at most either neighbour, every gap between distinct integer positions exceeds a given real threshold if and only if all three pairwise gaps among $m-1$, $m$ and $m+1$ exceed that threshold. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#three_gaps) · [Which Ten? p.89](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#will-a-digit-go-the-wrong-way) · [Other End p.15](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#14-which-two-visits-could-have-the-same-gap)
 
 **Try the old ruler on a new departure.** Keep the curve and $D$ from §17. Set $P=-3P_1$. The six bounds at five doublings give $-4<B<-3$ and $125<c<128$. We can keep $m=0$. The readings at steps $-1$ and $1$ have gap $2|B|$, between six and eight. The other two gaps exceed 121. Vera can certify staying here, even though the sufficient test in §20 fails at sum zero.
 
@@ -730,7 +742,7 @@ Adding $R$ shifts the argument of the ruler by one half. It keeps the quadratic 
 
 So the original test of §20 is now necessary as well as sufficient. On both walks all gaps exceed five precisely when $|B+cz|>5$ for every integer $z$.[^paired_gaps]
 
-[^paired_gaps]: Let $q$ be a quadratic ruler with positive quadratic coefficient $c$ and linear coefficient $b$. For a nonnegative threshold $d$, every gap between distinct integer positions exceeds $d$ on both $q$ and the ruler obtained by shifting its argument by one half if and only if $|b+cz|$ exceeds $d$ for every integer $z$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#paired_gaps)
+[^paired_gaps]: Let $q$ be a quadratic ruler with positive quadratic coefficient $c$ and linear coefficient $b$. For a nonnegative threshold $d$, every gap between distinct integer positions exceeds $d$ on both $q$ and the ruler obtained by shifting its argument by one half if and only if $|b+cz|$ exceeds $d$ for every integer $z$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#paired_gaps) · [Which Ten? p.78](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#16-can-eight-marks-replace-forty-rows) · [Other End p.16](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#15-keep-half-the-visits)
 
 Keep the three readings from §21 at the centre $m$. Since $-c\le L\le c$, the minimum of $|L+cz|$ over integer $z$ is the least of $c-L,c+L,|L|$. Sums less than $-1$ or greater than $1$ cannot improve it. Thus when you owe me separation on both grids, compare the two centre-to-neighbour gaps and half the outside gap with five. For readings $7,0,13$ these are 7, 13 and 3. The last comparison fails.
 
@@ -766,7 +778,7 @@ At eight doublings the calibration of §19 gives the following bounds in million
 
 In particular $10<v<c/6$. The difference of two possible readings with different $k$ is an integer multiple of $c$ plus $hv$ with nonzero integer $h$ of magnitude at most three. If the integer multiple is zero the magnitude exceeds ten. Otherwise it is at least $c-3v>10$. Thus even with arbitrary hidden $n$, all four classes are separated by more than ten.[^transport_separation]
 
-[^transport_separation]: Let $c,u,d$ be real with $d\ge0$ and let an integer $p$ satisfy $d<u+pc<c/6$. Among numbers $nc+ku$ with integers $n$ and $k$ from $-2$ through $1$, any two having different $k$ are separated by more than $d$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#transport_separation)
+[^transport_separation]: Let $c,u,d$ be real with $d\ge0$ and let an integer $p$ satisfy $d<u+pc<c/6$. Among numbers $nc+ku$ with integers $n$ and $k$ from $-2$ through $1$, any two having different $k$ are separated by more than $d$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#transport_separation) · [Which Ten? p.85](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#must-a-false-answer-come-along-when-i-double) · [Other End p.20](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#19-can-every-reading-be-false)
 
 <!-- page -->
 
@@ -776,7 +788,7 @@ Negating both signed gaps together leaves $|T|$ unchanged. With $n=0$, the movem
 
 Let $N$ be the allowed set of integers $n$. For two distinct movement coefficients $k,l$, the signed separation above already bounds the difference of two readings. To bound the sum, write it as $(n+m)c+(k+l)u$. When $k+l\ne0$, its absolute value exceeds ten by the same argument, since $|k+l|\le3$. When $k+l=0$, it exceeds ten provided $n+m\ne0$. These cases prove that the magnitudes for different movements are separated by more than ten precisely when $N$ contains no integer together with its negative.[^transport_absolute] Conversely, for $n,-n\in N$ the coefficients $1,-1$ give opposite readings and their magnitudes agree. Among residue classes the smallest modulus allowing such a promise is three. We could keep $n\equiv1\pmod3$ and hide the entire integer.
 
-[^transport_absolute]: Under the same bounds $d\ge0$ and $d<u+pc<c/6$ for an integer $p$, restrict $n$ to any set $N$ of integers. The magnitudes of $nc+ku$ for different $k$ from $-2$ through $1$ are separated by more than $d$ if and only if $N$ contains no integer together with its negative. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#transport_absolute)
+[^transport_absolute]: Under the same bounds $d\ge0$ and $d<u+pc<c/6$ for an integer $p$, restrict $n$ to any set $N$ of integers. The magnitudes of $nc+ku$ for different $k$ from $-2$ through $1$ are separated by more than $d$ if and only if $N$ contains no integer together with its negative. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#transport_absolute) · [Which Ten? p.85](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#must-a-false-answer-come-along-when-i-double) · [Other End p.18](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#17-keep-just-one-radius)
 
 **A mystery.** Take $A=M_0=P_1+P_2+5P_4$, where $P_4=(-7,25)$. Compare doubling $A$ with $B=2A+280R$. The orders of $R$ at 5, 11, 13, 17, 19 and 53 are $1,2,20,2,28,8$. Thus $B$ initially has the same six full replies as $2A$. Read the pair $(\ell,w)$ where $\ell=b-2a$ modulo eight is the mark of §22 and $w$ is the coefficient of $(0,17)$ modulo four at 53. The first departure gives $(0,1)$, the second $(0,2)$ and the shift $(4,0)$. Suppose a record admits a tie exactly when its pair $(\ell,w)$ belongs to the subgroup generated by $(0,1)$. Now change the generator to $(4,1)$. These two possible finite models would force respectively two moves or first staying and then moving. We have not identified either model as the actual perpendicular image.
 
@@ -829,7 +841,7 @@ I give you two numbers at $-r,r$, where $r>0$. I may have added the same unknown
 
 **May the errors differ a little?** Put $e_-,e_+$ for the two errors before the possible exchange. If the magnitude of their difference is bounded by $\delta$, the reported diagnostic differs from $|T|$ by at most $\delta/(2r)$.[^transport_error_bound] Enclose $|T|$ in the interval of radius $\delta/(2r)$ about the reported diagnostic, discarding any negative part. For exact reported numbers, the uniform tolerance for an interval of width at most ten is $\delta\le10r$. If the reported diagnostic itself has enclosure width $w$, the sufficient uniform condition is $w+\delta/r\le10$. These worst-case widths are attained away from zero.
 
-[^transport_error_bound]: For $r>0$, suppose a signed reported change equals $2rT+e_+-e_-$ or its negative. Dividing its magnitude by $2r$ differs from $|T|$ by at most $|e_+-e_-|/(2r)$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#transport_error_bound)
+[^transport_error_bound]: For $r>0$, suppose a signed reported change equals $2rT+e_+-e_-$ or its negative. Dividing its magnitude by $2r$ differs from $|T|$ by at most $|e_+-e_-|/(2r)$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#transport_error_bound) · [Which Ten? p.89](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#will-a-digit-go-the-wrong-way) · [Other End p.22](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#21-will-the-error-follow-us)
 
 Try a synthetic ruler using $c=126$, $u=-133c+14$, $n=280$, and either movement pair $(1,1)$ or $(0,1)$. Add $1+t^2$ to every reading. All the readings have changed, but their opposite-site diagnostic gives 52024 or 18536 at either radius 1 or 2.
 
@@ -910,7 +922,7 @@ Since $k$ is one of $-2,-1,0,1$, every nonsymmetric pair has height difference o
 
 At zero ask whether the next reading is higher or lower. A lower reading tells you to go right until the first upward step. An upward step tells you to look left until you find a downward step. Either search locates $m$, however far away it lies. What needed the improved lower bound for $v$? We have used only the upper one so far.
 
-[^digit_adjacent]: For a ruler $K+ct^2/4-pt/2$ at integer sites, suppose the errors in all differences of reported readings have magnitude at most $e\ge0$. If $|p|/2+e<c/4$, the reports strictly decrease up to zero and strictly increase thereafter. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#digit_adjacent)
+[^digit_adjacent]: For a ruler $K+ct^2/4-pt/2$ at integer sites, suppose the errors in all differences of reported readings have magnitude at most $e\ge0$. If $|p|/2+e<c/4$, the reports strictly decrease up to zero and strictly increase thereafter. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#digit_adjacent) · [Which Ten? p.89](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#will-a-digit-go-the-wrong-way) · [Other End p.23](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#22-move-the-marks-by-half-a-step)
 
 <!-- page -->
 
@@ -935,7 +947,7 @@ In the first two cases $n=133,-266$ respectively. Both meet the promise modulo t
 
 These are [direct counts on rational points](https://github.com/Protonk/Dovetail/blob/main/experiments/digit_counts.cpp). A reader receiving the actual lengths could separate the second and third rows at once. Our reader gets only the comparisons. Each recovered code identifies the two movement bits by the four-entry list in §23.
 
-[^digit_order]: For the same integer ruler and difference errors with $|p|/2+e<c/4$, if also $e<|p|$, then for every pair of integers $i<j$ the report at $i$ is smaller exactly when $i+j>0$ or both $i+j=0$ and $p<0$. No two distinct reports are equal. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#digit_order)
+[^digit_order]: For the same integer ruler and difference errors with $|p|/2+e<c/4$, if also $e<|p|$, then for every pair of integers $i<j$ the report at $i$ is smaller exactly when $i+j>0$ or both $i+j=0$ and $p<0$. No two distinct reports are equal. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#digit_order) · [Which Ten? p.90](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#which-part-did-you-multiply-by-eight) · [Other End p.22](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#21-will-the-error-follow-us)
 
 <!-- page -->
 
@@ -943,13 +955,13 @@ These are [direct counts on rational points](https://github.com/Protonk/Dovetail
 
 Return to Stein's original curve and the rational points $R,U$ of §23. Let $n$ be any signed integer. Begin with $A=O,B=nR$. Independently move either point by $U$ or stay. Every code $k=\eta-2\epsilon$ in $K=\{-2,-1,0,1\}$ is allowed. Form $X=B'-2A'=nR+kU$. Start at $8X$ and step by $-R$. Use adjacent digit comparisons to find the first upward edge.
 
-The calibration in [*Which Ten?*, Will a digit go the wrong way?](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#will-a-digit-go-the-wrong-way) gives $c>126$, $|8v-c|<9$ and error in each scaled difference less than $13.105$ (full logarithmic heights, natural units). It uses nine doublings and bounds the full-height tail by $8/4^9$. The logarithms use 70 leading bits, 21 odd terms and the geometric tail in that calculation. At site $M+t$ the next height change is $c(2t+1)/4-k(8v-c)/2$. Its magnitude exceeds $126/4-9=22.5$. Its sign is that of $2t+1$, even after rounding to counts. Bracket the sign change by doubling distances from zero, then bisect. This search halts at the actual turn
+The [calibration](https://github.com/Protonk/Dovetail/blob/main/CLAIMS.md#tuning-the-walk--21-december-2026) gives $c>126$, $|8v-c|<9$ and error in each scaled difference less than $13.105$ (full logarithmic heights, natural units). It uses nine doublings and bounds the full-height tail by $8/4^9$. The logarithms use 70 leading bits, 21 odd terms and the geometric tail in that calculation. At site $M+t$ the next height change is $c(2t+1)/4-k(8v-c)/2$. Its magnitude exceeds $126/4-9=22.5$. Its sign is that of $2t+1$, even after rounding to counts. Bracket the sign change by doubling distances from zero, then bisect. This search halts at the actual turn
 $$
 M=8(n-133k)+k=8n-1063k.
 $$
 For the next round set $n=M$ and start afresh at $O,MR$. We use the index of the turn. We need no identity $8X=MR$. Both bits are free again.
 
-Two instruments publish the old number and the new turn modulo seven, adding fixed unknown integers $a,b$ respectively. In *Seven Beats* they shared an origin. Here the origins can differ. Print the opening before choosing the move. Write the printed pair $(x_i,y_i)$ and put $d=b-a$ modulo seven. Since $M\equiv n+k$, the relations are
+Two instruments publish the old number and the new turn modulo seven, adding fixed unknown integers $a,b$ respectively. In *Seven Beats* they shared an origin. Here the origins can differ.[^shared_offset] Print the opening before choosing the move. Write the printed pair $(x_i,y_i)$ and put $d=b-a$ modulo seven. Since $M\equiv n+k$, the relations are
 $$
 y_i-x_i=d+k_i,\quad x_{i+1}=x_i+k_i,\quad y_{i+1}=y_i+k_{i+1}.
 $$
@@ -958,6 +970,8 @@ All reading arithmetic henceforth is modulo seven. There is no restriction on ho
 **The editor's contract.** Write a public review after the first round, before any more moves are chosen. Every reader of that review and the first printed pair must still admit all four first moves. A reader of the same review and only the second pair must always be able to name the second move. Both know the method and the rules. What do you write?
 
 Publish $y_1$. Set $n=x_1,a=0,b=y_1-x_1-k_1$ to construct a rival for any first move. The second reader subtracts $y_1$ from $y_2$ and reads the unique code in $K$.
+
+[^shared_offset]: If the same number is added to two readings modulo seven, their difference still determines the signed move in $[-2,1]$. Independent changes need not preserve it. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#shared_offset) · [Which Ten? p.91](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#can-you-hear-where-the-count-turned) · [Other End p.21](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#20-keep-the-instrument-and-change-the-walk)
 
 <!-- page -->
 
@@ -990,9 +1004,9 @@ python3 -B experiments/seven_review.py
 python3 -B experiments/seven_review.py --curve
 ~~~
 
-The first command tests all starting residues and triples of moves exactly. The second also finds both triples of turns by the calibrated adjacent comparisons of *Which Ten?*. No comparison across the minimum is required.
+The first command tests all starting residues and triples of moves exactly. The second also finds both triples of turns by the calibrated adjacent comparisons of §30. No comparison across the minimum is required.
 
-[^seven_review_close]: If a public review preserves all four possible first moves at every compatible first pair, and the review with any second pair determines the second move, then the review alone determines the first closing residue modulo seven. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#seven_review_close)
+[^seven_review_close]: If a public review preserves all four possible first moves at every compatible first pair, and the review with any second pair determines the second move, then the review alone determines the first closing residue modulo seven. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#seven_review_close) · [Which Ten? p.93](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#what-must-the-publisher-reveal) · [Other End p.24](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#23-the-editor-has-both-sheets)
 
 <!-- page -->
 
@@ -1019,9 +1033,9 @@ Both have second close zero. Insert zero moves after round two to fool any later
 
 Which day saw the first move and which supplied its proof? Bind Tuesday's note into Monday's volume and the privacy contract fails. For Alice and Bob a later certificate may date an earlier report. Both future amendments to their bounds must still be excluded.
 
-[^seven_review_gap]: Given a compatible first pair and a review preserving all four moves, two continuations share their second closing residue and their fourth printed pair while having different fourth moves. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#seven_review_gap)
+[^seven_review_gap]: Given a compatible first pair and a review preserving all four moves, two continuations share their second closing residue and their fourth printed pair while having different fourth moves. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#seven_review_gap) · [Which Ten? p.94](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#let-the-bookseller-change-the-binding)
 
-[^seven_review_recover]: For legal moves, knowing the previous closing residue determines the current move from the current closing residue. Knowing the initial closing residue and the next opening residue determines the permanent offset modulo seven. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#seven_review_recover)
+[^seven_review_recover]: For legal moves, knowing the previous closing residue determines the current move from the current closing residue. Knowing the initial closing residue and the next opening residue determines the permanent offset modulo seven. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#seven_review_recover) · [Which Ten? p.94](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#let-the-bookseller-change-the-binding) · [Other End p.24](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#23-the-editor-has-both-sheets)
 
 <!-- page -->
 
@@ -1048,6 +1062,114 @@ python3 -B experiments/printing.py
 ~~~
 
 There are three moves in every trial. Losing an outside move lets us conceal a close. Losing an inside move keeps the whole close in the review.
+
+<!-- page -->
+
+## 34. Can I leave you my answer?
+
+I am going home. You will take over at my desk. There are two names on a sheet of paper, A and B. I cross out a name as soon as any one of its accounts goes overdrawn. You must be able to tell me which names remain, even if nothing further arrives.
+
+I have already entered 37 receipts. There are seven more, numbered 38 to 44, in that order. The editor may withhold any of them. You know which number I had reached when I went home. You see only my message and the receipts that reach you later. You cannot ask for an earlier one. We agreed on the method before the editor made any choices.
+
+**I propose to send the list of names still on the paper.**
+
+Try one account. At 37, B has 6396526521 left. Receipt 39 costs 3548124247. Receipt 44 costs 5744627519. A can afford everything. With neither of these receipts, or with just one, B passes every other test as well. For this trial the editor retains no other receipt after 37.
+
+Take over just after 39. I send you both names. I might have had 39. I might have been given nothing. On your last day 44 arrives. What will you write?[^split_bill]
+
+Try sending a single bit telling you whether I received 39. Test it against the two histories above. Now allow 38 through. This receipt alone rules out B on a different account. The bit about 39 still agrees on the empty history and the history containing only 38.
+
+**How many different messages will you need?** Price the method by the number of different messages it may send, whatever their length. You may choose a new method for each date of departure. Begin at 37. At that date a blank slip is enough. At 44 a list is enough.
+
+On the next page we shall check the seven receipts. You can try the question first with a simpler rule. Cross out B on any of 38, 40, 41, 42 or 43. Otherwise cross it out only when you have **both** 39 and 44. Leave A on the paper throughout.
+
+[^split_bill]: At allowance $6396526521$, each of $3548124247$ and $5744627519$ fits alone. Together they leave $-2896225245$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#split_bill) · [Which Ten? p.99](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#will-you-give-me-the-factor-or-the-interval) · [Other End p.29](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#28-what-can-one-interval-pay-for)
+
+<!-- page -->
+
+## 35. Were the receipts really that expensive?
+
+Take the original curve $y^2+xy=x^3-x^2-79x+289$ with conductor 234446. Hide the equation from the reader. Give away the traces $-6,-6,-8$ at 13, 17, 19. In the [file](https://github.com/Protonk/Dovetail/blob/main/reports/zero-editor/positive.txt) the integer $k$ on line $i$ promises a positive zero ordinate of the completed function in $(k,k+1)/10^6$. Its number $i$ identifies the receipt. It tells us nothing about missing zeros.
+
+Here are the two surviving assignments after the first 37 lines. Use prime order $2,3,5,7,11,13,17,19$.
+$$
+ \mathrm A=(-1,-3,-4,-5,-6,-6,-6,-8),\qquad
+ \mathrm B=(-1,-3,-3,-4,-6,-6,-6,-8).
+$$
+They are candidates for a reader using integral Hasse bounds, multiplicative reduction at 2 and the [explicit formula tests](https://github.com/Protonk/Dovetail/blob/main/reports/zero-editor/arithmetic.md). Under modularity and GRH each of the 98 totals is a sum of nonnegative weights. Charge a lower bound per receipt and its reflection. The allowance is an upper bound for the total less all charges already made. With $t$ the ordinate, the weights are
+$$
+ (t/9)^2\left(\frac{\sin(t/9)}{t/9}\right)^6(1\pm\cos(jt/20)),\qquad 1\le j\le49 .
+$$
+They vanish at the centre. Round allowances up and charges down in units of $10^{-12}$. Equality passes. From here on two columns suffice.
+
+| | Plus 32 | Minus 26 |
+|---|---:|---:|
+| B at 37 | 55788433282 | 6396526521 |
+| 38 | 61052504461 | 6974144 |
+| 39 | 48911588158 | 3548124247 |
+| 40 | 27463696089 | 10746166804 |
+| 41 | 13229709341 | 14383365093 |
+| 42 | 400985886 | 13120502094 |
+| 43 | 580927407 | 8271780607 |
+| 44 | 1428667220 | 5744627519 |
+
+Check the rule on the previous page.[^seven_rule] Among the other tests none excludes B with 39 alone or 44 alone. With all seven, A still has at least 49470847334 on every account. The [integer check](https://github.com/Protonk/Dovetail/blob/main/clients/SevenSlips.v) starts from the 98 rows of allowances and charges. No assumption about the existence of a second curve is needed.
+
+[^seven_rule]: A rule triggered by any of 38, 40, 41, 42, 43 or by the pair 39 and 44 fails to trigger on exactly three selections of these seven places. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#seven_rule) · [Which Ten? p.98](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#how-much-did-the-thirty-seventh-line-say) · [Other End p.30](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#29-may-i-keep-just-two-frequencies)
+
+<!-- page -->
+
+## 36. Three messages while the desk is open
+
+Leave just after 39. A single receipt among 38 and 40 through 43 rules out B. Mark $u$ if any such receipt has arrived before you hand over the desk, $w$ if one arrives later. Mark $v$ for 39 and $z$ for 44. The editor can still withhold any of them. Keep three slips in a drawer.
+
+| I send | What I saw | If you receive only 44 | If you receive nothing |
+|---|---|---|---|
+| White | Nothing | A, B | A, B |
+| Grey | Just 39 | A | A, B |
+| Black | 38, with or without 39 | A | A |
+
+Any two rows differ somewhere on the right. If I sent the same message on both, the editor could make that choice for you.[^three_required] We have to distinguish all three.
+
+For a reader going home after 40, 41, 42 or 43, add any receipt from 40 through that date to the reasons for sending black. The two columns on the right are still available. So are the three early histories.
+
+**Read the slip.** A black slip settles the matter. So does any of 40 to 43 that reaches you. Failing those, cross out B exactly when I sent grey and you have 44.[^three_suffice] You can even hand the desk on again. If you receive 42, change grey to black. If nothing arrives by 43, what must you leave for the last reader?
+
+| Last number considered | 37 | 38 | 39 | 40 | 41 | 42 | 43 | 44 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Minimum messages | 1 | 2 | 3 | 3 | 3 | 3 | 3 | 2 |
+
+At 38 tell me whether you saw 38. At 44 tell me whether B remains. At both cuts, seeing 38 alone and seeing nothing give different verdicts even with nothing to follow. The [enumeration](https://github.com/Protonk/Dovetail/blob/main/reports/zero-editor/seven.txt) keeps every selection, including the empty one.
+
+**Why does the price fall?** At 43 two readers who agree about both names can still disagree tomorrow. At 44 there is no tomorrow in this contract. Extend the file and the last column will need another proof. Already on the original file line 45 exists. We chose when to end the game.
+
+[^three_required]: For $u\lor w\lor(v\land z)$, early pairs $(0,0),(0,1),(1,0)$ must receive distinct messages. The two possible later pairs $(0,0),(0,1)$ already force this. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#three_required) · [Which Ten? p.99](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#will-you-give-me-the-factor-or-the-interval) · [Other End p.30](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#29-may-i-keep-just-two-frequencies)
+
+[^three_suffice]: For the rule $u\lor w\lor(v\land z)$, sending whether $u$ holds and, only if it fails, whether $v$ holds, suffices for every later $w,z$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#three_suffice) · [Which Ten? p.99](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#will-you-give-me-the-factor-or-the-interval) · [Other End p.30](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#29-may-i-keep-just-two-frequencies)
+
+<!-- page -->
+
+## 37. When is it safe to forget?
+
+Here is a rule for another desk. Agree which histories can reach it, which later requests are permitted and what answer must be returned. Suppose the same requests are available after each history. Include the request to stop now.
+
+Give each history one row. In each column record its answer to one possible continuation. Two histories may share a message exactly when their entire rows agree.[^future_decoder]
+
+To see necessity, give the reader a column where the answers differ. For sufficiency, send the name of the row. In a finite table, number the distinct rows in order of first appearance. The new reader looks up the entry under the actual later request. This proves that the number of distinct rows is the minimum. It works just as well if a later request consists of many observations. In an infinite table the equivalence of rows alone supplies no algorithm for recognizing it.
+
+**What can we keep without building that table?** Keep the remaining allowance on each test for each surviving name. Give the new reader the same rules for pricing later receipts. Subtract their charges and strike out names on a negative balance.[^same_allowances] Struck names never come back. With a public cut the later receipts are fresh. If we permit the editor to bring back an old one, we must also guard against spending it twice.
+
+**Return to the four receipts of §14.** Each claim excludes slips independently. If you retain the entire list of possible slips you can apply any further such exclusion directly.[^present_table] The list of dates alone could forget which slip supplied a date. On the seven receipts even the entire list of surviving names can forget a payment.
+
+In these calculations a negative balance dates the exclusion in a stipulated order of release. The arithmetic that licenses the receipt can arrive much later. The [producer](https://github.com/Protonk/Dovetail/blob/main/experiments/zero_producer.py) used sign $+1$, centre 1, step $1/48$, 1024 fractional bits and outward bounds for the series, grid and alias tails. No endpoint remained unresolved. The reader used no information from the omitted zeros beyond nonnegativity.
+
+The first time you wrote A may have been the very first day. The first time you could safely cross out B may have been the very last. Which of those dates did your message keep?
+
+[^future_decoder]: A single answer function works for each attained message exactly when histories sharing that message agree on every allowed continuation. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#future_decoder) · [Which Ten? p.73](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#how-many-promises-must-i-remember) · [Other End p.30](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#29-may-i-keep-just-two-frequencies)
+
+[^same_allowances]: Equal remaining allowances for each candidate and test give identical lists after any common further charges. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#same_allowances) · [Which Ten? p.99](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#will-you-give-me-the-factor-or-the-interval) · [Other End p.30](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#29-may-i-keep-just-two-frequencies)
+
+[^present_table]: If every future answer depends only on the present answer and the new input, reporting the present answer suffices. Each attained present answer then has one table of future answers. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#present_table) · [Which Ten? p.73](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#how-many-promises-must-i-remember) · [Other End p.30](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#29-may-i-keep-just-two-frequencies)
 
 <!-- page -->
 

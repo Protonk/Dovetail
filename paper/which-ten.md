@@ -38,7 +38,7 @@ Put $R=P_3-3P_2$. Do the additions in the four small groups, writing $O$ for the
 
 Start at $-5P_1-10P_3$. Its record is $(O,O,O,(7,7))$. Add $2R$. Only the reply at 13 changes. Step ten brings you back to $O$ at 13. Could I have been taking eleven steps at a time?[^replay]
 
-[^replay]: If positions agree in the record exactly modulo ten, changing the integer step $k$ to $11k$ preserves every reply. For the same ruler $q(t)=a+bt+ct^2$ it multiplies $q(0)-2q(10k)+q(20k)$ by 121. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#replay)
+[^replay]: If positions agree in the record exactly modulo ten, changing the integer step $k$ to $11k$ preserves every reply. For the same ruler $q(t)=a+bt+ct^2$ it multiplies $q(0)-2q(10k)+q(20k)$ by 121. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#replay) · [Other End p.1](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#start-at-the-other-end) · [How Deep? p.18](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#17-which-way-did-i-go)
 
 Now start at $3P_1-7P_2+P_3-5P_4$. This gives the affirmative answer. Add $2R$ again.
 
@@ -101,7 +101,7 @@ Adding 13 gives no further direction among these sums. Could another rational po
 $$
 a_p=p-N_p=p+1-\#C(\mathbb F_p).
 $$
-At 17, for example, $a_{17}=17-23=-6$. This count enters the Euler factor $(1-a_p p^{-s}+p^{1-2s})^{-1}$. Which classes at 17 occur together with a given class at 13 does not enter either factor separately.
+At 17, for example, $a_{17}=17-23=-6$. This count enters the Euler factor $(1-a_p p^{-s}+p^{1-2s})^{-1}$. Which classes at 17 occur together with a given class at 13 does not enter either factor separately.[^count_invert]
 
 **The conjecture.** Form the product over $p\nmid 2\Delta_{\mathrm{cub}}$, where $\Delta_{\mathrm{cub}}$ is the discriminant of the short cubic. Continue it analytically from $\operatorname{Re}s>3/2$ and call the result $L_{\mathrm W}$. Put $\rho=\operatorname{ord}_{s=1}L_{\mathrm W}(C,s)$. The prize question asks whether for every elliptic curve over $\mathbb Q$
 $$
@@ -127,6 +127,8 @@ These changes preserve the order of vanishing. Later coefficients can change. In
 **What follows from 17?** [The theorem on Wiles's p.4](https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf#page=4) gives $r=\rho$ if $\rho=0$ or 1. The two classes $A,B$ and the count at 3 give $r\ge2$, excluding both cases. Hence $L(E,1)=L'(E,1)=0$. The next two rows increase the rank bound. The theorem stops here.
 
 Return now to 13. We can prove exactly which ten points occur, even if we know nothing about derivatives or upper bounds for the rank.
+
+[^count_invert]: At a fixed good prime the trace determines the group order and conversely. Equal traces at two primes give orders differing by the difference of the primes. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#count_invert) · [Other End p.6](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#5-make-the-signal-from-the-curve) · [How Deep? p.35](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#34-can-i-leave-you-my-answer)
 
 <!-- page -->
 
@@ -257,7 +259,7 @@ $$
 
 Each permitted record occurs exactly once in these ranges. This is uniqueness of the four indices for the record. Adding a multiple of $180V$ gives further rational points with the same record. The number of records is $24\cdot10\cdot180=43200$. Every three replies can be completed since each sign occurs equally often at the remaining prime. This proves Theorem 1.
 
-Ask for $O$ at 17, 5 and 11 and $(7,3)$ at 13. Start with all indices zero. At 13 we need the point of order two, so we want $\ell\equiv10\bmod20$ while $\ell\equiv0\bmod18$. Take $90V$. Replacing $(7,3)$ by $(5,10)$ changes just the sign. No adjustment can give it.
+Ask for $O$ at 17, 5 and 11 and $(7,3)$ at 13. Start with all indices zero. At 13 we need the point of order two, so we want $\ell\equiv10\bmod20$ while $\ell\equiv0\bmod18$. Take $90V$.[^clock_pair] Replacing $(7,3)$ by $(5,10)$ changes just the sign. No adjustment can give it.
 
 **Which points must the correction work on?** Ask for a prescribed record at the first three places. We have constructed one point $M$ for it. To complete the record at 13 we need only correct $M$. Even if someone else hands us a different point with the same first three replies, we may put it aside and start from $M$.
 
@@ -266,6 +268,8 @@ In [`Dovetail.JointImage`](https://github.com/Protonk/Dovetail/blob/main/Dovetai
 **Where was the opening tour?** At all four primes $54V$ and $2R$ agree. At 13 the step is $(6,8)$. Thus the opening uses every third step in a cycle of length ten.
 
 There are three counts here. Keeping just one sign at 17 gives **8 sign patterns**. Restoring the second bit there gives **16 classes** in $R_I(E)$. Restoring the points gives $16\cdot6\cdot5\cdot9\cdot10$ **records**. The choice of root 12 matters precisely because it reads $B$ and forgets $A$.
+
+[^clock_pair]: Two positions modulo 18 and 20 can come from one integer exactly when their parities agree. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#clock_pair) · [Other End p.1](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#start-at-the-other-end) · [How Deep? p.18](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#17-which-way-did-i-go)
 
 <!-- page -->
 
@@ -477,7 +481,7 @@ reduces to $O$ at all four earlier primes. At 19 it reduces to $(8,4)$ of order 
 
 Walking by $2R$ alone reaches only 70. At 19 its reduction is $(8,7)$, the negative of $(8,4)$. The periods 10 and 14 share a factor of two.[^sampling] To reach all the pairs from either starting point, use $2R+H$ to change only 13 and $H$ to change only 19.
 
-[^sampling]: If positions agree in the record exactly modulo $m>0$, visits $0,h,2h$ for an integer $h>0$ distinguish integer steps exactly modulo $m/\gcd(m,h)$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#sampling)
+[^sampling]: If positions agree in the record exactly modulo $m>0$, visits $0,h,2h$ for an integer $h>0$ distinguish integer steps exactly modulo $m/\gcd(m,h)$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#sampling) · [Other End p.1](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#start-at-the-other-end) · [How Deep? p.18](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#17-which-way-did-i-go)
 
 **Can we see this relation by reciprocity too?** One multiplier is
 $$
@@ -525,7 +529,7 @@ For the four original signs the norm of $\mathfrak n$ is 3 modulo 4, so $e=1$. F
 
 ## 4. Two groups of order 492
 
-This comparison is exploratory. The [reader who proposed the example](https://github.com/Protonk/Dovetail/tree/main/reports/which-ten) inspected the columns of signs, then chose two fourth primes with cyclic groups of equal order. One column was required to be independent of the first three and the other to be their sum. The trace $a_p=p+1-\#E(\mathbb F_p)$ and the prime labels stay visible. Write a minus sign as 1.
+This comparison is exploratory. The [reader who proposed the example](https://github.com/Protonk/Dovetail/tree/main/reports/which-ten) inspected the columns of signs, then chose two fourth primes with cyclic groups of equal order. One column was required to be independent of the first three and the other to be their sum. The trace $a_p=p+1-\#E(\mathbb F_p)$ and the prime labels stay visible.[^count_keep] Write a minus sign as 1.
 
 | Prime | Order | $a_p$ | Root | Bits on the same four points |
 |---:|---:|---:|---:|:---:|
@@ -553,6 +557,8 @@ All five groups are cyclic. This can be checked by exhibiting an element whose m
 | 2 | $q$ | $P_2$ | $P_3$ |
 
 The odd primary parts are full. The last line supplies the kernel of reduction modulo 2 on $C_2^3\times C_4$. The binary columns give image sizes 16 and 8. Why does every triple occur even in the smaller image? Its equation is $x_1+x_2+x_3+x_4=0$. Whichever place we leave out, solve for its bit. The same size would not suffice. The equation $x_1+x_2+x_3=0$ would already prevent half the triples at the first three places. With 467 all 492 completions occur, giving 22,730,400 records. With 487 there are 246 per triple, giving 11,365,200. All proper projections agree after identifying the cyclic groups. Which Frobenius data distinguish the two columns? We return to this in §8.
+
+[^count_keep]: Keeping the group order fixed forces a change of trace equal to the change of prime. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#count_keep) · [Other End p.6](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#5-make-the-signal-from-the-curve) · [How Deep? p.35](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#34-can-i-leave-you-my-answer)
 
 <!-- page -->
 
@@ -652,7 +658,7 @@ $$
 * If the action is transitive, count pairs $(\sigma,Q)$ with $\sigma Q=Q$. Each stabilizer has size one quarter of the group order, so there are as many pairs as group elements. The identity occurs four times. Some element must therefore occur zero times.
 * Otherwise the orbits have sizes two and two. The two kernels of the actions on the pairs are proper subgroups. Their union misses an element. Indeed if neither contains the other, multiply an element exclusive to each. An element outside both interchanges the members of both pairs.
 
-By Chebotarev choose a good odd unramified prime with Frobenius in this fixed-point-free conjugacy class. The four halves reduce bijectively to the geometric halves there, compatibly with Frobenius, since multiplication by two is finite étale on the good model. None is rational over $\mathbb F_p$. Choose one such prime for each of the finitely many nonzero classes. Their union gives an injective map, as required.
+By Chebotarev choose a good odd unramified prime with Frobenius in this fixed-point-free conjugacy class. The four halves reduce bijectively to the geometric halves there, compatibly with Frobenius, since multiplication by two is finite étale on the good model. None is rational over $\mathbb F_p$. Choose one such prime for each of the finitely many nonzero classes. Their union gives an injective map, as required.[^isolate_by_tests]
 
 We used actual halves. On $y^2=x^3+x$ the halves of $(0,0)$ have $x=\pm1$ but $y^2=\pm2$. Looking only for rational abscissas would miss the obstruction.
 
@@ -664,6 +670,8 @@ We used actual halves. On $y^2=x^3+x$ the halves of $(0,0)$ have $x=\pm1$ but $y
 | For some $S$, $\lvert R_S(C)\rvert\ge 2^{\rho+t_C}$ | $\rho\le r$ |
 
 The proof allows $S$ to depend on $C$. It supplies no test for when the largest image has been seen. Given $P$ known to be a non-double, testing successive primes terminates. For a double this prime search runs forever. Divisibility itself is decidable. For $P\ne O$ solve the duplication quartic for rational abscissas, test the ordinates and double the candidates. The identity is already a double.
+
+[^isolate_by_tests]: A list isolates a specified admissible candidate exactly when every rival fails some retained test, for a finite list with decidable tests and candidate equality. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#isolate_by_tests) · [Other End p.31](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#30-can-i-ask-for-any-prime) · [How Deep? p.15](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#14-keep-the-date)
 
 <!-- page -->
 
@@ -822,7 +830,9 @@ Now $x\mapsto B_n(x,V)$ vanishes on $R_d$ and reads $1,0$ on $U,V$. There are ex
 
 **A test in both directions.** While all sixteen remain, a single entry decides whether there is a decrease. A 1 at $(U,V)$ forces one. A 0 means that the entire form vanishes and all sixteen pass again. The hypothesis about rational points matters. On [the twist by 409](https://github.com/Protonk/Dovetail/blob/main/reports/one/pair.txt) the first form is nonzero, yet $U,V$ are both rational classes and only the zero class occurs at 17.
 
-**Try letting $V$ through.** Suppose $R_d=\langle S,T,V\rangle$ with $S,T$ as on the preceding page. The row selected by $S,T$ still vanishes on every rational class since it vanishes on $V$. Yet all sixteen must lift forever. A decrease would leave room for only four of the eight rational classes. This is a possibility in the linear algebra. We have exhibited no twist with this rational image.
+**Try letting $V$ through.** Suppose $R_d=\langle S,T,V\rangle$ with $S,T$ as on the preceding page. The row selected by $S,T$ still vanishes on every rational class since it vanishes on $V$. Yet all sixteen must lift forever. A decrease would leave room for only four of the eight rational classes.[^protected_entries] This is a possibility in the linear algebra. We have exhibited no twist with this rational image.
+
+[^protected_entries]: If eight protected entries must remain, an image promised to have size four or sixteen has size sixteen. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#protected_entries) · [How Deep? p.14](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#13-how-deep)
 
 <!-- page -->
 
@@ -972,7 +982,7 @@ Take three more readings in the same way. As in §10 the last column tests $P_1,
 | 31 | 9 | $(3,0)$ | 0011 |
 | 19 | 3 | $(14,0)$ | 0100 |
 
-All three rows read 1 on $U,V$ and 0 on $L$. For a lift $Z$ of $L$ write $m_p(Z)=c_p(Z)H_p$. Record the three bits in table order. Each triple gives **one pair of opposite lifts**. Indeed there are sixteen lifts. The joint kernel of the rows in $W$ is $\{0,L\}$, and
+All three rows read 1 on $U,V$ and 0 on $L$. For a lift $Z$ of $L$ write $m_p(Z)=c_p(Z)H_p$. Record the three bits in table order. Each triple gives **one pair of opposite lifts**.[^pair_label] Indeed there are sixteen lifts. The joint kernel of the rows in $W$ is $\{0,L\}$, and
 $$
 2Z=j(L),\qquad Z+j(L)=-Z .
 $$
@@ -994,6 +1004,8 @@ $$
 we can keep 47 by a rational translation exactly when $U$ is rational. We can keep 113 exactly when $V$ is rational. We are asking about the point we add. Neither endpoint has been assumed rational.
 
 Why these two triples? In the triple, adding $2(T-K)$ changes only 233. Adding $2K$ changes only 31. With the rational points already in hand we can therefore bring any lift to one of these two pairs. We shall prove that no rational point can take us between them.
+
+[^pair_label]: If the entries for a mark are exactly two specified choices, a bit that differs on them resolves the entry. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#pair_label) · [How Deep? p.5](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#4-let-a-prime-tell-the-sheets-apart)
 
 <!-- page -->
 
@@ -1131,9 +1143,11 @@ $$
 \langle\zeta,\bar w\rangle=1/2,\qquad B_2(L,w)=1 .
 $$
 
-**Move the sign.** Each individual character in the table depends on how we scale the tangent form. Multiply $\ell_6$ by 7. At $d$ the ratio is now a square. At 7 we have introduced one odd valuation and $d\equiv5\bmod7$ is nonsquare. Dropping 7 in this calculation would give the wrong answer.
+**Move the sign.** Each individual character in the table depends on how we scale the tangent form. Multiply $\ell_6$ by 7. At $d$ the ratio is now a square. At 7 we have introduced one odd valuation and $d\equiv5\bmod7$ is nonsquare. Dropping 7 in this calculation would give the wrong answer.[^move_pair]
 
 **Change the test.** Replace 6 by $-5$ and take $A=(-112,6,21,-3)$. The determinant is still $34^2d$ but the polar value at $v_*$ is now 29571, a nonsquare. This time the product really is positive. We have just seen that the very same $D_0$ has no rational point.
+
+[^move_pair]: If the secret labels are bits, changing both by the same bit preserves their sum modulo two and changing just one reverses it. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#move_pair) · [Other End p.21](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#20-keep-the-instrument-and-change-the-walk) · [How Deep? p.31](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#30-can-you-write-the-review-before-i-choose-again)
 
 <!-- page -->
 
@@ -1157,7 +1171,7 @@ $$
 B_2(x,y)=x_2y_3+x_3y_2,\qquad
 B_2(x,V)=x_2+x_3,\qquad B_2(x,L)=x_2 .
 $$
-These last two are exactly the rows at 5 and 19. In fact $B_2(L,\cdot)$ is forced. It is the unique nonzero functional killing $K,T,L$. We [chose 19](https://github.com/Protonk/Dovetail/blob/beee1e8/reports/cancellation/eight.md#how-the-primes-were-chosen) to read this functional. If $X,Y$ are any signed lifts of $L$ with $Y-X=j(u)$, then $\overline{j(u)}=\bar u$ by the Kummer sequences. Hence
+These last two are exactly the rows at 5 and 19.[^two_coordinates] In fact $B_2(L,\cdot)$ is forced. It is the unique nonzero functional killing $K,T,L$. We [chose 19](https://github.com/Protonk/Dovetail/blob/beee1e8/reports/cancellation/eight.md#how-the-primes-were-chosen) to read this functional. If $X,Y$ are any signed lifts of $L$ with $Y-X=j(u)$, then $\overline{j(u)}=\bar u$ by the Kummer sequences. Hence
 $$
 \langle\bar X,\bar Y\rangle
 =\langle\bar X,\bar u\rangle
@@ -1179,6 +1193,8 @@ $$
 \frac{-425070586532}{411^2},\quad\frac{32223532}{3^2}.
 $$
 Start at $H+2(T'-K')$ and add $2(N-6T')$. The starting and ending points both reduce to $(5,10)$ at 47. The reply at 113 goes from $(69,-1)$ to $(69,1)$. The triple goes from $001$ to $000$, now with multiplier 7 at 19. This time both endpoints are rational. We assume no complex order on this twist.
+
+[^two_coordinates]: For a linear reading $x_2y_3+x_3y_2$ modulo two, agreement against both coordinate vectors is equivalent to agreement against every pair. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#two_coordinates) · [How Deep? p.13](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#12-what-else-comes-in-pairs)
 
 <!-- page -->
 
@@ -1225,11 +1241,13 @@ Cover the right endpoint of either interval. At slope $t$, if one displacement i
 
 By the quadratic formula the discriminant is the **square of the horizontal separation**. Both separations are 34. Sliding the lower interval eleven units to the right gives the upper one.
 
-Now ask for the sign at 19. Use $4x-6$ as in §3. On the lower interval the residues are 4 and 7, both squares. On the upper they are 10 and 13, both nonsquares. We could have tested just one endpoint on either line. The two residual points sum to $P$ and $s_{19}(P)=+1$ since $4-6\equiv17=6^2\bmod19$.
+Now ask for the sign at 19. Use $4x-6$ as in §3. On the lower interval the residues are 4 and 7, both squares. On the upper they are 10 and 13, both nonsquares. We could have tested just one endpoint on either line.[^endpoint_sign] The two residual points sum to $P$ and $s_{19}(P)=+1$ since $4-6\equiv17=6^2\bmod19$.
 
 **Try the horizontal.** The other abscissas are $-8,8$. At the first one $4x-6$ vanishes modulo 19. We have two ways out. Read 7 at the other endpoint, or take the derivative $h'(6)\equiv5$ at the first. Both are squares.
 
 Why should this change of sign on the original curve tell us anything about a tangent plane on the cover?
+
+[^endpoint_sign]: Two signs with product $+1$ determine each other even if neither sign is fixed in advance. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#endpoint_sign) · [Other End p.16](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#15-keep-half-the-visits) · [How Deep? p.25](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#24-tell-me-only-the-magnitude)
 
 <!-- page -->
 
@@ -1331,7 +1349,7 @@ First choose the list **before** I tell you which two rational classes fill 17. 
 
 Strike out 13. Take $R=\ker\lambda_{13}$. It still fills 17. Indeed any lift of a pair at 17 can be corrected by $V$ to make the bit at 13 zero. No other entry vanishes on this $R$. Its dimension is three, so there is just one nonzero linear form killing it.
 
-Strike out any other entry $f$ and do the same. Use whichever of $U,V$ gives 1. We need **all twelve readings** for this task. We could replace a prime by another giving the same reading.
+Strike out any other entry $f$ and do the same. Use whichever of $U,V$ gives 1. We need **all twelve readings** for this task.[^essential_test] We could replace a prime by another giving the same reading.
 
 Now I name one rational class above $(1,0)$. Within each row, adding $a$ changes its bit and adding $b$ leaves it alone. Six entries remain. I give you a second class above $(0,1)$. Three remain. Each remaining kernel contains the classes I gave you. So the same deletion argument proves necessity at every step. With the two classes in hand we need **exactly three**.
 
@@ -1352,6 +1370,8 @@ We counted possible subspaces. We have no realization theorem for them on twists
 **The weaker question.** Could $b_2(d)\ne0$ force at least one of the twelve primes to see only doubles? This asks exactly that $R_d\ne W$, or equivalently that $U,V$ cannot both be rational. On Stein's curve both are rational. An affirmative answer would suffice for the vanishing sought in §9. We have no such implication. Counting the candidates supplies no exclusion.
 
 What does the return of 13 in the third row allow us to say about the points themselves?
+
+[^essential_test]: If a rival fails just one test, any selection isolating the target must retain that test. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#essential_test) · [Other End p.25](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#24-cross-out-just-one-request) · [How Deep? p.15](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#14-keep-the-date)
 
 <!-- page -->
 
@@ -1523,7 +1543,9 @@ At 13, $Y_3$ gives the negative of the point given by $X_3$. Subtracting the fir
 
 Give me the same three replies through 16. Hand me $X_4$. At 13 it gives $4R=Q$. At 5 and 19 doubling the identity cosets still allows $O$. It works whichever row I used.
 
-Now **continue my entry**. Can you still hand me $X_4$?
+Now **continue my entry**. Can you still hand me $X_4$?[^no_common_lift]
+
+[^no_common_lift]: A common reply cannot determine an entry if two different entries give it. Even a continuation of each entry cannot be chosen from that reply if the continuation must project back to it. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#no_common_lift) · [How Deep? p.17](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#16-which-class-went-missing)
 
 <!-- page -->
 
@@ -1644,7 +1666,7 @@ Inclusion from $W$ multiplies a local representative by eight. On the second row
 $$
 m(\eta)=H,\qquad 2m(z)=m(i(b))=H .
 $$
-The two halves of $H$ are $(145,95)$ and $(145,168)$. Adding $H$ interchanges them. At the return we read
+The two halves of $H$ are $(145,95)$ and $(145,168)$. Adding $H$ interchanges them.[^opposite_step] At the return we read
 $$
 m(R^2z)=m(z),\qquad m(T^2z)=-m(z).
 $$
@@ -1654,6 +1676,8 @@ $$
 **Keep only abscissae.** Give $O$ its own mark. From the same start the first moves agree and both returns show 145. Take one more step. On the first row $2m=O$ since $a=\iota_{1,3}(P_2+L)$. We read $O$ or $H$. Two reflections restore the reading at move one. Two translations from there interchange $O$ and $H$.
 
 Which instruction must we give at move three?
+
+[^opposite_step]: If two residues are opposite both before and after the same step, twice the step is zero modulo the period. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#opposite_step) · [Other End p.16](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#15-keep-half-the-visits) · [How Deep? p.20](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#19-where-did-i-start)
 
 <!-- page -->
 
@@ -1793,25 +1817,27 @@ Try `criterion` and `opposite` in [`Dovetail.JointMoves`](https://github.com/Pro
 
 ## Who moves first?
 
-Choose the shifts for the card $0000$. The reviewer at 47 chooses a row and the reviewer at 233 a column. The entry is the only return compatible with that card and that pair. Label $P_1,P_2,P_3,P_4$ by $1,2,4,8$ and add labels bit by bit modulo two. Adding 2 to either label leaves the entry alone. Each cell therefore stands for four pairs.
+On card $0000$ let 47 choose a row and 233 a column. The entry gives the only possible return. Label $P_1,P_2,P_3,P_4$ by $1,2,4,8$ and add bit by bit modulo two. Adding 2 to either label leaves the return alone. Each cell stands for four pairs.
 
 ![Returns for the card 0000. Rows and columns are sorted by whether the review changes.](board.svg){width=100%}
 
-**Give each reviewer a list.** If any row can be used with any column, hold a column fixed. All permitted rows must give the same change at 47. Hold a row fixed and get the same restriction at 233. Conversely these restrictions suffice. Each of the four blocks gives eight choices apiece, or 64 pairs. These are the four maximal rectangles. If staying put must be possible, only the upper left one qualifies. For a card with odd sum exchange $R$ and $T$ throughout.
+**Give each reviewer a list.** If any row can meet any column, fix a column. All allowed rows must give the same change at 47. Fix a row to get the same restriction at 233. These conditions suffice. Each block is a maximal rectangle of $8\cdot8=64$ pairs. Only the upper left allows both to stay. For a card with odd sum exchange $R$ and $T$.
 
-**Let 47 go first.** Keep the option of staying put. Any of the sixteen shifts will do. Tell 233 just whether the shift changes the first comparison. Make the same change at 233. There are eight ways to do this for each first move. We may now allow all 128 pairs in the two $R$ blocks. If the second reviewer has only the message to go on, it must distinguish the two kinds of first move. Otherwise the same response would have to work for both.
+**Let 47 go first.** Allow all sixteen shifts, including staying put. Tell 233 just whether the first comparison changed. Match that change at 233 in any of eight ways. This allows all 128 pairs in the two $R$ blocks. The message must distinguish the two kinds of first move. Otherwise the same response would have to work for both.
 
 **When may we print?** Let the reviewers add 1 apiece. After both changes they may forget whether they moved. If we can go to press halfway through, the list includes $(1,0)$ as well as $(0,0)$. Either instruction fits. A promise to finish tomorrow cannot settle today's card.
 
-Try the [experiment](https://github.com/Protonk/Dovetail/blob/main/experiments/joint_moves.py). Add `1,0` to the list, then change the card. Ask for witnesses each time.
+Try adding `1,0` to the [list](https://github.com/Protonk/Dovetail/blob/main/experiments/joint_moves.py). Change the card. Ask for witnesses.
 
 ~~~sh
 python3 -B experiments/joint_moves.py --allow 0,0 1,1 --marks 0000 --play
 ~~~
 
-**Send the review itself.** Let 47 compare with $X$ and privately send $A=w_1$ to 233. Use $X+j(AP_1)$ there. Now $B=w_1+w_3+A=w_3$. Erase $A$ and the choice of reference. You need only $B,s,r$. Even $q$ can go.
+**Send the review itself.** Let 47 compare with $X$ and privately send $A=w_1$ to 233. Use $X+j(AP_1)$ there. Now $B=w_1+w_3+A=w_3$. Erase $A$ and the choice of reference. You need only $B,s,r$.[^common_bit] Even $q$ can go.
 
 What became of p.53? The pair $(0,P_1)$ is possible only when $w_1=1$. On every three-bit card choose $w_1,w_4$ freely, set $w_3=B$ and solve for $w_2$ as before. Try `--pass-review --marks 000`. Both values of the erased message still fit.
+
+[^common_bit]: A shared bit can be removed from a sum modulo two by adding it once more. If the changes are independent, the same sum allows either first bit. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#common_bit) · [How Deep? p.33](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#32-which-line-would-you-save-on-tuesday)
 
 <!-- page -->
 
@@ -1870,7 +1896,9 @@ On p.55 the exponent was zero. Keeping 47 fixed made it one. On the quotient by 
 
 **When can we still make the comparison at 13?** Back on 118081 compare the common reference $X+j(u)$ with $X$. Through 4 their local representatives differ by $2N$ modulo quadruples, for $N$ representing $u$. Double both representatives. This is well defined since $G_{13}$ is cyclic of order eight. The difference $4N$ is $(4,0)$ if $u_3=1$ and $O$ otherwise.
 
-By p.45 the doubled representative for $X$ is $(3,-2)$. The other is $(3,-2)$ or $(3,2)$. We need the relative sign. Inclusion through 8 keeps it. Through 16 both give $(4,0)$. We can still recover $X+j(u)$ from its full global image by injectivity as on p.47. The local reply at 13 has already lost the distinction.
+By p.45 the doubled representative for $X$ is $(3,-2)$. The other is $(3,-2)$ or $(3,2)$. We need the relative sign. Inclusion through 8 keeps it. Through 16 both give $(4,0)$.[^doubled_residue] We can still recover $X+j(u)$ from its full global image by injectivity as on p.47. The local reply at 13 has already lost the distinction.
+
+[^doubled_residue]: If twice each of two residues agrees modulo eight, the residues coincide or differ by four. Both cases occur. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#doubled_residue) · [Other End p.16](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#15-keep-half-the-visits) · [How Deep? p.26](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#25-what-does-the-measurement-oblige-me-to-disclose)
 
 <!-- page -->
 
@@ -1881,7 +1909,7 @@ $$
 J\subseteq I\subseteq H_n .
 $$
 
-**We may stop testing these records as soon as the two ends agree.** Every passing record now has a rational witness, obtained by adding the points in hand. Every rejected record is impossible. All later tests give the same answer. This argument requires no bound on $\mathcal X$. If the ends differ we may have missed a rational point, or we may have admitted an impossible record.
+**We may stop testing these records as soon as the two ends agree.**[^sandwiched] Every passing record now has a rational witness, obtained by adding the points in hand. Every rejected record is impossible. All later tests give the same answer. This argument requires no bound on $\mathcal X$. If the ends differ we may have missed a rational point, or we may have admitted an impossible record.
 
 On 118081 take just $T$. Through 16 exactly fifteen records remain outside $J$. They form the single coset
 $$
@@ -1906,6 +1934,8 @@ Doubling eventually kills the 2-part and permutes the odd part. Thus the eventua
 If $H_m/I$ has a nonzero odd part, equality with $I$ never comes. If $H_m/I$ has exponent $2^e>1$, the first equality with $I$ comes exactly at $m+e$. One step earlier the quotient still has a nonzero multiple by $2^{e-1}$. If $H_m=I$ we know only that equality came by $m$.
 
 Here $m=2$. Modulo $I$, the last two coordinates of $H_2$ run freely over $C_4\times C_8$ and determine the first by parity. Thus $e=3$. The last change comes at $2^{2+3}=32$. We could list all the rational records before lifting. What we have just dated is when we can admit **every Selmer class** and accept a record on the strength of its passing the test.
+
+[^sandwiched]: Once the witnessed and permitted sets agree, any intermediate set of answers agrees with both. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#sandwiched) · [Other End p.28](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#27-where-did-the-prime-go) · [How Deep? p.17](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#16-which-class-went-missing)
 
 <!-- page -->
 
@@ -2115,7 +2145,7 @@ w_1=\begin{cases}m&\text{for 47},\\ m+w_3&\text{for 233}.\end{cases}
 $$
 Choose $w_4$ freely and solve for $w_2$ from $s$. Both choices work.
 
-The replies for $R$ and $T$ must be disjoint if the reader can always tell the instruction. Each needs at least one reply. Each therefore uses up one whole reply. **Both writers still fit every answer**, even after the solution.
+The replies for $R$ and $T$ must be disjoint if the reader can always tell the instruction. Each needs at least one reply. Each therefore uses up one whole reply. **Both writers still fit every answer**, even after the solution.[^four_in_two]
 
 **Allow three replies.** Through 8 consult 13 and, if necessary, 47. Report which comparisons could have supplied the entry.
 
@@ -2130,6 +2160,8 @@ We learn the name whenever the comparisons differed. On agreement either writer 
 **Choose the writer in advance of the walk.** Withdraw 13. Announce a rule assigning a writer to each start. Whoever writes must enter their own comparison through 4. The reader gets just $m,A,s,r$, with $A$ obtained afresh through 8.
 
 Keep every start and both returns. **Every successful rule leaves $B$ in the book.** Suppose 47 writes on a disagreement. Add $6=P_2+P_3$ to the offset. This preserves $A,s$ and reverses $B$. On the new start either reviewer must write the old $A$. Exchange the instructions and even $r$ agrees. Conversely $m=B$ suffices. See `owes` in the [example](https://github.com/Protonk/Dovetail/blob/main/clients/Client/Anonymous.lean) for [`Dovetail.Anonymous`](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Anonymous.lean).
+
+[^four_in_two]: If two possible authors can each give either answer with the same visible record, one further bit cannot identify both the author and the answer. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#four_in_two) · [Other End p.24](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#23-the-editor-has-both-sheets) · [How Deep? p.37](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#36-three-messages-while-the-desk-is-open)
 
 <!-- page -->
 
@@ -2248,9 +2280,11 @@ D(q)=[u\ne v],\qquad F(q)=[u\ne -v].
 $$
 Reverse both units and both formulas survive. Reverse just one and they exchange jobs.
 
-Try three comparisons. With no protected places, $K,T,K+T$ give $011,101,110$ in the order $A,D,F$. Any two can be reversed together. All three cannot, since $A+D+F=0$.
+Try three comparisons. With no protected places, $K,T,K+T$ give $011,101,110$ in the order $A,D,F$. Any two can be reversed together.[^flip_two] All three cannot, since $A+D+F=0$.
 
 Try `criterion` and `clear` in [`Dovetail.Interchange`](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Interchange.lean). The [longer calculation](https://github.com/Protonk/Dovetail/blob/main/paper/interchange.md#how-many-comparisons-may-we-change-together) tests any number of comparisons and changes the twist.
+
+[^flip_two]: Knowing three bits whose sum modulo two is fixed, one can flip any two together and preserve the sum. Flipping all three reverses it. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#flip_two) · [How Deep? p.31](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#30-can-you-write-the-review-before-i-choose-again)
 
 <!-- page -->
 
@@ -2330,7 +2364,7 @@ Go back to 47 and 991. We can use them to inspect $Q$ even if I never promised t
 $$
 2i+j,\qquad j\pmod8 .
 $$
-Indeed $K=34T$ at 47 and $13K=O$ at 991. We can recover $i$ modulo four by subtracting and halving. That is all we need of $i$.
+Indeed $K=34T$ at 47 and $13K=O$ at 991. We can recover $i$ modulo four by subtracting and halving. That is all we need of $i$.[^paired_residues]
 
 **Cover both ordinates.** Write down just the abscissae, giving $O$ its own mark. Put $j=-2bi$ modulo eight. The two multiples now read $2(1-b)i$ and $-2bi$ in their respective units. Multiplication by odd $i$ leaves 0 and 4 alone and takes 2 to either 2 or 6. Those last two are negatives.
 
@@ -2356,6 +2390,8 @@ No exchange can keep 2833 fixed. In $45Q=iU+jV$ the first coefficient is odd. Ca
 | $b$ | 0 | 1 | 2 | 3 |
 |---|---|---|---|---|
 | Possible abscissae | 724, 1731 | 2358, 785 | 1767, 2361 | 2553, 338 |
+
+[^paired_residues]: Knowing $2i+j$ and $j$ modulo eight determines $i$ modulo four. Adding four to $i$ preserves both readings. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#paired_residues) · [How Deep? p.26](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#25-what-does-the-measurement-oblige-me-to-disclose)
 
 <!-- page -->
 
@@ -2425,9 +2461,11 @@ Conversely any common $z$ supplies $H(K-2zT)$ with $H=\operatorname{lcm}_p h_p$.
 
 **Keep a single congruence.** Begin with $0$ modulo one. All moduli are powers of two. Compare the two residues modulo the smaller modulus. If they differ, refuse. No further requirement can repair either refusal. Otherwise keep the congruence with the larger modulus.
 
-One requirement of largest modulus now answers every later question about existence. To build the point also keep $H$, initially one, taking the least common multiple with each new odd factor. The twelve selections on p.70 all start at modulus four. Two bits remember their requirement for every later question. A new promise can cost more.
+One requirement of largest modulus now answers every later question about existence.[^nested_promises] To build the point also keep $H$, initially one, taking the least common multiple with each new odd factor. The twelve selections on p.70 all start at modulus four. Two bits remember their requirement for every later question. A new promise can cost more.
 
 Use `merge_iff` and `keep_iff` in [`Dovetail.Promises`](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Promises.lean) once the congruences have been supplied.
+
+[^nested_promises]: In a list of integer requirements, one residue modulo a multiple of every modulus suffices if its representative meets every requirement. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#nested_promises) · [How Deep? p.38](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#37-when-is-it-safe-to-forget)
 
 <!-- page -->
 
@@ -2611,7 +2649,7 @@ L=b-2a\pmod8.
 $$
 The reading adds because both 16 and twice 20 are divisible by eight. Adding $R$ changes $(a,b)$ by $(1,2)$ and leaves $L$ unchanged. Every entry of $F$ has $L=0$. Adding $J$ changes the reading by four. Move on zero and the final reading is always nonzero.[^paired_exchange]
 
-[^paired_exchange]: For integer coordinates $a,b$, keep the residue of $b-2a$ modulo eight and add four to $b$ precisely when this reading is zero. The reading is unchanged by adding one to $a$ and two to $b$, and after the choice it is nonzero for every arrival. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#paired_exchange)
+[^paired_exchange]: For integer coordinates $a,b$, keep the residue of $b-2a$ modulo eight and add four to $b$ precisely when this reading is zero. The reading is unchanged by adding one to $a$ and two to $b$, and after the choice it is nonzero for every arrival. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#paired_exchange) · [Other End p.16](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#15-keep-half-the-visits) · [How Deep? p.23](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#22-may-i-keep-the-half-step-secret)
 
 The conclusion applies to arbitrary local pairs, hence to all rational arrivals. It allows more moves than the forty-row test. For example, the rational point $M_0=P_1+P_2+5P_4$ has coordinates $(0,0,1)$. Adding $M_0$ to any rational arrival changes only the forgotten $W$ coordinate.
 
@@ -2639,7 +2677,7 @@ $$
 $$
 The first gives $8\overline f(P_1)=0$. The second gives $4\overline f(P_1)=\overline f(J)\ne0$. Hence $\overline f(P_1)$ has order eight.[^eight_distinct] Its eight multiples are all distinct, so the ordinary marks on the eight rational arrivals $kP_1$ must differ. Eight are necessary and the preceding reading suffices.
 
-[^eight_distinct]: Suppose a reading on the integers has period eight, equality of readings persists under every common integer translation, and the readings at zero and four differ. Then the eight readings at integers zero through seven are pairwise distinct. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#eight_distinct)
+[^eight_distinct]: Suppose a reading on the integers has period eight, equality of readings persists under every common integer translation, and the readings at zero and four differ. Then the eight readings at integers zero through seven are pairwise distinct. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#eight_distinct) · [Other End p.15](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#14-which-two-visits-could-have-the-same-gap) · [How Deep? p.18](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#17-which-way-did-i-go)
 
 **Delete a mark.** Parity, or even the reading modulo four, identifies $O$ and $-J$. Staying at one and moving from the other would leave $O$. If we just keep the zero flag of $L$, both $P_1$ and $-P_1$ have nonzero labels. The flag of $P_1+P_1$ is nonzero and the flag of $P_1-P_1$ is zero. The two input flags agree across these two additions. Thus one bit suffices to give the instruction while failing the addition test.
 
@@ -2705,7 +2743,7 @@ L_k=L-2kc\pmod8,\qquad k=0,1,2,3.
 $$
 In the first case choose $2k=u$ modulo eight. In the second choose $4k=u$ modulo eight. In the third choose any $k$. The chosen reading vanishes on every element of $B$.[^four_marks] Each reading adds, is unchanged by adding $R$ and takes the shift $J$ to four. Moving on zero always produces a nonzero final reading. This rule avoids all ties exactly when the chosen reading vanishes on $B$.
 
-[^four_marks]: For a decidable subgroup $H$ of $(\mathbb Z/8)\times(\mathbb Z/4)$, the element $(4,0)$ lies outside $H$ if and only if some integer $k$ with $0\le k<4$ satisfies $l=2kw$ modulo eight for every $(l,w)$ in $H$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#four_marks)
+[^four_marks]: For a decidable subgroup $H$ of $(\mathbb Z/8)\times(\mathbb Z/4)$, the element $(4,0)$ lies outside $H$ if and only if some integer $k$ with $0\le k<4$ satisfies $l=2kw$ modulo eight for every $(l,w)$ in $H$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#four_marks) · [How Deep? p.26](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#25-what-does-the-measurement-oblige-me-to-disclose)
 
 Thus if **any rule using the full pair can avoid all ties, some additive eight-mark rule can too**. Conversely these readings are all obtained from the full pair, so success with any one gives a rule using the full pair. The finite subgroup has a membership table in classical mathematics. Determining membership for the actual group $B$ requires arithmetic evidence that we do not yet have.
 
@@ -2744,7 +2782,7 @@ An answer of move at the new reading $v$ excludes $v+s$ from $B$. An answer of s
 
 If $B$ has order four, its generator has first coordinate $2k$. The first answer rules out two of the four possibilities and the second rules out one of the remaining two. If $B$ has order two, either label of the chosen parity works and the second answer can be arbitrary. If $B$ consists of zero alone, all four labels work.[^read_four_marks]
 
-[^read_four_marks]: Let $H$ be a subgroup of $(\mathbb Z/8)\times(\mathbb Z/4)$. Suppose a rule moves on $H$ and stays on $H+(4,0)$. Read the rule at $(0,2)$. If it says move, take $k=0$ or $2$ according as the rule at $(0,1)$ says move or stay. Otherwise take $k=1$ or $3$ according as the rule at $(2,1)$ says move or stay. Then $l=2kw$ modulo eight for every $(l,w)$ in $H$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#read_four_marks)
+[^read_four_marks]: Let $H$ be a subgroup of $(\mathbb Z/8)\times(\mathbb Z/4)$. Suppose a rule moves on $H$ and stays on $H+(4,0)$. Read the rule at $(0,2)$. If it says move, take $k=0$ or $2$ according as the rule at $(0,1)$ says move or stay. Otherwise take $k=1$ or $3$ according as the rule at $(2,1)$ says move or stay. Then $l=2kw$ modulo eight for every $(l,w)$ in $H$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#read_four_marks) · [How Deep? p.26](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#25-what-does-the-measurement-oblige-me-to-disclose)
 
 Two successive answers are necessary in the worst case for extracting a valid label from an arbitrary supplied successful rule among the four cyclic abstract models, since each model requires a different label. Two queries fixed in advance cannot suffice in those models. At a reading with odd second coordinate, at least two of the four models leave the answer free. Four different labels require four disjoint nonempty sets of answer strings, so neither fixed query could leave any model a free answer. The readings with even second coordinate distinguish at most the parity of $k$. Three fixed questions at the three displayed departures suffice.
 
@@ -2765,7 +2803,7 @@ The second arrival is twice the first. The opposing actions have become the same
 
 Here is the general obligation. If one forbidden subgroup $H$ contains a class $x$ and another $H'$ contains $x+s$, then $nx$ belongs to $H$ for every integer $n$. Also $nx+ns$ belongs to $H'$. Since $2s=0$, the second subgroup requires a stay at $nx$ for odd $n$ and a move there for even $n$. The first always requires a move. Each of these actions is forced because neither subgroup contains $s$.[^exclusion_multiples]
 
-[^exclusion_multiples]: Let two subgroups $H,H'$ of $(\mathbb Z/8)\times(\mathbb Z/4)$ omit $s=(4,0)$. If $x\in H$ and $x+s\in H'$, then for every integer $n$ we have $nx\in H$ and $nx+(n\bmod2)s\in H'$, and their respective translates by $s$ lie outside those subgroups. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#exclusion_multiples)
+[^exclusion_multiples]: Let two subgroups $H,H'$ of $(\mathbb Z/8)\times(\mathbb Z/4)$ omit $s=(4,0)$. If $x\in H$ and $x+s\in H'$, then for every integer $n$ we have $nx\in H$ and $nx+(n\bmod2)s\in H'$, and their respective translates by $s$ lie outside those subgroups. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#exclusion_multiples) · [Other End p.20](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#19-can-every-reading-be-false) · [How Deep? p.26](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#25-what-does-the-measurement-oblige-me-to-disclose)
 
 **Will any two opposing answers do?** Take the subgroup consisting of zero alone. The speaker can say move at $x=(0,1)$ and stay at $2x$. Both answers are permitted because both choices there avoid zero. Another successful speaker can say stay at $x$ and also stay at $2x$. Opposite reports at $x$ have given us no forced answer at its double. Even adding $s$ to a free arrival need not reverse the answer.
 
@@ -2790,11 +2828,11 @@ Read across each row. In $G$, for every possible pair of answers, $a=2b+s$ and $
 
 Suppose $B$ is the actual forbidden subgroup. The chosen label $L_k=l-2kw$ vanishes on $B$ exactly when $s,b,a$ all lie outside $B$.[^exclusion_certificate] Each of these three classes has label four. To see sufficiency, suppose an element of $B$ has a nonzero label. Multiply it by an integer making its label four. The second coordinate of this multiple is 0, 1, 2 or 3. If it is 3, take its negative, which still has label four and has second coordinate 1. At second coordinates 0, 1 and 2, the only points with label four are $s,b,a$ respectively. So one of the three supposedly safe classes belongs to $B$.
 
-[^exclusion_certificate]: For a subgroup $H$ of $(\mathbb Z/8)\times(\mathbb Z/4)$, put $s=(4,0)$ and $b=(2k+4,1)$ for an integer $k$. The label $l-2kw$ modulo eight vanishes on all of $H$ if and only if $s$, $b$ and $2b+s$ all lie outside $H$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#exclusion_certificate)
+[^exclusion_certificate]: For a subgroup $H$ of $(\mathbb Z/8)\times(\mathbb Z/4)$, put $s=(4,0)$ and $b=(2k+4,1)$ for an integer $k$. The label $l-2kw$ modulo eight vanishes on all of $H$ if and only if $s$, $b$ and $2b+s$ all lie outside $H$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#exclusion_certificate) · [Other End p.18](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#17-keep-just-one-radius) · [How Deep? p.26](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#25-what-does-the-measurement-oblige-me-to-disclose)
 
 Suppose we already know $s\notin B$. The two answers need only give true exclusions at the classes they actually claim are safe. If $b$ and $a$ both belong to $B$, subtraction gives $a-2b=s\in B$. This is impossible.[^exclusion_at_most_one] Arithmetic rules out two false exclusions even when the speaker is entirely arbitrary. When a witness shows the selected $k$ fails, it follows from the preceding argument that precisely one exclusion is false. The relation alone cannot tell us which.
 
-[^exclusion_at_most_one]: If a subgroup $H$ of $(\mathbb Z/8)\times(\mathbb Z/4)$ omits $s=(4,0)$, then it cannot contain both $b$ and $2b+s$ for any $b$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#exclusion_at_most_one)
+[^exclusion_at_most_one]: If a subgroup $H$ of $(\mathbb Z/8)\times(\mathbb Z/4)$ omits $s=(4,0)$, then it cannot contain both $b$ and $2b+s$ for any $b$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#exclusion_at_most_one) · [How Deep? p.26](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#25-what-does-the-measurement-oblige-me-to-disclose)
 
 **Try move, move.** The classes claimed safe are $(4,2),(4,1)$. Both exclusions hold in the model $H_0$. In $H_1=\langle(2,1)\rangle$ the first exclusion is false. In $H_2$ the second is false. Thus either one alone is insufficient. More strikingly, in the subgroup generated by $s$ both reported exclusions hold, whichever two answers we get. No rule on the full pair succeeds there. The first condition $s\notin B$ is essential.
 
@@ -2847,9 +2885,9 @@ The integer 133 is the nearest integer to $-u/c$. The readings fall strictly to 
 
 **Change the departure.** Have the apparatus start at $8X$ and keep the step $-R$. Now the turn is at $M=8m+k$. The two answers become $-1$ and $-2$. Reduce $M+2$ modulo eight to the least nonnegative remainder, then subtract two.[^retune_recover] The result is $k$. Move at the first departure if it is negative, at the second if it is odd.[^retune_movements_recover] We even recover $n=(M-k)/8+133k$.
 
-[^retune_recover]: For every integer $n$ and movement coefficient $-2\le k\le1$, the centre $M=8(n-133k)+k$ recovers $k$ as $(M+2)\bmod8-2$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#retune_recover)
+[^retune_recover]: For every integer $n$ and movement coefficient $-2\le k\le1$, the centre $M=8(n-133k)+k$ recovers $k$ as $(M+2)\bmod8-2$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#retune_recover) · [Other End p.23](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#22-move-the-marks-by-half-a-step) · [How Deep? p.31](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#30-can-you-write-the-review-before-i-choose-again)
 
-[^retune_movements_recover]: For bits $\epsilon,\eta\in\{0,1\}$ and any integer transport $n$, the centre for $k=\eta-2\epsilon$ recovers the ordered pair $(\epsilon,\eta)$ by the sign and parity of the decoded coefficient. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#retune_movements_recover)
+[^retune_movements_recover]: For bits $\epsilon,\eta\in\{0,1\}$ and any integer transport $n$, the centre for $k=\eta-2\epsilon$ recovers the ordered pair $(\epsilon,\eta)$ by the sign and parity of the decoded coefficient. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#retune_movements_recover) · [How Deep? p.31](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#30-can-you-write-the-review-before-i-choose-again)
 
 <!-- page -->
 
@@ -2887,7 +2925,7 @@ Every adjacent comparison survives.[^tuned_minimum]
 
 **Find the turn.** Ask at zero. If up, ask at $-1,-2,-4,\ldots$ until down. If down, ask at $1,2,4,\ldots$ until up. Bisect the bracket. The first up starts at the bottom. This search halts for every integer $n$ under our promises.
 
-[^tuned_minimum]: Let $T=nc+ku$, $v=u+133c$ and $k=\eta-2\epsilon$ for bits $\epsilon,\eta$ and integer $n$. If $c>126$, $|8v-c|<9$ and the errors in all reported differences on $a+cj^2/4-4Tj$ are at most 14 in magnitude, the unique strict local minimum on the integers is $M=8(n-133k)+k$ and decodes to those bits. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#tuned_minimum)
+[^tuned_minimum]: Let $T=nc+ku$, $v=u+133c$ and $k=\eta-2\epsilon$ for bits $\epsilon,\eta$ and integer $n$. If $c>126$, $|8v-c|<9$ and the errors in all reported differences on $a+cj^2/4-4Tj$ are at most 14 in magnitude, the unique strict local minimum on the integers is $M=8(n-133k)+k$ and decodes to those bits. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#tuned_minimum) · [Other End p.23](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#22-move-the-marks-by-half-a-step) · [How Deep? p.29](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#28-can-the-bottom-survive-the-rounding)
 
 <!-- page -->
 
@@ -2922,7 +2960,7 @@ If $i+j\ne0$ its sign is that of $i+j$ and its magnitude is at least $c/4-v$. If
 
 The changed walk reveals which movements took place. It cannot tell us that following those instructions on every arrival would prevent a tie.
 
-[^both_scaled_order]: Let $0\le e<v$ and $v+e<c/4$. For any real $s\ge1$, two rulers $K+sc t^2/4+svt/2$ and $K'+sc t^2/4+svt$ at integer sites have identical complete order of reported readings, provided the errors in all differences of each set of reports have magnitude at most $e$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#both_scaled_order)
+[^both_scaled_order]: Let $0\le e<v$ and $v+e<c/4$. For any real $s\ge1$, two rulers $K+sc t^2/4+svt/2$ and $K'+sc t^2/4+svt$ at integer sites have identical complete order of reported readings, provided the errors in all differences of each set of reports have magnitude at most $e$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#both_scaled_order) · [Other End p.22](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#21-will-the-error-follow-us) · [How Deep? p.30](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#29-both-neighbours-are-higher)
 
 <!-- page -->
 
@@ -2951,9 +2989,9 @@ For any positive period $d$, the beat of the turn determines the movements for e
 
 **Then why take eight copies?** For a turn at $qm+k$, four copies would suffice for the integer calculation.[^retune_general_residue] At three, $3\cdot0+1=3\cdot1-2$. Try four on the actual walk with $k=-2$. At $4m+k$ we get $p=-2(4v-c)$. The next height change is $c/4-p/2=4v-3c/4<-30$ since $v<16$ and $c>126$. Even the digit count still goes down. Four beats suffice to report the turn. Four copies fail to put it there.
 
-[^turn_phase]: For any positive integer $d$, the residue of $8m+k$ modulo $d$ determines $k$ for every integer $m$ and $-2\le k\le1$ exactly when $4$ divides $d$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#turn_phase)
+[^turn_phase]: For any positive integer $d$, the residue of $8m+k$ modulo $d$ determines $k$ for every integer $m$ and $-2\le k\le1$ exactly when $4$ divides $d$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#turn_phase) · [Other End p.23](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#22-move-the-marks-by-half-a-step) · [How Deep? p.31](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#30-can-you-write-the-review-before-i-choose-again)
 
-[^retune_general_residue]: If $q\ge4$ is an integer, then $M=q m+k$ recovers every coefficient $k$ from $-2$ through $1$ as $(M+2)\bmod q-2$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#retune_general_residue)
+[^retune_general_residue]: If $q\ge4$ is an integer, then $M=q m+k$ recovers every coefficient $k$ from $-2$ through $1$ as $(M+2)\bmod q-2$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#retune_general_residue) · [How Deep? p.31](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#30-can-you-write-the-review-before-i-choose-again)
 
 <!-- page -->
 
@@ -2995,9 +3033,9 @@ Fix an attained review $m$. Two first histories with this review and the same se
 
 **Replace book two by book three.** The host of the third printing proposed a reprint. Whatever my first instruction was, I may give it twice more. Two identical instructions restore the original offset, so book three prints the same pair as book one. Anyone with the first pair and review can therefore call the procedure for book three on that very pair. It would solve book one, against the publisher's promise.[^reprint_third_impossible] Both continuations are permitted at publication. I need never write the other books.
 
-[^reprint_close_necessary]: Any public first review that preserves both first answers and lets the second reader recover the return for every continuation determines the first closing mark. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#reprint_close_necessary)
+[^reprint_close_necessary]: Any public first review that preserves both first answers and lets the second reader recover the return for every continuation determines the first closing mark. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#reprint_close_necessary) · [Other End p.24](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#23-the-editor-has-both-sheets) · [How Deep? p.32](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#31-could-you-send-a-different-review)
 
-[^reprint_third_impossible]: A public first review preserving both first answers cannot let the third reader recover the return for every continuation. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#reprint_third_impossible)
+[^reprint_third_impossible]: A public first review preserving both first answers cannot let the third reader recover the return for every continuation. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#reprint_third_impossible) · [How Deep? p.32](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#31-could-you-send-a-different-review)
 
 <!-- page -->
 
@@ -3018,13 +3056,13 @@ For an arbitrary review, privacy supplies a rival for the first row. The rival's
 
 **Kit asks for two lines from different books.** Keep just the second opening and the third close alongside the review. Try $0$ with $RRR$ or $RTT$. Both lines read zero in both histories. The same first history can have either continuation, so even giving the entire first file away would fail to settle the third return.
 
-[^reprint_fourth_impossible]: Even giving the fourth reader the second closing mark in addition to the public first review and the fourth pair cannot guarantee the fourth return while preserving both first answers. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#reprint_fourth_impossible)
+[^reprint_fourth_impossible]: Even giving the fourth reader the second closing mark in addition to the public first review and the fourth pair cannot guarantee the fourth return while preserving both first answers. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#reprint_fourth_impossible) · [How Deep? p.33](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#32-which-line-would-you-save-on-tuesday)
 
 <!-- page -->
 
-## What if one critic reads all three papers?
+## What if one critic gets all three files?
 
-An editor receives three independent files. Take every combination. We use the [two instruments](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#30-can-you-write-the-review-before-i-choose-again) of *How Deep?* and the [unrestricted rational gaps](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#23-the-editor-has-both-sheets) of *Start at the Other End*.
+An editor receives three independent files. Take every combination. In the second file a move adds its code on a seven-position dial. In the third, a quadratic gap has first unit change $d$ and second difference $C$. Starting the unit change at $t$ gives $d+Ct$. Use rational numbers throughout this file.
 
 | File | First reader sees | First mystery | Second reader sees |
 |---|---|---|---|
@@ -3040,9 +3078,11 @@ Give the first reader the right to **all sixteen combinations**. For every revie
 
 Fix two first records under the same review. Make both next binary marks zero by taking $e=s,f=r$ in each. Make the two new seven-beat openings agree by intersecting the two translates of $K$, then do the same for the closes. These choices fix both first moves and both new moves.
 
-If the first changes differ, use a straight sheet at $d$ and a curved sheet at $d'$ with curvature $C'\ne0$. The promised combinations supply them with our chosen first letters and moves. At $t=(d-d')/C'$ all the second observations now agree. The curvature verdicts disagree. Hence $d=d'$. Take two straight sheets at $t=1$ instead. Success forces equal $f$ and equal $j$, hence equal $r$ and equal $y$.
+If the first changes differ, use a straight sheet at $d$ and a curved sheet at $d'$ with curvature $C'\ne0$. The promised combinations supply them with our chosen first letters and moves. At $t=(d-d')/C'$ all the second observations now agree.[^meeting_site] The curvature verdicts disagree. Hence $d=d'$. Take two straight sheets at $t=1$ instead. Success forces equal $f$ and equal $j$, hence equal $r$ and equal $y$.
 
 The review alone determines $(r,y,d)$. No finite list of reviews suffices.
+
+[^meeting_site]: A straight and a curved change $d$ and $d'+Ct$ with $d\ne d'$ and $C\ne0$ meet at a nonzero request. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#meeting_site) · [Other End p.24](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#23-the-editor-has-both-sheets) · [How Deep? p.31](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#30-can-you-write-the-review-before-i-choose-again)
 
 <!-- page -->
 
@@ -3054,7 +3094,7 @@ You can still demand any letter and move together, any letter and curvature verd
 $$
  z=h+(s+e)+P(x+k)\pmod2 .
 $$
-The two new openings are already determined. At publication the editor can form this bit. The second reader gets both openings on paper, recovers $h$ and uses the two closes as before. We need no fifth gap measurement from the second reader!
+The two new openings are already determined. At publication the editor can form this bit. The second reader gets both openings on paper, recovers $h$ and uses the two closes as before.[^masked_bit] We need no fifth gap measurement from the second reader!
 
 Fix all the first readings and the review. Choosing $e,k$ leaves one required $h$. Choosing $k,h$ leaves one required $e$. Choosing $e,h$ prescribes a parity in $x+K$. Four consecutive positions on the seven-beat circle always include both parities, even across the join from 6 to 0. The first reader retains every promised pair. For either verdict at any $d$, take $C=h$ and linear coefficient $d-h/2$.
 
@@ -3073,7 +3113,118 @@ If two get the same review, put $f=r$ in each and choose new moves giving a comm
 python3 -B experiments/printing.py
 ~~~
 
-[Proof and tests](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#one-review-for-three-papers). This calculation lets the editor vary three files independently. It supplies no such freedom on one elliptic curve.
+The [calculation](https://github.com/Protonk/Dovetail/blob/main/clients/Printing.v) lets the editor vary three files independently. It supplies no such freedom on one elliptic curve.
+
+[^masked_bit]: Given the sum modulo two of three bits, knowing the last two recovers the first. If either added bit is free, both original bits fit. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#masked_bit) · [Other End p.24](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#23-the-editor-has-both-sheets) · [How Deep? p.32](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#31-could-you-send-a-different-review)
+
+<!-- page -->
+
+## 18. Which count can I rub out?
+
+At 5 I have written down how many points there are, including $O$. At 7 I have done the same. You may look at **one** of the two numbers. Which will tell you the other?
+
+Here are the rules. I used the curve on the first page. You may know both numbers already. Hand the question to a reader with no equation. Give the reader the conductor $234446$, the three traces
+$$
+ a_{13}=-6,\qquad a_{17}=-6,\qquad a_{19}=-8
+$$
+and some intervals on the positive half of the critical line. Each interval contains at least one zero of the original completed function $g$ of p.3, at $i\gamma$ with $\gamma$ in the interval. I have hidden all the other factors and everything at the centre. I can leave gaps anywhere.
+
+**What is on the reader's desk?** Use the [file of intervals](https://github.com/Protonk/Dovetail/blob/main/reports/zero-editor/positive.txt). Line $i$ gives an integer $k$ for the open interval $(k,k+1)/10^6$. The line number is for choosing the paper to send. It supplies no zero count.
+
+Start with lines 1 through 36. Keep every formal assignment passing the tests on the next page. We have not constructed a curve for each row. Only three trace columns vary. Every row has $a_2=-1$ and $a_3=-3$.
+
+| Row | $a_5$ | $a_7$ | $a_{11}$ | Points at 5 | Points at 7 |
+|---|---:|---:|---:|---:|---:|
+| A | $-4$ | $-5$ | $-6$ | 10 | 13 |
+| C | $-4$ | $-4$ | $-6$ | 10 | 12 |
+| D | $-4$ | $-4$ | $-5$ | 10 | 12 |
+| B | $-3$ | $-4$ | $-6$ | 9 | 12 |
+| E | $-3$ | $-4$ | $-5$ | 9 | 12 |
+
+Cover the first four columns. Suppose the number you uncovered at 5 was ten. What do you owe me at 7? Suppose you uncovered thirteen at 7 instead. Would your choice of column work on **every** row?
+
+**One more line.** Supply 37. Cross out C, D and E. Try the two questions again. There is a number you can already write down without lifting either cover.[^population_shift]
+
+[^population_shift]: For fixed primes, shifting two traces by the same amount preserves the difference of their point counts, and this is the only way to preserve it. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#population_shift) · [Other End p.27](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#26-can-i-make-the-signal-run-backwards) · [How Deep? p.35](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#34-can-i-leave-you-my-answer)
+
+<!-- page -->
+
+## How much did the thirty-seventh line say?
+
+At 36 learning **the actual thirteen** singled out A. Seeing twelve instead would have left both nine and ten possible at 5. Neither column was a rule for reading the other on the whole table.
+
+At 37 we have $(10,13)$ and $(9,12)$. The difference is three.[^population_pair] Either column now does the job on every surviving row. A reader trying to recover the difference alone can let me rub out both. At 36 row C still gave two.
+
+**How to cross out rows.** Use arithmetic traces. At good primes through 19 try every integer with $a_p^2\le4p$. At 2 try $\pm1$ since the conductor has valuation one there. Fix the three disclosed entries. For $w=j/20$ with $j=1,\ldots,49$ use both signs in
+$$
+ F_\pm(t)=(t/9)^2\left(\frac{\sin(t/9)}{t/9}\right)^6(1\pm\cos wt).
+$$
+Set $F_\pm(0)=0$. For each row compute the total it would give in [Bober's explicit formula, Lemma 2.1](https://msp.org/obs/2013/1-1/obs-v1-n1-p07-s.pdf#page=4). The Fourier support ends before $\log 23$ in angular units. Thus these eight columns give all prime contributions, including their powers in range. Assume modularity and GRH for each curve considered. Every omitted ordinate contributes a nonnegative amount. Spend twice a lower bound for each printed interval, once for each sign of the ordinate. Reject a row if this sum exceeds its upper allowance on **any** test.
+
+The [precise arithmetic](https://github.com/Protonk/Dovetail/blob/main/reports/zero-editor/arithmetic.md) rounds outwards in units of $10^{-12}$. In those units here is the smallest remaining allowance over the 98 tests after line 37. The sign names the test.
+
+| | A | B | C | D and E |
+|---|---:|---:|---:|---:|
+| Test | $-6$ | $-26$ | $+40$ | $+48$ |
+| Balance | $73123755503$ | $6396526521$ | $-59582218653$ | $-592665476$ |
+
+Run `python3 -B experiments/zero_seven.py` for the enumeration. The sign checks on the producing curve use the even completion, 1024 fractional bits, step $1/48$ and both tails. There are no unresolved endpoints. For a curve satisfying these hypotheses, a failed test excludes the entire row.
+
+[^population_pair]: The trace pairs $(-4,-5)$ and $(-3,-4)$ at 5 and 7 give different counts at both primes. Both give three more points at 7. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#population_pair) · [Other End p.28](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#27-where-did-the-prime-go) · [How Deep? p.36](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#35-were-the-receipts-really-that-expensive)
+
+<!-- page -->
+
+## Will you give me the factor or the interval?
+
+Keep lines 1 to 37 and the three traces at 13, 17, 19. Of the remaining pairs $(a_5,a_7)$, A is $(-4,-5)$ and B is $(-3,-4)$. Give the reader $a_5=-4$ or $a_7=-5$. Either gives A. Now withhold both. Send just the interval
+$$
+ (19.348916,19.348917).
+$$
+This is line 38. On the plus test at $32/20$ it costs 61052504461 units of $10^{-12}$. The two allowances were 286518193750 and 55788433282. Only A can pay. It passes all the other tests too.[^trade_entry]
+
+**What exactly did we exchange?** On this file the interval buys the same list as either true trace. I cannot promise to obtain the other possible row by sending you a different interval. In fact A pays for every interval in the file together. Direct counting on the equation gives the same answer. Try summing the numbers of square roots of $4x^3-3x^2-316x+1156$ over the two fields and adding one.
+
+**Leave 38 at home.** Give the reader a choice of 39 and 44. Either alone leaves A and B. Together they leave A. Here are the two accounts you would keep if you wrote only the names of the rows.
+
+| Sent after 37 | At closing | After I add 44 |
+|---|---|---|
+| Nothing | A, B | A, B |
+| 39 | A, B | A |
+
+A correct report of the names at closing can be insufficient for continuing the calculation.[^later_choice] Try 40 alone instead. It disposes of B. This time the plus test at $32/20$ would have let it through.
+
+**Return to 13 and 17.** Withhold even the three traces used to make the table. On the first 168 intervals the same reader has just one vector, in increasing order of primes,
+$$
+ (-1,-3,-4,-5,-6,-6,-6,-8).
+$$
+At 167 the tests still admitted $-7$ in the last place. Its realization by a curve is open here. The group orders at 13 and 17 are 20 and 24. In the two lists of ten on p.1, was the traveller at $(7,7)$ or $(8,2)$ at 17? Both starts use precisely these counts. They even use the same curve. The missing instruction still matters.
+
+[^trade_entry]: If two observations differ between the only two rows, retaining either value of the first determines the second. A test accepting just the first row selects the same row as its first value. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#trade_entry) · [Other End p.29](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#28-what-can-one-interval-pay-for) · [How Deep? p.35](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#34-can-i-leave-you-my-answer)
+
+[^later_choice]: Two histories with the same present answer need different messages if one common later choice gives different answers. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#later_choice) · [Other End p.30](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#29-may-i-keep-just-two-frequencies) · [How Deep? p.37](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#36-three-messages-while-the-desk-is-open)
+
+<!-- page -->
+
+## Could both answers belong to curves?
+
+Change the experiment. I will give you the conductor, the sign, the order of vanishing and the **exact** number of critical-line zeros with ordinate between 1 and 3. I want the factor at 2.
+
+My report is $307,+1,0,1$. Here are two equations that can pay for every entry.
+
+| Equation | $a_2$ | $a_3$ | $a_{307}$ |
+|---|---:|---:|---:|
+| $y^2+y=x^3-8x-9$ | 0 | 0 | 1 |
+| $y^2+y=x^3+x-1$ | 2 | 0 | 1 |
+
+For $y^2+y=x^3+ax+b$ the discriminant is $-64a^3-27(1+4b)^2$. Both give $-307$. The invariant $c_4$ is a unit there. Counting on each singular cubic gives split multiplicative reduction. The real and bad local signs are both negative. At 2 the left hand side vanishes for either ordinate. Try both abscissae in each equation. The group orders are three and one. The factors differ even if I let you see those at 3 and 307.
+
+**Did I really count the zeros?** Use the real function $g(it)$ of p.3 with the new conductor and coefficients. It is positive at zero in both calculations. On $(1,3)$ the first equation has one simple zero in $(191/128,3/2)$ and the second one in $(559/256,35/16)$. Bisect my original interval at 2.[^split_count]
+
+Here are details for checking the word *one*. With $Q=\sqrt{307}/(2\pi)$ and $v=e^u/Q$ the Fourier integrand before the oscillation is $H(u)=v\sum a_n e^{-nv}$. Reflection and the coefficient bound $|a_n|\le2n$ give $|H(u)|\le24e^{-|u|}$. Thus the second derivative in $t$ has magnitude at most 96. On a cell of length $h$ the chord misses by at most $12h^2$ and the derivative differs from the secant slope by at most $48h$. Certify one sign or strict monotonicity, subdividing as needed. No cell remains unresolved and no endpoint at 1, 2 or 3 is a zero.
+
+The [replay](https://github.com/Protonk/Dovetail/blob/main/reports/zero-editor/which/README.md) uses 1024 fractional bits, mesh $1/32$, Fourier series through at most 1950, with series, grid and alias errors included. These are counts on the line without GRH. Bisection distinguishes these two curves. The larger question of who else might fit stays open.
+
+[^split_count]: Equal total counts in two bins joined together and unequal counts in the first bin force unequal counts in the second. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#split_count) · [Other End p.27](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#26-can-i-make-the-signal-run-backwards) · [How Deep? p.35](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#34-can-i-leave-you-my-answer)
 
 <!-- page -->
 

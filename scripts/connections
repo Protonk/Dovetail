@@ -11,9 +11,15 @@ ROOT = Path(__file__).resolve().parents[1]
 LINK = "https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#"
 MODULES = ("Connections", "Paired", "Reflection", "Gaps", "Four",
            "Exclusions", "Anchors", "Transport", "DigitOrder", "Both",
-           "Retune", "Exchange", "Tuning", "Reprint", "ReviewSlope", "SevenReview")
-CLIENTS = ("ThreeVisits", "HalfStep", "Carry", "Listen", "Album", "Printing")
+           "Retune", "Exchange", "Tuning", "Reprint", "ReviewSlope", "SevenReview",
+           "Receipts", "Observations")
+CLIENTS = ("ThreeVisits", "HalfStep", "Carry", "Listen", "Album", "Printing", "SevenSlips")
 PAPERS = ("which-ten", "start-at-the-other-end", "how-deep")
+LABELS = ("Which Ten?", "Other End", "How Deep?")
+BOOK = "https://github.com/Protonk/Dovetail/blob/main/paper/"
+ROUTES = ROOT/"paper/passages.txt"
+BODY_LINK = re.compile(r"(?:\b(?:which-ten|how-deep|start-at-the-other-end)\.(?:md|pdf)"
+                       r"|Dovetail/Connections\.md|\b(?:Which Ten\?|How Deep\?|Start at the Other End))")
 NOTE = re.compile(r"\(\*\* Note: (.+?) \*\)\nTheorem (\w+)\b")
 DECL = re.compile(r"^(?:Lemma|Theorem|Corollary|Example|Definition) (\w+)", re.M)
 UNFINISHED = re.compile(r"\b(?:Admitted|admit|Axioms?|Parameters?|Conjectures?|"
@@ -35,10 +41,56 @@ def declarations(sources):
     return seen
 
 
-def check_notes(sources, papers, guide):
+def headings(paper):
+    """One GitHub heading per typeset page, including the title page."""
+    result = []
+    for page in paper.split("<!-- page -->"):
+        first = page.strip().splitlines()[0]
+        if not re.match(r"^#{1,2} ", first):
+            raise ValueError(f"missing page heading {first}")
+        name = re.sub(r"[^\w -]", "", first.lstrip("# ").lower()).replace(" ", "-")
+        if not name or name in result:
+            raise ValueError(f"ambiguous heading {first}")
+        result.append(name)
+    return result
+
+
+def passages(papers, routes):
+    """Bind each theorem to its source page and the reviewed landing pages.
+    No route is inferred from a shared word or the order of the chapters."""
+    anchors = {k: headings(papers[k]) for k in PAPERS}
+    links = {}
+    for line in routes.splitlines():
+        if not line or line.startswith("#"):
+            continue
+        name, *columns = line.split()
+        if len(columns) != len(PAPERS) or name in links:
+            raise ValueError(f"bad passage {line}")
+        source, pages = [], []
+        for title, label, field in zip(PAPERS, LABELS, columns):
+            if field == "-":
+                continue
+            if not re.fullmatch(r"\*?[1-9][0-9]*", field):
+                raise ValueError(f"bad page in {line}")
+            number = int(field.lstrip("*"))
+            if not 1 <= number <= len(anchors[title]):
+                raise ValueError(f"missing page in {line}")
+            if field == f"*{number}":
+                source.append((title, number))
+            else:
+                anchor = anchors[title][number-1]
+                pages.append(f"[{label} p.{number}]({BOOK}{title}.md#{anchor})")
+        if len(source) != 1 or not pages:
+            raise ValueError(f"check source and destinations for {name}")
+        links[name] = (source[0], " · ".join(pages))
+    return links
+
+
+def check_notes(sources, papers, guide, routes=None):
     """Claim text is reviewed alongside its theorem. Do not infer textual
     equivalence from a green build. These comparisons catch later drift."""
     declarations(sources)
+    links = passages(papers, ROUTES.read_text() if routes is None else routes)
     remaining = {}
     for module, source in sources.items():
         matches = list(NOTE.finditer(source))
@@ -53,16 +105,29 @@ def check_notes(sources, papers, guide):
             line = source.count("\n", 0, match.end()) + 1
             if f"({module}.v#L{line})" not in section:
                 raise ValueError(f"link {name} directly to {module}.v#L{line}")
-            remaining[name] = f"{text} [Proof]({LINK}{name})"
+            if name not in links:
+                raise ValueError(f"missing destinations for {name}")
+            origin, destinations = links.pop(name)
+            remaining[name] = (origin, f"{text} [Proof]({LINK}{name}) · {destinations}")
+    if links:
+        raise ValueError(f"unknown passage {sorted(links)}")
     if not remaining:
         raise ValueError("no linked Rocq statements")
     for title, paper in papers.items():
-        defs = re.findall(r"^\[\^(\w+)\]: (.+)$(?=\n\n|\n?\Z)", paper, re.M)
-        if not defs or paper.count("[^") != 2*len(defs) or "^[" in paper:
-            raise ValueError(f"{title} needs named one-line footnotes")
-        for name, body in defs:
-            if paper.count(f"[^{name}]") != 2 or remaining.pop(name, None) != body:
-                raise ValueError(f"check printed text, reference and proof for {title}/{name}")
+        for number, page in enumerate(paper.split("<!-- page -->"), 1):
+            note = re.compile(r"^\[\^(\w+)\]: (.+)$(?=\n\n|\n?\Z)", re.M)
+            defs = note.findall(page)
+            if page.count("[^") != 2*len(defs) or "^[" in page:
+                raise ValueError(f"{title} p.{number} needs named one-line footnotes")
+            main = note.sub("", page).strip()
+            if number == 1:
+                main = main.split("\n", 1)[1]
+            if BODY_LINK.search(main):
+                raise ValueError(f"companion reference in body of {title} p.{number}")
+            for name, body in defs:
+                if (main.count(f"[^{name}]") != 1 or
+                        remaining.pop(name, None) != ((title, number), body)):
+                    raise ValueError(f"check printed text, reference and proof for {title}/{name}")
     if remaining:
         raise ValueError(f"unprinted notes {sorted(remaining)}")
 

@@ -4,6 +4,7 @@ Run these from the repository root with Python 3.9 or later. Each command prints
 
 | Question | Command | Work with the answer |
 |---|---|---|
+| What can you forget after 39? | `python3 -B experiments/zero_seven.py` | [All 128 choices](../reports/zero-editor/seven.txt) and [the minimum messages](../reports/zero-editor/seven.md). |
 | Can you recover eight missing Euler factors? | `python3 -B experiments/zero_reader.py reports/zero-editor/selected.txt` | [Cut the positive-zero list down to 102](../reports/zero-editor/README.md). |
 | What must the review tell me? | `python3 -B experiments/printing.py` | [Three separate trials and a joint publication](#one-review-for-three-files) |
 | Can the same sound tell two stories? | `python3 -B experiments/album.py` | [Play Seven Beats](https://protonk.github.io/Dovetail/) or [rebuild the score](#seven-beats). |

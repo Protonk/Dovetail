@@ -12,7 +12,9 @@ Dovetail teaches the Birch and Swinnerton-Dyer rank problem through three papers
 
 ## The papers
 
-**[What must the review give away?](paper/README.md#the-third-printing)** A critic's route fits the first book. The next line rules it out. Can you still use the review? Try one question in each paper, then give all three to [one editor](paper/which-ten.md#what-if-one-critic-reads-all-three-papers).
+**[What will let the next reader continue?](paper/README.md#seven-receipts)** Give two readers the same surviving names. A single further observation can settle the question for just one of them. [Try the file](reports/zero-editor/seven-inputs.md) or [check the arithmetic](Dovetail/Connections.md#seven-more-receipts).
+
+**[What must the review give away?](paper/README.md#the-third-printing)** A critic's route fits the first book. The next line rules it out. Can you still use the review? Try one question in each paper, then give all three to [one editor](paper/which-ten.md#what-if-one-critic-gets-all-three-files).
 
 *Which Ten?* asks whether four prescribed reductions at four primes can come from **one rational point**. On Stein’s curve, ask for the point at infinity modulo 5 and 11. Ask for $(7,7)$ modulo 17. Exactly ten points are possible modulo 13. Change the request at 17 to $(8,2)$ and you get the other ten.
 

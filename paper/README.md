@@ -2,6 +2,18 @@
 
 [Which Ten?](which-ten.pdf) · [Start at the Other End](start-at-the-other-end.pdf) · [How Deep?](how-deep.pdf)
 
+## Seven receipts
+
+| Open here | A question to try |
+|---|---|
+| [Which Ten? pp.97–100](which-ten.md#18-which-count-can-i-rub-out) | You can see the group order at one of 5 and 7. Which will tell you the other? |
+| [Start at the Other End pp.27–31](start-at-the-other-end.md#26-can-i-make-the-signal-run-backwards) | Recover a prime coefficient when the centre is hidden. Which frequencies can you retire? |
+| [How Deep? pp.35–38](how-deep.md#34-can-i-leave-you-my-answer) | Take over after 39. You kept the list of names on the paper. How will you spend 44? |
+
+Each manuscript supplies its own argument. Numbered notes give a checked mathematical statement, the proof and page references for related questions. Page numbers refer to the PDFs. The links open the corresponding headings in the manuscripts. The [first readings](../reports/zero-editor/seven.md#three-returning-readers) record three routes taken before revisions.
+
+For another calculation, use [the seven Boolean inputs](../Dovetail/Connections.md#seven-more-receipts). The [replay](../experiments/zero_seven.py) prints both balances for every subset and the number of different responses at every cut. The [ledger](../CLAIMS.md) separates the curve hypotheses and the integer facts the proof checker receives.
+
 ## The third printing
 
 A critic offers a route that fits the first book. The opening of the sequel rules it out. Can you still use the review? [The web host's account](../reports/third-printing/the-third-printing.md) led to [three new readings](../reports/sol-22/README.md).
@@ -12,13 +24,13 @@ A critic offers a route that fits the first book. The opening of the sequel rule
 | [Start at the Other End p.24](start-at-the-other-end.md#23-the-editor-has-both-sheets) | Exclude one nonzero site. Try the [four special sheets](start-at-the-other-end.md#24-cross-out-just-one-request) before restoring reflection. |
 | [How Deep? p.31](how-deep.md#30-can-you-write-the-review-before-i-choose-again) | Lose one move. Decide which [three-move rule](how-deep.md#33-which-move-may-i-withdraw) still needs seven reviews. |
 
-Now give all three files to one editor. In [Which Ten? pp.95–96](which-ten.md#what-if-one-critic-reads-all-three-papers) promise every pair of answers instead of every triple. Try to get by with 27 different reviews. [Checked proof](../Dovetail/Connections.md#one-review-for-three-papers) · [Replay](../experiments/README.md#one-review-for-three-files)
+Now give all three files to one editor. In [Which Ten? pp.95–96](which-ten.md#what-if-one-critic-gets-all-three-files) promise every pair of answers instead of every triple. Try to get by with 27 different reviews. [Checked proof](../Dovetail/Connections.md#one-review-for-three-papers) · [Replay](../experiments/README.md#one-review-for-three-files)
 
 ## Three visits
 
 Begin with [two dials](../Dovetail/Connections.md), or give two readers [one page each](../reports/sol-20/README.md). The traveller takes the same signed step at every visit. Ask what one arrival can tell us about three heights. To try the converse, print pp.18–21 of *How Deep?* separately. Keep pp.20–21 until the reader has settled what they know about the departure.
 
-Each numbered note leads to its [Rocq statement](../Dovetail/Connections.md). Run `./scripts/connections` to check them and the clients [ThreeVisits](../clients/ThreeVisits.v), [HalfStep](../clients/HalfStep.v), [Carry](../clients/Carry.v) and [Listen](../clients/Listen.v). The exact English is kept beside each theorem. A changed sentence requires a fresh comparison of its hypotheses and conclusion with the formal statement. The check enforces the pairing and the text. It cannot do that reading for us.
+Each numbered note leads to its [Rocq statement](../Dovetail/Connections.md). Run `./scripts/connections` to check them and the clients [ThreeVisits](../clients/ThreeVisits.v), [HalfStep](../clients/HalfStep.v), [Carry](../clients/Carry.v), [Listen](../clients/Listen.v), [Album](../clients/Album.v), [Printing](../clients/Printing.v) and [SevenSlips](../clients/SevenSlips.v). The exact English is kept beside each theorem. A changed sentence requires a fresh comparison of its hypotheses and conclusion with the formal statement. The [page list](passages.txt) names the source with a star and each destination by printed page. The check enforces the wording, reference, theorem, source page and destination headings. The typesetter checks that the links survive in the PDF on those pages. The choice of related questions and the interpretation of each sentence still need a reader.
 
 ## Listen to the turn
 
@@ -143,8 +155,10 @@ The [figure readings](other-end-389.txt) are pass, position, left, right and gap
 | 87 | [Have you changed the meaning of move?](which-ten.md#have-you-changed-the-meaning-of-move) Which question recovers the convention? |
 | 88–91 | [Can you hear where the count turned?](which-ten.md#can-you-hear-where-the-count-turned) Why take eight copies and count to four? |
 | 92–94 | [A critic and the next opening](which-ten.md#17-a-critic-and-the-next-opening). What survives rejection of a possible history? |
-| 95–96 | [What if one critic reads all three papers?](which-ten.md#what-if-one-critic-reads-all-three-papers) How many different reviews are needed? |
-| 97–98 | What can be replayed independently? |
+| 95–96 | [What if one critic gets all three files?](which-ten.md#what-if-one-critic-gets-all-three-files) How many different reviews are needed? |
+| 97–99 | [Which count can I rub out?](which-ten.md#18-which-count-can-i-rub-out) When does a relation precede the counts? |
+| 100 | [Could both answers belong to curves?](which-ten.md#could-both-answers-belong-to-curves) A common interval at conductor 307. |
+| 101–102 | What can be replayed independently? |
 
 ## What to replay
 
