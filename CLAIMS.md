@@ -2,6 +2,14 @@
 
 Use [source keys](sources/README.md). @ denotes the one-based PDF page. Replay of an external result opens a passage or exercises a consequence. It does not verify its proof. All curve claims below concern nonsingular integral models over Q.
 
+## Can a split pair choose two directions? · 22 December 2026
+
+[Frozen rule](reports/split/before.md) · [First output](reports/split/first.txt) · [Argument and replay](reports/split/README.md) · [Controls](experiments/test_split.py). Use the two fixed models there, full factors, positive sign, the [disc](notes/disc.md) and [strip](notes/strip.md) with $x=L''(1)/4$. No BSD, GRH or sampling law. The interval on Stein still admits both orders two and four. No new date for Bob.
+
+Status | Inputs, scope and conclusion | Evidence and replay
+---|---|---
+Finite selector and external arithmetic [STEIN@10] | Use sum and product after deleting two central copies. Among abscissas of naive size at most 100 the choices on 53771 have positive squared area at most $x^2$. The choices on Stein coincide throughout the enclosure. Deleting the first choice makes both selections insensitive to erasure of the product. | [Cells, heights, precision and tails](reports/split/README.md#what-is-certified), run `python3 -B experiments/split.py`. On Stein any different nearest winner in a larger box would require $d^2>5\cdot10^{270}$ and squared length above 300 by the [quartic bound](reports/scale/orbits.md) and [height bound](reports/scale/points.md). No implication from a split to a cheap pair.
+
 ## What would stop the scale on Stein? · 22 December 2026
 
 [Three open Sol investigations and first accounts](reports/scale/README.md#who-saw-what) · [Host's initial plan](reports/scale/before.md) · [Replay](reports/scale/README.md#replay) · [Exact controls](experiments/test_scale.py). Fix $y^2+xy=x^3-x^2-79x+289$, $N=234446$, positive sign, full factors, known central zero, $x=L''(1)/4$. No assumed rank-to-complex inequality, GRH, probability law or external database. The analytic order is still two or four. No new final-pair date follows.
