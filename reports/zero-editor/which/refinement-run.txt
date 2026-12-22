@@ -1,0 +1,5 @@
+equation -8 -9 a2 0
+bin 2 3: simple roots 0 unresolved leaves 0
+equation 1 -1 a2 2
+simple root 559/256 35/16 [3733541457032936597,3733541457032936598]e-22 [-10775060939442486629,-10775060939442486628]e-22
+bin 2 3: simple roots 1 unresolved leaves 0

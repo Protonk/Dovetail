@@ -23,6 +23,8 @@ audit=$(mktemp -d)
 trap 'rm -f "$audit/Audit.lean" "$audit/out" "$audit/small"; rmdir "$audit"' EXIT
 {
     echo "import Client"
+    for n in sublist combine lower cut; do echo "#print axioms Dovetail.Deletion.$n"; done
+    echo '#print axioms Client.ZeroEditor.atMost'
     for n in bend scored replay square; do echo "#print axioms Dovetail.Connections.$n"; done
     for n in noDirection oneMore compare; do echo "#print axioms Client.Connections.$n"; done
     for n in reaches area cutoff; do echo "#print axioms Dovetail.Depth.$n"; done

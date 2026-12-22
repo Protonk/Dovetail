@@ -1,0 +1,7 @@
+a,b -8 -9 a2 0 h 1/128 interpolation radius 3/4096
+bin 0 1 simple roots verified 0 unresolved subcells 0
+cell 191/128 3/2 simple decreasing [37560984501658205713,37560984501658205714]e-22 [-25451761987779558543,-25451761987779558542]e-22
+bin 1 2 simple roots verified 1 unresolved subcells 0
+a,b 1 -1 a2 2 h 1/128 interpolation radius 3/4096
+bin 0 1 simple roots verified 0 unresolved subcells 0
+bin 1 2 simple roots verified 0 unresolved subcells 0

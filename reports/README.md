@@ -4,6 +4,7 @@ To play, start with [a new deal](../onboarding/README.md). These records include
 
 | Try the question | Inspect what happened |
 |---|---|
+| [Which factors may the editor erase?](zero-editor/README.md) | Three Sol investigations, a collision at conductor 307 and a reader of the surviving zeros on Stein's curve. |
 | [Would you print a retraction?](third-printing/the-third-printing.md) | [Cedar, Birch and Alder receive three different reviews](third-printing/README.md) |
 | [What must the review give away?](sol-22/inputs.md) | [Kit, Mira and Jules test the three manuscripts](sol-22/README.md) and [one editor combines them](../Dovetail/Connections.md#one-review-for-three-papers) |
 | [May I keep the half step secret?](../paper/how-deep.md#22-may-i-keep-the-half-step-secret) | [Three first pages, three examinations and a shared proof](sol-21/README.md) |

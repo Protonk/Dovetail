@@ -11,6 +11,7 @@ import Client.ThirdDirection
 import Client.Origin
 import Client.CommonEstimate
 import Client.VisibleDimension
+import Client.ZeroEditor
 import Client.LocalCosets
 import Client.ResidualChord
 import Client.UsingLocalSigns
