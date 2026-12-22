@@ -4,6 +4,8 @@
 
 For a vanishing question, [Comparisons](Comparisons.v) checks a vector or a sum of rows. [Elimination](Elimination.v) proves one always exists. [Scale](Scale.v) asks whether a stronger enclosure could ever help. [Completeness](Completeness.lean) separates sound answers from eventual success on all inputs. [Try the clients](../clients/Machine.v).
 
+Which rows could contribute to an exclusion? [Rocq](ActiveRows.v) lifts a survivor and uses the finite alternative. [Lean](ActiveRows.lean) transports the weights directly. [Try equality at twenty](../clients/Client/ActiveRows.lean) or [send one table to both](../reports/split/README.md#one-table-in-two-kernels).
+
 Can two clocks with six and four positions show 5 and 3 together? Change the request to 0 and 1. The same function gives you a number in both cases. When can you use that number?
 
 From the repository root with the pinned Lean toolchain, run

@@ -40,3 +40,17 @@ Run from the root.
 python3 -B experiments/split.py
 python3 -B -m unittest discover -s experiments -p 'test_split.py'
 ~~~
+
+## One table in two kernels
+
+For a finite list of integer rows, pad missing coordinates with zero. An exclusion is one nonnegative integer weight per row whose sum of weighted rows lies strictly on the positive first axis. A survivor has positive first coordinate and nonpositive dot product with each row. At one common feasible vector $z$ with first coordinate zero, mark equality rows.
+
+* [Rocq](../../Dovetail/ActiveRows.v) proves the criterion using the alternative between exclusion and survival.
+* [Lean](../../Dovetail/ActiveRows.lean) evaluates an exclusion at $z$. A sum of nonpositive terms is zero, so strict rows have weight zero. Drop their weights or insert zeros at those positions. Equality of the two weighted sums tested on every integer vector handles different trailing lengths.
+* Both lift a survivor $v$ on the marked rows to $v+kz$, taking $k$ to be the largest positive violation or zero. An unmarked row gains at least one unit per copy. On the [small table](../../clients/Client/ActiveRows.lean), $[1,1]$ fails with $z=[0,2,1]$ because the first row is tight. With $[0,3,2]$ both rows are strict and the missing coordinate appears during the lift.
+
+The [common replay](../../experiments/test_active_rows.py) prints the very same integer lists into two scratch clients. Each kernel checks the direction, the exact marked subtable, the lifted vector and an exclusion **on a separate table** adding $W\le |x|$ to the [existing comparisons](../scale/README.md#put-everything-on-the-same-table) on each nonzero branch. Here $W$ is the minimum over all independent pairs. The price would imply this extra row. It is unavailable. The kernels neither import one another's proofs nor establish the interpretation of the rows.
+
+~~~sh
+python3 -B -m unittest discover -s experiments -p 'test_active_rows.py'
+~~~

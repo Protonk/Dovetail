@@ -9,6 +9,7 @@ Use [source keys](sources/README.md). @ denotes the one-based PDF page. Replay o
 Status | Inputs, scope and conclusion | Evidence and replay
 ---|---|---
 Finite selector and external arithmetic [STEIN@10] | Use sum and product after deleting two central copies. Among abscissas of naive size at most 100 the choices on 53771 have positive squared area at most $x^2$. The choices on Stein coincide throughout the enclosure. Deleting the first choice makes both selections insensitive to erasure of the product. | [Cells, heights, precision and tails](reports/split/README.md#what-is-certified), run `python3 -B experiments/split.py`. On Stein any different nearest winner in a larger box would require $d^2>5\cdot10^{270}$ and squared length above 300 by the [quartic bound](reports/scale/orbits.md) and [height bound](reports/scale/points.md). No implication from a split to a cheap pair.
+Independent Lean and Rocq proofs | Every finite homogeneous integer table, including unequal row lengths, and any common feasible zero-magnitude vector. Exclusion is equivalent on the equality rows. Strict rows carry zero weight. The lift on survivors adds the maximum positive violation times the common vector. | [Lean proof](Dovetail/ActiveRows.lean), [Rocq proof](Dovetail/ActiveRows.v), [common replay](reports/split/README.md#one-table-in-two-kernels) on both signs, with a separate hypothetical price row. No cross-kernel translation assumed.
 
 ## What would stop the scale on Stein? · 22 December 2026
 
