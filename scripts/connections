@@ -14,9 +14,9 @@ MODULES = ("Connections", "Paired", "Reflection", "Gaps", "Four",
            "Retune", "Exchange", "Tuning", "Reprint", "ReviewSlope", "SevenReview",
            "Receipts", "Observations")
 # These are independently reusable and have no printed paper connections.
-LIBRARIES = ("RecordReader", "Comparisons", "Elimination", "Scale", "RoundTrip", "RevisionCost")
+LIBRARIES = ("RecordReader", "Comparisons", "Elimination", "Scale", "ActiveRows", "RoundTrip", "RevisionCost")
 CLIENTS = ("ThreeVisits", "HalfStep", "Carry", "Listen", "Album", "Printing", "SevenSlips",
-           "ThreeFours", "Machine")
+           "ThreeFours", "Machine", "SteinScale")
 PAPERS = ("which-ten", "start-at-the-other-end", "how-deep")
 LABELS = ("Which Ten?", "Other End", "How Deep?")
 BOOK = "https://github.com/Protonk/Dovetail/blob/main/paper/"

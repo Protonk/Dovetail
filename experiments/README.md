@@ -4,6 +4,7 @@ Run these from the repository root with Python 3.9 or later. Each command prints
 
 | Question | Command | Work with the answer |
 |---|---|---|
+| Which measurements could enter a proof on Stein? | `python3 -B experiments/scale_joint.py` | [Three investigators, a missing third and 451 empty annuli](../reports/scale/README.md). |
 | Can any smaller interval force zero? | `./scripts/certify demo --scale` | [Try your own comparisons](../reports/machine/README.md) or [check one witness for every precision](../reports/machine/scale.md). |
 | Can two lower bounds force order two? | `python3 -B experiments/three_fours.py --slip 50 9 --slip -50 9` | [Replace −50 by 175](../reports/sol-23/two.md) and [meet the detectives](../reports/sol-23/README.md). |
 | What can you forget after 39? | `python3 -B experiments/zero_seven.py` | [All 128 choices](../reports/zero-editor/seven.txt) and [the minimum messages](../reports/zero-editor/seven.md). |

@@ -1,0 +1,16 @@
+sign 1 tight rows (one-based) [2, 3, 4, 5, 10, 11, 14, 15]
+combined unbounded independent search unbounded
+old interval + loan survives scale bounded
+new interval + loan excluded scale excluded
+ten times the allowance survives scale bounded
+remove height minimum survives scale unbounded
+pay from the sum survives scale unbounded
+conditional sum on magnitude, units 1e270 1604644253000
+sign -1 tight rows (one-based) [2, 3, 4, 5, 10, 11, 14, 15]
+combined unbounded independent search unbounded
+old interval + loan survives scale bounded
+new interval + loan excluded scale excluded
+ten times the allowance survives scale bounded
+remove height minimum survives scale unbounded
+pay from the sum survives scale unbounded
+conditional sum on magnitude, units 1e270 1604644252000

@@ -1,0 +1,20 @@
+model 234446, origin divisor, H and squared areas in millionths
+candidates through 0.90 by lower endpoint 7
+Gram at six doublings
+(490878, 492832) (106859, 109790) (26052, 28983) (-214585, -211654)
+(106859, 109790) (587299, 589254) (-85283, -82352) (-1428, 1502)
+(26052, 28983) (-85283, -82352) (600336, 602290) (-239414, -236484)
+(-214585, -211654) (-1428, 1502) (-239414, -236484) (755412, 757366)
+square 1 2 276239 278984
+square 1 3 293852 296149
+square 1 4 324769 328457
+square 2 3 345304 348120
+square 2 4 443651 446283
+square 3 4 396182 400229
+minimum at eight doublings 277508 277680
+squared radius upper bound 1732715791571/2000000000000
+also inside (7, 3) (-1, 0, 0, -1)
+also inside (3, 7) (1, -1, 0, 0)
+also inside (0, 17) (0, 0, 1, 1)
+original rows ((-1, 1, 0, -1), (0, 1, 0, 1), (1, 0, 1, 0), (-1, -1, 0, 0)) determinant -3
+-P1-P2-2P4 = 3(6,-1) 10982/961 662133/29791

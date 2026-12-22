@@ -1,0 +1,8 @@
+Stein, positive sign, x = L''(1)/4, step 1/80, same 960 positive nodes
+old units 1e-280 -1503655355748 1503655355747
+empty annuli from 7/5, dyadic 446 with second choice 446
+both signs can split in the next annulus, model |x| in units 1e-280 1479425000000
+new units 1e-280 -3655355748 3655355747
+empty annuli from 7/5, dyadic 450 with second choice 451
+both signs can split in the next annulus, model |x| in units 1e-280 2873000000
+53771 first annulus charge 2 by the saved root isolation

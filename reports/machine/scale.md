@@ -44,6 +44,8 @@ For Stein, start for instance at $(m,h,j)=(1,10^{280},1)$. The full recorded ine
 
 The calculation points to a question about **new comparisons** on Stein. Which measurement could prevent adding $[0,1,0]$ or a replacement direction through new auxiliary columns? An identity that merely adds a copy of the magnitude leaves the scale untouched. Introduce a candidate comparison on the same equation, justify it on both signs, and run the two passes again.
 
+[Three Sol investigators tried it.](../scale/README.md) One new measurement revealed a missing third in the point lattice. Another bought five more empty annuli. The [joint test](../scale/README.md#put-everything-on-the-same-table) asks what survives when both come back to the table.
+
 ## A precise place to put a conjecture
 
 For each input $i$, let $M_{i,t}$ retain the non-precision rows released through time $t$, and let $d_{i,t}$ be the current measured precision. Let $G_i$ be the intended goal. Assume that a successful check on the combined table implies $G_i$, and that on every true input the measurements reach arbitrarily large $d$ after any finite time. Precision need never improve on a false input.
