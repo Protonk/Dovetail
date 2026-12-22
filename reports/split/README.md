@@ -32,7 +32,7 @@ Hence $d^2>5\cdot10^{270}$. By the [height bound](../scale/points.md#start-with-
 
 The square test is $(d^3(2y+x))^2=4r^3+(1+4a)r^2d^2+4brd^4+4cd^6$. Use the [duplication proof](../third-direction/calculation.md#a-bound-valid-at-every-step) on each model. For $t=1+4a$ the two coefficient rows in descending powers are $(1,0,-2b,-8c,b^2-tc)$ and $(0,4,t,4b,4c)$. The [Bézout calculation](../../experiments/gram_height.py) verifies integral combinations for $R r^7,R v^7$ with $v=d^2$. Cancellation divides $R$. The largest absolute row sum of these combinations and the original quartics is at most $e^K$. Thus the logarithmic duplication error is at most $K$ in either direction. The first run records $(R,K)=(914107,20),(468892,24)$ respectively.
 
-Use six doublings, natural logs with 64 leading bits and 18 terms of the atanh series with geometric remainder. Add $\pm K/(6\cdot4^6)$ for the remaining doublings, round out to $10^{-12}$ before polarization and to millionths for display. The height theorem [STEIN@10] and the analytic estimates are external. For the latter retain the [degree 31 disc error and tails](../../notes/disc.md#error-of-the-polynomial) and [960-node strip tails](../machine/arithmetic.md). No new integration, omitted candidates within either box, averaging assumption, BSD or GRH. The experimental rule depends on coordinates and a finite list. It makes no claim for all curves.
+Use six doublings, natural logs with 64 leading bits and 18 terms of the atanh series with geometric remainder. Add $\pm K/(6\cdot4^6)$ for the remaining doublings, round out to $10^{-12}$ before polarization and to millionths for display. The height theorem [STEIN@10] and the analytic estimates are external. For the latter retain the [degree 31 disc error and tails](../../notes/disc.md#error-of-the-polynomial) and [960-node strip tails](../machine/arithmetic.md). Both boxes are exhaustive up to negation. We reuse the earlier integrals. The choice depends on coordinates and a finite list. It uses no averaging assumption, BSD or GRH and makes no claim for all curves.
 
 Run from the root.
 
@@ -54,3 +54,56 @@ The [common replay](../../experiments/test_active_rows.py) prints the very same 
 ~~~sh
 python3 -B -m unittest discover -s experiments -p 'test_active_rows.py'
 ~~~
+
+## What does matching cost?
+
+Take coordinates in a free lattice and a positive definite height pairing. Write $A(P,Q)$ for the nonnegative area on the origin-divisor ruler. Let $W$ be its least positive value, attained. With the full limiting height the area of any pair doubles. For $S=P+Q$, $T=P-Q$ the basis change has determinant $-2$, so the full area of the replies is $B=4A(P,Q)$.
+
+| Which independent columns may I send? | Smallest full area | Attaining columns on Stein |
+|---|---|---|
+| Any two | $2W$ | $Q_1,Q_2$ |
+| They must agree modulo doubles | $4W$ | $Q_1+Q_2,Q_1-Q_2$ |
+
+Here $Q_1=(6,-1)$ and $Q_2=(4,3)$. To check the second line, every matching pair of columns admits the two integer halves, coordinate by coordinate. Its positive area gives positive area for the original pair, so $B\ge4W$. Conversely the two diagonals of any minimizer work. [Rocq](../../Dovetail/TwoReadings.v#L137) and [Lean](../../clients/Client/Join.lean#L30) prove both budget equivalences for any allowance, given attainment and the area law. The numerical [minimum on Stein](../scale/points.md) is external. It puts $3/2$ strictly between the two costs. This holds before we ask where the zeros are. The allowance is an illustration chosen after seeing the minimum.
+
+In the [earlier lattice](../scale/points.md#how-much-of-the-group-did-we-have) the two diagonal columns give different answers to the membership test modulo three. One belongs and one does not. Their agreement modulo doubles is precisely what makes the joint bill possible.
+
+## Reading the print
+
+The [three local clients](../../paper/README.md#two-readings) can be checked independently. Each imports just the common [lattice and ruler definitions](../../Dovetail/TwoReadings.lean) with the existing bilinear-form library. The [reader](../../experiments/printed.py) uses a fixed list of pages and proof names. It takes every display on those pages, in order, from the Markdown. It translates single-letter binders, implicit multiplication, squares, absolute values, comparisons and logical connectives to Lean. The integer variables are actual Lean integers. For the real formulas we require the identity or implication over **every** linearly ordered commutative ring, using a decidable comparison for the absolute value. We do not run a comparison algorithm on a real zero.
+
+The reader supplies a type for each proof term. A second, independently authored declaration must have that type. The [controls](../../experiments/test_printed.py) change the sign, remove the minor or a nonnegativity condition, alter the group test, halve the curvature, change an inclusive boundary, misprice the bill, lose a ruler, lower a bound or reverse the shear. Every changed display must still parse and then fail in Lean. Unsupported notation fails in the reader. The [Rocq audit](../../scripts/connections) separately checks each named footnote and the two destinations. The agreement of this restricted notation with its mathematical reading, the prose and the arithmetic inputs still require review.
+
+~~~sh
+python3 -B experiments/printed.py --show how-deep
+python3 -B experiments/printed.py
+python3 -B -m unittest discover -s experiments -p 'test_printed.py'
+./scripts/check.sh
+~~~
+
+The [joint Lean proof](../../clients/Client/Join.lean#L11) takes two columns agreeing modulo doubles with a nonzero minor. It recovers independent $P,Q$. The caller supplies the symmetric matrix entries on those very vectors, the nonnegative areas with the specified squares and the three gap readings. Put $l=K+x$, $m=K$, $r=K+x$ and $b=l-2m+r$. Then for any $C$,
+$$
+  A(P,Q)\le C|x|\quad\Longleftrightarrow\quad B\le 2C|b|.
+$$
+[Rocq](../../clients/Split.v) takes the whole quadratic instead. Neither proof asserts either inequality. In particular, checking this equivalence for an independent pair found by deleting a repeated point cannot give that selection any evidence of a split.
+
+To see what the minor protects, keep the parity agreement and give the first column twice. Try this after building the clients.
+
+~~~sh
+lake env lean --stdin <<'LEAN'
+import Client.Join
+open Dovetail.TwoReadings
+example {ι : Type} (s p q : Vector ι) (h : Recovers s s p q) : ¬ Independent p q := by
+  intro independent
+  have rel : ∀ i, 0 * p i + 1 * q i = 0 := by
+    intro i
+    have := h i
+    omega
+  have := independent 0 1 rel
+  omega
+LEAN
+~~~
+
+The [integer replay](../../experiments/test_active_rows.py) repeats both signs in both sets of units. Replace magnitude by twice magnitude and the minimum area by four times the minimum. This latter entry now ranges over compatible replies. For any row, double its magnitude coefficient, keep its area coefficient and quadruple the other coefficients. The whole reading is multiplied by four. Rows 2–5, 10–11 and 14–15 still attain equality at the transformed direction. The original hypothetical comparison becomes a row with coefficients $-2,1$ on the new magnitude and area. Trying $-1,1$ rejects the equality example $(2,4)$.
+
+The open step is an arithmetic reason that an actual split would furnish an independent pair within the allowance. On this particular equation, given the already established bounds, merely postulating such a pair on the nonzero branch would already be equivalent to vanishing. A construction has to explain the price.

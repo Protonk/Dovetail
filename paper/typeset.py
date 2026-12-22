@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 from textwrap import indent
 
@@ -69,6 +70,8 @@ def check_footnotes(source, pdf):
 
 def build(work, name):
     subprocess.run([ROOT.parent / "scripts/connections", "--paper"], check=True)
+    subprocess.run([sys.executable, "-B", ROOT.parent / "experiments/printed.py",
+                    "--paper", name], check=True)
     manuscript = ROOT / (name + ".md")
     original = manuscript.read_text(encoding="utf-8")
     source, pages, figures = article(original)

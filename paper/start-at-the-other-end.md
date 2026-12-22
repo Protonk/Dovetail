@@ -952,6 +952,78 @@ Enclose the negative coefficient away from zero. Divide with outward rounding, r
 
 <!-- page -->
 
+## 31. Which difference did you keep?
+
+On the fifth pass I have saved three gaps in order, at $-1,0,1$. You may send me one signed integer combination of them. I want to know whether we agreed on the third pass.
+
+**Send the last less the first.** Take the even signal of §13. The first two agreements give a quadratic on the fifth pass and reflection removes the linear term. Write $F(t)=K+xt^2$ with $x=C_2/2=L''(E,1)/4$. The letter $x$ now names the coefficient. It stays at home while $t$ travels.
+
+Your message is always zero. Give me the middle slip too, even if you think the constant on it will be useless.[^gap_three]
+
+$$
+\begin{gathered}
+\forall K,x,l,m,r\in\mathbb R,\quad
+(l=K+x\land m=K\land r=K+x)\\
+\Rightarrow(r-l=0\land l-2m+r=2x)
+\end{gathered}
+$$
+
+Send $b=l-2m+r$. The two outside slips each tell me the same change from the middle. I get the change twice. I can lose the common zero of the ruler. I can even interchange the two outside slips.
+
+**What does twice buy?** Somebody offers to pay $C$ units for every unit of $|x|$. I am holding a bill $A$. Can I hand over the whole message $b$ at the same rate?[^twice_price]
+
+$$
+\forall A,C,b,x\in\mathbb R,\quad
+b=2x\Rightarrow(A\le C|x|\iff 2A\le C|b|)
+$$
+
+Try $x=-1$, $C=1$, $A=2$. If we forget to double the bill it passes. Charged correctly it fails. A bill of one passes exactly.
+
+**Was reflection essential?** Put back a linear term $Mt$. The message $b$ still works. The outside difference now gives $2M$. One question has been measuring the slope all along.
+
+**The clerk changes two units.** He writes $2u$ for $u=|x|$ and four copies of a charge $w$ in place of one. Keep the rest of a comparison together as $t$. Can we copy the whole book into his units without dividing any of the integer coefficients?[^same_comparison]
+
+$$
+\forall a,c,u,w,t\in\mathbb R,\quad
+(2a)(2u)+c(4w)+4t=4(au+cw+t)
+$$
+
+Mark every comparison that held with equality on one common set of readings. All the marks stay put. In particular $w\le u$ now reads $4w\le2|b|$. We have permission to translate a charge. Who gave us permission to make it?
+
+[^gap_three]: For $K+xt^2$ the readings at $-1,1$ agree. The second difference is twice the change from zero to one. That change vanishes exactly for $x=0$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#gap_three) · [Which Ten? p.101](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#19-can-these-two-answers-come-from-one-pair) · [How Deep? p.39](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#38-did-i-use-the-right-ruler)
+
+[^twice_price]: If $b=2x$, the comparison $A\le C|x|$ holds exactly when $2A\le C|b|$, including equality and either sign. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#twice_price) · [Which Ten? p.101](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#19-can-these-two-answers-come-from-one-pair) · [How Deep? p.39](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#38-did-i-use-the-right-ruler)
+
+[^same_comparison]: Doubling one reading and quadrupling another permits a change of coefficients multiplying the whole comparison by four. The sign and the equality case survive. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#same_comparison) · [Which Ten? p.102](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#was-the-point-in-my-list) · [How Deep? p.39](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#38-did-i-use-the-right-ruler)
+
+<!-- page -->
+
+## Can the two zeros make different requests?
+
+Use the completed signal $g(z)$ with centre zero as in §13. On each of the following two equations its sign is positive. In $|z|<7/5$ there are [four zeros with multiplicity](https://github.com/Protonk/Dovetail/blob/main/notes/disc.md). Delete two copies at the centre. The sum of the remaining pair is zero. Write the pair as $\zeta,-\zeta$. Conjugation preserves the pair, so the product is real. On this page call that product $u=-\zeta^2$.
+
+Give each of those two symmetric readings the same job. Choose the nearest abscissa of a rational point, awarding a tie to the left. Write the abscissa as $X=r/d^2$ in lowest terms with $|r|,d^2\le100$. Choose $2y+X\ge0$. Keep the two choices even if they agree.
+
+**First try a pair that has separated.** On $y^2+xy=x^3-30x+41$ the remaining zeros are $\pm it$ with $1.23<t<1.24$. The sum chooses $(1,3)$. The product chooses $(31/25,231/125)$. The dividing mark between the two abscissas is $28/25$. Put the product back at zero and the second point disappears.
+
+**Now use Stein's equation.** For $y^2+xy=x^3-x^2-79x+289$ the sum chooses $(0,17)$. The next abscissa to the right is $6/25$. Multiply both distances by 25 and square.[^nearest_midpoint]
+
+$$
+\forall u\in\mathbb R,\quad 25u\le3\iff(25u)^2\le(25u-6)^2
+$$
+
+The neighbour on the left is $-65/81$. Zero wins throughout $(-65/162,3/25]$. Even the [earlier bound](https://github.com/Protonk/Dovetail/blob/main/notes/disc.md) $|u|<1/(9\cdot10^8)$ fits inside. We get the same answer whether the pair has separated or stayed at home.
+
+**I can arrange two different answers every time.** Delete the first choice before taking the second. Try this on the [two lists](https://github.com/Protonk/Dovetail/blob/main/reports/split/first.txt). The abscissa increases by $6/25$ on both equations. Now erase the product. Neither second answer changes.
+
+**Did the second request pay for itself?** On the first equation the [strip calculation](https://github.com/Protonk/Dovetail/blob/main/notes/strip.md) gives $2.9996<L''(E,1)/4<2.9997$. Squaring the allowance lets us compare with a squared area. The two selected points cost less than $1.162$ in squared area using half the limiting logarithmic height. That bill still passes after erasure if we delete the first choice.
+
+I wanted to be able to tell that the pair had separated. Which rule let me do that?
+
+[^nearest_midpoint]: Between zero and $6/25$, with a tie going left, zero wins exactly for $25u\le3$. This test also works outside the interval. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#nearest_midpoint) · [Which Ten? p.102](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#was-the-point-in-my-list) · [How Deep? p.40](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#what-if-the-next-arrow-is-very-long)
+
+<!-- page -->
+
 ## What to keep with the sheets
 
 **For the hand calculation.** The [first replay](https://github.com/Protonk/Dovetail/blob/main/paper/other-end-first.txt) includes the twelve rational visits reduced at four primes and the four finite signals. In the [program](https://github.com/Protonk/Dovetail/blob/main/experiments/other_end.py), `pair` takes a list of positions and weights, a pass and a position. The two answers are fractions. Try the shifted signal on page five. First ask for the two changes beginning at zero. Then give both observers the earlier position too.

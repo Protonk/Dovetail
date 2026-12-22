@@ -1173,6 +1173,81 @@ The first time you wrote A may have been the very first day. The first time you 
 
 <!-- page -->
 
+## 38. Did I use the right ruler?
+
+I gave you two arrows $P,Q$. You sent back the two diagonals $S=P+Q$ and $T=P-Q$. You also changed the ruler. Your squared lengths are twice mine.
+
+Let $a,c$ be my squared lengths and $b$ my pairing. My squared area is $ac-b^2$. What will you report?
+
+Before changing the ruler, the two diagonals have squared lengths $a+2b+c$ and $a-2b+c$. Their pairing is $a-c$. Now double all three entries.[^ruler_change]
+
+$$
+\begin{gathered}
+\forall a,b,c\in\mathbb R,\\
+(2(a+2b+c))(2(a-2b+c))-(2(a-c))^2=16(ac-b^2)
+\end{gathered}
+$$
+
+**We checked and we agreed.** I measured the diagonals with my ruler. You measured the original arrows with yours. We each got $4(ac-b^2)$.[^one_change] Try two perpendicular arrows of unit length. The answer we both signed was four. You owed me sixteen.
+
+There really are two rulers here. In §5 we took the full limiting logarithmic height. A calculation using the divisor of the origin takes half that for squared length. Give me the latter and keep the ruler of §5 for yourself.
+
+**Send the area this time.** Write $A$ for mine on $P,Q$ and $B$ for yours on $S,T$. Suppose the clerk has doubled both my bill and the allowance. You have the doubled allowance $y$.[^area_price]
+
+$$
+\begin{gathered}
+\forall A,B,y\in\mathbb R,\quad
+(0\le A\land 0\le B\land B^2=16A^2)\\
+\Rightarrow(2A\le y\iff B\le 2y)
+\end{gathered}
+$$
+
+**I offer you $3/2$ for two independent arrows on your ruler.** On $y^2+xy=x^3-x^2-79x+289$ the [least positive area](https://github.com/Protonk/Dovetail/blob/main/reports/scale/points.md) on mine is $W$, attained by $(6,-1),(4,3)$. Use the two strict bounds in the next line.[^separating_allowance]
+
+$$
+\forall W\in\mathbb R,\quad
+(526<1000W\land 1000W<527)\Rightarrow(4W<3\land 3<8W)
+$$
+
+You can buy those very arrows for $2W$. Now I ask you to bring me two arrows of the same class modulo doubles. Write their difference as $2Q$. Calling their second member $T$, take $P=T+Q$. They are the diagonals of $P,Q$. The cheapest such pair costs $4W$. The very same allowance fails.
+
+[^ruler_change]: Taking the sum and difference and doubling the form together have exactly the effect on the Gram determinant of multiplying one original generator by four. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#ruler_change) · [Which Ten? p.101](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#19-can-these-two-answers-come-from-one-pair) · [Other End p.32](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#31-which-difference-did-you-keep)
+
+[^one_change]: The old ruler on the new pair gives the very same squared area as the new ruler on the old pair. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#one_change) · [Which Ten? p.102](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#was-the-point-in-my-list) · [Other End p.33](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#can-the-two-zeros-make-different-requests)
+
+[^area_price]: For nonnegative areas with $B^2=16A^2$, the test $2A\le y$ is equivalent to $B\le2y$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#area_price) · [Which Ten? p.101](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#19-can-these-two-answers-come-from-one-pair) · [Other End p.32](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#31-which-difference-did-you-keep)
+
+[^separating_allowance]: The interval $526<1000W<527$ puts $3/2$ strictly between $2W$ and $4W$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#separating_allowance) · [Which Ten? p.102](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#was-the-point-in-my-list) · [Other End p.32](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#31-which-difference-did-you-keep)
+
+<!-- page -->
+
+## What if the next arrow is very long?
+
+Try this [price list](https://github.com/Protonk/Dovetail/blob/main/reports/split/README.md). The allowance is $|x|$ with $x=L''(E,1)/4$. Use half the height of §5. Delete two central copies from the four zeros in the completed disc of radius $7/5$. Use the sum and product of the remaining pair to choose nearest abscissas among rational points with numerator in absolute value and positive denominator at most 100. Break ties to the left and choose the sign with $2y$ plus the abscissa nonnegative.
+
+On $y^2+xy=x^3-30x+41$ the choices $(1,3),(31/25,231/125)$ give squared area between $1.152090$ and $1.161690$. The [allowance](https://github.com/Protonk/Dovetail/blob/main/notes/strip.md) exceeds $2.9996$. Both independence and price pass. Require a positive area here. Two copies of one arrow could otherwise be had for nothing.
+
+On $y^2+xy=x^3-x^2-79x+289$ both choices give $(0,17)$. Refuse the repeated abscissa and you get squared area above $1.56$. Even the [least positive area](https://github.com/Protonk/Dovetail/blob/main/reports/scale/points.md) exceeds $0.526$.
+
+**Leave zero in the list and extend the search.** Suppose the pair splits. Its product $u$ satisfies $4|u|<|x|<4\cdot10^{-271}$ by the [quartic and strip bounds](https://github.com/Protonk/Dovetail/blob/main/reports/scale/README.md). To beat or tie zero we need $1/d^2\le |r/d^2|\le2|u|$ for a different abscissa in lowest terms. This forces $d^2>5\cdot10^{270}$.[^winner_size] The [height estimate](https://github.com/Protonk/Dovetail/blob/main/reports/scale/points.md#start-with-a-finite-box) gives squared length at least $\tfrac12\log(d^2)-17/6>300$.
+
+**Does that settle the area?** Keep $P$ and replace $Q$ by $Q+nP$. The new squared length is $c+2nb+n^2a$. For $a>0$ it can grow beyond any bound.[^shear_keeps]
+
+$$
+\forall a,b,c,n\in\mathbb R,\quad
+a(c+2nb+n^2a)-(b+na)^2=ac-b^2
+$$
+
+Take $a=c=1$ and $b=0$. At $n=20$ the new squared length is 401 and the area is still one. The long search alone gives us no charge for the distance across the first arrow.
+
+**Where is the missing comparison?** If a split on this curve always supplied an independent pair within the allowance, the two bounds would rule out a split. Our search supplied the same point twice. Sending a second, different point by decree still leaves the bill unpaid.
+
+[^winner_size]: If a different abscissa of denominator $v$ can tie or beat zero at distance $t$ from the origin, $1/v\le2t$. For $t<1/(2M)$ this forces $v>M$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#winner_size) · [Which Ten? p.102](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#was-the-point-in-my-list) · [Other End p.33](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#can-the-two-zeros-make-different-requests)
+
+[^shear_keeps]: Adding any multiple of the first vector to the second leaves the Gram determinant unchanged. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#shear_keeps) · [Which Ten? p.101](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#19-can-these-two-answers-come-from-one-pair) · [Other End p.33](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#can-the-two-zeros-make-different-requests)
+
+<!-- page -->
+
 ## What to keep with the paper
 
 **Give someone one page.** For the drawing give the first page with its grid. For the envelope give §14 with [`depth.py`](https://github.com/Protonk/Dovetail/blob/main/experiments/depth.py). Ask the reader to set you a question whose answer they can test. [Tess and Rowan](https://github.com/Protonk/Dovetail/blob/main/reports/sol-19/README.md) asked the questions in §§1 and 15. Rowan pointed out that a copy of our table giving the index of $K,4T$ would defeat the exercise even if we covered the answer for $K,T$.

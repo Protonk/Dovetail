@@ -4,6 +4,8 @@ Run these from the repository root with Python 3.9 or later. Each command prints
 
 | Question | Command | Work with the answer |
 |---|---|---|
+| Can two zeros choose two directions? | `python3 -B experiments/split.py` | [Erase the product and try again](../reports/split/README.md). |
+| What did the paper ask Lean to verify? | `python3 -B experiments/printed.py --show how-deep` | [Read the three clients](../paper/README.md#two-readings). Omit the option to check all eleven displays with Lean. |
 | Which measurements could enter a proof on Stein? | `python3 -B experiments/scale_joint.py` | [Three investigators, a missing third and 451 empty annuli](../reports/scale/README.md). |
 | Can any smaller interval force zero? | `./scripts/certify demo --scale` | [Try your own comparisons](../reports/machine/README.md) or [check one witness for every precision](../reports/machine/scale.md). |
 | Can two lower bounds force order two? | `python3 -B experiments/three_fours.py --slip 50 9 --slip -50 9` | [Replace −50 by 175](../reports/sol-23/two.md) and [meet the detectives](../reports/sol-23/README.md). |

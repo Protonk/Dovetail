@@ -12,11 +12,11 @@ LINK = "https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#"
 MODULES = ("Connections", "Paired", "Reflection", "Gaps", "Four",
            "Exclusions", "Anchors", "Transport", "DigitOrder", "Both",
            "Retune", "Exchange", "Tuning", "Reprint", "ReviewSlope", "SevenReview",
-           "Receipts", "Observations")
+           "Receipts", "Observations", "TwoReadings")
 # These are independently reusable and have no printed paper connections.
 LIBRARIES = ("RecordReader", "Comparisons", "Elimination", "Scale", "ActiveRows", "RoundTrip", "RevisionCost")
 CLIENTS = ("ThreeVisits", "HalfStep", "Carry", "Listen", "Album", "Printing", "SevenSlips",
-           "ThreeFours", "Machine", "SteinScale")
+           "ThreeFours", "Machine", "SteinScale", "Split")
 PAPERS = ("which-ten", "start-at-the-other-end", "how-deep")
 LABELS = ("Which Ten?", "Other End", "How Deep?")
 BOOK = "https://github.com/Protonk/Dovetail/blob/main/paper/"

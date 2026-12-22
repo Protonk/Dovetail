@@ -96,3 +96,21 @@ three_suffice                   99 30 *37
 present_table                   73 30 *38
 future_decoder                  73 30 *38
 same_allowances                 99 30 *38
+
+# Two readings
+clock_halves                   *101 32 39
+halves_mod                     *101 32 39
+minor_pair                     *101 33 39
+third_lattice                  *102 32 39
+third_hidden                   *102 33 40
+matched_minimum                *102 32 39
+gap_three                       101 *32 39
+twice_price                     101 *32 39
+same_comparison                 102 *32 39
+nearest_midpoint                102 *33 40
+ruler_change                    101 32 *39
+one_change                      102 33 *39
+area_price                      101 32 *39
+separating_allowance            102 32 *39
+winner_size                     102 33 *40
+shear_keeps                     101 33 *40

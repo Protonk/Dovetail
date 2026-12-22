@@ -1,5 +1,7 @@
 # Try the reader's instrument in Lean
 
+[Three independent paper clients](../paper/README.md#two-readings) · [Join their proofs](Client/Join.lean) · [Check the area conversion in Rocq](Split.v) · [Try a surviving vector](Client/ActiveRows.lean)
+
 The [reader's card](../reports/hints/rules.md) takes a possible start and an instruction. Try start 5 and T. From the repository root, run
 
 ~~~sh

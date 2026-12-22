@@ -4,6 +4,7 @@ To play, start with [a new deal](../onboarding/README.md). These records include
 
 | Try the question | Inspect what happened |
 |---|---|
+| [Can a split pair choose two directions?](split/before.md) | [The first two lists](split/first.txt), [the price of matching](split/README.md#what-does-matching-cost) and [two independent kernels](split/README.md#one-table-in-two-kernels). |
 | [Which desk needed the fourth point?](opus-03/first-invitation.txt) | [Opus revisits the three fours](opus-03/README.md) and [asks for five exact readings](opus-03/first-reply.txt). |
 | [May I print four witnesses?](sol-23/points/page.md) · [Where did the four land?](sol-23/disc/page.md) · [How many more readings?](sol-23/digits/page.md) | [The case of the three fours](sol-23/README.md) and [Rue's new instrument](sol-23/two.md) |
 | [What will let the next reader continue?](zero-editor/seven.md) | Three returning readers keep their first accounts from [the counts](zero-editor/which/reading.md), [the signal](zero-editor/end/reading.md) and [the desk](zero-editor/depth/reading.md). |

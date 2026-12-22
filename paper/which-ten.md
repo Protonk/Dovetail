@@ -3228,6 +3228,96 @@ The [replay](https://github.com/Protonk/Dovetail/blob/main/reports/zero-editor/w
 
 <!-- page -->
 
+## 19. Can these two answers come from one pair?
+
+I have taken two points $P,Q$ from a free abelian group of rational points. I will give you both $S=P+Q$ and $T=P-Q$, in that order. I have lost the two slips with the names of the points.
+
+Try $S=(1,1)$ and $T=(1,-1)$ in a basis of the group. My clerk refuses to halve either answer. Can you give me back the slips?
+
+**Add the answers before dividing.** Work one coordinate at a time. You have met the test on the clocks of lengths 18 and 20.[^clock_halves]
+
+$$
+\forall s,t\in\mathbb Z,\quad
+(\exists p,q\in\mathbb Z,\quad s=p+q\land t=p-q)\iff 2\mid(s-t)
+$$
+
+Take $q=(s-t)/2$, then $p=t+q$. The answers force both choices. We get $(1,0),(0,1)$. If you had only the two replies modulo eight, you could still have found both slips modulo four.[^halves_mod]
+
+Try the two replies 5 and 3 modulo eight. The slips $(4,1)$ and $(0,5)$ both work. In general changing a representative by eight changes a half by four.
+
+**Am I entitled to two directions?** Put the coordinates of the slips down two columns. Find two rows giving a nonzero determinant. Call the two columns on those rows $(i,j)$ and $(k,l)$. Any relation must survive on the two rows.
+
+$$
+\begin{gathered}
+\forall i,j,k,l,r,s\in\mathbb Z,\\
+(il-jk\ne0\land ri+sk=0\land rj+sl=0)\Rightarrow(r=0\land s=0)
+\end{gathered}
+$$
+
+Multiply the first equation by $l$ and the second by $k$. Subtraction kills $s$. Interchange the jobs to kill $r$. You can even start with the columns $S,T$. The determinant there is $-2$ times the one you want.[^minor_pair]
+
+Now let the clerk send the first answer twice. Both coordinate tests still pass. We recover $(1,1)$ and the identity.
+
+**Give me real points.** On $y^2+xy=x^3-30x+41$ take $P=(1,3)$ and $Q=(31/25,231/125)$. The sum has no denominator at all. The difference does.
+
+| Reply | Abscissa | Ordinate |
+|---|---:|---:|
+| $S$ | $16$ | $53$ |
+| $T$ | $22171/36$ | $3235273/216$ |
+
+[Try the chords](https://github.com/Protonk/Dovetail/blob/main/reports/split/first.txt). Would you still use parity if I gave you just the two abscissas? The coordinates we halved above were **multipliers in a basis**. Who vouched for the basis?
+
+[^clock_halves]: The sum and difference of two integers are exactly the pairs of readings compatible on clocks of lengths 18 and 20. Each compatible pair has unique halves. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#clock_halves) · [Other End p.32](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#31-which-difference-did-you-keep) · [How Deep? p.39](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#38-did-i-use-the-right-ruler)
+
+[^halves_mod]: The two replies modulo eight determine both halves modulo four. Adding four to both halves preserves both replies modulo eight. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#halves_mod) · [Other End p.32](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#31-which-difference-did-you-keep) · [How Deep? p.39](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#38-did-i-use-the-right-ruler)
+
+[^minor_pair]: A nonzero two-row minor rules out every nontrivial integer relation. Passing from two columns to their sum and difference multiplies that minor by $-2$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#minor_pair) · [Other End p.33](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#can-the-two-zeros-make-different-requests) · [How Deep? p.39](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#38-did-i-use-the-right-ruler)
+
+<!-- page -->
+
+## Was the point in my list?
+
+Return to $y^2+xy=x^3-x^2-79x+289$. Write down these four points in order.
+
+| $Q_1$ | $Q_2$ | $Q_3$ | $Q_4$ |
+|---|---|---|---|
+| $(6,-1)$ | $(4,3)$ | $(5,-2)$ | $(8,7)$ |
+
+In their group take $S=Q_1+Q_2$ and $T=Q_1-Q_2$. Put two zeros at the end of each column on the preceding page. I will give you the old four points $P_1,\ldots,P_4$ from the opening calculation. Which of my two answers can you make with them?
+
+[Addition on the curve](https://github.com/Protonk/Dovetail/blob/main/reports/scale/points.md#how-much-of-the-group-did-we-have) gives
+$P_1=-Q_1+Q_2-Q_4$, $P_2=Q_2+Q_4$, $P_3=Q_1+Q_3$ and $P_4=-Q_1-Q_2$. Independence of the four old points therefore gives independence of the new ones.
+
+Test membership by asking for the four old multipliers $a,b,c,d$.[^third_lattice]
+
+$$
+\begin{gathered}
+\forall i,j,k,l\in\mathbb Z,\quad 3\mid(i-j-k+l)\\
+\iff(\exists a,b,c,d\in\mathbb Z,\quad
+i=-a+c-d\land j=a+b-d\land k=c\land l=-a+b)
+\end{gathered}
+$$
+
+Substitution gives $-3a$. In the other direction divide $i-j-k+l$ by three to get $t$. Take $a=-t$, $b=l-t$, $c=k$, $d=l-2t-j$.
+
+So $S=-P_4$ is available and we can make $3T$ but cannot make $T$. Indeed the two tests give zero and two modulo three. The two replies agree modulo doubles.[^third_hidden]
+
+**Try another two slips.** Every vector $V$ in the new group has the same class modulo doubles as $3V$, which belongs to the old group. Every reply you can give me at that precision can be made with the old points.
+
+I can recover both original slips exactly from the full columns. Neither slip is in your list of combinations.
+
+**What would it cost to insist on matching?** Measure area using the canonical height pairing. Call the least positive area $W$ in the convention that uses half the limiting logarithmic height as squared length. Give the clerk the full height instead. His least area is $2W$. Now require that his two columns be possible replies to one pair.[^matched_minimum]
+
+They must be diagonals. Changing two arrows to their sum and difference has determinant $-2$, so the clerk needs at least $4W$. He can pay exactly that by taking the diagonals of a minimizing pair. On this equation [the two slips we just recovered](https://github.com/Protonk/Dovetail/blob/main/reports/scale/points.md) are such a pair.
+
+[^third_lattice]: The four displayed old rows span precisely the integer vectors satisfying $3\mid(i-j-k+l)$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#third_lattice) · [Other End p.32](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#31-which-difference-did-you-keep) · [How Deep? p.39](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#38-did-i-use-the-right-ruler)
+
+[^third_hidden]: In the two cases $(1,\pm1,0,0)$ the second coordinates have the same parity. No function of that parity can tell which sign occurred. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#third_hidden) · [Other End p.33](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#can-the-two-zeros-make-different-requests) · [How Deep? p.40](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#what-if-the-next-arrow-is-very-long)
+
+[^matched_minimum]: With a least positive area $W$ and the diagonal area law, the least full-height area is $2W$ for arbitrary independent replies and $4W$ for independent replies agreeing modulo doubles. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#matched_minimum) · [Other End p.32](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#31-which-difference-did-you-keep) · [How Deep? p.39](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#38-did-i-use-the-right-ruler)
+
+<!-- page -->
+
 ## Verification and provenance
 
 **Draft of 22 December 2026.** The [Dovetail working files](https://github.com/Protonk/Dovetail) include inputs and corrections. With Python 3.9+ replay the finite arithmetic, descent and interval calculations.

@@ -2,6 +2,18 @@
 
 [Which Ten?](which-ten.pdf) · [Start at the Other End](start-at-the-other-end.pdf) · [How Deep?](how-deep.pdf)
 
+## Two readings
+
+| Start here | What you can try | Lean client |
+|---|---|---|
+| [Which Ten? pp.101–102](which-ten.md#19-can-these-two-answers-come-from-one-pair) | Halve two replies. Can the old points produce both of them? | [Halves](../clients/Client/Halves.lean) |
+| [Start at the Other End pp.32–33](start-at-the-other-end.md#31-which-difference-did-you-keep) | Choose the combination of three gaps to send. Erase the product of the zeros. | [Fifth](../clients/Client/Fifth.lean) |
+| [How Deep? pp.39–40](how-deep.md#38-did-i-use-the-right-ruler) | Buy two independent arrows for $3/2$. Now require that their difference be a double. | [Rulers](../clients/Client/Rulers.lean) |
+
+The first two pages of each new section use results that earlier appeared in footnotes. In particular [two clocks](../Dovetail/Connections.md#clock_pair) and [two residues](../Dovetail/Connections.md#paired_residues) now recover two slips. The [fifth gap](../Dovetail/Connections.md#fifth) and [unit reading](../Dovetail/Connections.md#unit_probe) set a price. [Sixteen](../Dovetail/Connections.md#scale_area) turns up when both the arrows and ruler change.
+
+Run `python3 -B experiments/printed.py` to read all eleven displayed propositions on these pages and check them against independently written Lean theorems. Add `--show which-ten` to see the generated goals for one paper. The [fourth client](../clients/Client/Join.lean) composes the three proofs. [What is checked, what is supplied and how the tests fail](../reports/split/README.md#reading-the-print).
+
 ## Seven receipts
 
 | Open here | A question to try |
@@ -338,6 +350,6 @@ The [offline script](../scripts/check.sh) builds the client, checks modules and 
 
 ## Rebuilding the typeset papers
 
-From the repository root, run `python3 paper/typeset.py` for *Which Ten?*. Add `start-at-the-other-end` or `how-deep` to build either companion. Each build first compiles the connections with Rocq 9.3.0 and its standard library. The PDF build uses Python 3.9+, Pandoc 3.12.1, XeLaTeX (TeX Live 2026), `rsvg-convert` and Poppler’s `pdffonts` and `pdfinfo`. If TeX cannot find the four DejaVu Sans Mono faces, set `DEJAVU_FONT_DIR` to the directory containing the TrueType files.
+From the repository root, run `python3 paper/typeset.py` for *Which Ten?*. Add `start-at-the-other-end` or `how-deep` to build either companion. Each build compiles the connections with Rocq 9.3.0 and its standard library, then checks the selected manuscript's displayed propositions in Lean 4.33.1. The PDF build uses Python 3.9+, Pandoc 3.12.1, XeLaTeX (TeX Live 2026), `rsvg-convert` and Poppler’s `pdffonts` and `pdfinfo`. If TeX cannot find the four DejaVu Sans Mono faces, set `DEJAVU_FONT_DIR` to the directory containing the TrueType files.
 
 Each manuscript supplies the title, subtitle, linked byline, figures and page breaks. The build follows [Toromi’s article format](https://github.com/Protonk/toromi/blob/main/paper/build-lifetime.sh). It checks the page count against the manuscript and rejects missing characters, overflowing boxes and unembedded fonts before replacing the PDF.
