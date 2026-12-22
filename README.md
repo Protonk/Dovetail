@@ -10,6 +10,8 @@ Two people are working on the Birch and Swinnerton-Dyer rank problem. Alice rais
 
 **[*How Deep?*](paper/how-deep.pdf)** Two travellers follow the same instructions. Every distance between corresponding visits agrees. How close to home can each stop directly east? [Manuscript](paper/how-deep.md)
 
+**[*May I Lift the String?*](paper/lift-the-string.pdf)** I fold one copy of a marked sheet and roll the other. Your partner sends you every measurement made on the paper. Can you tell which copy is yours? [Manuscript](paper/lift-the-string.md)
+
 [Calculations and sources](paper/README.md) · [Claims and hypotheses](CLAIMS.md) · [Shorter readings](teaching/README.md)
 
 ## The libraries
@@ -21,3 +23,5 @@ Try [two clocks](Dovetail/README.md) or ask [whether more digits could settle a 
 ## The detective game
 
 [Play *Which return?*](onboarding/README.md#which-return) An author takes you out and brings you back. Can you name the return instruction before the reveal? Keep your copy for the next book.
+
+[Try the string](onboarding/lantern/reader.md) · [Host a walk](onboarding/lantern/README.md)

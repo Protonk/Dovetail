@@ -37,11 +37,24 @@ class Footnotes(unittest.TestCase):
             with self.assertRaises(ValueError):
                 check['check_notes'](self.sources, bad, self.guide)
         for extra in ('Ask *Which Ten?*', '[another proof](which-ten.pdf#page=99)',
-                      '[a route](../Dovetail/Connections.md#replay)'):
+                       '[a route](../Dovetail/Connections.md#replay)',
+                       '[a route](lift-the-string.pdf#page=1)', 'See May I Lift the String?'):
             bad = self.papers.copy()
             bad['how-deep'] += '\n\n' + extra
             with self.assertRaisesRegex(ValueError, 'companion reference'):
                 check['check_notes'](self.sources, bad, self.guide)
+
+    def test_return_trips(self):
+        links = check['passages'](self.papers, check['ROUTES'].read_text())
+        fourth = 'lift-the-string'
+        for paper in check['PAPERS'][:-1]:
+            for start, end in ((paper, fourth), (fourth, paper)):
+                self.assertTrue(any(start == origin and f"/{end}.md#" in destinations
+                                    for (origin, _), destinations in links.values()))
+        changed = self.papers.copy()
+        changed[fourth] = changed[fourth].replace("## 3. Six from three marks", "## Changed")
+        with self.assertRaises(ValueError):
+            check['check_notes'](self.sources, changed, self.guide)
 
     def test_stale_pages(self):
         routes = check['ROUTES'].read_text()

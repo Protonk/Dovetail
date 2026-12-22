@@ -1,0 +1,7 @@
+# What will a nine-unit string tell us?
+
+22 December 2026 · Before the first run. The question came from a visiting web reader. The dimensions, proposed walk, price, length of string and suggested identity were supplied. No blind reader or external table.
+
+Fix radius 6, height 8, three positions on each of three rings. Alternate the phase by half a pitch. Follow the two altitudes. Compare the folded paper with a round roll of **the same marked sheet**, at the same fraction of each step. Use the ordinary Euclidean metric unless explicitly doubling its quadratic form. The string can be slack and the edge of its range counts as a success. Try exact chords, then just the reach bit at $0,1/2,4/5,81/100,1$ of the second step. Test a reflected instruction, the mistaken single change of ruler and an unequal pair. Keep walking after separation.
+
+For a mesh with $n$ positions per ring and $m$ equal vertical intervals, start at $(3,2)$ and repeatedly multiply the two counts by $(2,2),(2,4)$ or $(2,8)$. Also try one $(2,2)$ followed by $(2,4)$ forever. Keep the endpoint answers for both surfaces and the exact rational bounds, including any undecided answer. Check whether two histories with the same endpoint answers can have different limiting lengths. For these comparisons the observer sees just the ordered bits, without counts, lengths, intermediate requests or a code for the chosen schedule.

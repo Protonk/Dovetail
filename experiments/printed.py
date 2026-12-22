@@ -1,4 +1,4 @@
-"""Read the displayed propositions in the three closing sections as Lean goals.
+"""Read the displayed propositions on the registered pages as Lean goals.
 
 One small vocabulary. Only the binder names, single-letter variables,
 numerals, relations, polynomial operations, gcd and absolute values below
@@ -17,6 +17,10 @@ PAGES = {
                                          33: ("shared", "ratio"), 34: ("nearest",)}),
     "how-deep": ("Rulers", {39: ("determinant", "price"), 40: ("column",),
                             41: ("receipt",), 42: ("shear",)}),
+    "lift-the-string": ("Lantern", {3: ("slips",), 4: ("correction", "mirror"),
+                                   5: ("rate",), 6: ("nine",), 8: ("witch",),
+                                   9: ("accumulated",), 10: ("ticket",),
+                                   12: ("string", "writeBit")}),
 }
 
 BINDER = r"\\(forall|exists)\s+([A-Za-z](?:,[A-Za-z])*)\\in\\mathbb ([ZR]),"
@@ -101,7 +105,7 @@ if __name__ == "__main__":
     if args.show:
         print(client(args.show, read(args.show)), end="")
     else:
-        target = PAGES[args.paper][0] if args.paper else "Join"
+        target = PAGES[args.paper][0] if args.paper else "Lantern"
         subprocess.run(["lake", "build", "Client."+target], cwd=ROOT, check=True)
         for title in ([args.paper] if args.paper else PAGES):
             verify(client(title, read(title)))

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="298" viewBox="0 0 820 298">
+<title>Marked rectangle. Three bases across each row, two altitudes high.</title>
+<g font-family="DejaVu Sans, sans-serif" font-size="19" fill="#15374a" stroke-linejoin="round" stroke-linecap="round">
+<path d="M50 149 L170 33.53 L290 149" fill="#f1f6f7" stroke="#15374a" stroke-width="2"/>
+<path d="M290 149 L410 33.53 L530 149" fill="#e0f1ed" stroke="#15374a" stroke-width="2"/>
+<path d="M530 149 L650 33.53 L770 149" fill="#f1f6f7" stroke="#15374a" stroke-width="2"/>
+<path d="M50 33.53 L770 33.53" fill="none" stroke="#15374a" stroke-width="2.5"/>
+<path d="M50 149 L170 264.47 L290 149" fill="#f1f6f7" stroke="#15374a" stroke-width="2"/>
+<path d="M290 149 L410 264.47 L530 149" fill="#e0f1ed" stroke="#15374a" stroke-width="2"/>
+<path d="M530 149 L650 264.47 L770 149" fill="#f1f6f7" stroke="#15374a" stroke-width="2"/>
+<path d="M50 264.47 L770 264.47" fill="none" stroke="#15374a" stroke-width="2.5"/>
+<path d="M50 33.53 L50 264.47" fill="none" stroke="#78919a" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="30" y="156" text-anchor="middle" fill="#536777" font-size="26" font-weight="normal">•</text>
+<path d="M770 33.53 L770 264.47" fill="none" stroke="#78919a" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="790" y="156" text-anchor="middle" fill="#536777" font-size="26" font-weight="normal">•</text>
+<path d="M50 149 L770 149" fill="none" stroke="#007675" stroke-width="2.5"/>
+<circle cx="50" cy="149" r="4" fill="#007675"/>
+<circle cx="170" cy="33.53" r="4" fill="#15374a"/>
+<circle cx="170" cy="264.47" r="4" fill="#15374a"/>
+<circle cx="290" cy="149" r="4" fill="#007675"/>
+<circle cx="410" cy="33.53" r="4" fill="#15374a"/>
+<circle cx="410" cy="264.47" r="4" fill="#15374a"/>
+<circle cx="530" cy="149" r="4" fill="#007675"/>
+<circle cx="650" cy="33.53" r="4" fill="#15374a"/>
+<circle cx="650" cy="264.47" r="4" fill="#15374a"/>
+<circle cx="770" cy="149" r="4" fill="#007675"/>
+<path d="M410 264.47 L410 33.53" fill="none" stroke="#af441f" stroke-width="5"/>
+<circle cx="410" cy="264.47" r="4" fill="#af441f"/>
+<text x="432" y="289.47" text-anchor="middle" fill="#af441f" font-size="20" font-weight="bold">A</text>
+<circle cx="410" cy="149" r="4" fill="#af441f"/>
+<text x="432" y="140" text-anchor="middle" fill="#af441f" font-size="20" font-weight="bold">M</text>
+<circle cx="410" cy="33.53" r="4" fill="#af441f"/>
+<text x="432" y="24.53" text-anchor="middle" fill="#af441f" font-size="20" font-weight="bold">B</text>
+<text x="391" y="97.265" text-anchor="middle" fill="#af441f" font-size="19" font-weight="normal">5</text>
+<text x="391" y="212.735" text-anchor="middle" fill="#af441f" font-size="19" font-weight="normal">5</text>
+</g>
+</svg>

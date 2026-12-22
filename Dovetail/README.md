@@ -2,6 +2,8 @@
 
 [Three visits in Lean and Rocq](Connections.md) · [Try a new interval](Connections.md#use-the-proofs) · [Check an integer certificate](../reports/machine/README.md)
 
+For a folded sheet, [Rocq](Lantern.v) and [Lean](Lantern.lean) compare chords, price the change of ruler and date the last agreement given a rule for the replies. [Try the signed steps](../clients/Client/Lantern.lean) or [check what the rule assumes](../reports/lantern/README.md#a-moving-question).
+
 For a vanishing question, [Comparisons](Comparisons.v) checks a vector or a sum of rows. [Elimination](Elimination.v) proves one always exists. [Scale](Scale.v) asks whether a stronger enclosure could ever help. [Completeness](Completeness.lean) separates sound answers from eventual success on all inputs. [Try the clients](../clients/Machine.v).
 
 Which rows could contribute to an exclusion? [Rocq](ActiveRows.v) lifts a survivor and uses the finite alternative. [Lean](ActiveRows.lean) transports the weights directly. [Try equality at twenty](../clients/Client/ActiveRows.lean) or [send one table to both](../reports/split/README.md#one-table-in-two-kernels).

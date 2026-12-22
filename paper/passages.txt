@@ -1,4 +1,4 @@
-# Rocq declaration    Which Ten?   Start at the Other End   How Deep?
+# Rocq declaration    Which Ten?   Start at the Other End   How Deep?   String (optional)
 # * marks the page carrying the note. Numbers are printed pages, - omits a destination.
 replay                         *1 1 18
 count_invert                   *3 6 35
@@ -75,7 +75,7 @@ grid_marks                      28 - *5
 common_line                     40 - *11
 fifth                           26 11 *12
 scale_area                      34 9 *13
-keep_candidates                 40 25 *15
+keep_candidates                 40 25 *15 6
 coarse_enough                    41 - *17
 boundary                        13 1 *18
 three_gaps                      89 15 *22
@@ -95,24 +95,24 @@ three_required                  99 30 *37
 three_suffice                   99 30 *37
 present_table                   73 30 *38
 future_decoder                  73 30 *38
-same_allowances                 99 30 *38
+same_allowances                 99 30 *38 1
 
 # Two readings
-clock_halves                   *101 32 39
+clock_halves                   *101 32 39 3
 halves_mod                     *101 32 40
-minor_pair                     *101 34 39
+minor_pair                     *101 34 39 3
 third_lattice                  *102 32 40
 third_hidden                   *102 34 42
 any_difference                 *103 33 40
 cyclic_reading                 *103 34 40
-gap_three                       101 *32 39
-twice_price                     101 *32 39
+gap_three                       101 *32 39 4
+twice_price                     101 *32 39 5
 same_comparison                 102 *32 39
-shared_stride                   103 *33 40
+shared_stride                   103 *33 40 8
 stride_ratio                    101 *33 39
 nearest_midpoint                102 *34 42
-ruler_change                    101 32 *39
-one_change                      102 33 *39
+ruler_change                    101 32 *39 5
+one_change                      102 33 *39 5
 area_price                      101 32 *39
 column_change                   101 33 *40
 fixed_first                     103 33 *40
@@ -120,3 +120,23 @@ diagonal_bills                  101 32 *40
 reduced_receipt                 102 34 *41
 winner_size                     102 34 *42
 shear_keeps                     101 33 *42
+
+# Two journeys on the same paper
+same_diary                      99 30 38 *1
+unfolded_strip                  101 - 39 *2
+signed_steps                    101 32 39 *3
+gram_remainder                  101 33 39 *4
+one_lift                         - 11 15 *4
+hinge_message                    - 32 39 *4
+price_of_rise                   101 32 39 *5
+no_first_mark                    - 12 15 *6
+nine_units                      99 34 15 *6
+string_window                   99 - 38 *7
+semicircle_reading               - 33 39 *8
+retained_fraction               101 33 39 *8
+slant_accumulates                - 33 39 *9
+mesh_ticket                     103 33 41 *10
+two_schedules                   99 34 38 *11
+writing_clearance               99 34 41 *12
+last_pulse                      99 30 15 *13
+alternating_strips              99 - 15 *14

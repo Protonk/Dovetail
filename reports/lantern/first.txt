@@ -1,0 +1,37 @@
+S (0, 8) T (-6, 0)
+t folded^2 rolled^2 reaches(9) fold roll
+0 25 25 True True
+1/2 153/4 225/4 True True
+4/5 261/5 81 True True
+81/100 21097/400 32761/400 True False
+1 64 100 True False
+endpoint fold yes, rolled replies below. Last column certifies relative error <= 1/100
+twice n m bounds on m*a, rolled(9), certificate
+3 2 6 6 no False
+6 4 3 10/3 yes False
+12 8 3/2 5/3 yes False
+24 16 3/4 5/6 yes True
+48 32 3/8 5/12 yes True
+96 64 3/16 5/24 yes True
+four n m bounds on m*a, rolled(9), certificate
+3 2 6 6 no False
+6 8 6 20/3 no False
+12 32 6 20/3 no False
+24 128 6 20/3 no False
+48 512 6 20/3 no False
+96 2048 6 20/3 no False
+eight n m bounds on m*a, rolled(9), certificate
+3 2 6 6 no False
+6 16 12 40/3 no False
+12 128 24 80/3 no False
+24 1024 48 160/3 no False
+48 8192 96 320/3 no False
+96 65536 192 640/3 no False
+switch n m bounds on m*a, rolled(9), certificate
+3 2 6 6 no False
+6 4 3 10/3 yes False
+12 16 3 10/3 yes False
+24 64 3 10/3 yes False
+48 256 3 10/3 yes False
+96 1024 3 10/3 yes False
+control 9 12 4 40/9 ?

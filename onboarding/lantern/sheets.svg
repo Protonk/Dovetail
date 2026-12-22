@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="210mm" height="297mm" viewBox="0 0 210 297">
+<title>May I Lift the String? Two identical cutouts and a nine-unit gauge</title>
+<desc>One unit is six millimetres. Each marked rectangle is 108 times the square root of three millimetres wide and sixty millimetres high.</desc>
+<rect width="210" height="297" fill="#fff"/>
+<defs>
+  <!-- Each half-base is 18 sqrt(3) mm. One strip is 30 mm high. -->
+  <g id="sheet" transform="translate(105,0)" stroke-linejoin="round" stroke="#15374a" fill="none">
+    <rect x="-93.530744" y="0" width="187.061488" height="60" stroke-width=".36"/>
+    <path d="M-93.530744 30 L-62.353829 0 0 60 62.353829 0 93.530744 30
+             M-93.530744 30 L-62.353829 60 0 0 62.353829 60 93.530744 30"
+          stroke-width=".27"/>
+    <path d="M-93.530744 30 H93.530744" stroke="#007675" stroke-width=".4" stroke-dasharray="2 1"/>
+    <path d="M0 0 V60" stroke="#ad411c" stroke-width=".65"/>
+    <path d="M-1.3 6 h2.6 M-1.3 12 h2.6 M-1.3 18 h2.6 M-1.3 24 h2.6
+             M-1.3 36 h2.6 M-1.3 42 h2.6 M-1.3 48 h2.6 M-1.3 54 h2.6"
+          stroke="#ad411c" stroke-width=".4"/>
+    <circle cx="0" cy="30" r="1.05" stroke="none" fill="#ad411c"/>
+    <g fill="#ad411c" stroke="none" font-weight="bold" font-size="3.5">
+      <text x="7" y="56">A</text>
+      <text x="3.5" y="28">M</text>
+      <text x="7" y="6">B</text>
+    </g>
+  </g>
+</defs>
+<g font-family="DejaVu Sans,sans-serif" font-size="3.5" fill="#15374a">
+  <text x="11.5" y="16" font-size="7.4" font-family="DejaVu Serif,serif">May I Lift the String?</text>
+  <text x="11.5" y="25">Cut around each rectangle. Join the short ends edge to edge. Keep the ink outside.</text>
+  <text x="11.5" y="34" font-size="3" font-weight="bold" letter-spacing=".55" fill="#007675">TWO COPIES OF ONE SHEET</text>
+  <use xlink:href="#sheet" y="40"/>
+  <use xlink:href="#sheet" y="115"/>
+  <text x="11.5" y="190" font-size="3" font-weight="bold" letter-spacing=".55" fill="#007675">STRING GAUGE</text>
+  <path d="M12 202 H66 M12 198 V206 M18 200 V204 M24 200 V204 M30 200 V204 M36 200 V204
+           M42 198 V206 M48 200 V204 M54 200 V204 M60 200 V204 M66 198 V206"
+        stroke="#ad411c" stroke-width=".5"/>
+  <g text-anchor="middle" fill="#ad411c"><text x="12" y="211">0</text><text x="42" y="211">5</text><text x="66" y="211">9</text></g>
+  <text x="78" y="201">Mark nine units on a thread. Leave spare ends for holding.</text>
+  <text x="78" y="208">Measure from mark to mark. The whole gauge is 54 mm at 100%.</text>
+  <text x="11.5" y="228" font-size="3" font-weight="bold" letter-spacing=".55" fill="#007675">HOST ONLY</text>
+  <text x="11.5" y="238">Roll one sheet smoothly. Shape the other before taping the seam.</text>
+  <text x="11.5" y="246">On the folded sheet, the dark diagonals are ridges and the dashed line is a valley.</text>
+  <text x="11.5" y="254">Leave the red walk uncreased. Both rims should form equilateral triangles.</text>
+  <text x="11.5" y="262">Give each reader a diary. Keep the models out of sight until the last calls are saved.</text>
+  <path d="M11.5 273 H198.5" stroke="#b0c6ca" stroke-width=".35"/>
+  <text x="11.5" y="281" fill="#526b73" font-size="3.2">Dovetail   /   A to M to B   /   One tick is one unit on either copy</text>
+</g>
+</svg>

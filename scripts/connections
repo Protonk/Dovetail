@@ -12,17 +12,17 @@ LINK = "https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#"
 MODULES = ("Connections", "Paired", "Reflection", "Gaps", "Four",
            "Exclusions", "Anchors", "Transport", "DigitOrder", "Both",
            "Retune", "Exchange", "Tuning", "Reprint", "ReviewSlope", "SevenReview",
-           "Receipts", "Observations", "TwoReadings")
+           "Receipts", "Observations", "TwoReadings", "Lantern")
 # These are independently reusable and have no printed paper connections.
 LIBRARIES = ("RecordReader", "Comparisons", "Elimination", "Scale", "ActiveRows", "RoundTrip", "RevisionCost")
 CLIENTS = ("ThreeVisits", "HalfStep", "Carry", "Listen", "Album", "Printing", "SevenSlips",
            "ThreeFours", "Machine", "SteinScale", "Split")
-PAPERS = ("which-ten", "start-at-the-other-end", "how-deep")
-LABELS = ("Which Ten?", "Other End", "How Deep?")
+PAPERS = ("which-ten", "start-at-the-other-end", "how-deep", "lift-the-string")
+LABELS = ("Which Ten?", "Other End", "How Deep?", "String")
 BOOK = "https://github.com/Protonk/Dovetail/blob/main/paper/"
 ROUTES = ROOT/"paper/passages.txt"
-BODY_LINK = re.compile(r"(?:\b(?:which-ten|how-deep|start-at-the-other-end)\.(?:md|pdf)"
-                       r"|Dovetail/Connections\.md|\b(?:Which Ten\?|How Deep\?|Start at the Other End))")
+BODY_LINK = re.compile(r"(?:\b(?:which-ten|how-deep|start-at-the-other-end|lift-the-string)\.(?:md|pdf)"
+                       r"|Dovetail/Connections\.md|\b(?:Which Ten\?|How Deep\?|Start at the Other End|May I Lift the String\?))")
 NOTE = re.compile(r"\(\*\* Note: (.+?) \*\)\nTheorem (\w+)\b")
 DECL = re.compile(r"^(?:Lemma|Theorem|Corollary|Example|Definition|Fixpoint) (\w+)", re.M)
 UNFINISHED = re.compile(r"\b(?:Admitted|admit|Axioms?|Parameters?|Conjectures?|"
@@ -67,6 +67,8 @@ def passages(papers, routes):
         if not line or line.startswith("#"):
             continue
         name, *columns = line.split()
+        if len(columns) == 3:
+            columns.append("-")  # An omitted final column leaves the original triangle intact.
         if len(columns) != len(PAPERS) or name in links:
             raise ValueError(f"bad passage {line}")
         source, pages = [], []

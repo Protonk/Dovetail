@@ -1,6 +1,12 @@
-# Three papers
+# Four papers
 
-[Which Ten?](which-ten.pdf) · [Start at the Other End](start-at-the-other-end.pdf) · [How Deep?](how-deep.pdf)
+[Which Ten?](which-ten.pdf) · [Start at the Other End](start-at-the-other-end.pdf) · [How Deep?](how-deep.pdf) · [May I Lift the String?](lift-the-string.pdf)
+
+## May I lift the string?
+
+Start with [the traveller's page](../onboarding/lantern/reader.md). A host can use [two cutouts and a gauge](../onboarding/lantern/sheets.svg) or [deal a walk](../onboarding/lantern/README.md). Keep your first call before opening [the manuscript](lift-the-string.md).
+
+Try [four ways in](../reports/lantern/README.md#four-ways-in) or [give the author a word to write](../reports/lantern/README.md#a-moving-question). The [Lean client](../clients/Client/Lantern.lean) takes two signed instructions back to the joint price comparison. The [account of the readings](../reports/lantern/README.md#reading-the-originals) locates the folded letter and Agnesi's construction.
 
 ## Two readings
 
@@ -12,7 +18,7 @@
 
 Each opening uses results that earlier appeared in footnotes. In particular [two clocks](../Dovetail/Connections.md#clock_pair) and [two residues](../Dovetail/Connections.md#paired_residues) now recover two slips. The [fifth gap](../Dovetail/Connections.md#fifth) and [unit reading](../Dovetail/Connections.md#unit_probe) set a price. [Sixteen](../Dovetail/Connections.md#scale_area) turns up when both the arrows and ruler change.
 
-Run `python3 -B experiments/printed.py` to read all sixteen displayed propositions on these pages and check them against independently written Lean theorems. Add `--show which-ten` to see the generated goals for one paper. The [fourth client](../clients/Client/Join.lean) composes the three proofs. [What is checked, what is supplied and how the tests fail](../reports/split/README.md#reading-the-print).
+Run `python3 -B experiments/printed.py` to check the sixteen displayed propositions on these pages and ten in *May I Lift the String?* against independently written Lean theorems. Add `--show lift-the-string` to see the generated goals for one paper. The [joint client](../clients/Client/Join.lean) composes the three proofs. [What is checked, what is supplied and how the tests fail](../reports/split/README.md#reading-the-print).
 
 ## Seven receipts
 
@@ -351,6 +357,6 @@ The [offline script](../scripts/check.sh) builds the client, checks modules and 
 
 ## Rebuilding the typeset papers
 
-From the repository root, run `python3 paper/typeset.py` for *Which Ten?*. Add `start-at-the-other-end` or `how-deep` to build either companion. Each build compiles the connections with Rocq 9.3.0 and its standard library, then checks the selected manuscript's displayed propositions in Lean 4.33.1. The PDF build uses Python 3.9+, Pandoc 3.12.1, XeLaTeX (TeX Live 2026), `rsvg-convert` and Poppler’s `pdffonts` and `pdfinfo`. If TeX cannot find the four DejaVu Sans Mono faces, set `DEJAVU_FONT_DIR` to the directory containing the TrueType files.
+From the repository root, run `python3 paper/typeset.py` for *Which Ten?*. Add `start-at-the-other-end`, `how-deep` or `lift-the-string` to select another paper. Each build compiles the connections with Rocq 9.3.0 and its standard library, then checks the selected manuscript's displayed propositions in Lean 4.33.1. The PDF build uses Python 3.9+, Pandoc 3.12.1, XeLaTeX (TeX Live 2026), `rsvg-convert` and Poppler’s `pdffonts` and `pdfinfo`. If TeX cannot find the four DejaVu Sans Mono faces, set `DEJAVU_FONT_DIR` to the directory containing the TrueType files.
 
 Each manuscript supplies the title, subtitle, linked byline, figures and page breaks. The build follows [Toromi’s article format](https://github.com/Protonk/toromi/blob/main/paper/build-lifetime.sh). It checks the page count against the manuscript and rejects missing characters, overflowing boxes and unembedded fonts before replacing the PDF.

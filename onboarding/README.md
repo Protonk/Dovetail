@@ -1,5 +1,15 @@
 # Play one page at a time
 
+## May I lift the string?
+
+Give a reader [one page](lantern/reader.md). Keep [the host's instructions and cutouts](lantern/README.md) separate. To play on your own, run these commands from the repository root and leave the deal file closed.
+
+~~~sh
+desk=$(mktemp -d)/visit
+python3 -B experiments/lantern_game.py deal "$desk"
+python3 -B experiments/lantern_game.py sit "$desk"
+~~~
+
 ## Which return?
 
 An author has written a book. You see a mark on the way out and another when you come back. Can you name the return instruction before the author tells you? Keep your copy. The next book starts where this one ends.

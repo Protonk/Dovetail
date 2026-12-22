@@ -4,6 +4,7 @@ To play, start with [a new deal](../onboarding/README.md). These records include
 
 | Try the question | Inspect what happened |
 |---|---|
+| [May I lift the string?](../onboarding/lantern/reader.md) | [First meshes](lantern/first.txt), [a word on the next sheets](lantern/second.txt) and [the argument for the last date](lantern/README.md#a-moving-question). |
 | [The bill on the counter](counter/deal.md) | [The old plane](counter/plane.txt), [the first comparison](counter/first.txt) and [the receipt](counter/README.md). |
 | [Can a split pair choose two directions?](split/before.md) | [The first two lists](split/first.txt), [the price of matching](split/README.md#what-does-matching-cost) and [two independent kernels](split/README.md#one-table-in-two-kernels). |
 | [Which desk needed the fourth point?](opus-03/first-invitation.txt) | [Opus revisits the three fours](opus-03/README.md) and [asks for five exact readings](opus-03/first-reply.txt). |

@@ -1,6 +1,6 @@
 {
   "retrieved": "2026-12-18",
-  "updated": "2026-12-20",
+  "updated": "2026-12-22",
   "sources": {
     "MANIN": {
       "author": "Ju. I. Manin",
@@ -2717,6 +2717,63 @@
           "sha256": "83a1398b1507ef7b472f925baa9465c582bbf547ab29087f4b530d53b4e12f06",
           "role": "text",
           "pages": 12
+        }
+      ]
+    },
+    "SCHWARZ": {
+      "author": "H. A. Schwarz",
+      "title": "Sur une définition erronée de l’aire d’une surface courbe",
+      "version": "Gesammelte mathematische Abhandlungen II, Springer, Berlin, 1890. University of Toronto scan, gesammeltemathem02schwuoft",
+      "url": "https://archive.org/details/gesammeltemathem02schwuoft/page/309/mode/2up",
+      "passage": "Title PDF 7. Printed pp.309–311 = PDF 323–325, including Fig. 23. Notes pp.369–370 = PDF 383–384",
+      "pdf_page": 323,
+      "question": "What limit did Serret claim, what did Schwarz vary and when did he send a paper model?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/SCHWARZ.pdf",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Gesammelte_mathematische_abhandlungen_%28IA_gesammeltemathem02schwuoft%29.pdf",
+          "sha256": "501bfab771e29d683bf80cbf5d52ce9264fb586f8a597a682d17322c8c2c8cb1",
+          "role": "text",
+          "pages": 392
+        }
+      ]
+    },
+    "GRECO": {
+      "author": "G. H. Greco, S. Mazzucchi and E. M. Pagani",
+      "title": "Peano on definition of surface area",
+      "version": "Rend. Lincei Mat. Appl. 27 (2016), 251–286, doi:10.4171/RLM/734",
+      "url": "https://ems.press/content/serial-article-files/39858#page=1",
+      "passage": "Introduction, printed pp.251–252 = PDF 1–2, including notes 2–3",
+      "pdf_page": 1,
+      "question": "How did Peano independently encounter the difficulty with Serret’s definition?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/GRECO.pdf",
+          "url": "https://ems.press/content/serial-article-files/39858",
+          "sha256": "0ff2c50a29d6edf4b9ecc3053f1c25fb4f0f4c2e7da400101c9ed79032cac97e",
+          "role": "text",
+          "pages": 36
+        }
+      ]
+    },
+    "AGNESI": {
+      "author": "Maria Gaetana Agnesi",
+      "title": "Instituzioni analitiche ad uso della gioventù italiana",
+      "version": "Tomo I, Regia Ducal Corte, Milan, 1748. Sevilla A 298/183, scan A298183",
+      "url": "https://archive.org/details/A298183/page/380/mode/2up",
+      "passage": "Title PDF 5. Problema III, §238, printed pp.380–381 = PDF 404–405",
+      "pdf_page": 404,
+      "question": "Which of her two coordinates is the height when the semicircle has a vertical diameter?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/AGNESI.pdf",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Instituzioni_analitiche_ad_uso_della_giovent%C3%BA_italiana_T._1_%28IA_A298183%29.pdf",
+          "sha256": "ebbbf703be7637c744069af94c27969f23c90721c6d496c487a4f169db8d2b9a",
+          "role": "text",
+          "pages": 529
         }
       ]
     }

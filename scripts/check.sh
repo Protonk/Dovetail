@@ -23,6 +23,8 @@ audit=$(mktemp -d)
 trap 'rm -f "$audit/Audit.lean" "$audit/out" "$audit/small"; rmdir "$audit"' EXIT
 {
     echo "import Client"
+    for n in chord remainder equalSteps actualLength endpoint whole clearance agrees last atOne atEvent productSign squareOrder bounds; do echo "#print axioms Dovetail.Lantern.$n"; done
+    for n in replies slips account correction mirror accumulated witch rate nine ticket string writeBit; do echo "#print axioms Client.Lantern.$n"; done
     for n in unique expand bezout available; do echo "#print axioms Dovetail.TwoReadings.$n"; done
     for n in coordinate difference cyclic minor old halves recover twoReplies; do echo "#print axioms Client.Halves.$n"; done
     for n in readings nearest price reprice triple bend shared ratio; do echo "#print axioms Client.Fifth.$n"; done

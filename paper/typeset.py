@@ -11,7 +11,7 @@ import tempfile
 from textwrap import indent
 
 ROOT = Path(__file__).resolve().parent
-ARTICLES = ("which-ten", "start-at-the-other-end", "how-deep")
+ARTICLES = ("which-ten", "start-at-the-other-end", "how-deep", "lift-the-string")
 
 # Same article dimensions, title, links and typefaces as Toromi's lifetime paper.
 HEADER = r"""

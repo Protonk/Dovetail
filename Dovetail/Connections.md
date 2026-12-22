@@ -961,6 +961,114 @@ For nonzero strides $h,k$ the gap and bill differences $b,d$ give $A\le C|x|$ ex
 
 Suppose reduced squared lengths satisfy $0<L<a\le b$ and $2|c|\le a$. If $z<3LM$ and $z<4(ab-c^2)$ whenever $b<M$, then $z<4(ab-c^2)$ without the cut.
 
+## same_diary
+
+[Statement and proof in Rocq](Lantern.v#L14) · [Use on p.1](../paper/lift-the-string.md#may-i-lift-the-string)
+
+If every permitted request has the same answer on two sheets, any rule choosing the next request from the diary gives identical diaries for any finite number of visits.
+
+## unfolded_strip
+
+[Statement and proof in Rocq](Lantern.v#L23) · [Use on p.2](../paper/lift-the-string.md#1-how-big-was-the-second-cylinder)
+
+If the base has half-length $s$ and the rise and inset are $h,a$, the squared side $s^2+h^2+a^2$ leaves exactly $h^2+a^2$ for the squared altitude after unfolding.
+
+## signed_steps
+
+[Statement and proof in Rocq](Lantern.v#L30) · [Use on p.3](../paper/lift-the-string.md#2-the-courier-brings-two-arrows)
+
+The signed sum $(0,8)$ and difference $(-6,0)$ force the two columns $(-3,4),(3,4)$. Two zero columns give the same reports modulo two.
+
+## gram_remainder
+
+[Statement and proof in Rocq](Lantern.v#L43) · [Use on p.4](../paper/lift-the-string.md#3-six-from-three-marks)
+
+For Gram entries $p,c,q$ the excess of the proposed discrepancy over $t(p-2c+q)$ is $t(1+t)(p-q)$. At a positive fraction the proposed identity holds exactly when $p=q$.
+
+## one_lift
+
+[Statement and proof in Rocq](Lantern.v#L55) · [Use on p.4](../paper/lift-the-string.md#3-six-from-three-marks)
+
+For equal squared lengths $p$ and squared final chord $D$, the squared chord at fraction $t$ is $(1-t)^2p+tD$.
+
+## hinge_message
+
+[Statement and proof in Rocq](Lantern.v#L60) · [Use on p.4](../paper/lift-the-string.md#3-six-from-three-marks)
+
+For the mirrored steps the discrepancy at every fraction is $t$ times the square of the second difference of $r,r-a,r$.
+
+## price_of_rise
+
+[Statement and proof in Rocq](Lantern.v#L65) · [Use on p.5](../paper/lift-the-string.md#4-who-put-eight-on-the-bill)
+
+When $a>0$, both $2ah\le Ca$ and $8ah\le 2C(2a)$ say precisely $2h\le C$.
+
+## nine_units
+
+[Statement and proof in Rocq](Lantern.v#L70) · [Use on p.6](../paper/lift-the-string.md#5-date-the-last-agreement)
+
+For $0\le t\le1$ the two squared chords agree exactly at zero. The folded chord always reaches with nine units, the rolled one exactly through $5t=4$.
+
+## no_first_mark
+
+[Statement and proof in Rocq](Lantern.v#L76) · [Use on p.6](../paper/lift-the-string.md#5-date-the-last-agreement)
+
+Whenever a mark is strictly after a cut, there is an earlier mark still strictly after that cut.
+
+## string_window
+
+[Statement and proof in Rocq](Lantern.v#L80) · [Use on p.7](../paper/lift-the-string.md#6-what-did-the-host-give-away)
+
+For two distances $d\le D$ a slack string gives different answers exactly for lengths in $[d,D)$.
+
+## semicircle_reading
+
+[Statement and proof in Rocq](Lantern.v#L91) · [Use on p.8](../paper/lift-the-string.md#7-a-visitor-with-a-semicircle)
+
+On a semicircle of unit diameter, $v>0$ and $(uv)^2=v(1-v)$ are equivalent to the positive solution of $(1+u^2)v=1$.
+
+## retained_fraction
+
+[Statement and proof in Rocq](Lantern.v#L104) · [Use on p.8](../paper/lift-the-string.md#7-a-visitor-with-a-semicircle)
+
+With $a=uh$ and $(1+u^2)v=1$, multiplying $a^2+h^2$ by $v$ gives $h^2$. The same fraction works for any number of strips.
+
+## slant_accumulates
+
+[Statement and proof in Rocq](Lantern.v#L115) · [Use on p.9](../paper/lift-the-string.md#8-how-small-were-the-triangles)
+
+The excess of the squared developed height over the squared axial height is $(ma)^2$ for $m$ identical strips of inset $a$.
+
+## mesh_ticket
+
+[Statement and proof in Rocq](Lantern.v#L120) · [Use on p.10](../paper/lift-the-string.md#9-which-limit-have-i-bought)
+
+If $0\le e\le1$, $1-e\le p\le1$, $z\ge0$, $z^2=1+w^2$ and $w^2\le 2e+e^2$, both $z$ and $pz$ are within $e$ of one.
+
+## two_schedules
+
+[Statement and proof in Rocq](Lantern.v#L129) · [Use on p.11](../paper/lift-the-string.md#10-keep-every-old-pin)
+
+A squared length of $64+w^2$ is at most $81$ for $0\le w\le10/3$ and exceeds $81$ for $w\ge6$.
+
+## alternating_strips
+
+[Statement and proof in Rocq](Lantern.v#L134) · [Use on p.14](../paper/lift-the-string.md#13-the-folded-letter)
+
+For positive counts $n,m$, doubling both halves the ratio $m/n^2$. Doubling the first and multiplying the second by eight then restores that ratio.
+
+## writing_clearance
+
+[Statement and proof in Rocq](Lantern.v#L139) · [Use on p.12](../paper/lift-the-string.md#11-send-me-a-word)
+
+For $0\le r\le1$ the rescaled clearance $16+r$ lies above every $u^2$ with $0\le3u\le10$ and below every $u^2$ with $u\ge6$.
+
+## last_pulse
+
+[Statement and proof in Rocq](Lantern.v#L151) · [Use on p.13](../paper/lift-the-string.md#12-i-promise-a-last-agreement)
+
+Give agreement at visit one and at $k+2$ for each event at $k$. One is the last agreement exactly when no event occurs. A unique event at $k$ gives last agreement $k+2$.
+
 ## Use the proofs
 
 Use Rocq 9.3.0 with its standard library. In a local file import the module and try a new interval.

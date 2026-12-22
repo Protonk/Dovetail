@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="286" viewBox="0 0 820 286">
+<title>The staggered triangulation and its axial section, with a straight chord.</title>
+<g font-family="DejaVu Sans, sans-serif" font-size="19" fill="#15374a" stroke-linejoin="round" stroke-linecap="round">
+<path d="M167.985 237.849 L307.148 202.341 L103.868 192.376 Z" fill="none" stroke="#78919a" stroke-width="1.5" stroke-dasharray="5 5"/>
+<path d="M282.132 151.479 L218.015 106.006 L78.852 141.514 Z" fill="none" stroke="#78919a" stroke-width="1.5" stroke-dasharray="5 5"/>
+<path d="M167.985 82.138 L307.148 46.631 L103.868 36.665 Z" fill="none" stroke="#78919a" stroke-width="1.5" stroke-dasharray="5 5"/>
+<path d="M78.852 141.514 L103.868 192.376 L167.985 237.849 Z" fill="#edf2f4" stroke="#15374a" stroke-width="1.8"/>
+<path d="M78.852 141.514 L103.868 36.665 L167.985 82.138 Z" fill="#edf2f4" stroke="#15374a" stroke-width="1.8"/>
+<path d="M282.132 151.479 L167.985 237.849 L307.148 202.341 Z" fill="#dce6ed" stroke="#15374a" stroke-width="1.8"/>
+<path d="M282.132 151.479 L167.985 82.138 L307.148 46.631 Z" fill="#dce6ed" stroke="#15374a" stroke-width="1.8"/>
+<path d="M167.985 237.849 L78.852 141.514 L282.132 151.479 Z" fill="#a1d9d1" stroke="#15374a" stroke-width="1.8"/>
+<path d="M167.985 82.138 L78.852 141.514 L282.132 151.479 Z" fill="#c4e9e3" stroke="#15374a" stroke-width="1.8"/>
+<circle cx="167.985" cy="237.849" r="4" fill="#15374a"/>
+<circle cx="307.148" cy="202.341" r="4" fill="#15374a"/>
+<circle cx="103.868" cy="192.376" r="4" fill="#15374a"/>
+<circle cx="282.132" cy="151.479" r="4" fill="#15374a"/>
+<circle cx="78.852" cy="141.514" r="4" fill="#15374a"/>
+<circle cx="167.985" cy="82.138" r="4" fill="#15374a"/>
+<circle cx="307.148" cy="46.631" r="4" fill="#15374a"/>
+<circle cx="103.868" cy="36.665" r="4" fill="#15374a"/>
+<path d="M167.985 237.849 L180.492 146.497 L167.985 82.138" fill="none" stroke="#af441f" stroke-width="4"/>
+<circle cx="167.985" cy="237.849" r="4" fill="#af441f"/>
+<text x="167.985" y="260.849" text-anchor="middle" fill="#af441f" font-size="20" font-weight="bold">A</text>
+<circle cx="180.492" cy="146.497" r="4" fill="#af441f"/>
+<text x="157.492" y="134.497" text-anchor="middle" fill="#af441f" font-size="20" font-weight="bold">M</text>
+<circle cx="167.985" cy="82.138" r="4" fill="#af441f"/>
+<text x="167.985" y="72.138" text-anchor="middle" fill="#af441f" font-size="20" font-weight="bold">B</text>
+<path d="M382 32 L382 254" fill="none" stroke="#c3cfd4" stroke-width="1.5"/>
+<path d="M485 234 L635 234" fill="none" stroke="#78919a" stroke-width="1.4" stroke-dasharray="5 5"/>
+<text x="463" y="240" text-anchor="middle" fill="#536777" font-size="19" font-weight="normal">0</text>
+<path d="M485 134 L635 134" fill="none" stroke="#78919a" stroke-width="1.4" stroke-dasharray="5 5"/>
+<text x="463" y="140" text-anchor="middle" fill="#536777" font-size="19" font-weight="normal">4</text>
+<path d="M485 34 L635 34" fill="none" stroke="#78919a" stroke-width="1.4" stroke-dasharray="5 5"/>
+<text x="463" y="40" text-anchor="middle" fill="#536777" font-size="19" font-weight="normal">8</text>
+<path d="M485 234 L485 34" fill="none" stroke="#15374a" stroke-width="2"/>
+<text x="485" y="264" text-anchor="middle" fill="#536777" font-size="17" font-weight="normal">axis</text>
+<path d="M560 234 L560 134" fill="none" stroke="#78919a" stroke-width="1.4" stroke-dasharray="5 5"/>
+<text x="560" y="264" text-anchor="middle" fill="#536777" font-size="19" font-weight="normal">3</text>
+<path d="M635 234 L635 134" fill="none" stroke="#78919a" stroke-width="1.4" stroke-dasharray="5 5"/>
+<text x="635" y="264" text-anchor="middle" fill="#536777" font-size="19" font-weight="normal">6</text>
+<path d="M635 234 L635 34" fill="none" stroke="#007675" stroke-width="3" stroke-dasharray="7 5"/>
+<path d="M635 234 L560 134 L635 34" fill="none" stroke="#af441f" stroke-width="4"/>
+<circle cx="635" cy="234" r="4" fill="#af441f"/>
+<text x="653" y="241" text-anchor="middle" fill="#af441f" font-size="20" font-weight="bold">A</text>
+<circle cx="560" cy="134" r="4" fill="#af441f"/>
+<text x="542" y="127" text-anchor="middle" fill="#af441f" font-size="20" font-weight="bold">M</text>
+<circle cx="635" cy="34" r="4" fill="#af441f"/>
+<text x="653" y="41" text-anchor="middle" fill="#af441f" font-size="20" font-weight="bold">B</text>
+<text x="665" y="140" text-anchor="start" fill="#007675" font-size="18" font-weight="normal">chord</text>
+<text x="578" y="189" text-anchor="middle" fill="#af441f" font-size="20" font-weight="normal">5</text>
+<text x="578" y="89" text-anchor="middle" fill="#af441f" font-size="20" font-weight="normal">5</text>
+</g>
+</svg>

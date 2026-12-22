@@ -8,7 +8,7 @@ import printed
 class Printed(TestCase):
     @classmethod
     def setUpClass(cls):
-        subprocess.run(["lake", "build", "Client.Join"], cwd=printed.ROOT, check=True)
+        subprocess.run(["lake", "build", "Client.Lantern"], cwd=printed.ROOT, check=True)
 
     def test_pages(self):
         for paper in printed.PAGES:
@@ -35,6 +35,16 @@ class Printed(TestCase):
             ("how-deep", "1082768", "1088639"),
             ("how-deep", r"0\le B\land ", ""),
             ("how-deep", "(b+na)^2", "(b-na)^2"),
+            ("lift-the-string", "i-k=-6", "i-k=6"),
+            ("lift-the-string", "t(1+t)(p-q)", "t(1+t)(q-p)"),
+            ("lift-the-string", "=t(2a)^2", "=t(2a)"),
+            ("lift-the-string", "0<a", r"0\le a"),
+            ("lift-the-string", r"5t\le4", "5t<4"),
+            ("lift-the-string", "(1+u^2)v=1", "(1+u)v=1"),
+            ("lift-the-string", "=(ma)^2", "=ma^2"),
+            ("lift-the-string", r"w^2\le 2e+e^2", r"w^2\le 3e+e^2"),
+            ("lift-the-string", "=r(16+r)", "=r(16-r)"),
+            ("lift-the-string", r"3u\le10", r"3u\le15"),
         ]:
             with self.subTest(paper=paper, edit=before):
                 body = printed.read(paper)

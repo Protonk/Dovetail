@@ -1,0 +1,399 @@
+# May I Lift the String?
+
+*Two journeys on the same paper*
+
+Adam (<adam@adampunk.com>)
+
+## Abstract
+
+A traveller can send home every measurement made on the paper and still need permission to lift one end of a string. We ask when the two accounts last agreed. Then we add pins, keeping every old pin. Can the whole journey become arbitrarily expensive as every step becomes small?
+
+---
+
+**I have made two copies.** Put three pins equally spaced round the bottom of a cylinder of radius six. Put three more directly above them at height eight. Halfway up, put a third ring of three, turned through sixty degrees. Join neighbours on each ring by straight edges. Join each pin to the nearest two on the next ring. Cover the triangles with flat paper. Leave both ends open.
+
+I take a second copy of the marked paper and roll it smoothly into a round tube, keeping the rings horizontal. Every printed length along the paper is preserved. I give you one copy and your partner the other.
+
+![One circuit cut open. Identify the two short ends. The heavy line is your walk.](string-net.svg){width=85%}
+
+Leave the bottom pin $A$. Go straight to the midpoint $M$ of the edge opposite it. Continue straight on the paper to the top pin $B$. You have walked five units twice. Your partner reports exactly the same thing.
+
+Exchange any measurements along the paper, including angles, shortest paths, loops and areas. You can exchange your entire diaries. No looking across space, feeling a crease, sighting an axis, or measuring how the paper bends in your hand.[^same_diary]
+
+**Make your first call.** Were you given the fold or the roll? Save your reasons. Write an account for the other answer that fits the evidence you have.
+
+**Now ask permission.** Your string, tied at $A$, is nine units long. You can leave it on the paper or ask to lift it clear. Slack counts. On the second leg you can stop as often as you like. Each time you learn just whether the string reaches. Where will you try it? If it reaches, what have you learned?
+
+For a [sitting with a host](https://github.com/Protonk/Dovetail/blob/main/onboarding/lantern/reader.md), stop here. Ask for a hint if you like. Make a last call before opening the book.
+
+[^same_diary]: If every permitted request has the same answer on two sheets, any rule choosing the next request from the diary gives identical diaries for any finite number of visits. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#same_diary) · [Which Ten? p.99](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#will-you-give-me-the-factor-or-the-interval) · [Other End p.30](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#29-may-i-keep-just-two-frequencies) · [How Deep? p.38](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#37-when-is-it-safe-to-forget)
+
+<!-- page -->
+
+## 1. How big was the second cylinder?
+
+**Suppose I gave both cylinders radius six.** Then let me walk round the bottom of each. On the fold I walk three chords, each $6\sqrt3$. On a smooth cylinder of radius six I walk $12\pi$. Your travellers will send different diaries before you hand out any string.
+
+Here is the fold seen from outside. At the right we look squarely at the plane of the walk. The horizontal coordinate in this drawing is distance from the axis along the ray through $A$.
+
+![The two shaded triangles meet along an edge. In the section the dashed chord from departure to arrival lies outside the fold.](string-fold.svg){width=86%}
+
+The ends of the middle edge have radial projection $6\cos 60^\circ=3$ onto our ray. Its midpoint has radius three. Each altitude has vertical rise four and horizontal displacement of magnitude three, so its length is five.[^unfolded_strip] Both meet the common edge at right angles. On turning the two triangles flat about that edge the altitudes make one straight line.
+
+**Can I do this all the way round?** Lay out strips of height five with marks $6\sqrt3$ apart on every row. Offset the odd row by half a spacing. The bases and the two other sides of every triangle match the original lengths. These triangles tile the strips exactly. A full turn translates the picture horizontally by $18\sqrt3$, with no vertical slip. The cut in the picture on the first page may pass through a face.
+
+Roll this rectangle with the short ends identified. The radius must be $9\sqrt3/\pi$ and the height ten. The walk runs along a generator. On either copy every path to the opposite rim costs at least ten, since its vertical displacement **on the rectangle** is ten.
+
+This construction transports every allowed request and reply. Identical pasts lead to the same next request, even for a rule written after studying the two diaries. Include both travellers in that rule. Swapping their sheets still changes no intrinsic answer. The promise that they have different sheets tells them that much on day one. Which one is mine?
+
+[^unfolded_strip]: If the base has half-length $s$ and the rise and inset are $h,a$, the squared side $s^2+h^2+a^2$ leaves exactly $h^2+a^2$ for the squared altitude after unfolding. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#unfolded_strip) · [Which Ten? p.101](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#19-can-these-two-answers-come-from-one-pair) · [How Deep? p.39](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#38-did-i-use-the-right-ruler)
+
+<!-- page -->
+
+## 2. The courier brings two arrows
+
+A courier gives you a sum $S=(0,8)$ and a difference $T=(-6,0)$. She says the two instructions, in order, were $P,Q$ and that $T$ means first less second.
+
+I begin dividing at once. You stop me to ask where the two axes came from.
+
+**On the paper** I could use horizontal distance around the unrolled sheet and distance up the sheet. The two instructions would both be $(0,5)$. They would have sum $(0,10)$ and difference zero. The same thing happens on my partner's copy.
+
+**In the section** the courier has a signed horizontal axis directed away from the axis of the cylinder and an upward vertical axis. She subtracts positions in this one common frame, in the room. Now I can believe her report on the fold.[^signed_steps]
+
+$$
+\begin{gathered}
+\forall i,j,k,l\in\mathbb Z,\\
+(i+k=0\land j+l=8\land i-k=-6\land j-l=0)\\
+\Rightarrow(i=-3\land j=4\land k=3\land l=4)
+\end{gathered}
+$$
+
+**Which division is licensed?** For any two replies in a free integer lattice check that $S-T$ is a double. Put $Q=(S-T)/2$ and $P=S-Q$. A basis tells you how to do the test coordinate by coordinate. In the room, real vectors in a common frame can always be halved. A distance and an unsigned bearing are another matter. A coordinate basis need not be orthonormal either. Ask for the metric before buying lengths.
+
+Read both replies only modulo doubles. Here both are zero. I can tell that the original slips agree modulo doubles. I cannot tell whether their common class is $(1,0)$ or $(0,0)$. Indeed any common class works. Two zero instructions imitate this report. Even if you remember two lengths of five, two copies of $(0,5)$ imitate it too.
+
+With the full replies the determinant is $48$, and the original signed determinant is $-24$. There really are two directions in this account. With only the parities I could have invented the second direction myself.
+
+If a courier knows the signs but uses a different frame at each visit, ask her to supply the rotation between the frames. Subtracting a pair of coordinate lists before transporting one of them can turn a straight walk into a turn.
+
+**Try the other direction.** If I have the two genuine replies and a unit in that frame, I already know the direct distance from $A$ to $B$. It is the length of $S$. What must I spend to get an answer from inside the paper?
+
+[^signed_steps]: The signed sum $(0,8)$ and difference $(-6,0)$ force the two columns $(-3,4),(3,4)$. Two zero columns give the same reports modulo two. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#signed_steps) · [Which Ten? p.101](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#19-can-these-two-answers-come-from-one-pair) · [Other End p.32](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#31-which-difference-did-you-keep) · [How Deep? p.39](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#38-did-i-use-the-right-ruler)
+
+<!-- page -->
+
+## 3. Six from three marks
+
+Someone has written $6,3,6$ at the three visits. Last less first gives zero. Add the outside marks and subtract twice the middle one. The answer is six. At $-1,0,1$ the quadratic $3+3t^2$ fits. Between marks the radii actually vary linearly on each leg.
+
+**Who wrote the numbers?** A person with the axis and a radial ruler. I could copy the same numbers onto the smooth sheet. There the actual radii are constant. A printed six and a measured six have different witnesses.
+
+Let $p=P\cdot P$, $c=P\cdot Q$ and $q=Q\cdot Q$ in a common inner product space. Walk $P$ and then a fraction $t$ of $Q$. The squared direct distance from departure is $p+2ct+qt^2$. Here is the bill for using the length of the first step twice.[^gram_remainder]
+
+$$
+\begin{gathered}
+\forall p,c,q,t\in\mathbb R,\\
+(1+t)^2p-(p+2ct+qt^2)-t(p-2c+q)=t(1+t)(p-q)
+\end{gathered}
+$$
+
+For $t>0$ the proposed discrepancy equals $t\|P-Q\|^2$ precisely for equal lengths. At zero it always does. Only the quadratic form on the span matters. An arbitrary norm can fail. In the taxicab norm take the two positive coordinate steps and $t=1$. The discrepancy is zero while the squared difference is four.
+
+In the inner product calculation we can even use unequal steps. For actual lengths $u,v$ and $t\ge0$, using the distance really walked gives the correction $t(\|P-Q\|^2-(u-v)^2)$. Try lengths one and two in the same direction. The walk wastes nothing.
+
+**When does one column of readings suffice?** Take $P=(-a,h)$, $Q=(a,h)$. The outside marks on a radial line are $r,r$ and the middle mark is $r-a$. The second difference is $2a$.[^hinge_message]
+
+$$
+\begin{gathered}
+\forall a,h,t\in\mathbb R,\\
+(1+t)^2(a^2+h^2)-((t-1)^2a^2+(1+t)^2h^2)=t(2a)^2
+\end{gathered}
+$$
+
+More generally, along one fixed unit direction the second difference is the projection of $Q-P$. Its square pays the whole discrepancy per unit of $t$ exactly when the transverse part of $Q-P$ vanishes. Turn the ruler vertically here and the message is zero.
+
+**No axis available.** Measure the lifted final chord once and call its square $D$. For equal steps the squared distance at any fraction is $(1-t)^2p+tD$.[^one_lift] So one exact chord at any known positive fraction works in reverse. You have paid for a measurement across space. Can you do it with a single bit?
+
+[^gram_remainder]: For Gram entries $p,c,q$ the excess of the proposed discrepancy over $t(p-2c+q)$ is $t(1+t)(p-q)$. At a positive fraction the proposed identity holds exactly when $p=q$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#gram_remainder) · [Which Ten? p.101](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#19-can-these-two-answers-come-from-one-pair) · [Other End p.33](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#i-lost-the-spacing-on-both-strips) · [How Deep? p.39](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#38-did-i-use-the-right-ruler)
+
+[^one_lift]: For equal squared lengths $p$ and squared final chord $D$, the squared chord at fraction $t$ is $(1-t)^2p+tD$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#one_lift) · [Other End p.11](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#10-before-you-show-me-anything-move-one-place) · [How Deep? p.15](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#14-keep-the-date)
+
+[^hinge_message]: For the mirrored steps the discrepancy at every fraction is $t$ times the square of the second difference of $r,r-a,r$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#hinge_message) · [Other End p.32](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#31-which-difference-did-you-keep) · [How Deep? p.39](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#38-did-i-use-the-right-ruler)
+
+<!-- page -->
+
+## 4. Who put eight on the bill?
+
+Use the signed section again. We need $a>0$ and $h>0$ for two independent steps. On the ordinary ruler the area of their parallelogram is $A=2ah$. Changing the columns to $S,T$ multiplies the area by two. Doubling the quadratic form multiplies every squared length by two. This multiplies area by another two. Call the final area $B$.
+
+| Measurement | Original steps | Diagonals |
+|---|---:|---:|
+| Ordinary ruler | 24 | 48 |
+| Doubled form | 48 | 96 |
+
+**We each got 48.** One clerk uses the new form on the original steps. The other uses the old form on the diagonals. They checked their work independently and agreed. Ask each to send the squared length of the first column they used. One sends 50 and the other sends 64. Agreement on the area had concealed two different omissions.
+
+**Pay for a reading.** Offer $C$ units per unit of the absolute quadratic coefficient $x$. The three marks have $x=3$ and second difference $b=6$. The comparison in the old units is $A\le C|x|$. Doubling the message and quadrupling the bill gives $B\le 2C|b|$.
+
+Take $C=8$. Both clerks land exactly on equality. A [joint calculation](https://github.com/Protonk/Dovetail/blob/main/clients/Client/Lantern.lean) recovers these very steps, feeds their Gram entries $25,7,25$ to the comparison and checks both equalities. It accepts the courier's frame and the three marks as inputs.
+
+**Where did the rate come from?** Let the two outer marks be $r$ and the middle one $r-a$. The coefficient is $a$. Cancel it.[^price_of_rise]
+
+$$
+\forall a,h,C\in\mathbb R,\quad 0<a\Rightarrow(2ah\le Ca\iff 2h\le C)
+$$
+
+The least acceptable rate is the length of the final chord. Choosing eight after seeing the vertical rise has already supplied the answer. A rate fixed in advance could test an upper bound, given an independently measured area and coefficient. At $a=0$ both bills are zero at every rate. The two directions have collapsed.
+
+On the smooth roll the steps are collinear. Sending the same ink to a second clerk will reproduce the arithmetic. Which of the inputs has that clerk actually measured?
+
+[^price_of_rise]: When $a>0$, both $2ah\le Ca$ and $8ah\le 2C(2a)$ say precisely $2h\le C$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#price_of_rise) · [Which Ten? p.101](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#19-can-these-two-answers-come-from-one-pair) · [Other End p.32](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#31-which-difference-did-you-keep) · [How Deep? p.39](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#38-did-i-use-the-right-ruler)
+
+<!-- page -->
+
+## 5. Date the last agreement
+
+Keep three columns in the ledger. In the first put the position of the traveller. In the second put what the instrument would show there. In the third date the receipt of a usable answer. My partner sometimes writes on Friday about a mark passed on Tuesday.
+
+**First allow exact chords.** Take $t=0$ at $M$, $t=1$ at $B$. The first leg is straight in space on both sheets. On the second the folded chord has square $25+14t+25t^2$. On the roll it has square $25(1+t)^2$. The difference is $36t$. We agree for the last time at the crease. Give me any later mark and I can name an earlier one where the chords already differ. There is no first instant of disagreement.[^no_first_mark]
+
+**Now take away the scale.** Hold one end of the string at $A$. When I am allowed to lift it, the straight segment through space is available. From $A$ to a point beyond $M$ on the fold it runs outside the two panels in the section. On the roll the shortest segment lies on the generator itself. The test is whether the distance is at most nine.[^nine_units]
+
+$$
+\begin{gathered}
+\forall t\in\mathbb R,\quad (0\le t\land t\le1)\\
+\Rightarrow(25+14t+25t^2\le81\land(25(1+t)^2\le81\iff 5t\le4))
+\end{gathered}
+$$
+
+At $t=4/5$ the string runs out on the roll. It still reaches. On the fold eight units suffice even at the top. The last equal answer is at $4/5$, with no first unequal answer in continuous time. Kept on the paper, the string gives identical reports through the whole walk.
+
+| Fraction of second step | Fold, lifted | Roll, lifted | Either, held flat |
+|---|---|---|---|
+| $1/2$ | reaches | reaches | reaches |
+| $4/5$ | reaches | reaches | reaches |
+| $81/100$ | reaches | short | short |
+| $1$ | reaches | short | short |
+
+With just those four visits, the first distinguishing request is the third. With visits only at $t=1/2$ and $t=1$, we last observe agreement at $1/2$. Neither timetable changes the cut.
+
+From the construction we could certify both cuts before setting out. That did not tell me which copy I held. To name it I need a separating reply or something else that gives it away. Suppose we reach $81/100$ on Tuesday and the answer is sealed until Friday. Tuesday is the first separation on this timetable. Friday is when the reader of the sealed letter can first name the sheet, provided no other evidence arrives.
+
+[^nine_units]: For $0\le t\le1$ the two squared chords agree exactly at zero. The folded chord always reaches with nine units, the rolled one exactly through $5t=4$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#nine_units) · [Which Ten? p.99](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#will-you-give-me-the-factor-or-the-interval) · [Other End p.34](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#can-the-two-zeros-make-different-requests) · [How Deep? p.15](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#14-keep-the-date)
+
+[^no_first_mark]: Whenever a mark is strictly after a cut, there is an earlier mark still strictly after that cut. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#no_first_mark) · [Other End p.12](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#11-how-long-may-we-leave-the-page-unread) · [How Deep? p.15](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#14-keep-the-date)
+
+<!-- page -->
+
+## 6. What did the host give away?
+
+**I spy the length.** At the finish a string of length $s$ distinguishes the sheets exactly for $8\le s<10$.[^string_window] The same nine-unit string, publicly chosen before either assignment, tells me nothing about my label until I use it. If the host promises to choose a separating length, even the unopened box marked nine tells me the smaller distance is at most nine and the larger exceeds it. Many pairs fit that description.
+
+Suppose the host always issues the shortest whole number of units that will reach on **your** sheet. Seeing the label on the box now finishes the game. A rule to supply exactly one unit more than you need would give away your distance by subtraction.
+
+**I spy a place.** The words “stop at the first inward crease” give one traveller an impossible instruction. “Stop at the first printed line” makes sense to both. Even with just the original string the place matters. Let me attach it between the ends of one horizontal edge of the bottom ring. Its length on the fold is $6\sqrt3>9$. On the roll that edge is a third of a circle. Its direct chord is $27/\pi<9$. This time the roll wins. The chord must be allowed through the hollow interior.
+
+**I spy a date.** Grant permission at the first scheduled point where nine would fall short on the assigned sheet. The arrival of permission is itself a measurement. So is silence at a promised deadline. Without a deadline silence can also be a late letter. A promise to issue permission at the first real instant of failure on the roll cannot be kept.
+
+**Deal the same menu to both.** In the [game](https://github.com/Protonk/Dovetail/blob/main/onboarding/lantern/reader.md), length, attachment, places, permission and the hint are independent of the assignment. The hint asks you to spend five units before doing anything surprising. It is possible to use it and still make the wrong call. You can save your last call and keep testing.
+
+**A cheap certificate for the wrong question.** A clerk writes “allow a lift when the two outside readings agree”. The first and last radii on the fold are both six. The two radii on the roll also agree. The clerk will authorize the test on either copy, even though he had to give somebody access to the axis to run his rule.
+
+Try giving the host a rival prediction before either of you learns the lifted result. If you agree at the first three marks, which later marks have you actually ruled out?
+
+[^string_window]: For two distances $d\le D$ a slack string gives different answers exactly for lengths in $[d,D)$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#string_window) · [Which Ten? p.99](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#will-you-give-me-the-factor-or-the-interval) · [How Deep? p.38](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#37-when-is-it-safe-to-forget)
+
+<!-- page -->
+
+## 7. A visitor with a semicircle
+
+Maria Gaetana Agnesi gives a construction in [Problem III, §238](https://archive.org/details/A298183/page/380/mode/2up) of her 1748 book. Here is her *versiera*, the Witch of Agnesi, with the diameter set upright and made one unit long.
+
+Draw a semicircle on $AC$. On the diameter take $B$ at height $v$ above $A$. At the same height let $D$ be on the circle and $M$ on the extension, with $BM=u$. Ask for $AB:BD=AC:BM$. These letters belong just to this drawing.
+
+![Agnesi's construction for the five-unit step. At right two opposite slopes give one height.](string-agnesi.svg){width=92%}
+
+Thus $BD=uv$ and $BD^2=v(1-v)$. Cancel the positive height. We get $v=1/(1+u^2)$.[^semicircle_reading] Reflect to include negative $u$ and fill in the vertex at zero by continuity.
+
+**Now put a step alongside it.** Set $u=a/h$ with $h>0$. Then $v$ is exactly the fraction of the squared paper distance retained by the final chord.[^retained_fraction]
+
+$$
+\forall a,h,u,v\in\mathbb R,\quad
+(a=uh\land (1+u^2)v=1)\Rightarrow v(a^2+h^2)=h^2
+$$
+
+At $u=3/4$ Agnesi places $B$ at $16/25$ and $D$ at distance $12/25$ from it. We have $16/25=8^2/10^2$. The missing fraction $9/25$ is also $6^2/10^2$. The same construction prices every continuation. Divide the squared direct distance at $t$ by the squared walk so far. What remains is $1-4t(1-v)/(1+t)^2$.
+
+**A second reading of her ordinate.** The horizontal edge is perpendicular to our section. In the section a unit face normal has components $(h,\pm a)/\sqrt{a^2+h^2}$, with the first component pointing radially out at the centre of the edge. Its squared radial component is $v$. One number measures both losses.
+
+A chord diary cannot tell which way the hinge bent. Reflect the section horizontally. Every chord and every area survives. The signed second difference changes sign. That rival is available if we forget which side of the cylinder the pins occupied.
+
+[^semicircle_reading]: On a semicircle of unit diameter, $v>0$ and $(uv)^2=v(1-v)$ are equivalent to the positive solution of $(1+u^2)v=1$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#semicircle_reading) · [Other End p.33](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#i-lost-the-spacing-on-both-strips) · [How Deep? p.39](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#38-did-i-use-the-right-ruler)
+
+[^retained_fraction]: With $a=uh$ and $(1+u^2)v=1$, multiplying $a^2+h^2$ by $v$ gives $h^2$. The same fraction works for any number of strips. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#retained_fraction) · [Which Ten? p.101](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#19-can-these-two-answers-come-from-one-pair) · [Other End p.33](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#i-lost-the-spacing-on-both-strips) · [How Deep? p.39](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#38-did-i-use-the-right-ruler)
+
+<!-- page -->
+
+## 8. How small were the triangles?
+
+Serret proposed to measure a curved patch by a limit of areas of inscribed triangular faces, the boundary polygons approaching the boundary. Would the answer be independent of the way the faces shrink? On [p.309 of his collected account](https://archive.org/details/gesammeltemathem02schwuoft/page/309/mode/2up) Schwarz quotes Serret and points to the angle between a face and a nearby tangent plane as a restriction worth considering. He uses the side of an ordinary circular cylinder.
+
+Schwarz counts $m$ divisions around and $2n$ intervals up. Change letters here. Put $n\ge3$ positions around **each** ring, $m$ even intervals up, radius $R>0$ and intended height $H>0$. Turn alternate rings by $\theta=\pi/n$. In one strip write
+
+| Quantity | Length |
+|---|---|
+| Horizontal edge | $2R\sin\theta$ |
+| Vertical rise $h$ | $H/m$ |
+| Inset $a$ | $R(1-\cos\theta)$ |
+| Altitude on the paper $d$ | $\sqrt{h^2+a^2}$ |
+
+There are $2nm$ triangles. They unfold to circumference $L=2nR\sin\theta$ and height $J=md$. The area equals $LJ$. An alternating walk through edge midpoints realizes $J$, the shortest journey between rims. The top pin is directly above the bottom one. A lifted string on the fold can span $H$.[^slant_accumulates]
+
+$$
+\forall m,a,h\in\mathbb R,\quad
+m^2(a^2+h^2)-(mh)^2=(ma)^2
+$$
+
+**The pins get dense.** With $n,m$ both tending to infinity, the largest edge is at most the larger of $2R\sin\theta$ and $\sqrt{(R\sin\theta)^2+d^2}$. Both vanish. Every pin is on the intended cylinder and every point of that cylinder is close to a pin. Every face point is close to one of its vertices. This gives convergence of the sets in ordinary space. The two boundary polygons converge as well.
+
+**The journey can still diverge.** Since $n^2a\to R\pi^2/2$, take $m$ of order $n^3$. The trip grows without bound. In a single two-strip experiment the squared loss $4a^2$ tends to zero. For the entire journey it must be multiplied by $(m/2)^2$. Adding up the local squared losses would have charged the wrong price.
+
+[^slant_accumulates]: The excess of the squared developed height over the squared axial height is $(ma)^2$ for $m$ identical strips of inset $a$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#slant_accumulates) · [Other End p.33](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#i-lost-the-spacing-on-both-strips) · [How Deep? p.39](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#38-did-i-use-the-right-ruler)
+
+<!-- page -->
+
+## 9. Which limit have I bought?
+
+Set $w=ma/H$, $z=J/H$ and $p=L/(2\pi R)$. Then $z^2=1+w^2$, $p=\sin\theta/\theta$, and the ratio of areas is $pz$. The Witch gives $v=1/z^2$.
+
+**Normals.** On each face, compare its outward unit normal with the radial unit normal at the point's azimuth. At the central ray the cosine is $1/z$. Elsewhere the azimuth changes by at most $\theta$, since the triangle lies in that sector. Thus the angle is between $\arctan w$ and $\arctan w+\theta$. Use face interiors or one-sided normals at an edge. Uniform convergence of these normals requires and suffices that $w\to0$.
+
+**Unfolding.** Identify marks by fraction of a circuit and fraction of the height in the rectangular developments. Horizontal distances scale by $p$ and vertical ones by $z$. Every length ratio lies between them. For a shortest path one may minimize over all translates by a circuit and the same bounds hold. A trip between rims tests the upper factor exactly.
+
+Consequently, in this family with $n,m\to\infty$, convergence to the intended area, convergence of the marked intrinsic distances to their intended values and convergence of the normals are equivalent to $m/n^2\to0$. Convergence of the pins alone implies none of these. If $m/n^2\to c>0$ is finite, the limiting development has height $\sqrt{H^2+(cR\pi^2/2)^2}$ and the correct circumference. Each pair of copies still agrees intrinsically at every stage.
+
+**A receipt for the next sheet.** Pick a relative tolerance $0<e<1$. The following test pays for all marked distances and for area at once.[^mesh_ticket]
+
+$$
+\begin{gathered}
+\forall p,z,w,e\in\mathbb R,\\
+(0\le e\land e\le1\land 1-e\le p\land p\le1\land 0\le z\\
+\land z^2=1+w^2\land w^2\le 2e+e^2)\\
+\Rightarrow(1\le z\land z\le1+e\land 1-e\le pz\land pz\le1+e)
+\end{gathered}
+$$
+
+It suffices to check $2/n^2\le e$ and $(5Rm/(Hn^2))^2\le 2e+e^2$. Indeed $\sin\theta\ge\theta-\theta^3/6$ and $1-\cos\theta\le\theta^2/2$, with $\pi^2<10$. For an angular tolerance in radians use $5Rm/(Hn^2)+4/n$. A failed sufficient test leaves the question open.
+
+For six and eight, $n=24,m=16$ pass at one percent. If the counts are covered up, try a string of length $H(1+e)$ on **both** sheets between the marked end pins. Two successes certify $z\le1+e$. You still need a lower bound on the circumference ratio to certify the area. One measurement around the rim does it.
+
+[^mesh_ticket]: If $0\le e\le1$, $1-e\le p\le1$, $z\ge0$, $z^2=1+w^2$ and $w^2\le 2e+e^2$, both $z$ and $pz$ are within $e$ of one. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#mesh_ticket) · [Which Ten? p.103](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#which-marks-can-the-clerk-rub-out) · [Other End p.33](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#i-lost-the-spacing-on-both-strips) · [How Deep? p.41](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#bring-the-receipt)
+
+<!-- page -->
+
+## 10. Keep every old pin
+
+Return to six and eight. Replace $(n,m)$ by $(rn,sm)$ with $r,s$ positive integers of the same parity. Each old ring $j$ appears at $sj$. The phase difference in units of the new half spacing is $(r-s)j$ modulo two. Every old pin survives. We have rejoined the pins. Subdividing the old **flat faces** in place would have kept every length.
+
+I can promise you the next set of pins. Can I promise you the limit?
+
+**Cover up both counts.** You receive just two bits at the end of each journey. The fold always reaches with nine. The roll reaches precisely if $(ma)^2\le17$, or equivalently $v\ge64/81$. No intermediate marks, clocks, new counts or other measurements are reported.
+
+For $n\ge3$ we have $27m/n^2\le ma\le30m/n^2$. For the lower bound use $a=12\sin^2(\theta/2)$ and the chord under the sine from zero to $\pi/6$. The upper bound was on the last page.
+
+| Start at $(3,2)$ and repeat | First reply on roll | Every later reply | Limit of $m/n^2$ |
+|---|---|---|---|
+| Double both | short | reaches | $0$ |
+| Double both once, then use $(r,s)=(2,4)$ | short | reaches | $1/9$ |
+| Use $(2,4)$ throughout | short | short | $2/9$ |
+| Use $(2,8)$ throughout | short | short | unbounded |
+
+In the first two rows $ma\le10/3$ after the first change. In the other two $ma\ge6$ throughout.[^two_schedules] Each pair of identical diaries hides different destinations. Even the infinite endpoint record fails. The [exact replay](https://github.com/Protonk/Dovetail/blob/main/reports/lantern/README.md) also keeps a case where the rational bounds cannot decide the bit.
+
+**Try eight and a quarter.** At $(12,8)$ we have $ma\le5/3$. At $(12,16)$ we have $ma\ge3$. The shorter string separates those rolls. A traveller allowed a tape on the paper could have measured $J$ directly. Either traveller can detect excessive height given the intended eight, without learning which copy they hold from an intrinsic request.
+
+**Close the book here.** After any finite prefix of meshes the author can double both counts forever or switch to $(2,8)$ forever. A finer reading of the same past cannot settle that choice. A rule promising $s/r^2\le1/2$ at every subsequent change, with $r,s\ge2$, gives a geometric bound on the remaining ratios. Now a receipt for one sheet also bounds the later ones. Who will sign the rule?
+
+[^two_schedules]: A squared length of $64+w^2$ is at most $81$ for $0\le w\le10/3$ and exceeds $81$ for $w\ge6$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#two_schedules) · [Which Ten? p.99](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#will-you-give-me-the-factor-or-the-interval) · [Other End p.34](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#can-the-two-zeros-make-different-requests) · [How Deep? p.38](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#37-when-is-it-safe-to-forget)
+
+<!-- page -->
+
+## 11. Send me a word
+
+The string maker publicly announces every length before the author chooses a mesh. We keep the original nine for the first sheet at date zero. At visit $j\ge1$ set $k=4^j$, $r=1/k^2$ and give each traveller a string of length $8+r$. The only question is whether it reaches between the two marked pins on leaving the paper.
+
+Here is my [first word](https://github.com/Protonk/Dovetail/blob/main/reports/lantern/second.txt).
+
+**1 0 1 1 0 1 0 0 0 1 0**
+
+A one asks for agreement. The fold always reaches. I want the roll to reach exactly at the ones. You may send me your word a letter at a time.
+
+**I will keep your pins.** Set $n=3k$ on either instruction. For a one take $m=k$. For a zero take $m=2k$. I multiply the old horizontal count by four and the vertical one by two, four or eight. This works even on the first move from $(3,2)$.
+
+**I will give you the right limit.** We always have $m/n^2\le2/(9k)$. Even before the next letter arrives, $ma\le20/(3k)$ and $2/n^2=2/(9k^2)$. The relative error test on page 10 passes with $e=1/k^2$ for every word. The angle bound tends to zero as well.
+
+**Will the roll obey me?** Subtract $64$ from both squared lengths. On the string I have
+
+$$
+\forall r\in\mathbb R,\quad (8+r)^2-64=r(16+r)
+$$
+
+On the paper I have $(ma)^2$. Divide both by $r$. Write $u=kma$ for the new reading. On a one it lies between $3$ and $10/3$. On a zero it lies between $6$ and $20/3$.[^writing_clearance]
+
+$$
+\begin{gathered}
+\forall u,r\in\mathbb R,\quad(0\le r\land r\le1)\\
+\Rightarrow(((0\le u\land 3u\le10)\Rightarrow u^2\le16+r)\\
+\land(6\le u\Rightarrow 16+r<u^2))
+\end{gathered}
+$$
+
+**Keep yesterday's string.** On the very next visit the roll costs at most $8(1+r/16)=8+r/2$. That is strictly less than $8+r$. This string will always reach from then on, whatever you write.
+
+Every question we have already asked has a guaranteed answer from the next sheet onwards. Keeping just the new answer at each visit lets you write any word.
+
+[^writing_clearance]: For $0\le r\le1$ the rescaled clearance $16+r$ lies above every $u^2$ with $0\le3u\le10$ and below every $u^2$ with $u\ge6$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#writing_clearance) · [Which Ten? p.99](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#will-you-give-me-the-factor-or-the-interval) · [Other End p.34](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#can-the-two-zeros-make-different-requests) · [How Deep? p.41](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#bring-the-receipt)
+
+<!-- page -->
+
+## 12. I promise a last agreement
+
+I give you the whole rule for shrinking the string. I guarantee the rate of convergence of the paper, printed on the preceding page. I even promise agreement at visit one and at most one later agreement. Can you date the last one?
+
+**If you receive the diary.** Keep two possible authors. Both send a one and then eleven zeros. One goes on sending zeros. The other sends a one at visit thirteen and then zeros. The same sheets, pins, strings and measurements through twelve fit both stories. Replace twelve by any later date. Measuring every earlier chord exactly would not help. Once a second one arrives the promise itself certifies that date. A reader waiting for that certificate can wait forever.
+
+**If you receive the author's program.** Give me any program and input. I will write you an author who always answers a request for a numbered visit in finite time.
+
+1. Write a one at visit one.
+2. At visit $j=k+2$ run the supplied computation for at most $k$ steps. Write a one exactly if it first halts at step $k$. Count an initially stopped computation at zero.
+3. Build that visit's mesh by the rule on page 12. No test of an infinite future enters the construction.
+
+If the computation runs forever, visit one is last. If it first halts at $k$, the last agreement is $k+2$.[^last_pulse] Every such book satisfies the promise.
+
+A uniform terminating procedure to date the last agreement from the author's code would decide halting. In ordinary classical computability theory this is impossible. Given such a halting decider, write a program that loops when the decider predicts it will halt on its own code, and halts otherwise. Apply it to its own code.
+
+In the other direction a halting oracle suffices. Ask if the search through visits two onwards for a one will stop. A negative answer certifies visit one. A positive answer licenses running the search to its first hit. Here the author is promised to compute each bit and to keep the one-extra-agreement rule. The oracle question concerns the search.
+
+The traveller knows how close tomorrow's paper must be. The uncertainty is about which side of tomorrow's string it will lie on. A proof about a particular author may remove it. The impossibility concerns a single method that always succeeds.
+
+[^last_pulse]: Give agreement at visit one and at $k+2$ for each event at $k$. One is the last agreement exactly when no event occurs. A unique event at $k$ gives last agreement $k+2$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#last_pulse) · [Which Ten? p.99](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#will-you-give-me-the-factor-or-the-interval) · [Other End p.30](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#29-may-i-keep-just-two-frequencies) · [How Deep? p.15](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#14-keep-the-date)
+
+<!-- page -->
+
+## 13. The folded letter
+
+I wanted one more refinement. My correspondent sent two, in a particular order.
+
+**An author who never lets the answer settle.** Put the nine-unit string back in service. First double both counts. Then double the first and multiply the second by eight. Repeat the two instructions. Every old pin survives. The quotient $m/n^2$ alternates between $1/9$ and $2/9$. The roll answers first one way and then the other, forever. The triangles become arbitrarily small.[^alternating_strips]
+
+At fixed strip count, sending the number of positions around a ring to infinity gives limiting cost eight. At a fixed number of pins per ring, sending the strip count to infinity gives unbounded cost. Taking the remaining limit in each case does not repair the discrepancy. Reordering a single convergent sequence by a permutation would preserve its limit. The author has been choosing which meshes to include and where to go next.
+
+**An earlier piece of paper.** In the [notes to his second volume](https://archive.org/details/gesammeltemathem02schwuoft/page/369/mode/2up) Hermann Schwarz dates his objection to Serret to a letter of 19 and 20 December 1880 to Angelo Genocchi. In the next letter, of 25 and 26 December, he sent a model made of folded paper.
+
+Genocchi answered on 4 January 1881. He had the model and wanted the argument for unbounded increase of area. Schwarz dates his explanation to 8 January. On 13 January Genocchi acknowledged it. Possession of the object, a request and confirmation of the argument have separate dates.
+
+Schwarz also records on [p.370](https://archive.org/details/gesammeltemathem02schwuoft/page/370/mode/2up) that Giuseppe Peano had independently given the example in Turin in May 1882. The [correspondence](https://ems.press/content/serial-article-files/39858#page=1) preserves both claims. The note communicated to Charles Hermite identifies the second printing of Hermite's course, Paris 1883, pp.35–36. The [collected text](https://archive.org/details/gesammeltemathem02schwuoft/page/310/mode/2up) of 1890 gives the three regimes and the picture. The date on its title page is late evidence for an earlier exchange.
+
+**What would you send back?** I have your model. I have measured every one of its edges. For the next sheet I can ask for more accurate measurements of these edges, the two new counts, or a restriction on how you may choose the counts thereafter. Which request could ever entitle me to date a last wrong answer?
+
+[^alternating_strips]: For positive counts $n,m$, doubling both halves the ratio $m/n^2$. Doubling the first and multiplying the second by eight then restores that ratio. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#alternating_strips) · [Which Ten? p.99](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#will-you-give-me-the-factor-or-the-interval) · [How Deep? p.15](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#14-keep-the-date)
