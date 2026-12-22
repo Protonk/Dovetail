@@ -4,6 +4,7 @@ To play, start with [a new deal](../onboarding/README.md). These records include
 
 | Try the question | Inspect what happened |
 |---|---|
+| [May I print four witnesses?](sol-23/points/page.md) · [Where did the four land?](sol-23/disc/page.md) · [How many more readings?](sol-23/digits/page.md) | [The case of the three fours](sol-23/README.md) and [Rue's new instrument](sol-23/two.md) |
 | [What will let the next reader continue?](zero-editor/seven.md) | Three returning readers keep their first accounts from [the counts](zero-editor/which/reading.md), [the signal](zero-editor/end/reading.md) and [the desk](zero-editor/depth/reading.md). |
 | [Which factors may the editor erase?](zero-editor/README.md) | Three Sol investigations, a collision at conductor 307 and a reader of the surviving zeros on Stein's curve. |
 | [Would you print a retraction?](third-printing/the-third-printing.md) | [Cedar, Birch and Alder receive three different reviews](third-printing/README.md) |

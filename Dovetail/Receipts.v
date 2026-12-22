@@ -183,3 +183,57 @@ Proof.
   rewrite left in a. rewrite right in b.
   simpl in a,b. rewrite Bool.orb_false_r in a,b. auto.
 Qed.
+
+(** A finite list of requests for congruences at one prime. A nonpositive
+    precision imposes no condition. The same site may occur more than once. *)
+Open Scope Z_scope.
+Section Precision.
+Context {X : Type} (site need : X -> Z).
+
+Lemma strongest_slip x xs :
+  exists j, In j (x :: xs) /\
+    forall i, In i (x :: xs) -> need i <= need j.
+Proof.
+  revert x. induction xs as [|a xs IH]; intro x.
+  - exists x. split; [left; reflexivity|]. intros i [<-|[]]. lia.
+  - destruct (IH a) as [j [hj best]].
+    destruct (Z_le_dec (need x) (need j)) as [le|gt].
+    + exists j. split; [right; exact hj|].
+      intros i [<-|hi]; auto.
+    + exists x. split; [left; reflexivity|].
+      intros i [<-|hi]; [lia|]. specialize (best i hi). lia.
+Qed.
+
+Definition slip_agreement i j r :=
+  (5 ^ (Z.max 0 r) | site i - site j).
+
+Lemma inspect_slips j xs :
+  (forall i, In i xs -> slip_agreement i j (need i)) \/
+  (exists i, In i xs /\ ~ slip_agreement i j (need i)).
+Proof.
+  induction xs as [|i xs IH].
+  - left. inversion 1.
+  - destruct IH as [pass|[w [hw bad]]].
+    + unfold slip_agreement in *.
+      destruct (Z.eq_dec ((site i-site j) mod 5 ^ Z.max 0 (need i)) 0) as [e|e].
+      * left. intros w [<-|hw]; [|apply pass; exact hw].
+        apply Z.mod_divide; [apply Z.pow_nonzero; lia|exact e].
+      * right. exists i. split; [left; reflexivity|].
+        intro div. apply e. apply Z.mod_divide; [apply Z.pow_nonzero; lia|exact div].
+    + right. exists w. split; [right|]; assumption.
+Qed.
+
+(** One site meets every request or two sites disagree even at the
+    weaker precision. In the latter case no third integer can meet both. *)
+Theorem two_slips_or_one_site x xs :
+    (exists j, In j (x :: xs) /\
+       forall i, In i (x :: xs) -> slip_agreement i j (need i)) \/
+    (exists i j, In i (x :: xs) /\ In j (x :: xs) /\
+       ~ slip_agreement i j (Z.min (need i) (need j))).
+Proof.
+  destruct (strongest_slip x xs) as [j [hj best]].
+  destruct (inspect_slips j (x::xs)) as [all|[i [hi bad]]].
+  - left. now exists j.
+  - right. exists i,j. rewrite Z.min_l by now apply best. auto.
+Qed.
+End Precision.

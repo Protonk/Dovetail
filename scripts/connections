@@ -13,7 +13,8 @@ MODULES = ("Connections", "Paired", "Reflection", "Gaps", "Four",
            "Exclusions", "Anchors", "Transport", "DigitOrder", "Both",
            "Retune", "Exchange", "Tuning", "Reprint", "ReviewSlope", "SevenReview",
            "Receipts", "Observations")
-CLIENTS = ("ThreeVisits", "HalfStep", "Carry", "Listen", "Album", "Printing", "SevenSlips")
+CLIENTS = ("ThreeVisits", "HalfStep", "Carry", "Listen", "Album", "Printing", "SevenSlips",
+           "ThreeFours")
 PAPERS = ("which-ten", "start-at-the-other-end", "how-deep")
 LABELS = ("Which Ten?", "Other End", "How Deep?")
 BOOK = "https://github.com/Protonk/Dovetail/blob/main/paper/"

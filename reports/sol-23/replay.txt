@@ -1,0 +1,12 @@
+T   A   B   (v(5) = 1)
+   5  4  4
+  25  8  8
+ 125 12  10
+ 625 16  12
+  50  8  >= 9
+ -50  8  >= 9
+ 175  8  >= 9
+Lower bounds [(5, 4), (25, 8), (125, 10)] order three fits via T^3 (T - (25))
+Lower bounds [(50, 9)] order three fits via T^3 (T - (50))
+Lower bounds [(50, 9), (175, 9)] order three fits via T^3 (T - (175))
+Lower bounds [(50, 9), (-50, 9)] 50 and -50 force v(c2) = 4 on attainable data
