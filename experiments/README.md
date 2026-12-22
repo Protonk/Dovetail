@@ -4,6 +4,7 @@ Run these from the repository root with Python 3.9 or later. Each command prints
 
 | Question | Command | Work with the answer |
 |---|---|---|
+| Can your best estimate be a possible diary? | `python3 -B experiments/string_cuts.py` | [Weigh the two envelopes](../reports/string-cuts/README.md) and [erase a receipt](../reports/string-cuts/README.md#the-earliest-missing-cut). |
 | Can nine reach? | `python3 -B experiments/lantern.py` | [Try the walk](../onboarding/lantern/reader.md) and [settle the question mark](../reports/lantern/README.md#what-is-certified-on-a-mesh). |
 | Can a convergent sequence of sheets write your word? | `python3 -B experiments/string_dates.py 10110100010` | [Change a letter](../reports/lantern/README.md#a-moving-question). Keep all earlier pins and strings. |
 | Can the clerk exchange an arrow? | `python3 -B experiments/counter_bill.py` | [Try the deal](../reports/counter/deal.md), then [check the bounds](../reports/counter/README.md). |

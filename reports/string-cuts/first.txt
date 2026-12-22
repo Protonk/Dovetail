@@ -1,0 +1,9 @@
+Both mesh options x visits 1..100 x strings 1..100, signed margins and wrong ruler control OK
+1022 words and 174251 same-length pairs through length 9 OK, arbitrary tails included
+word 10110100010 runs (1, 1, 2, 1, 1, 3, 1, 1)
+reach 1035071324175/1099511627776 short 1031044857615/17592186044416 still to cut 1/17592186044416
+endpoints 1035071324175/1099511627776 16561141186801/17592186044416 midpoint error 1/35184372088832
+hex endpoints 0.F0FF0F000F0 0.F0FF0F000F1
+last dates 1 and 13 difference 15/4503599627370496 with permanent zeros after 13
+last dates 1 and 100 difference 15/2582249878086908589655919172003011874329705792829223512830659356540647622016841194629645353280137831435903171972747493376 with permanent zeros after 100
+binary carry control 0.1000... = 0.0111..., normalized cut weights in base 16 avoid it

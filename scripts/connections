@@ -14,7 +14,8 @@ MODULES = ("Connections", "Paired", "Reflection", "Gaps", "Four",
            "Retune", "Exchange", "Tuning", "Reprint", "ReviewSlope", "SevenReview",
            "Receipts", "Observations", "TwoReadings", "Lantern")
 # These are independently reusable and have no printed paper connections.
-LIBRARIES = ("RecordReader", "Comparisons", "Elimination", "Scale", "ActiveRows", "RoundTrip", "RevisionCost")
+LIBRARIES = ("RecordReader", "Comparisons", "Elimination", "Scale", "ActiveRows", "RoundTrip", "RevisionCost",
+             "StringCuts")
 CLIENTS = ("ThreeVisits", "HalfStep", "Carry", "Listen", "Album", "Printing", "SevenSlips",
            "ThreeFours", "Machine", "SteinScale", "Split")
 PAPERS = ("which-ten", "start-at-the-other-end", "how-deep", "lift-the-string")
