@@ -1,0 +1,1 @@
+To the desk counting complex zeros: Can you give me a proved order of vanishing at the complex central point for A and B, or tell me what orders remain possible under your observations? I want to know if the apparent four on my covers has an independent counterpart, although I have no bridge theorem identifying that order with my series' first nonzero index.

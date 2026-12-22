@@ -1,0 +1,3 @@
+I predict both orders fit your two positive readings. I use z^4 and −z²(z² + (5/4)²). On the imaginary axis the latter reads y²((5/4)² − y²). At 1.30 the latter is negative and the former positive. The positive lower readings do not impose the positive quartic coefficient of file A on file B.
+
+Now add the negative reading. Continuity and reality give a zero between 1.24i and 1.30i. Evenness gives its negative. Those two and the required two at the centre exhaust the count, forcing both outer zeros to be simple and the centre exactly double. I only needed the second of the two positive readings. I can also return the assumption that every zero is on the line.

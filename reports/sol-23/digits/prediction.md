@@ -1,0 +1,5 @@
+Let k=v(u), l=v(w), s=v(u−w) for distinct nonzero u,w in 5 Z_5. I predict the sharp joint condition is v(F(u))>3k+s and v(F(w))>3l+s. For k=l=2 and lower bounds 9 this says exactly that u/25 and w/25 differ modulo 5. A single failure of the strict threshold permits T³(T−w) or T³(T−u), putting the exact zero at the other site.
+
+Put Q(T)=F(T)/T². Linear interpolation gives (w Q(u)−u Q(w))/(w−u) = c₂ − uw(c₄ + (u+w)c₅ + ...). The bracket is a unit. At the predicted thresholds the left side has valuation strictly greater than k+l, forcing v(c₂)=k+l.
+
+More strongly, on any nonempty finite list of nonzero inputs t_i in 5 Z_5 with lower bounds L_i on v(F(t_i)), put r_i=L_i−3v(t_i). If no pair passes the strict thresholds choose j maximizing r_j. Then T³(T−t_j) satisfies every lower bound. Therefore on any attainable list forcing order two, just two slips already force it. I make this claim for independent formal series with the original coefficient rules and lower bounds only. Please try to break it.

@@ -1,0 +1,7 @@
+22 December 2026, after the first questions and before testing the new instrument.
+
+Use exactly the two cases in key.md, sign +1 for both completions, and the ordinary trivial Teichmüller branch at 5 with generator 6. Use the existing evidence in notes/charles.md and notes/segments.md. A has first nonzero unit at 4 with c2 = c3 = 0 exactly by an arithmetic argument using the points. B has c2,c3,c4 = 625,1250,2401 mod 3125. Both have c0 = c1 = 0, all other coefficients integral. There is no independent new computation of those coefficients.
+
+Rue asked for T = 5 and then suggested powers of 5. My prediction is valuations 4,8,12 on A and 4,8,10 on B at 5,25,125. The last reply on B by itself should be ambiguous against index three. The last two should exclude both three and four. Try asking at depth two again, with other units. I expect extra divisibility at both 50 and −50 on B. I predict two such replies certify the quadratic term on the broader formal inputs without the point count or a reflection rule. Test one reply, other units and shallower depths. Preserve censored answers when the precision is insufficient. Do not give this variant to Rue before the second account.
+
+The host knows the actual point and zero arguments. Supply only three point witnesses on A, one fewer than the four Nell requested as an alternative. Do not supply an exact vanishing on A to Ivo. It is unavailable under our independent evidence. No later phase is a blind trial.

@@ -1,0 +1,3 @@
+I can release part of your alternative commission. For A I have three rational points (−10,7), (−9,19), (−7,25). Their images under three homomorphisms to F_2 are given by the rows 101, 011, 010 in that order of columns. The homomorphisms kill torsion. These facts are certified inputs. You may use that E(Q) modulo torsion is free abelian of finite rank. This is all I offer so far about either requested point image.
+
+Write one review that could travel to the other desks and report any remaining obstacle. If you could get someone to send you just one more fact about either file, ask for it. Leave the hypothetical test in your first account separate from the actual evidence.

@@ -1,0 +1,3 @@
+You have your new instrument. At T=5 the answer is 4 for each file. At T=25 the answer is 8 for each. At T=125 you receive 12 on A and 10 on B. These are exact valuations for the actual files. Pretend you may lose slips. What do you need to keep to settle as much as you can with just the original coefficient rules? Give one review that could travel to the other desks.
+
+I will also give you this independent arithmetic implication for both files as an external input. The rational rank is at most the first nonzero index of your series. What could you offer another reader or ask them for now? Leave the hypothetical test in your first account separate from the actual evidence.
