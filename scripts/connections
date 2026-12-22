@@ -13,8 +13,10 @@ MODULES = ("Connections", "Paired", "Reflection", "Gaps", "Four",
            "Exclusions", "Anchors", "Transport", "DigitOrder", "Both",
            "Retune", "Exchange", "Tuning", "Reprint", "ReviewSlope", "SevenReview",
            "Receipts", "Observations")
+# These are independently reusable and have no printed paper connections.
+LIBRARIES = ("RecordReader", "Comparisons", "Elimination", "Scale", "RoundTrip", "RevisionCost")
 CLIENTS = ("ThreeVisits", "HalfStep", "Carry", "Listen", "Album", "Printing", "SevenSlips",
-           "ThreeFours")
+           "ThreeFours", "Machine")
 PAPERS = ("which-ten", "start-at-the-other-end", "how-deep")
 LABELS = ("Which Ten?", "Other End", "How Deep?")
 BOOK = "https://github.com/Protonk/Dovetail/blob/main/paper/"
@@ -22,7 +24,7 @@ ROUTES = ROOT/"paper/passages.txt"
 BODY_LINK = re.compile(r"(?:\b(?:which-ten|how-deep|start-at-the-other-end)\.(?:md|pdf)"
                        r"|Dovetail/Connections\.md|\b(?:Which Ten\?|How Deep\?|Start at the Other End))")
 NOTE = re.compile(r"\(\*\* Note: (.+?) \*\)\nTheorem (\w+)\b")
-DECL = re.compile(r"^(?:Lemma|Theorem|Corollary|Example|Definition) (\w+)", re.M)
+DECL = re.compile(r"^(?:Lemma|Theorem|Corollary|Example|Definition|Fixpoint) (\w+)", re.M)
 UNFINISHED = re.compile(r"\b(?:Admitted|admit|Axioms?|Parameters?|Conjectures?|"
                         r"Abort|exact_no_check|vm_cast_no_check|native_cast_no_check)\b")
 REAL_AXIOMS = {"ClassicalDedekindReals.sig_forall_dec",
@@ -177,6 +179,11 @@ def main():
     clients = {module: (ROOT/f"clients/{module}.v").read_text() for module in CLIENTS}
     check_notes(sources, {p: (ROOT/f"paper/{p}.md").read_text() for p in PAPERS},
                 (ROOT/"Dovetail/Connections.md").read_text())
+    for name in LIBRARIES:
+        source = (ROOT/f"Dovetail/{name}.v").read_text()
+        if "(** Note:" in source:
+            raise ValueError(f"register {name} as a printed module")
+        sources[name] = source
     with tempfile.TemporaryDirectory() as temp:
         work = Path(temp)
         verify(work, sources, clients, not args.paper)

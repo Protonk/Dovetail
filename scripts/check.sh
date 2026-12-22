@@ -23,6 +23,8 @@ audit=$(mktemp -d)
 trap 'rm -f "$audit/Audit.lean" "$audit/out" "$audit/small"; rmdir "$audit"' EXIT
 {
     echo "import Client"
+    for n in found_iff accepted eventually change_schedule universal conditional paired; do echo "#print axioms Dovetail.Certificate.$n"; done
+    for n in sound same_truth one_bit identical_prefix; do echo "#print axioms Client.Release.$n"; done
     for n in sublist combine lower cut; do echo "#print axioms Dovetail.Deletion.$n"; done
     echo '#print axioms Client.ZeroEditor.atMost'
     for n in bend scored replay square; do echo "#print axioms Dovetail.Connections.$n"; done

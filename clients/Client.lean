@@ -1,3 +1,4 @@
+import Client.Completeness
 import Client.Connections
 import Client.Depth
 import Client.Meeting

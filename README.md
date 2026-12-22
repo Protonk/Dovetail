@@ -9,6 +9,7 @@ Dovetail teaches the Birch and Swinnerton-Dyer rank problem through three papers
 * **Try [two walks](teaching/first.md).** At 13 they agree 490 times. At 19 they agree 350 times. Find a pair of visits that works at both, or show why you can't. [More chapters](teaching/README.md)
 * **Take [three readings](Dovetail/Connections.md).** I can tell you the squared length of your step. Can I tell which way you went? Change the departure and keep every local reply.
 * **Take [five cards](onboarding/README.md#when-was-the-last-revision).** Date each answer before you turn the next card.
+* **[Could more digits settle it?](reports/machine/README.md)** Run `./scripts/certify demo --scale`. On 389a1 one more comparison is enough. On Stein’s curve a three-entry vector explains why every finite tightening of the same interval still leaves room.
 
 ## The papers
 

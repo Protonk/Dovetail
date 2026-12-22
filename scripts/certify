@@ -1,0 +1,108 @@
+#!/usr/bin/env python3
+"""Search finite comparison tables or replay an independently supplied answer."""
+import argparse
+import json
+from pathlib import Path
+import subprocess
+import sys
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]/"experiments"))
+
+from comparison_check import check, check_scale, kernel, parse, rocq_source, scale_source, table
+
+
+def read(name):
+    if name == "-":
+        return parse(sys.stdin.read())
+    if name.startswith("@"):
+        from machine import EXAMPLES, SCALE_EXAMPLES
+        examples = {**EXAMPLES, **SCALE_EXAMPLES}
+        if name[1:] not in examples:
+            raise ValueError("available examples " + ", ".join("@"+k for k in examples))
+        return examples[name[1:]]()
+    return parse(Path(name).read_text())
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    actions = parser.add_subparsers(dest="action", required=True)
+    demo = actions.add_parser("demo", help="run the fixed tasks")
+    demo.add_argument("--scale", action="store_true", help="ask what another enclosure could buy")
+    demo.add_argument("--json", action="store_true", help="print every integer in the replay")
+    for name in ("show", "search", "check", "proof"):
+        sub = actions.add_parser(name)
+        sub.add_argument("table", help="JSON file or @example")
+        if name != "show":
+            sub.add_argument("--scale", action="store_true",
+                             help="test whether any added row d*magnitude <= scale could suffice")
+        if name == "search":
+            sub.add_argument("--order", choices=("first", "last", "sparse"), default="sparse")
+            sub.add_argument("--budget", type=int, help="limit on paired eliminations")
+        if name in ("check", "proof"):
+            sub.add_argument("certificate", help="JSON file, or - for stdin")
+        if name == "check":
+            sub.add_argument("--rocq", action="store_true", help="also compile and kernel-check the verdict")
+    args = parser.parse_args()
+    if args.action == "demo":
+        from comparison_search import search, search_scale
+        from machine import EXAMPLES, SCALE_EXAMPLES
+        if args.scale:
+            for name, make in SCALE_EXAMPLES.items():
+                problem = make()
+                proof = search_scale(problem)
+                result = check_scale(problem, proof)
+                if args.json:
+                    print(json.dumps({"case": name, **result, **proof}))
+                else:
+                    direction, row = result.get("direction"), result.get("if_added")
+                    detail = (f"direction {direction}" if direction else
+                              f"would close with row {row}" if row else "already closed")
+                    print(f"@{name:<12} {result['result']:<10} {detail}")
+            return 0
+        for name, make in EXAMPLES.items():
+            problem = make()
+            proof = search(problem)
+            result = check(problem, proof)
+            if args.json:
+                print(json.dumps({"case": name, **result, **proof}))
+            else:
+                kind, values = next(iter(proof.items()))
+                detail = str(values) if len(str(values)) < 68 else "(see --json for all digits)"
+                print(f"@{name:<12} {result['result']:<10} {kind:<8} {detail}")
+        return 0
+    problem = read(args.table)
+    table(problem)
+    if args.action == "show":
+        print(json.dumps(problem, indent=2))
+    elif args.action == "search":
+        from comparison_search import Unfinished, search, search_scale
+        try:
+            propose = search_scale if args.scale else search
+            proof = propose(problem, args.budget, args.order)
+        except Unfinished as stop:
+            print(json.dumps({"result": "open", "pairs": stop.args[0]}))
+            return 2
+        (check_scale if args.scale else check)(problem, proof)
+        print(json.dumps(proof))
+    else:
+        if args.table == args.certificate == "-":
+            raise ValueError("only one input can come from stdin")
+        proof = read(args.certificate)
+        if args.action == "proof":
+            print((scale_source if args.scale else rocq_source)(problem, proof), end="")
+        else:
+            verdict = (check_scale if args.scale else check)(problem, proof)
+            if args.rocq:
+                kernel(problem, proof, args.scale)
+                verdict["kernel"] = "passed"
+            print(json.dumps(verdict))
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except (ValueError, OSError, subprocess.CalledProcessError) as error:
+        print(f"Rejected. {error}", file=sys.stderr)
+        sys.exit(1)
