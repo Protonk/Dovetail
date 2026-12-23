@@ -5,6 +5,7 @@ Run these from the repository root with Python 3.9 or later. Each command prints
 | Question | Command | Work with the answer |
 |---|---|---|
 | Have we reached the same place? | `python3 -B experiments/near.py` | [Count the gaps on three rulers](../reports/near/location.md). |
+| Which pin carries the bit? | `python3 -B experiments/near_stops.py` | [Try the string twice](../reports/near/README.md#which-pin-carries-the-bit) and compare the [exact intervals](../reports/near/stops.txt). |
 | Would one more coefficient do it? | `python3 -B experiments/near_packet.py` and `python3 -B experiments/near_audit.py` | [Name the missing bit](../reports/near/card.md) and [replay the two histories](../reports/near/README.md). |
 | Did the worst cut do it? | `python3 -B experiments/cut_prices.py` | [Date the last agreement](../reports/cut-prices/README.md#a-last-agreement-on-a-prescribed-sequence). |
 | Can the maker choose the fifth unit? | `python3 -B experiments/cut_drawer.py` | [Drop one promise](../reports/cut-prices/README.md#the-drawer-with-all-the-slips). |

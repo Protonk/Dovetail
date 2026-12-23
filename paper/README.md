@@ -8,6 +8,19 @@ Start with [the traveller's page](../onboarding/lantern/reader.md). A host can u
 
 Try [four ways in](../reports/lantern/README.md#four-ways-in) or [give the author a word to write](../reports/lantern/README.md#a-moving-question). The [Lean client](../clients/Client/Lantern.lean) takes two signed instructions back to the joint price comparison. The [account of the readings](../reports/lantern/README.md#reading-the-originals) locates the folded letter and Agnesi's construction.
 
+## Have we reached the same place?
+
+Try [the four readings](../reports/near/card.md) before asking for another coefficient. Write down where you think the largest charge will settle.
+
+| Begin here | Try this | Lean client |
+|---|---|---|
+| [Which Ten? pp.113–119](which-ten.md#23-would-one-more-coefficient-do-it) | Change the degree limit from twelve to fourteen. What will a single exact bit buy? | [NearSheet](../clients/Client/NearSheet.lean) |
+| [Start at the Other End pp.44–48](start-at-the-other-end.md#35-leave-the-coefficient-file-open) | Keep every integral coefficient. Date the last matching report. | [NearIndex](../clients/Client/NearIndex.lean) |
+| [How Deep? pp.56–61](how-deep.md#42-name-a-day-after-which-i-may-stop-counting) | Choose an accuracy. When may you retire a cut? | [NearScale](../clients/Client/NearScale.lean) |
+| [May I Lift the String? pp.28–32](lift-the-string.md#17-which-pins-did-we-agree-to-meet-at) | Cover the counts and send the answer with nine units of string. | [NearPins](../clients/Client/NearPins.lean) |
+
+[Join the four proofs](../clients/Client/NearJoin.lean), [price the rounding in Rocq](../Dovetail/Connections.md#near_round) or [try the string without a receipt](../reports/near/README.md#which-pin-carries-the-bit).
+
 ## Did the worst cut do it?
 
 The clerk's prediction was exactly right. Can you tell which rise contributed most to his error?
@@ -57,7 +70,7 @@ Try the [shuffled distances](lift-the-string.md#who-kept-the-ruler) before looki
 
 Each opening uses results that earlier appeared in footnotes. In particular [two clocks](../Dovetail/Connections.md#clock_pair) and [two residues](../Dovetail/Connections.md#paired_residues) now recover two slips. The [fifth gap](../Dovetail/Connections.md#fifth) and [unit reading](../Dovetail/Connections.md#unit_probe) set a price. [Sixteen](../Dovetail/Connections.md#scale_area) turns up when both the arrows and ruler change.
 
-Run `python3 -B experiments/printed.py` to check the sixteen displayed propositions on these pages, ten on the lantern, twenty in *Bring the slip*, nine in *Which bill can I send?* and fifteen in *Did the worst cut do it?* against independently written Lean theorems. Add `--show lift-the-string` to see the generated goals for one paper. The [joint client](../clients/Client/Join.lean) composes the three proofs. [What is checked, what is supplied and how the tests fail](../reports/split/README.md#reading-the-print).
+Run `python3 -B experiments/printed.py` to check the sixteen displayed propositions on these pages, ten on the lantern, twenty in *Bring the slip*, nine in *Which bill can I send?*, fifteen in *Did the worst cut do it?* and twenty-four in *Have we reached the same place?* against independently written Lean theorems. Add `--show lift-the-string` to see the generated goals for one paper. The [joint client](../clients/Client/Join.lean) composes the three proofs. [What is checked, what is supplied and how the tests fail](../reports/split/README.md#reading-the-print).
 
 ## Seven receipts
 
@@ -216,7 +229,11 @@ The [figure readings](other-end-389.txt) are pass, position, left, right and gap
 | 97–99 | [Which count can I rub out?](which-ten.md#18-which-count-can-i-rub-out) When does a relation precede the counts? |
 | 100 | [Could both answers belong to curves?](which-ten.md#could-both-answers-belong-to-curves) A common interval at conductor 307. |
 | 101–103 | [Can these two answers come from one pair?](which-ten.md#19-can-these-two-answers-come-from-one-pair) What can a dial retain of a second test? |
-| 104–105 | What can be replayed independently? |
+| 104–107 | [Bring the slip](#bring-the-slip). Which reading can I deliver? |
+| 108–109 | [Which bill can I send?](#which-bill-can-i-send) |
+| 110–112 | [Did the worst cut do it?](#did-the-worst-cut-do-it) |
+| 113–119 | [Have we reached the same place?](#have-we-reached-the-same-place) |
+| 120–121 | [What can be replayed independently?](which-ten.md#verification-and-provenance) |
 
 ## What to replay
 

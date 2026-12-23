@@ -1342,6 +1342,155 @@ We have paid for that guarantee by changing the rule to Fejér averaging. We hav
 
 <!-- page -->
 
+## 35. Leave the coefficient file open
+
+One observer gives me every Chebyshev coefficient of his signal. The other reads it at equally spaced points. I ask the second observer for an index. He sends me one report at every positive even degree.
+
+**Which observer will catch a change first?** Try these two evenings. On the first I use $f(t)=1/(1+25t^2)$. On the second I use that same signal everywhere except at zero. There I have added one hundredth.
+
+The first observer can keep his old file. In the integral against each cosine, the two integrands can differ only at $\theta=\pi/2$.
+
+**What the second observer sends.** At degree $2m$ he interpolates from $i/m$, $-m\le i\le m$, and reads at $1-1/(2m)$. Include the probe at weight $-1$ to get prediction less truth. Order by increasing radius, pairing opposite sites. Before each gap add all the weights so far. Multiply this price by the drop across the gap. Each drop enters all the earlier readings. Summing the charges gives the error.
+
+He sends the index of the largest charge in magnitude, reporting every tie. The index is $j$ for a gap starting at radius $j/m$ and P for the gap starting at the probe. I get neither the height, the size of the charge nor the net error.
+
+Divide all the prices by the signed interpolation weight at zero. This gives the first drop price one. It is the only drop I changed. Let $a$ be its old charge, positive, and $b$ the greatest magnitude among its rivals. Call their difference $h=b-a$.[^near_lead]
+
+$$
+\begin{gathered}
+\forall a,b,h,d\in\mathbb R,\quad h=b-a\Rightarrow\\
+((a+d<b\iff d<h)\land(a+d=b\iff d=h))
+\end{gathered}
+$$
+
+At a positive lead, paying exactly the lead adds zero to the report. Paying more leaves zero alone. How long could the two reports agree if I had to spend the whole hundredth?
+
+[^near_lead]: When $h=b-a$, a revision $d$ leaves $a+d$ below $b$ exactly for $d<h$ and puts them level exactly for $d=h$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#near_lead) · [Which Ten? p.115](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#it-must-go-down-all-the-way) · [How Deep? p.61](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#thirteen-steps-out-and-ten-steps-back) · [String p.32](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#a-rehearsal-without-the-receipt)
+
+<!-- page -->
+
+## Put zero on the account first
+
+Here is a short way to repeat the clerk's calculation. Measure in grid units. Put $a=m-1/2$ for the probe, and
+
+$p_i=\binom{2m}{m+i}/\binom{2m}{m}$, $\quad d_i=a^2/(a^2-i^2)$, $\quad r_i=p_i d_i$.
+
+Divide the Lagrange product at $i>0$ by the one at zero. Cancelling gives $(-1)^i p_i a/(a-i)$. For $-i$ replace $a-i$ by $a+i$. Thus the pair contributes $2(-1)^i r_i$.
+
+The price through $j$ is $(-1)^j v_j$ with $v_0=1$ and $v_i=2r_i-v_{i-1}$ for $1\le i<m$. The price at P is $-2(-1)^m r_m$, since the whole row sums to zero. Take drops between consecutive radii in
+
+$0,1/m,\ldots,(m-1)/m,\ 1-1/(2m),\ 1$.
+
+**Why won't a unit step farther out cost more?** For $m\ge3$ the $r_i$ decrease strictly through $m-1$. Use $p_i/p_{i-1}=(m-i+1)/(m+i)$. Clearing denominators gives the following difference with $A=a^2$.[^near_order]
+
+$$
+\begin{gathered}
+\forall m,i,A\in\mathbb R,\quad
+(m+i)(A-i^2)-(m-i+1)(A-(i-1)^2)\\
+=(2i-1)(A-i^2-(m-i+1))
+\end{gathered}
+$$
+
+The last factor is smallest at $m-1$, where it is $m-11/4$. Since $2r_0-1=v_0=1$, induction gives $2r_i-1\le v_i<1$ at each positive index before P. In particular $|v_i|<1$. At P use $|d_m|<m$ and $\binom{2m}{m}>2m$.
+
+I can therefore bound the revised bill at every other gap without finding which of them won.
+
+[^near_order]: The difference $(m+i)(A-i^2)-(m-i+1)(A-(i-1)^2)$ factors as $(2i-1)(A-i^2-(m-i+1))$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#near_order) · [Which Ten? p.116](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#how-much-does-a-central-interval-cost) · [How Deep? p.56](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#42-name-a-day-after-which-i-may-stop-counting) · [String p.28](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#17-which-pins-did-we-agree-to-meet-at)
+
+<!-- page -->
+
+## Is this the last matching report?
+
+Here are my reports with outward bounds on the old lead. The units in the last two columns are hundred millionths, after the division on page 44.
+
+~~~text
+m           old    revised      lower       upper
+8             0          0   -1453941    -1453940
+9             1          1    2545990     2545991
+138           7          7    1009511     1009512
+139           7          7    1000512     1000513
+140           7          0     991601      991602
+141           7          0     982779      982780
+~~~
+
+I used the [rational recurrence](https://github.com/Protonk/Dovetail/blob/main/experiments/near.py) at **every** $m$ from 1 through 500. The centre wins alone through 8 on both sheets. From 9 through 139 the smallest lead is at 139, still above a hundredth. From 140 through 500 the revised centre wins alone and the original one loses. The [integer products](https://github.com/Protonk/Dovetail/blob/main/clients/Client/Packet.lean) check the four contests at 139 and 140 separately.
+
+**I owe you all the later reports.** Between radii $x\le y$ the drop is $25(y-x)(x+y)/((1+25x^2)(1+25y^2))$. Take $u=5x,v=5y$. Complete two squares.[^near_rise]
+
+$$
+\forall u,v\in\mathbb R,\quad 2(u+v)\le2+u^2+v^2
+$$
+
+So the drop is at most $5(y-x)\le5/m$. All rival prices have magnitude below one. At $m\ge500$ the added hundredth alone pays for every rival. On the original sheet the first neighbour beats the centre for every $m\ge9$. Indeed $v_1\ge(m-1)/(m+1)\ge4/5$ and the ratio of drops is $3m^2/(m^2+100)$. Their product exceeds one.
+
+The last agreement was at degree **278**. If I can choose a smaller positive addition, I can keep any finite opening. Pay less than every positive lead in it. The added amount will still win eventually.
+
+[^near_rise]: For $m>0$ and $0\le x\le y\le x+1$, the drop of $1/(1+25t^2)$ between $x/m$ and $y/m$ lies between zero and $5/m$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#near_rise) · [Which Ten? p.115](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#it-must-go-down-all-the-way) · [How Deep? p.57](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#a-price-good-at-every-cut) · [String p.31](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#ask-the-string-for-one-bit)
+
+<!-- page -->
+
+## Now start with the missing weights
+
+I want to know whether a distant cut can win if the signal starts very flat. Bounding every price by one is much too expensive. But I know the total weight. Let $w$ be the original interpolation weight at zero. Leave out the probe for a moment. The weights reproduce constants and sum to one. Subtract what lies outside my interval.
+
+$(-1)^j v_j=1/w-2(-1)^m r_m-2\sum_{i=j+1}^{m-1}(-1)^i r_i$.
+
+The last sum costs at most its first magnitude, zero if empty. This is where starting at the other end helps. We pay only for terms we left out. If $h$ pays for the reciprocal weight, $b$ for the outer pair and $c$ for that alternating sum, the account is as follows.[^near_reverse]
+
+$$
+\begin{gathered}
+\forall x,y,z,h,b,c\in\mathbb R,\quad
+(-h\le x\land x\le h\land -b\le y\land y\le b\\
+\land -c\le z\land z\le c)
+\Rightarrow (-(h+b+2c)\le x-y-2z\\
+\land x-y-2z\le h+b+2c)
+\end{gathered}
+$$
+
+**Price the three entries.** The central Lagrange product gives $|w|=\binom{4m}{2m}\binom{2m}{m}/(4^{2m}(2m-1))$. Multiply the odd numerators, omitting the central factor, and divide by $(m!)^2$. Take the largest term in the binomial sum of order $4m$ and use $\binom{2m}{m}\ge2^m$. Thus $h=(4m+1)(2m-1)2^{-m}$ and $b=2m\,2^{-m}$ suffice. The latter also pays for P.
+
+The ratios on page 45 lose $(2i-1)/(m+i)$ from one. Hence $p_i\le\exp(-i^2/(2m))$. Take $m\ge8$. Through halfway $d_i\le2$, later $d_i\le2m$ until the outer pair. Beyond any fixed positive radius these costs fall exponentially. Even multiplying the bill by a fixed power of $m$ cannot keep a bounded drop there in the contest against a trial of fixed positive size in those units.
+
+[^near_reverse]: If $h,b,c$ bound the magnitudes of $x,y,z$ respectively, the magnitude of $x-y-2z$ is at most $h+b+2c$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#near_reverse) · [Which Ten? p.117](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#could-the-last-gap-win) · [How Deep? p.59](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#where-did-the-half-come-from) · [String p.29](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#they-have-both-come-back-to-my-hand)
+
+<!-- page -->
+
+## Who moved the crest?
+
+Go back to the jump on page 43. Keep $n$ even, sum degrees zero through $n-1$ and take $t=\sin u$. The derivative in $u$ is $\sin(nu)/(\pi\sin u)$. Neither observer may change the coefficients or average the partial sums.
+
+I give one observer marks at intervals $\pi/n$ and the other marks at intervals $\pi/n^2$. They start at the jump. I ask each to tell me how many intervals it takes to get to the first crest.
+
+**One says one. The other says $n$.** Measure angles in units of $\pi$. The first observer has reached $u$ in these new units, the second has step $s$.[^near_crest]
+
+$$
+\forall n,u,s\in\mathbb R,\quad
+(0<n\land nu=1\land n^2s=1)\Rightarrow u=ns
+$$
+
+![The same sum for eight modes. Dots mark the two observers' samples. The first crest is marked on both scales.](near-crest.svg){width=94%}
+
+I can let $n$ increase. Each pair of reports is about one and the same crest. The two counts get farther apart. The angle goes to zero.
+
+**Keep both allowances.** Suppose the observer converts a count to a position $y$ and then the printer rounds it to $x$. If each misses by at most a twelfth in the final units, what can I promise about the true position $z$?[^near_errors]
+
+$$
+\begin{gathered}
+\forall x,y,z\in\mathbb R,\quad
+(12(x-y)\le1\land12(y-x)\le1\\
+\land12(y-z)\le1\land12(z-y)\le1)\\
+\Rightarrow(6(x-z)\le1\land6(z-x)\le1)
+\end{gathered}
+$$
+
+If the printer rounds before the change of units I must convert the error as well. Half a mark costs $1/(2n)$ from one observer and $1/(2n^2)$ from the other, in units of $\pi$. Now magnify each position by $n$. Which observer can still promise me a twelfth?
+
+[^near_crest]: If $n>0$, $nu=1$ and $n^2s=1$, one interval of length $u$ is $n$ intervals of length $s$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#near_crest) · [Which Ten? p.113](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#23-would-one-more-coefficient-do-it) · [How Deep? p.56](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#42-name-a-day-after-which-i-may-stop-counting) · [String p.28](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#17-which-pins-did-we-agree-to-meet-at)
+
+[^near_errors]: Two successive changes of at most a twelfth each in the same units cost at most a sixth together. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#near_errors) · [Which Ten? p.118](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#what-would-i-charge-for-my-answer) · [How Deep? p.60](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#what-would-a-twelfth-cost) · [String p.30](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#send-me-the-number-before-you-name-the-pin)
+
+<!-- page -->
+
 ## What to keep with the sheets
 
 **For the hand calculation.** The [first replay](https://github.com/Protonk/Dovetail/blob/main/paper/other-end-first.txt) includes the twelve rational visits reduced at four primes and the four finite signals. In the [program](https://github.com/Protonk/Dovetail/blob/main/experiments/other_end.py), `pair` takes a list of positions and weights, a pass and a position. The two answers are fractions. Try the shifted signal on page five. First ask for the two changes beginning at zero. Then give both observers the earlier position too.

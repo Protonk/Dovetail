@@ -88,6 +88,22 @@ For $\delta=1/100$ the [exact sweep](first.txt) checks every half-degree 1 throu
 
 Each count diverges, each chord tends to zero. The second paper distance tends to $3\pi^2$ and the first to zero. [Rocq](../../Dovetail/Near.v) checks the finite verdicts from the stated bounds. Doubling $n$ retains all earlier pins. The stops move. No claim is made about a fixed pair of pins.
 
+## Which pin carries the bit?
+
+The maker names $c=1$ or $3$ in private. The reader knows the rules and sees two yes/no replies. The attendant tries the nine units on the development, then lifts the string on the fold. The counts, the pin and the maker's arithmetic stay covered. There is no averaging over pins or appointments.
+
+**Agree on the conversion first.** Keep the half-degree $m$ and the number $n$ round a ring independent. The maker supplies an index $0\le j<m$ and the receipt $12|2j^2-mc|\le m$ at this $m$. Thus $u=2j^2/m$ is within $1/12$ of $c$. On the lantern above, take $n$ even and at least eight. Stop at the nearest even strip $q$ to $n^2u/4$, taking the earlier one in a tie. Since $0<u<4$, the stop is available. Put $v=4q/n^2$. The change costs at most $4/n^2\le 1/12$. It costs zero when $m=n^2/4$, since then $q=2j^2$.
+
+The square $Y$ of the paper distance satisfies $16Y=v^2L$ with $L=(8/n)^2+b^2$ in $[729,904]$. At one we have $6v\le7$, so $16\cdot36Y\le49\cdot904<16\cdot36\cdot81$. At three, $6v\ge17$ and $16\cdot36Y\ge289\cdot729>16\cdot36\cdot81$. Only one reaches. Both reach on lifting since the chord is $2v/n$.
+
+[The four clients together](../../clients/Client/NearJoin.lean) prove the two strict verdicts given the ruler, receipt, rounding and geometric equations. They take $c=p-1$ for $p=2,4$. The [timetable](location.md#from-one-comparison-to-every-later-degree) with $r=12$ pays for the receipt on every sufficiently late Runge or quadratic row. For the quartic the argument here is asymptotic. Either receipt can be checked at a single round. A promise of convergence alone allows any finite opening followed by indices obtained by rounding $\sqrt{cm/2}$ for either $c$.
+
+**Try the [exact stops](stops.txt).** At $n=16,m=128$ the supplied indices 8 and 14 give $u=1,49/16$ and strips 64 and 196. Both receipts pass. These trial indices need no claim of winning a contest.
+
+Now use actual winners from [the retreat](#a-retreat-with-the-net-bill-settled). Keep $n=16$ and use $m=63,64$. The stops for $F$ are 344 and 18. Those for $G$ are 164 and 162. Only 18 is within reach on the paper. Every lifted trial succeeds. The replies identify the list among these two. All four receipts fail for both targets. In particular the second reading on $F$ gives $u=9/32$, well short of one.
+
+Two controls test the allowances. With $(n,m,j)=(6,18,3)$ the tie at nine rounds to eight. An exact one arrives as $8/9$. With $(16,160,10)$ the paper square remains in $[72925/1024,90025/1024]$, straddling 81. We record **undecided** at this precision. The maker has no receipt for either target there.
+
 ## Replay
 
 Run from the root. These commands leave the saved files alone.
@@ -98,7 +114,9 @@ python3 -B experiments/near_bridge.py
 python3 -B experiments/near.py
 python3 -B experiments/near_packet.py
 python3 -B experiments/near_audit.py
+python3 -B experiments/near_stops.py
+python3 -B experiments/printed.py
 python3 -B -m unittest discover -s experiments -p test_near.py
 ~~~
 
-The bridge runs after `lake build Client`. It compares the two Lean score definitions and two signed integer rows with the earlier Python recurrence on 500 cuts over 16 grids. The tests also replay the degree search and the return rows. [Finite bounds and the general argument](location.md) · [How to present the four questions](routes.md) · [Ledger](../../CLAIMS.md).
+The bridge runs after `lake build Client`. It compares the two Lean score definitions and two signed integer rows with the earlier Python recurrence on 500 cuts over 16 grids. The tests also replay the degree search, return rows, stop intervals and four pictures. Run `python3 -B experiments/near_figures.py` to regenerate the SVGs. The drawing coordinates use floating point. [Finite bounds and the general argument](location.md) · [The four questions in print](routes.md) · [Ledger](../../CLAIMS.md).

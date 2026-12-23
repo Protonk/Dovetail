@@ -68,6 +68,9 @@ class Footnotes(unittest.TestCase):
         self.check_section(['StepResponse', 'CutWager', 'CutScale', 'CutString'],
                            [(110, 112), (41, 43), (51, 55), (25, 27)])
 
+    def test_near(self):
+        self.check_section(['Near'], [(113, 119), (44, 48), (56, 61), (28, 32)])
+
     def check_section(self, modules, ranges):
         links = check['passages'](self.papers, check['ROUTES'].read_text())
         names = {tag for module in modules

@@ -822,3 +822,158 @@ Which promise would you have asked her to repeat before letting her choose the l
 [^cut_attained]: The row with divisor 29 attains the ratio $8/11$ at five and makes five the sole largest charge on A. With quadratic reproduction dropped, the row with divisor 16 puts the largest unit price at five as well. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#cut_attained) · [Which Ten? p.111](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#how-much-did-he-put-under-the-cover) · [Other End p.42](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#how-many-signals-must-i-try) · [How Deep? p.55](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#farther-by-count-nearer-by-distance)
 
 [^cut_obstruction]: For any step row annihilating both run lists, the constant list and the list of indices, the fifth magnitude is at most eight elevenths of any common bound on magnitudes two, four, seven and eight. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#cut_obstruction) · [Which Ten? p.110](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#22-did-the-worst-cut-do-it) · [Other End p.41](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#34-read-the-weights-from-the-right) · [How Deep? p.52](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#which-unit-costs-the-most)
+
+<!-- page -->
+
+## 17. Which pins did we agree to meet at?
+
+The maker has put away the diary. She has my first piece of string, nine units long. She will let me fasten one end at the bottom pin. I must tell her in advance which pin I mean to visit.
+
+Take even $n\ge4$ places round each ring of the lantern, radius six and height eight. Divide the height into $n^3$ strips. The turn between rings is $\pi/n$. When I double $n$ the maker multiplies the vertical count by eight. Every old pin stays.
+
+**Two appointments.** On every sheet walk up the same line of altitudes. Stop after $n$ strips for the first appointment. Continue to strip $n^2$ for the second. Both stops are at pins directly above the departure, since both counts are even.
+
+![With four places round each ring, the two stops on the same walk. The horizontal and vertical rulers are shown separately.](near-stops.svg){width=96%}
+
+It takes more and more steps to reach either appointment. The second pin is only $8/n$ above my hand. The first is $8/n^2$ above it. If I may lift the string on the fold I can reach both from the bottom.
+
+Keep the string on the paper. Before working out the lengths, try to say on which sheet both pins will first come within reach.
+
+For a calculation put $a=6(1-\cos(\pi/n))$, $b=n^2a$. Use $27\le b\le30$ from page 11. Let $h=8/n$ be the longer chord. The square of one altitude is $(8/n^3)^2+a^2$. Call the two squared paper distances from the bottom $S$ and $L$.[^near_steps]
+
+$$
+\forall n,d,S,L\in\mathbb R,\quad
+(S=n^2d\land L=n^4d)\Rightarrow L=n^2S
+$$
+
+How much of the journey did I pay for when I measured a single strip?
+
+[^near_steps]: For squared lengths $S=n^2d$ and $L=n^4d$, the longer count gives $L=n^2S$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#near_steps) · [Which Ten? p.113](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#23-would-one-more-coefficient-do-it) · [Other End p.48](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#who-moved-the-crest) · [How Deep? p.56](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#42-name-a-day-after-which-i-may-stop-counting)
+
+<!-- page -->
+
+## They have both come back to my hand
+
+The line of altitudes is straight on the developed paper. Any path on it must pay at least the change of height on the development, even if it winds round. Thus these are the shortest distances on the paper. Put $d=(8/n^3)^2+a^2$ in the calculation on page 28.
+
+We have $L=h^2+b^2$ and $n^2 S=L$. Here is all the precision I need.[^near_strip]
+
+$$
+\begin{gathered}
+\forall n,b,h,S,L\in\mathbb R,\quad
+(4\le n\land27\le b\land b\le30\land nh=8\\
+\land n^2S=h^2+b^2\land L=h^2+b^2)\\
+\Rightarrow(0<h\land h\le2\land S<81\land729\le L\\
+\land L\le904\land L=n^2S)
+\end{gathered}
+$$
+
+The string reaches the first appointment on every sheet. It misses the second on every sheet. On the smooth copy the same paper distances apply. I have allowed no lifting in either test.
+
+**Are the two stops themselves getting close?** The chord between them is $8/n-8/n^2$. On the paper the distance between them is $(1-1/n)\sqrt L$. Since $b\to3\pi^2$, this last distance tends to $3\pi^2$.
+
+The two appointments have come back to my hand in space. They have separated by nearly thirty units along the paper. I kept every old pin, but I chose a new pair of pins every time.
+
+**Try another stopping rule.** Stop at any even strip $q$ up to $n^3$. The chord is $8q/n^3$. The paper distance is $(q/n^2)\sqrt L$. Thus I get home in space precisely when $q/n^3\to0$, and on the paper precisely when $q/n^2\to0$. I used the positive lower bound on $L$ in the second answer.
+
+The maker now wants to choose the stop herself. She says she can send me a number on a different ruler. I am to tell her where to put the other end of the string.
+
+[^near_strip]: For $n\ge4$, $27\le b\le30$, $nh=8$ and $n^2 S=L=h^2+b^2$, we have $S<81$ and $729\le L\le904$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#near_strip) · [Which Ten? p.117](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#could-the-last-gap-win) · [Other End p.47](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#now-start-with-the-missing-weights) · [How Deep? p.57](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#a-price-good-at-every-cut)
+
+<!-- page -->
+
+## Send me the number before you name the pin
+
+The maker folds a ruler by writing $s=1-2x^2$ at radius $x$. She reads $x=j/m$ with $m$ a positive integer. Her number is the distance from the centre on this folded ruler, magnified $m$ times.
+
+$u=m(1-s)=2j^2/m$.
+
+She offers either one or three as her destination. I call it $c$. She must certify that her present $u$ is within a twelfth of $c$. She may send a different $j$ each day.
+
+**Here is the conversion we agree on before she chooses.** Take $n$ even and at least eight. The maker puts a pin at the nearest even strip $q$ to $n^2 u/4$, choosing the earlier strip at a tie. There is room, since $0<u<4$. What I receive on my ruler is $v=4q/n^2$. Its error from $u$ is at most $4/n^2$, less than a twelfth.[^near_round]
+
+$$
+\begin{gathered}
+\forall n,q,u,v\in\mathbb R,\quad
+(8\le n\land n^2 v=4q\\
+\land4q-n^2u\le4\land n^2u-4q\le4)\\
+\Rightarrow(12(v-u)\le1\land12(u-v)\le1)
+\end{gathered}
+$$
+
+At $m=n^2/4$ the instruction is especially short. Take $2j^2$ strips. Every mark is exact. The error in the maker's original report remains hers to pay.
+
+**Cover the counts.** Only the maker sees $c,j,q$ and the certificates. An attendant does the walking out of sight. The reader receives just the two replies from the string, first on the paper, then lifted off the fold. A clock or a view of the stopping pin would be another instrument.
+
+I have spent two twelfths of a unit. Can I still tell which number she meant to send?
+
+[^near_round]: With $n\ge8$, $n^2v=4q$ and $|4q-n^2u|\le4$, the error $|v-u|$ is at most a twelfth. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#near_round) · [Which Ten? p.113](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#23-would-one-more-coefficient-do-it) · [Other End p.48](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#who-moved-the-crest) · [How Deep? p.58](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#give-me-the-timetable)
+
+<!-- page -->
+
+## Ask the string for one bit
+
+Write $Y$ for the square of the new paper distance from the bottom. The conversion gives $16Y=v^2 L$. Take both twelfths. If she meant one, I have $5\le6v\le7$. If she meant three, I have $17\le6v\le19$.
+
+Here is the test using the same nine units as before.[^near_bit]
+
+$$
+\begin{gathered}
+\forall v,L,Y\in\mathbb R,\quad
+(729\le L\land L\le904\land16Y=v^2 L)\\
+\Rightarrow((5\le6v\land6v\le7\Rightarrow Y<81)\\
+\land(17\le6v\land6v\le19\Rightarrow81<Y))
+\end{gathered}
+$$
+
+Use $49\cdot904<36\cdot16\cdot81$ for the first reply and $289\cdot729>36\cdot16\cdot81$ for the second. The chord is $2v/n$. It is short enough either way.
+
+~~~text
+                         on the paper       lifted from the fold
+      one                    reaches                reaches
+      three                  short                  reaches
+~~~
+
+The reply on the paper settles the question. Permission to lift the string loses the distinction if I am given only the second reply.
+
+**Try it once.** Take $n=16$, $m=128$. At $j=8$ the maker gets one exactly. At $j=14$ she gets $49/16$, a sixteenth above three. The pins are at strips 64 and 196. Neither needs rounding. Cover the counts and try the string.
+
+**Who supplied the twelfth?** It is enough to know $12|2j^2-cm|\le m$. If the maker promises only that $2j^2/m$ tends to $c$, the test will eventually work. Her promise supplies no date.
+
+At any finite round let her send precisely the same earlier numbers on both histories. Later she can approach either destination by rounding $\sqrt{cm/2}$ to the nearest integer as $m$ increases. The rounding changes $2j^2/m$ by at most $2\sqrt{c/(2m)}+1/(2m)$. All the earlier replies survive.
+
+I need her receipt for **this** round if I am to know when to trust the bit.
+
+[^near_bit]: If $729\le L\le904$ and $16Y=v^2L$, then $5\le6v\le7$ implies $Y<81$ and $17\le6v\le19$ implies $Y>81$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#near_bit) · [Which Ten? p.118](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#what-would-i-charge-for-my-answer) · [Other End p.46](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#is-this-the-last-matching-report) · [How Deep? p.60](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#what-would-a-twelfth-cost)
+
+<!-- page -->
+
+## A rehearsal without the receipt
+
+The maker offers me two lists of indices. I know which two lists she can use, but I cannot see which one she chose. We agree to try the conversion twice on the **same** lantern with $n=16$. This time she makes no promise about a twelfth.
+
+~~~text
+                  first appointment      second appointment
+       m                  63                     64
+       A                  13                      3
+       B                   9                      9
+~~~
+
+At the first appointment $m$ is one short of $n^2/4$. The pin must be rounded. Work it out before reading the next line.
+
+The two stops on A are 344 and 18. On B they are 164 and 162. For instance, on A the first request is $128\cdot169/63$, just over 343. The next is exactly $2\cdot3^2$.
+
+Both first stops are beyond the string on the paper. The second stop on A has come back within reach. On B it is still too far away. A count at least 162 costs at least $162\cdot27/256$ on the paper, while eighteen costs at most $18\sqrt{904}/256$. Even the longest chord costs less than one.[^near_rehearse]
+
+$$
+\begin{gathered}
+\forall L\in\mathbb R,\quad (729\le L\land L\le904)\\
+\Rightarrow (18^2 L<81\cdot256^2\land81\cdot256^2<162^2 L)
+\end{gathered}
+$$
+
+The attendant therefore knows which list was used. May she say whether its destination is one or three?
+
+Try A. At the second appointment its number is $18/64$. It misses even one by much more than a twelfth. The string has done exactly what I asked it to do. What would entitle me to date the first time I could have used its answer for the other question?
+
+[^near_rehearse]: Throughout $729\le L\le904$ one has $18^2L<81\cdot256^2<162^2L$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#near_rehearse) · [Which Ten? p.114](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#suppose-i-had-said-twelve) · [Other End p.44](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#35-leave-the-coefficient-file-open) · [How Deep? p.61](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#thirteen-steps-out-and-ten-steps-back)

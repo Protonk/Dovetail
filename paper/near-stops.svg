@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="205" viewBox="0 0 720 205" role="img" aria-labelledby="title desc">
+<title id="title">First sixteen of the sixty-four strips</title><desc id="desc">The first stop is four strips up. The second is sixteen strips up. The inset radius alternates between six and three times the square root of two.</desc>
+<g fill="#192f44" font-family="Helvetica, Arial, sans-serif" font-size="18">
+<rect width="720" height="205" fill="white"/>
+<polyline points="43,72 677,72" fill="none" stroke="#b3c3cb" stroke-width="1"/>
+<text x="36" y="76" text-anchor="end" fill="#192f44" font-size="14">6</text>
+<polyline points="43,128.235 677,128.235" fill="none" stroke="#b3c3cb" stroke-width="1"/>
+<text x="36" y="132.23549801218286" text-anchor="end" fill="#192f44" font-size="14">3√2</text>
+<text x="48" y="19" text-anchor="start" fill="#973c20" font-size="17">Departure</text>
+<text x="48" y="41" text-anchor="start" fill="#192f44" font-size="15">strip 0</text>
+<polyline points="48,48 48,66" fill="none" stroke="#973c20" stroke-width="1.5"/>
+<text x="204" y="19" text-anchor="middle" fill="#973c20" font-size="17">First stop</text>
+<text x="204" y="41" text-anchor="middle" fill="#192f44" font-size="15">strip 4</text>
+<polyline points="204,48 204,66" fill="none" stroke="#973c20" stroke-width="1.5"/>
+<text x="672" y="19" text-anchor="end" fill="#973c20" font-size="17">Second stop</text>
+<text x="672" y="41" text-anchor="end" fill="#192f44" font-size="15">strip 16</text>
+<polyline points="672,48 672,66" fill="none" stroke="#973c20" stroke-width="1.5"/>
+<polyline points="48,72 87,128.235 126,72 165,128.235 204,72 243,128.235 282,72 321,128.235 360,72 399,128.235 438,72 477,128.235 516,72 555,128.235 594,72 633,128.235 672,72" fill="none" stroke="#006a65" stroke-width="2.4"/>
+<circle cx="48" cy="72" r="5" fill="#973c20"/>
+<circle cx="87" cy="128.235" r="3" fill="#006a65"/>
+<circle cx="126" cy="72" r="3" fill="#006a65"/>
+<circle cx="165" cy="128.235" r="3" fill="#006a65"/>
+<circle cx="204" cy="72" r="5" fill="#973c20"/>
+<circle cx="243" cy="128.235" r="3" fill="#006a65"/>
+<circle cx="282" cy="72" r="3" fill="#006a65"/>
+<circle cx="321" cy="128.235" r="3" fill="#006a65"/>
+<circle cx="360" cy="72" r="3" fill="#006a65"/>
+<circle cx="399" cy="128.235" r="3" fill="#006a65"/>
+<circle cx="438" cy="72" r="3" fill="#006a65"/>
+<circle cx="477" cy="128.235" r="3" fill="#006a65"/>
+<circle cx="516" cy="72" r="3" fill="#006a65"/>
+<circle cx="555" cy="128.235" r="3" fill="#006a65"/>
+<circle cx="594" cy="72" r="3" fill="#006a65"/>
+<circle cx="633" cy="128.235" r="3" fill="#006a65"/>
+<circle cx="672" cy="72" r="5" fill="#973c20"/>
+<polyline points="48,148 672,148" fill="none" stroke="#b3c3cb" stroke-width="1.5"/>
+<polyline points="48,144 48,152" fill="none" stroke="#192f44" stroke-width="1.5"/>
+<text x="48" y="172" text-anchor="middle" fill="#192f44" font-size="16">0</text>
+<polyline points="204,144 204,152" fill="none" stroke="#192f44" stroke-width="1.5"/>
+<text x="204" y="172" text-anchor="middle" fill="#192f44" font-size="16">½</text>
+<polyline points="360,144 360,152" fill="none" stroke="#192f44" stroke-width="1.5"/>
+<text x="360" y="172" text-anchor="middle" fill="#192f44" font-size="16">1</text>
+<polyline points="516,144 516,152" fill="none" stroke="#192f44" stroke-width="1.5"/>
+<text x="516" y="172" text-anchor="middle" fill="#192f44" font-size="16">1½</text>
+<polyline points="672,144 672,152" fill="none" stroke="#192f44" stroke-width="1.5"/>
+<text x="672" y="172" text-anchor="middle" fill="#192f44" font-size="16">2</text>
+<text x="360" y="197" text-anchor="middle" fill="#192f44" font-size="16">Height above the bottom ring</text>
+</g>
+</svg>

@@ -1429,6 +1429,150 @@ The row with divisor 29 attains the ratio $8/11$ at five and makes five the sole
 
 For any step row annihilating both run lists, the constant list and the list of indices, the fifth magnitude is at most eight elevenths of any common bound on magnitudes two, four, seven and eight.
 
+## near_ruler
+
+[Statement and proof in Rocq](Near.v#L89) · [Use on p.113](../paper/which-ten.md#23-would-one-more-coefficient-do-it)
+
+If $mx=j$ and $s=1-2x^2$, then $m^2(1-s)=2j^2$. Measuring the folded distance in units of $1/m$ gives $2j^2/m$ for positive $m$.
+
+## near_rank
+
+[Statement and proof in Rocq](Near.v#L19) · [Use on p.114](../paper/which-ten.md#suppose-i-had-said-twelve)
+
+The three displayed rows vanish together precisely when $61b=-1332a$, $61c=2400a$ and $61d=-1088a$.
+
+## near_drop
+
+[Statement and proof in Rocq](Near.v#L94) · [Use on p.115](../paper/which-ten.md#it-must-go-down-all-the-way)
+
+If $z\ge0$, $e>0$, $eB\le1$ and $x\ge-Bz$, then $2z+e(1+x)\ge z+e$.
+
+## near_local
+
+[Statement and proof in Rocq](Near.v#L104) · [Use on p.116](../paper/which-ten.md#how-much-does-a-central-interval-cost)
+
+For $w=(s+t)d-v$, the new discrepancy $w-t$ equals $(s+t)(d-1)-(v-s)$.
+
+## near_tail
+
+[Statement and proof in Rocq](Near.v#L109) · [Use on p.117](../paper/which-ten.md#could-the-last-gap-win)
+
+If an alternating remainder lies between zero and the next magnitude $b$, subtracting it from a leading magnitude $a\ge b$ gives a result between zero and $a$.
+
+## near_quote
+
+[Statement and proof in Rocq](Near.v#L30) · [Use on p.118](../paper/which-ten.md#what-would-i-charge-for-my-answer)
+
+For possible values one and three the least common absolute allowance is one. If the estimate must be one of those two values the least allowance is two.
+
+## near_mask
+
+[Statement and proof in Rocq](Near.v#L114) · [Use on p.119](../paper/which-ten.md#let-me-choose-the-questions)
+
+For integers $0\le k\le d$ and $2L>N+d$, both $2L-k$ and $2L+k$ exceed $N$.
+
+## near_lead
+
+[Statement and proof in Rocq](Near.v#L119) · [Use on p.44](../paper/start-at-the-other-end.md#35-leave-the-coefficient-file-open)
+
+When $h=b-a$, a revision $d$ leaves $a+d$ below $b$ exactly for $d<h$ and puts them level exactly for $d=h$.
+
+## near_order
+
+[Statement and proof in Rocq](Near.v#L124) · [Use on p.45](../paper/start-at-the-other-end.md#put-zero-on-the-account-first)
+
+The difference $(m+i)(A-i^2)-(m-i+1)(A-(i-1)^2)$ factors as $(2i-1)(A-i^2-(m-i+1))$.
+
+## near_rise
+
+[Statement and proof in Rocq](Near.v#L64) · [Use on p.46](../paper/start-at-the-other-end.md#is-this-the-last-matching-report)
+
+For $m>0$ and $0\le x\le y\le x+1$, the drop of $1/(1+25t^2)$ between $x/m$ and $y/m$ lies between zero and $5/m$.
+
+## near_reverse
+
+[Statement and proof in Rocq](Near.v#L129) · [Use on p.47](../paper/start-at-the-other-end.md#now-start-with-the-missing-weights)
+
+If $h,b,c$ bound the magnitudes of $x,y,z$ respectively, the magnitude of $x-y-2z$ is at most $h+b+2c$.
+
+## near_crest
+
+[Statement and proof in Rocq](Near.v#L43) · [Use on p.48](../paper/start-at-the-other-end.md#who-moved-the-crest)
+
+If $n>0$, $nu=1$ and $n^2s=1$, one interval of length $u$ is $n$ intervals of length $s$.
+
+## near_errors
+
+[Statement and proof in Rocq](Near.v#L135) · [Use on p.48](../paper/start-at-the-other-end.md#who-moved-the-crest)
+
+Two successive changes of at most a twelfth each in the same units cost at most a sixth together.
+
+## near_slope
+
+[Statement and proof in Rocq](Near.v#L6) · [Use on p.56](../paper/how-deep.md#42-name-a-day-after-which-i-may-stop-counting)
+
+If $(m+j)b=(m-j)a$, then $(m+j)((2j+1)b-(2j-1)a)=2(m-2j^2)a$.
+
+## near_fourth
+
+[Statement and proof in Rocq](Near.v#L140) · [Use on p.57](../paper/how-deep.md#a-price-good-at-every-cut)
+
+For $j\ge1$ the increase $j^4-(j-1)^4$ is at most $4j^3$.
+
+## near_clock
+
+[Statement and proof in Rocq](Near.v#L144) · [Use on p.58](../paper/how-deep.md#give-me-the-timetable)
+
+Given $(2j^2-m)^2\le C^2m$ and $m\ge(Cr)^2$ with $m,r>0$, one has $r|2j^2-m|\le m$.
+
+## near_peak
+
+[Statement and proof in Rocq](Near.v#L156) · [Use on p.59](../paper/how-deep.md#where-did-the-half-come-from)
+
+At a positive root $2x^2=p-1$, the factor $p-1-2y^2$ equals $2(x-y)(x+y)$ and changes sign there for positive $y$.
+
+## near_scale
+
+[Statement and proof in Rocq](Near.v#L162) · [Use on p.60](../paper/how-deep.md#what-would-a-twelfth-cost)
+
+If $m>0$, $mu=2j^2$ and $12|2j^2-m(p-1)|\le m$, then $12|u-(p-1)|\le1$.
+
+## near_leads
+
+[Statement and proof in Rocq](Near.v#L168) · [Use on p.61](../paper/how-deep.md#thirteen-steps-out-and-ten-steps-back)
+
+If the lead over a rival exceeds 2521 millionths of a positive winning magnitude, errors of at most one thousandth of that magnitude in each estimate preserve the order.
+
+## near_steps
+
+[Statement and proof in Rocq](Near.v#L174) · [Use on p.28](../paper/lift-the-string.md#17-which-pins-did-we-agree-to-meet-at)
+
+For squared lengths $S=n^2d$ and $L=n^4d$, the longer count gives $L=n^2S$.
+
+## near_strip
+
+[Statement and proof in Rocq](Near.v#L50) · [Use on p.29](../paper/lift-the-string.md#they-have-both-come-back-to-my-hand)
+
+For $n\ge4$, $27\le b\le30$, $nh=8$ and $n^2 S=L=h^2+b^2$, we have $S<81$ and $729\le L\le904$.
+
+## near_round
+
+[Statement and proof in Rocq](Near.v#L178) · [Use on p.30](../paper/lift-the-string.md#send-me-the-number-before-you-name-the-pin)
+
+With $n\ge8$, $n^2v=4q$ and $|4q-n^2u|\le4$, the error $|v-u|$ is at most a twelfth.
+
+## near_bit
+
+[Statement and proof in Rocq](Near.v#L186) · [Use on p.31](../paper/lift-the-string.md#ask-the-string-for-one-bit)
+
+If $729\le L\le904$ and $16Y=v^2L$, then $5\le6v\le7$ implies $Y<81$ and $17\le6v\le19$ implies $Y>81$.
+
+## near_rehearse
+
+[Statement and proof in Rocq](Near.v#L197) · [Use on p.32](../paper/lift-the-string.md#a-rehearsal-without-the-receipt)
+
+Throughout $729\le L\le904$ one has $18^2L<81\cdot256^2<162^2L$.
+
 ## Use the proofs
 
 Use Rocq 9.3.0 with its standard library. In a local file import the module and try a new interval.

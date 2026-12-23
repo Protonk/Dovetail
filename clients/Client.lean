@@ -1,3 +1,4 @@
+import Client.NearJoin
 import Client.Packet
 import Client.Runge
 import Client.CutString

@@ -3654,6 +3654,213 @@ The result is $\binom{2n}{n}\binom{n}{m}/(4^n(n-1))$. At degree 64 the separatio
 
 <!-- page -->
 
+## 23. Would one more coefficient do it?
+
+The clerk has made a concession. This time he wrote an even polynomial. Going out from the origin it decreases strictly from one to zero. Its degree is at most fourteen. He has sent me four readings.
+
+~~~text
+radius          0       1/2       3/4       1
+reading         1     15/16   175/256       0
+~~~
+
+He has also sent the first six Chebyshev coefficients. He writes his polynomial as $\sum a_k T_k(t)$ with $T_k(\cos\theta)=\cos(k\theta)$. The first entry is the constant he actually uses.
+
+~~~text
+k               0       1       2       3       4       5
+a             5/8       0    -1/2       0    -1/8       0
+~~~
+
+**Here is what I want back.** At each positive integer $m$ fit the polynomial of degree at most $2m$ to the readings at $i/m$, $-m\le i\le m$. Read it at $1-1/(2m)$. Give the probe weight $-1$ beside the interpolation weights. This prices prediction less truth.
+
+Pair opposite sites. Start at the centre and add the weights going out. Before each gap multiply the sum so far by the **drop** across the gap. This is the signed charge. Each drop belongs to all the earlier heights, so the charges sum to the error. Include both gaps beside the probe.
+
+Find the largest charge in magnitude. Keep every tie. At the inner end of that gap, of radius $x$, read the distance from the centre on the ruler $s=1-2x^2$. Magnify it $m$ times. At $x=j/m$ the answer is $2j^2/m$.[^near_ruler]
+
+$$
+\forall m,j,x,s\in\mathbb R,\quad
+(mx=j\land s=1-2x^2)\Rightarrow m^2(1-s)=2j^2
+$$
+
+**First call.** Where will that answer settle? Write down one polynomial before you turn the page. The four readings include every sample and every probe for the first two rounds.
+
+[^near_ruler]: If $mx=j$ and $s=1-2x^2$, then $m^2(1-s)=2j^2$. Measuring the folded distance in units of $1/m$ gives $2j^2/m$ for positive $m$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#near_ruler) · [Other End p.44](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#35-leave-the-coefficient-file-open) · [How Deep? p.56](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#42-name-a-day-after-which-i-may-stop-counting) · [String p.28](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#17-which-pins-did-we-agree-to-meet-at)
+
+<!-- page -->
+
+## Suppose I had said twelve
+
+I wrote $G(t)=1-t^4$. Expand $\cos^4\theta$. The three even coefficients come out right, and I have only to raise three quarters to the fourth power to check the awkward entry.
+
+Put $z=t^2$. Subtract my sheet from another. The four zeros give me the factor
+
+$H(z)=z(1-4z)(1-16z/9)(1-z)$.
+
+The difference has degree at most seven in $z$. What remains after division by $H$ is $a+bz+cz^2+dz^3$. The clerk's six numbers give me three equations, since the odd coefficients vanish anyway. Here they are, multiplied by 4608.[^near_rank]
+
+$$
+\begin{gathered}
+\forall a,b,c,d\in\mathbb R,\quad
+(192a+144b+124c+108d=0\\
+\land 192a+208b+184c+162d=0\\
+\land 64a+32b+32c+35d=0)\\
+\iff(61b=-1332a\land 61c=2400a\land 61d=-1088a)
+\end{gathered}
+$$
+
+**Make one column.** For the third, multiply $H$ by $z^2$. In $z^r=\cos^{2r}\theta$ the constant is $\binom{2r}{r}/4^r$ and the coefficient at $2k>0$ is $2\binom{2r}{r-k}/4^r$, zero for $k>r$. Expand $(e^{i\theta}+e^{-i\theta})^{2r}/4^r$ to see this. The column should read $124,184,32$.
+
+At degree twelve we must put $d=0$. The last equation on the right kills $a$, then the other two kill $b,c$. I can send back the whole sheet.
+
+At fourteen try
+
+$D(t)=H(z)(61-1332z+2400z^2-1088z^3)/61$.
+
+The difference can be any multiple of $D$ as far as those seven readings are concerned. Have I kept the promise that the line goes down?
+
+[^near_rank]: The three displayed rows vanish together precisely when $61b=-1332a$, $61c=2400a$ and $61d=-1088a$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#near_rank) · [Other End p.45](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#put-zero-on-the-account-first) · [How Deep? p.60](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#what-would-a-twelfth-cost) · [String p.30](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#send-me-the-number-before-you-name-the-pin)
+
+<!-- page -->
+
+## It must go down all the way
+
+Write the candidate as $G-\epsilon D$. Near zero its drop from one is $\epsilon z$ plus terms divisible by $z^2$. Negative $\epsilon$ would immediately take it above one.
+
+**Give me a positive one.** Write $D=z+\sum_{i\ge2}d_i z^i$ and take $B=\sum_{i\ge2}i|d_i|$. Choose $\epsilon=1/(1+B)$. The negative derivative in $z$ is $2z+\epsilon(1+x)$ where $x=\sum_{i\ge2}i d_i z^{i-1}$. Each power in that sum is at most $z$ on $[0,1]$.[^near_drop]
+
+$$
+\begin{gathered}
+\forall z,e,B,x\in\mathbb R,\quad
+(0\le z\land 0<e\land eB\le1\land -Bz\le x)\\
+\Rightarrow z+e\le2z+e(1+x)
+\end{gathered}
+$$
+
+So the derivative has the required sign right to the rim. The end readings are unchanged. I can also take any smaller positive $\epsilon$. No minimum price for altering my sheet has been stipulated.
+
+**What will one more coefficient buy?** Use the same column calculation at frequency six. It gives $47/1464$ for $D$ and zero for $G$. Thus asking whether $a_6=0$ tells me whether I start with a fourth power or a second power. An estimate of $a_6$ to any fixed positive allowance can still admit both answers. Just let the clerk send zero.
+
+![The four marked radii miss the whole difference. On the right are all its even coefficients. The odd ones vanish.](near-difference.svg){width=96%}
+
+I have found a difference. I have yet to show that it matters to the question on page 113. Indeed, by the seventh round every polynomial he was allowed to choose is reproduced exactly. The error is zero on all the remaining bills.
+
+**Keep the charges.** If I can find where the largest individual one lies, I can still make a distinction after every total agrees.
+
+[^near_drop]: If $z\ge0$, $e>0$, $eB\le1$ and $x\ge-Bz$, then $2z+e(1+x)\ge z+e$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#near_drop) · [Other End p.46](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#is-this-the-last-matching-report) · [How Deep? p.59](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#where-did-the-half-come-from) · [String p.31](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#ask-the-string-for-one-bit)
+
+<!-- page -->
+
+## How much does a central interval cost?
+
+Use grid units and put $a=m-1/2$. Divide all prices by the signed interpolation weight $w$ at zero. Page 112 gives its magnitude, with $n=2m$. This division preserves all comparisons of magnitudes.
+
+Divide the Lagrange product at $i>0$ by the one at zero. The denominators supply the sign and the factorial ratio. The numerators differ by one omitted factor. The result is $(-1)^i p_i a/(a-i)$, where $p_i=\binom{2m}{m+i}/\binom{2m}{m}$. At $-i$ change the last denominator to $a+i$.
+
+Write $d_i=a^2/(a^2-i^2)$ and $r_i=p_i d_i$. The pair adds $2(-1)^i r_i$. If the price through $j$ is $(-1)^j v_j$, then $v_0=1$ and $v_i=2r_i-v_{i-1}$ for $1\le i<m$.
+
+Put $t_i=(1-i/m)p_i$. The ratio $p_i/p_{i-1}=(m-i+1)/(m+i)$ gives $t_{i-1}+t_i=2p_i$. If $v,w$ and $s,t$ are the old and new values of the two lists, the error changes as follows.[^near_local]
+
+$$
+\begin{gathered}
+\forall v,w,s,t,d\in\mathbb R,\quad
+w=(s+t)d-v\Rightarrow w-t=(s+t)(d-1)-(v-s)
+\end{gathered}
+$$
+
+Fix $L$. Through $j\le L\sqrt m$ we have $0\le t_i\le1$ and $d_i-1=O_L(1/m)$. Starting even, we can lose only $O_L(1/\sqrt m)$ in all.
+
+**Where does that put the price?** Set $x=j/\sqrt m$. In $\log p_j$ the $i$th term is $\log(1-(2i-1)/(m+i))$. For $0\le u\le1/2$, integrating gives $|\log(1-u)+u|\le2u^2$. Both the sum of these errors and the cost of replacing $m+i$ by $m$ are $O(j^3/m^2)$. The first $j$ odd numbers sum to $j^2$.
+
+Consequently $|v_j|$ approaches $\exp(-x^2)$ uniformly on every bounded range of $x$. Now I must pay for looking beyond it.
+
+[^near_local]: For $w=(s+t)d-v$, the new discrepancy $w-t$ equals $(s+t)(d-1)-(v-s)$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#near_local) · [Other End p.45](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#put-zero-on-the-account-first) · [How Deep? p.57](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#a-price-good-at-every-cut) · [String p.28](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#17-which-pins-did-we-agree-to-meet-at)
+
+<!-- page -->
+
+## Could the last gap win?
+
+Read the same price from the outside. The interpolation weights before the probe was inserted sum to one. So for $j<m$,
+
+$(-1)^j v_j=1/w-2(-1)^m r_m-2\sum_{i=j+1}^{m-1}(-1)^i r_i$.
+
+Through $m-1$ the $r_i$ decrease for $m\ge3$. Clear denominators in $r_i<r_{i-1}$. The difference in favour of the right side is $(2i-1)(a^2-i^2-(m-i+1))$. The last factor is smallest at $m-1$, where it is $m-11/4$. The alternating sum therefore costs at most its first magnitude, zero if empty.[^near_tail]
+
+$$
+\forall a,b,x\in\mathbb R,\quad
+(0\le x\land x\le b\land b\le a)\Rightarrow(0\le a-x\land a-x\le a)
+$$
+
+Page 112 gives $1/|w|\le(4m+1)(2m-1)2^{-m}$ by taking the largest term in the binomial sum of order $4m$ and using $\binom{2m}{m}\ge2^m$. The outer pair costs at most $2m\,2^{-m}$. That also pays for the probe step, since only the outer pair is left beyond it.
+
+In the product on page 116 use $m+i\le2m$ and $1-u\le e^{-u}$. Thus $p_i\le e^{-i^2/(2m)}$. Through halfway $d_i\le2$ for $m\ge8$. Farther out $d_i\le2m$ until the outer pair. The remaining cost is at most $4e^{-x^2/2}$ if $j+1\le m/2$, and $4m e^{-m/8}$ otherwise.
+
+**Apply the drop.** Let its first term at the centre be $c t^p$, with $p=2$ or 4 and $c>0$. Multiply charges by $m^{(p+1)/2}$. The mean value theorem gives a scaled drop tending uniformly to $cp x^{p-1}$ on bounded ranges. Everywhere it is bounded by a constant times $(x+1)^{p-1}$, since the derivative is divisible by $t^{p-1}$. This includes the shortened gap. No distant cut can win against a fixed positive trial.
+
+The limiting charge $cp x^{p-1} e^{-x^2}$ has its unique maximum at $2x^2=p-1$. Try the nearest grid point. Outside any neighbourhood there is a fixed loss on a large compact interval, and we have paid for the rest. Every winner goes there.
+
+[^near_tail]: If an alternating remainder lies between zero and the next magnitude $b$, subtracting it from a leading magnitude $a\ge b$ gives a result between zero and $a$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#near_tail) · [Other End p.47](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#now-start-with-the-missing-weights) · [How Deep? p.59](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#where-did-the-half-come-from) · [String p.29](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#they-have-both-come-back-to-my-hand)
+
+<!-- page -->
+
+## What would I charge for my answer?
+
+The same distance measured three ways gives me three different answers. Count in cuts and the winner gets arbitrarily far from the centre. Use radius and the distance goes to zero. Multiply the distance on the folded ruler by $m$ and it tends to $p-1$.
+
+~~~text
+first drop      index divided by sqrt(m)      magnified distance
+second power             1/sqrt(2)                     1
+fourth power          sqrt(3/2)                        3
+~~~
+
+**Last call.** With the degree limit fourteen, I buy the bit on page 115. If $a_6=0$ I say three. Otherwise I say one. It is possible to know which limit to report while still having infinitely many possible sheets.
+
+Suppose I decline the bit. What is the least allowance for which I can promise an answer? Give me two offers. On the second I must bring along a sheet on which my answer is right.[^near_quote]
+
+$$
+\forall x,e\in\mathbb R,\quad (x-1\le e\land3-x\le e)\Rightarrow1\le e
+$$
+
+I can say two with allowance one. I cannot bring a sheet to the counter with that answer. Any sheet I can bring may be wrong by two. Two is both necessary and sufficient on the second offer.
+
+**Did the degree limit do any work?** I can ask the clerk how high a coefficient he is willing to send. This seems a very different question from asking how high a coefficient he could have used.
+
+Give me time to name any finite number of coefficients, in any order. I can ask to see values of the polynomial between requests. I can even demand the signed charges on a finite collection of bills. I will let the clerk see my questions one at a time.
+
+Will I be entitled to stop on $1-t^4$?
+
+[^near_quote]: For possible values one and three the least common absolute allowance is one. If the estimate must be one of those two values the least allowance is two. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#near_quote) · [Other End p.48](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#who-moved-the-crest) · [How Deep? p.60](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#what-would-a-twelfth-cost) · [String p.31](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#ask-the-string-for-one-bit)
+
+<!-- page -->
+
+## Let me choose the questions
+
+Run my questioning rule on $G=1-t^4$. Suppose I stop. Collect in $A$ the distinct positive radii of every sample I needed, including probes, and add 1. Let $N$ bound all the requested coefficient numbers. Choose an integer $L$ with $2L>N+2+2\,\#A$.
+
+This time put
+
+$P(t)=t^2\prod_{a\in A}(1-t^2/a^2)$, $\qquad D(t)=P(t)T_L(1-2t^2)$.
+
+Every named point is safe. At $t=\cos\theta$ the extra factor is $(-1)^L\cos(2L\theta)$. Multiply each cosine in $P$ by this one. The sum and difference frequencies both miss every request.[^near_mask]
+
+$$
+\forall N,L,d,k\in\mathbb Z,\quad
+(0\le k\land k\le d\land N+d<2L)
+\Rightarrow(N<2L-k\land N<2L+k)
+$$
+
+At equality the highest frequency in $P$ can come down to the very coefficient I asked for. The strict inequality costs something.
+
+Yet $D$ starts with $t^2$, since $T_L(1)=1$. Use the derivative test on page 115 again. It works for every finite list of coefficients in $D$. With a sufficiently small positive subtraction I have a second strictly decreasing sheet with the same end readings and the other limiting distance.
+
+**He need never have changed his mind.** Hand the clerk this one polynomial before I start. The first answer will be the same. So will my second question and its answer, and so on through my decision to stop. I was right on at most one of the sheets.
+
+Thus no deterministic rule using only these requests can always be right and stop on $G$ without a degree bound. With rational sites this construction uses rational arithmetic throughout. A question about the second derivative at zero would spoil it immediately.
+
+Try [the column and sign calculations](https://github.com/Protonk/Dovetail/blob/main/experiments/near_packet.py). Which promise would you buy before you paid for an extra coefficient?
+
+[^near_mask]: For integers $0\le k\le d$ and $2L>N+d$, both $2L-k$ and $2L+k$ exceed $N$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#near_mask) · [Other End p.44](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#35-leave-the-coefficient-file-open) · [How Deep? p.61](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#thirteen-steps-out-and-ten-steps-back) · [String p.32](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#a-rehearsal-without-the-receipt)
+
+<!-- page -->
+
 ## Verification and provenance
 
 **Draft of 23 December 2026.** The [Dovetail working files](https://github.com/Protonk/Dovetail) include inputs and corrections. With Python 3.9+ replay the finite arithmetic, descent and interval calculations.

@@ -9,7 +9,7 @@ class Printed(TestCase):
     @classmethod
     def setUpClass(cls):
         subprocess.run(["lake", "build", "Client.Lantern", "Client.FourSlips", "Client.Turnpike", "Client.Diary",
-                        "Client.CutJoin", "Client.CutString"],
+                        "Client.CutJoin", "Client.CutString", "Client.NearJoin"],
                        cwd=printed.ROOT, check=True)
 
     def test_pages(self):
@@ -17,8 +17,36 @@ class Printed(TestCase):
             printed.verify(printed.client(paper, printed.read(paper)))
 
     def test_changes(self):
-        # Each variant still parses. The mismatch must be seen by Lean.
+        # Change one goal at a time. Each variant must still parse.
+        expected = {(p, i) for p in printed.PAGES
+                    for i, line in enumerate(printed.client(p, printed.read(p)).splitlines())
+                    if line.startswith("example :")}
+        checked = set()
         for paper, before, after in [
+            ("which-ten", "m^2(1-s)=2j^2", "m^2(1-s)=j^2"),
+            ("which-ten", "61b=-1332a", "61b=-1331a"),
+            ("which-ten", r"eB\le1", r"eB\le2"),
+            ("which-ten", "(s+t)(d-1)-(v-s)", "(s+t)(d-1)+(v-s)"),
+            ("which-ten", r"a-x\land a-x\le a", r"a-x\land a-x<a"),
+            ("which-ten", r"3-x\le e)\Rightarrow1", r"3-x\le e)\Rightarrow2"),
+            ("which-ten", "N+d<2L", r"N+d\le2L"),
+            ("start-at-the-other-end", r"d<h)\land", r"d\le h)\land"),
+            ("start-at-the-other-end", "A-i^2-(m-i+1)", "A-i^2-(m-i)"),
+            ("start-at-the-other-end", r"2(u+v)\le2+u^2", r"2(u+v)\le1+u^2"),
+            ("start-at-the-other-end", "x-y-2z", "x-y-3z"),
+            ("start-at-the-other-end", "n^2s=1", "ns=1"),
+            ("start-at-the-other-end", r"6(x-z)\le1", r"7(x-z)\le1"),
+            ("how-deep", "2(m-2j^2)a", "2(m-j^2)a"),
+            ("how-deep", r"4j^3", r"3j^3"),
+            ("how-deep", "11500000r", "1150000r"),
+            ("how-deep", "2(x-y)(x+y)", "2(x-y)(x-y)"),
+            ("how-deep", "12(u-(p-1))", "13(u-(p-1))"),
+            ("how-deep", r"\mathcal{C}(64,3,9)", r"\mathcal{C}(64,13,9)"),
+            ("lift-the-string", r"\Rightarrow L=n^2S", r"\Rightarrow L=nS"),
+            ("lift-the-string", r"729\le L\\", r"730\le L\\"),
+            ("lift-the-string", r"n^2u-4q\le4", r"n^2u-4q\le6"),
+            ("lift-the-string", "16Y=v^2 L", "4Y=v^2 L"),
+            ("lift-the-string", r"162^2 L", r"16^2 L"),
             ("which-ten", "2a+4b+8c+16d", "2a+4b+8c+15d"),
             ("which-ten", "-290+11a-4b+c", "-290+11a-5b+c"),
             ("which-ten", r"x-83\le e", r"x-84\le e"),
@@ -51,7 +79,8 @@ class Printed(TestCase):
             ("start-at-the-other-end", "l-2m+r=2x", "l-2m+r=x"),
             ("start-at-the-other-end", r"2A\le C|b|", r"2A<C|b|"),
             ("start-at-the-other-end", "(2a)(2u)+c(4w)", "(2a)(2u)+c(2w)"),
-            ("start-at-the-other-end", r"h\ne0\land ", ""),
+            ("start-at-the-other-end", r"h\ne0\land h^2=k^2", "h^2=k^2"),
+            ("start-at-the-other-end", r"h\ne0\land k\ne0", r"k\ne0"),
             ("start-at-the-other-end", r"h^2=k^2\land ", ""),
             ("start-at-the-other-end", r"k\ne0\land ", ""),
             ("start-at-the-other-end", r"h^2d\le Ck^2|b|", r"k^2d\le Ch^2|b|"),
@@ -95,12 +124,18 @@ class Printed(TestCase):
             with self.subTest(paper=paper, edit=before):
                 body = printed.read(paper)
                 altered = printed.client(paper, body.replace(before, after))
-                self.assertNotEqual(altered, printed.client(paper, body))
+                original = printed.client(paper, body).splitlines()
+                variant = altered.splitlines()
+                self.assertEqual(len(original), len(variant))
+                changed = [i for i, (x, y) in enumerate(zip(original, variant)) if x != y]
+                self.assertEqual(len(changed), 1)
                 output = subprocess.run(["lake", "env", "lean", "--stdin"], cwd=printed.ROOT,
                                         text=True, input=altered, stdout=subprocess.PIPE,
                                         stderr=subprocess.STDOUT)
                 self.assertNotEqual(output.returncode, 0)
                 self.assertIn("type mismatch", output.stdout.lower())
+                checked.add((paper, changed[0]))
+        self.assertEqual(checked, expected)
 
     def test_vocabulary(self):
         for bad in [r"\forall x\in\mathbb R,\quad x=y",
@@ -111,6 +146,11 @@ class Printed(TestCase):
                     "0 = 0 := by decide"]:
             with self.assertRaises(ValueError):
                 printed.statement(bad)
+        for bad in (r"\mathcal{W}(m,j)", r"\mathcal{C}(64,3,9)"):
+            with self.assertRaises(ValueError):
+                printed.statement(bad, "which-ten")
+        with self.assertRaises(ValueError):
+            printed.statement(r"\forall m\in\mathbb N,\quad \mathcal{W}(m,j)", "how-deep")
         p = "which-ten"
         with self.assertRaises(ValueError):
             printed.statement(r"\forall c\in\mathbb R,\quad \mathcal{R}(x)", p)

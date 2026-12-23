@@ -9,6 +9,8 @@ import chebyshev
 import cut_prices
 import near
 import near_audit
+import near_figures
+import near_stops
 import near_packet as p
 
 
@@ -113,6 +115,54 @@ class Near(TestCase):
         self.assertEqual(rows[63], ((13,), (9,), True))
         self.assertEqual(rows[64], ((3,), (9,), True))
         self.assertTrue(all(net for m, (_, _, net) in rows.items() if m >= 11))
+
+    def test_stops(self):
+        self.saved(near_stops.main, 'stops.txt')
+        for n in (8, 10, 12, 14, 16, 24):
+            for m in range(1, 50):
+                for j in range(m):
+                    if 2*j*j >= 4*m:
+                        continue
+                    u, q, v, lo, hi, chord, paper, lift, receipts = near_stops.stop(n, m, j)
+                    self.assertEqual(q%2, 0)
+                    self.assertLessEqual(abs(v-u), F(4, n*n))
+                    self.assertLessEqual(12*abs(v-u), 1)
+                    self.assertEqual(lift, 'yes')
+                    self.assertLessEqual(chord**2, lo)
+                    if receipts:
+                        self.assertLessEqual(6*abs(v-receipts[0]), 1)
+                        self.assertEqual(paper, 'yes' if receipts == (1,) else 'no')
+                    if m*4 == n*n:
+                        self.assertEqual(q, 2*j*j)
+                        self.assertEqual(u, v)
+        # A tie goes to the earlier strip. Six around can spend more than 1/12.
+        u, q, v, *_ = near_stops.stop(6, 18, 3)
+        self.assertEqual(q, 8)
+        self.assertGreater(abs(u-v), F(1, 12))
+        self.assertEqual(near_stops.stop(16, 160, 10)[6], '?')
+        self.assertRaises(ValueError, near_stops.stop, 16, 4, 4)
+        self.assertRaises(ValueError, near_stops.stop, 5, 3, 1)
+        self.assertRaises(ValueError, near_stops.stop, 8, 100, 98)
+
+    def test_rehearsal(self):
+        for m, a, b, _ in near.return_trip():
+            if m in (63, 64):
+                for j, expected in zip((a[0], b[0]), ((344, 164) if m == 63 else (18, 162))):
+                    u, q, v, lo, hi, chord, paper, lift, receipts = near_stops.stop(16, m, j)
+                    self.assertEqual(q, expected)
+                    self.assertEqual(receipts, ())
+                    self.assertLess(chord, 1)
+                    self.assertEqual(paper, 'yes' if q == 18 else 'no')
+                    self.assertEqual(lift, 'yes')
+
+    def test_illustrations(self):
+        from xml.etree import ElementTree
+        for draw in (near_figures.difference, near_figures.crest,
+                     near_figures.retreat, near_figures.stops):
+            svg = draw()
+            ElementTree.fromstring(svg)
+            path = RECORD.parents[1]/'paper'/f'near-{draw.__name__}.svg'
+            self.assertEqual(path.read_text(), svg)
 
     def test_rulers(self):
         for n in (4, 8, 16, 32):

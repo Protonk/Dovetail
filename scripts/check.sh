@@ -15,6 +15,7 @@ for folder in ("Dovetail", "clients", "reports/sol-15/work"):
 PY
 ./scripts/connections
 lake build Client
+python3 -B experiments/near_bridge.py
 for file in Dovetail/*.lean clients/Client/*.lean clients/Client.lean; do
     mod=${file#clients/}
     lake env leanchecker "$(printf '%s' "${mod%.lean}" | tr / .)"
@@ -23,6 +24,11 @@ audit=$(mktemp -d)
 trap 'rm -f "$audit/Audit.lean" "$audit/out" "$audit/small"; rmdir "$audit"' EXIT
 {
     echo "import Client"
+    for n in ruler rank drop localStep tail quote mask; do echo "#print axioms Client.NearSheet.$n"; done
+    for n in lead order rise back crest errors; do echo "#print axioms Client.NearIndex.$n"; done
+    for n in slope fourth date peak scale retreat; do echo "#print axioms Client.NearScale.$n"; done
+    for n in steps strip rounding bit rehearsal; do echo "#print axioms Client.NearPins.$n"; done
+    echo '#print axioms Client.NearJoin.send'
     for n in slope exactPeak existsWinner bounds paid response paired lastPair window squared three; do echo "#print axioms Dovetail.CutPeak.$n"; done
     for n in rise close bounded location polynomial; do echo "#print axioms Client.Runge.$n"; done
     for n in retreat hundredth; do echo "#print axioms Client.Packet.$n"; done

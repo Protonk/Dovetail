@@ -206,3 +206,29 @@ cut_moments                  110 41 51 *25
 cut_diaries                  111 42 53 *26
 cut_obstruction              110 41 52 *27
 cut_attained                 111 42 55 *27
+
+# Have we reached the same place?
+near_ruler                     *113 44 56 28
+near_rank                      *114 45 60 30
+near_drop                      *115 46 59 31
+near_local                     *116 45 57 28
+near_tail                      *117 47 59 29
+near_quote                     *118 48 60 31
+near_mask                      *119 44 61 32
+near_lead                      115 *44 61 32
+near_order                     116 *45 56 28
+near_rise                      115 *46 57 31
+near_reverse                   117 *47 59 29
+near_crest                     113 *48 56 28
+near_errors                    118 *48 60 30
+near_slope                     116 45 *56 28
+near_fourth                    115 47 *57 29
+near_clock                     113 46 *58 30
+near_peak                      117 47 *59 31
+near_scale                     118 48 *60 30
+near_leads                     119 44 *61 32
+near_steps                     113 48 56 *28
+near_strip                     117 47 57 *29
+near_round                     113 48 58 *30
+near_bit                       118 46 60 *31
+near_rehearse                  114 44 61 *32

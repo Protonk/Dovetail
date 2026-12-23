@@ -1709,6 +1709,166 @@ Every winning index $j$ therefore satisfies $j/\sqrt m\to1/\sqrt2$. Its radius $
 
 <!-- page -->
 
+## 42. Name a day after which I may stop counting
+
+On page 55 the index went to infinity and the distance went to zero. I should like to choose my accuracy **before** the next sheet arrives.
+
+Name a positive integer $r$. I will give you a day after which the winning cut is more than $r$ places out and less than $1/r$ from the centre in radius. I also promise that if you use the ruler $s=1-2x^2$ and magnify the distance by $m$, you will be within $1/r$ of one. Take every positive half-degree $m$ in order. Keep every winner.
+
+Start with $t_j=(1-j/m)p_j$ from page 54. Give the clerk the easier bill $B_j=(2j+1)t_j$ through $j=m$, including the terminal zero. He can find the maximum without computing a single binomial coefficient.
+
+**Compare neighbours.** The binomial ratio gives $(m+j)t_j=(m-j)t_{j-1}$. Put $a=t_{j-1}$ and $b=t_j$.[^near_slope]
+
+$$
+\begin{gathered}
+\forall m,j,a,b\in\mathbb R,\quad (m+j)b=(m-j)a\\
+\Rightarrow(m+j)((2j+1)b-(2j-1)a)=2(m-2j^2)a
+\end{gathered}
+$$
+
+Since $a>0$ for $1\le j\le m$, the winning indices are exactly those with $2j^2\le m\le2(j+1)^2$. At $m=128$ both seven and eight win.
+
+Now look back at page 53. On the actual Runge bill at 128 **six** wins. Choosing between the two tied entries would have lost the answer.
+
+I shall pay for replacing every entry. Only then will I choose the one to keep.
+
+[^near_slope]: If $(m+j)b=(m-j)a$, then $(m+j)((2j+1)b-(2j-1)a)=2(m-2j^2)a$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#near_slope) · [Which Ten? p.116](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#how-much-does-a-central-interval-cost) · [Other End p.45](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#put-zero-on-the-account-first) · [String p.28](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#17-which-pins-did-we-agree-to-meet-at)
+
+<!-- page -->
+
+## A price good at every cut
+
+Use $m\ge8$. Let $Q_j$ be the absolute charge in the units of page 53. At an ordinary gap it is $(2j+1)|v_j|g(j)g(j+1)$ with $g(x)=m^2/(m^2+25x^2)$. At either end gap with endpoints $x,y$ in grid units multiply the absolute response by $(y^2-x^2)g(x)g(y)$. Give P index $m$. My target is $m|Q_j-B_j|\le1500(2j+1)$.
+
+**Pay in two ways.** The ratio on page 56 gives
+
+$j t_{j-1}\le m(t_{j-1}-t_j) \le 2j t_{j-1}$ and $2j t_j\le m(t_{j-1}-t_j)$.
+
+Summing gives $j^2t_j\le m(1-t_j)\le j(j+1)$. Also $j^4t_j\le4m^2$. Up to $j^2\le4m$ use the preceding bound. Later, $j^4(t_{j-1}-t_j)\ge4j^3t_{j-1}$ pays for the increase of the fourth power.[^near_fourth]
+
+$$
+\forall j\in\mathbb R,\quad 1\le j\Rightarrow j^4-(j-1)^4\le4j^3
+$$
+
+Through $2i\le m$, subtraction gives $m^2(d_i-d_{i-1})\le8i$ since $(2m-1)^2-4i^2\ge2m^2$. Later $3(i-1)\ge m$ gives $m^2t_{i-1}\le324$ by the fourth power. Use these in the remainder on page 54. Summing the two allowances gives
+
+$m^2|v_j-t_jd_j|\le8m(1-t_j)+324(d_j-1)$ for $j<m$.
+
+As $d_j\le2m$, this costs at most $656/m$ before scaling. Replacing $t_jd_j$ by $t_j$ costs at most $2/m$ through halfway by the second power, $648/m$ later by the fourth. The factors $g$ cost at most $25/m$ and $100/m$ on $t_j$, since $(j+1)^2t_j\le4m$.
+
+At the two end gaps the multiplier is at most $2j+1$, and $mt_j\le4$. The absolute response at P is $t_{m-1}(2m-1)^2/(4m-1)\le324/m$. Both fit the target.
+
+[^near_fourth]: For $j\ge1$ the increase $j^4-(j-1)^4$ is at most $4j^3$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#near_fourth) · [Which Ten? p.115](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#it-must-go-down-all-the-way) · [Other End p.47](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#now-start-with-the-missing-weights) · [String p.29](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#they-have-both-come-back-to-my-hand)
+
+<!-- page -->
+
+## Give me the timetable
+
+The following calculation works on **any** bill meeting the target on page 57. Take $m\ge400000000$ and $k=\lfloor\sqrt{m/4}\rfloor$. Then $k\ge10000$ and $4k^2\le m\le5k^2$.
+
+Try $k$. The loss estimate gives $t_k\ge2/3$, so $Q_k\ge k$. For any winner $j$ we have $2B_j\ge k$, since the error anywhere is at most 4500. Using first $t_j\le1$ and then $j^2t_j\le m$ gives $k\le6j$ and $jk\le6m$. Thus $j\le30k$ and $122t_j\ge1$. We have room to try both neighbours.
+
+A rival $i$ satisfies $m(B_i-B_j)\le3000(i+j+1)$. At either neighbour the right side is at most $186000k$. If the rival's comparison value is higher, use the identity on page 56. The multiplier on the difference is at most $2m$. Both $t_{j-1}$ and $t_j$ are at least $1/122$.
+
+Thus $2j^2-m$ and $m-2(j+1)^2$ are each at most $122\cdot186000k$. Adding $4j+2$ to the second and rounding up gives $|2j^2-m|\le23000000k$. Square this to obtain $(2j^2-m)^2\le11500000^2m$.[^near_clock]
+
+**Here is the receipt.** Let $\mathcal{W}(m,j)$ mean that $j$ wins on the actual Runge bill, ties included. Use natural numbers, including zero.
+
+$$
+\begin{gathered}
+\forall m,j,r\in\mathbb N,\quad
+(1\le r\land(11500000r)^2\le m\land\mathcal{W}(m,j))\\
+\Rightarrow(r<j\land rj<m\land 2rj^2\le(r+1)m\\
+\land rm\le2rj^2+m)
+\end{gathered}
+$$
+
+Indeed $k\le6j$, $j\le30k$ and the squared bound suffice. The [Lean proof](https://github.com/Protonk/Dovetail/blob/main/clients/Client/Runge.lean) starts with the normalized recurrence. The timetable is extravagant. Page 53 is cheaper if you only need the count. This receipt gives a sufficient day. It does not date the last failure.
+
+[^near_clock]: Given $(2j^2-m)^2\le C^2m$ and $m\ge(Cr)^2$ with $m,r>0$, one has $r|2j^2-m|\le m$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#near_clock) · [Which Ten? p.113](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#23-would-one-more-coefficient-do-it) · [Other End p.46](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#is-this-the-last-matching-report) · [String p.30](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#send-me-the-number-before-you-name-the-pin)
+
+<!-- page -->
+
+## Where did the half come from?
+
+Try $1-t^2$. The two factors $g$ disappear on rescaling the drops by $m^2$. All the bounds on pages 57 and 58 still work. The signed total is zero from the first sheet onwards.
+
+**Change the first power that costs anything.** Keep the same probe. Take a fixed bounded even signal, continuous at zero. For positive radii $u$ near zero suppose $-f'(u)\sim cp\,u^{p-1}$ with $c>0$ and $p>1$.
+
+Set $x=j/\sqrt m$. The step price on bounded ranges of $x$ still approaches $e^{-x^2}$ in magnitude by page 55. Scale the drops by $m^{(p+1)/2}$. By the mean value theorem they approach $cp x^{p-1}$ uniformly there. The intermediate point in the new units is within $1/\sqrt m$ of $x$.
+
+**Pay for the rest again.** The absolute error from page 54 may cost too much for high powers. Read the normalized sum from the outside. For $j<m$ the price is $1/w$ less the outer pair and the remaining pairs through $m-1$, where $w$ is the central weight. Multiplying the odd numerators in the central Lagrange product gives $|w|=\binom{4m}{2m}\binom{2m}{m}/(4^{2m}(2m-1))$. Thus $1/|w|\le(4m+1)(2m-1)2^{-m}$ by the largest binomial term. The outer pair costs at most $2m\,2^{-m}$, also paying for P.
+
+The remaining sum alternates with decreasing magnitudes. Through $j+1\le m/2$ it costs at most $4e^{-x^2/2}$ by page 54 and $d_{j+1}\le2$. Farther out it costs at most $4m e^{-m/8}$. Near zero the scaled drop is bounded by a constant times $(x+1)^{p-1}$. Outside that neighbourhood exponential decay pays for any fixed power of $m$. This includes both end gaps.
+
+At $y>0$ the derivative of $cp y^{p-1}e^{-y^2}$ has the sign of $p-1-2y^2$. Take $x$ to be the positive root.[^near_peak]
+
+$$
+\forall p,x,y\in\mathbb R,\quad 2x^2=p-1\Rightarrow
+p-1-2y^2=2(x-y)(x+y)
+$$
+
+Thus the limiting charge has just one maximum. The fixed-loss argument on page 55 applies. Thus $j^2/m\to(p-1)/2$. A fourth power gives $3/2$.
+
+[^near_peak]: At a positive root $2x^2=p-1$, the factor $p-1-2y^2$ equals $2(x-y)(x+y)$ and changes sign there for positive $y$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#near_peak) · [Which Ten? p.117](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#could-the-last-gap-win) · [Other End p.47](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#now-start-with-the-missing-weights) · [String p.31](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#ask-the-string-for-one-bit)
+
+<!-- page -->
+
+## What would a twelfth cost?
+
+The index for a second power and the index for a fourth power both go out beyond every fixed number. Both radii go to zero. If you can afford to measure the radius only to a fixed positive allowance, a reply of zero will eventually do for either.
+
+But now try the same allowance **after** folding and multiplying the distance by $m$. Put $u=2j^2/m$. To promise a twelfth in the magnified distance I need this conversion.[^near_scale]
+
+$$
+\begin{gathered}
+\forall m,j,p,u\in\mathbb R,\quad
+(0<m\land mu=2j^2\land 12(2j^2-m(p-1))\le m\\
+\land12(m(p-1)-2j^2)\le m)
+\Rightarrow(12(u-(p-1))\le1\land12((p-1)-u)\le1)
+\end{gathered}
+$$
+
+For the Runge function or $1-t^2$ I can use the receipt on page 58 with $r=12$. Page 59 proves eventual success for $1-t^4$. It gives me no numerical date for that sheet. Supplying the inequality in this display on one day pays for just that day.
+
+**Two cheaper experiments.** Keep the weights. Give the clerk $1-|t|$. Every ordinary drop is the same, the two outside drops are smaller, and the unit price wins at the centre alone from $m=3$ onwards. Counting no longer takes me away.
+
+Instead give him $1-\max(t^2-1/4,0)$. All charges before index $\lfloor m/2\rfloor$ vanish. The probe step still has a nonzero price and a positive drop for $m\ge3$. The winning radius is at least $1/2-1/m$. Measuring no longer brings me home.
+
+These observations used identical sample sites. It was the first drop the function would let me buy that changed.
+
+[^near_scale]: If $m>0$, $mu=2j^2$ and $12|2j^2-m(p-1)|\le m$, then $12|u-(p-1)|\le1$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#near_scale) · [Which Ten? p.118](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#what-would-i-charge-for-my-answer) · [Other End p.48](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#who-moved-the-crest) · [String p.30](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#send-me-the-number-before-you-name-the-pin)
+
+<!-- page -->
+
+## Thirteen steps out and ten steps back
+
+If the index must eventually exceed every bound, may I retire a cut once the winner has passed it?
+
+Here are two sheets. Put $z=t^2$, $G=1-z^2$ and
+
+$F=G-z(1-4z)(1-16z/9)(1-z)T_7(1-2z)/32$.
+
+They agree at radii $0,1/2,3/4,1$, every reading through degree four. Their coefficients through degree five also agree. The factor before $T_7$ has degree eight in $t$. At $t=\cos\theta$ the last factor is $-\cos(14\theta)$. No frequency below six can enter.
+
+One sheet starts with a drop of order four and the other with $t^2/32$. At every degree from 22 on both predictions are exact.
+
+![Charges on F divided by the largest magnitude on the same sheet. The first twenty-one cuts are shown. Each comparison includes every cut.](near-retreat.svg){width=96%}
+
+**At degree 126 the largest charge on $F$ is at thirteen. At 128 it is at three.** On $G$ it stays at nine. The leads on $F$ over the next largest magnitudes, at twelve and two respectively, exceed 10608 and 2521 millionths of the winning magnitude.[^near_leads]
+
+Write $\mathcal{C}(m,j,k)$ for the [integer test](https://github.com/Protonk/Dovetail/blob/main/clients/Client/Packet.lean). It checks the total weight, both row lengths, both zero bills and strict winners $j,k$ on $F,G$. Clear weights by $(2m)!\,2^{2m}$ and heights by $288(2m)^{22}$.
+
+$$
+\mathcal{C}(63,13,9)\land\mathcal{C}(64,3,9)
+$$
+
+The limit permits me to retire each fixed cut eventually. What receipt did I have for retiring three on the first of these two days?
+
+[^near_leads]: If the lead over a rival exceeds 2521 millionths of a positive winning magnitude, errors of at most one thousandth of that magnitude in each estimate preserve the order. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#near_leads) · [Which Ten? p.119](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#let-me-choose-the-questions) · [Other End p.44](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#35-leave-the-coefficient-file-open) · [String p.32](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#a-rehearsal-without-the-receipt)
+
+<!-- page -->
+
 ## What to keep with the paper
 
 **Give someone one page.** For the drawing give the first page with its grid. For the envelope give §14 with [`depth.py`](https://github.com/Protonk/Dovetail/blob/main/experiments/depth.py). Ask the reader to set you a question whose answer they can test. [Tess and Rowan](https://github.com/Protonk/Dovetail/blob/main/reports/sol-19/README.md) asked the questions in §§1 and 15. Rowan pointed out that a copy of our table giving the index of $K,4T$ would defeat the exercise even if we covered the answer for $K,T$.

@@ -2,7 +2,8 @@
 
 One small vocabulary. Only the binder names, single-letter variables,
 numerals, relations, polynomial operations, gcd, absolute values and
-the defined delivery and bill predicates cross the boundary.
+the defined delivery, bill, Runge winner and integer contest predicates
+cross the boundary.
 """
 import argparse
 from pathlib import Path
@@ -51,15 +52,29 @@ CUTS = {
 }
 
 
+NEAR = {
+    "which-ten": ("NearSheet", {113: ("ruler",), 114: ("rank",), 115: ("drop",),
+                                116: ("localStep",), 117: ("tail",), 118: ("quote",), 119: ("mask",)}),
+    "start-at-the-other-end": ("NearIndex", {44: ("lead",), 45: ("order",), 46: ("rise",),
+                                              47: ("back",), 48: ("crest", "errors")}),
+    "how-deep": ("NearScale", {56: ("slope",), 57: ("fourth",), 58: ("date",),
+                               59: ("peak",), 60: ("scale",), 61: ("retreat",)}),
+    "lift-the-string": ("NearPins", {28: ("steps",), 29: ("strip",), 30: ("rounding",),
+                                     31: ("bit",), 32: ("rehearsal",)}),
+}
+
+
 def imports(paper):
-    return PAGES[paper], SLIPS[paper], TURN[paper], CUTS[paper]
+    return PAGES[paper], SLIPS[paper], TURN[paper], CUTS[paper], NEAR[paper]
 
 
-BINDER = r"\\(forall|exists)\s+([A-Za-z](?:,[A-Za-z])*)\\in\\mathbb ([ZR]),"
+BINDER = r"\\(forall|exists)\s+([A-Za-z](?:,[A-Za-z])*)\\in\\mathbb ([ZRN]),"
 OPERATORS = {r"\land": "∧", r"\mid": "∣", r"\iff": "↔", r"\Rightarrow": "→",
              r"\ne": "≠", r"\le": "≤", r"\cdot": "*", r"\lor": "∨"}
 GCD = r"\\gcd\(([A-Za-z]),([A-Za-z])\)"
-TOKEN = re.compile(r"(?:" + BINDER + "|" + GCD + r")|\\mathcal\{R\}\(([a-z])\)|\\mathcal\{B\}\(([a-z]),([a-z])\)|\\[A-Za-z]+|[0-9]+|[A-Za-z]|[()+^=<>-]|\|[A-Za-z]\|")
+TOKEN = re.compile(r"(?:" + BINDER + "|" + GCD + r")|\\mathcal\{R\}\(([a-z])\)|\\mathcal\{B\}\(([a-z]),([a-z])\)|"
+                   r"\\mathcal\{W\}\(([a-z]),([a-z])\)|\\mathcal\{C\}\(([0-9]+),([0-9]+),([0-9]+)\)|"
+                   r"\\[A-Za-z]+|[0-9]+|[A-Za-z]|[()+^=<>-]|\|[A-Za-z]\|")
 ORDER = """variable {R : Type} [Lean.Grind.CommRing R] [LE R] [LT R]
   [Std.LawfulOrderLT R] [Std.IsLinearOrder R] [Lean.Grind.OrderedRing R] [DecidableLT R]"""
 
@@ -84,7 +99,7 @@ def statement(source, paper=None):
                 raise ValueError("repeated binder")
             names.update(variables)
             quantifier = "∀" if m[1] == "forall" else "∃"
-            domain = "Int" if m[3] == "Z" else "R"
+            domain = {"Z": "Int", "R": "R", "N": "Nat"}[m[3]]
             words.append(f"{quantifier} {' '.join(variables)} : {domain},")
             multiply = False
             continue
@@ -95,6 +110,10 @@ def statement(source, paper=None):
             words.append(f"(Client.{SLIPS[paper][0]}.change {m[6]})")
         elif m[7] and m[7] in names and m[8] in names and paper == "how-deep":
             words.append(f"(Client.MarkBill.bill {m[7]} {m[8]})")
+        elif m[9] in names and m[10] in names and paper == "how-deep":
+            words.append(f"(Dovetail.CutPeak.Wins {m[9]} (Client.Runge.score {m[9]}) {m[10]})")
+        elif m[11] and paper == "how-deep":
+            words.append(f"(Client.Packet.check {m[11]} {m[12]} {m[13]} = true)")
         elif m[4] and m[4] in names and m[5] in names:
             words.append(f"(Int.ofNat (Int.gcd {m[4]} {m[5]}))")
         elif t.startswith("|") and t[1] in names:
@@ -114,6 +133,10 @@ def client(paper, source):
     groups = imports(paper)
     lines = ["import Client."+module for module, _ in groups]
     lines.extend(["open Dovetail.TwoReadings", ORDER])
+    if paper == "how-deep":
+        # Compare the three printed arguments literally. Unfolding the
+        # contest on a changed index would retry a large integer computation.
+        lines.append("attribute [local irreducible] Client.Packet.check")
     for module, pages in groups:
         lines.extend(goals(module, pages, paper, pieces))
     return "\n".join(lines)+"\n"
@@ -148,7 +171,7 @@ if __name__ == "__main__":
         print(client(args.show, read(args.show)), end="")
     else:
         targets = ([name for name, _ in imports(args.paper)] if args.paper
-                   else ["Lantern", "FourSlips", "Turnpike", "Diary", "CutJoin", "CutString"])
+                   else ["Lantern", "FourSlips", "Turnpike", "Diary", "CutJoin", "CutString", "NearJoin"])
         subprocess.run(["lake", "build", *("Client."+t for t in targets)], cwd=ROOT, check=True)
         for title in ([args.paper] if args.paper else PAGES):
             verify(client(title, read(title)))
