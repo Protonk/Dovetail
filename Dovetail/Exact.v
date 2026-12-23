@@ -101,3 +101,31 @@ Theorem exact_mixture (p q u v:R)
   (h : p<>q /\ (1+p)*u+(2-p)*v=1 /\ (1+q)*u+(2-q)*v=1) :
   3*u=1 /\ 3*v=1.
 Proof. destruct h as [u1 [u2 u3]]. exact (tally_two_mixtures p q u v u1 u2 u3). Qed.
+
+(** Note: If $r^2=D$, multiplying the pair $(a,b)$ by $1-r$ gives $(a-bD,b-a)$. *)
+Theorem exact_root (a b r D:R)
+  (h : r^2=D) :
+  (1-r)*(a+b*r)=(a-b*D)+(b-a)*r.
+Proof. subst D. ring. Qed.
+
+(** Note: A paper strip count at most 74 is within reach and one at least 128 is beyond it throughout $729\le L\le904$. *)
+Theorem exact_pins (L:R)
+  (h : 729<=L /\ L<=904) :
+  74^2*L<81*256^2 /\ 81*256^2<128^2*L.
+Proof. lra. Qed.
+
+Open Scope Z_scope.
+
+(** Note: Equal unsigned distances and the same side of the station recover the same signed position. *)
+Theorem exact_side (x y:Z)
+  (h : x^2=y^2 /\ ((x<=0 /\ y<=0) \/ (0<=x /\ 0<=y))) :
+  x=y.
+Proof. nia. Qed.
+
+Open Scope R_scope.
+
+(** Note: If $d$ is the positive diagonal with $8d^2=1$ and $x\le d$ or $x\le1/4$, the wet fraction is at least $1-2d$. *)
+Theorem exact_diagonal (d x:R)
+  (h : 0<d /\ 8*d^2=1 /\ (x<=d \/ 4*x<=1)) :
+  1-2*d<=1-2*x.
+Proof. nra. Qed.

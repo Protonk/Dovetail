@@ -2127,7 +2127,7 @@ We fall short by 404262504570. A can pay, as the producing curve witnesses under
 
 If you hire me to tell you which rows pass the old 98 tests, I still owe you the distinction between receiving 39 and receiving nothing. I can give the right answer about the zeros and fail the terms of my employment.
 
-[^exact_desk]: If the three integrals sum to $V$ with $3M\le2V$, rounding $M$ down and $V$ up preserves this test. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#exact_desk) · [Which Ten? p.128](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#26-how-soon-could-you-have-told-me-ten) · [Other End p.57](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#38-can-the-unmeasured-part-do-that)
+[^exact_desk]: If the three integrals sum to $V$ with $3M\le2V$, rounding $M$ down and $V$ up preserves this test. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#exact_desk) · [Which Ten? p.128](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#26-how-soon-could-you-have-told-me-ten) · [Other End p.57](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#38-can-the-unmeasured-part-do-that) · [String p.41](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#20-how-much-calculation-does-the-string-need)
 
 <!-- page -->
 
@@ -2157,7 +2157,7 @@ $$
 
 An even index makes $K,T$ or $K+T$ twice a point. Its height would exceed 45. All three are below 44.403. Thus $I=1$, and with the rank cap two we have the full group. The stranger with just the intervals and the old lower bound still needs the receipts for his deductions.
 
-[^exact_index]: A positive integral index with $3\cdot45^2 I^2<64\cdot619$ is one or two. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#exact_index) · [Which Ten? p.129](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#how-many-of-the-eight-did-you-need) · [Other End p.58](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#charge-the-square-before-rounding)
+[^exact_index]: A positive integral index with $3\cdot45^2 I^2<64\cdot619$ is one or two. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#exact_index) · [Which Ten? p.129](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#how-many-of-the-eight-did-you-need) · [Other End p.58](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#charge-the-square-before-rounding) · [String p.44](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#may-i-lift-the-string-off-a-joint)
 
 <!-- page -->
 
@@ -2191,7 +2191,7 @@ $$
 
 So $E_i>0$ for $1\le i<m$ provided $0<E_{m-1}<\delta_{m-1}$. Then $E_j<\delta_{j+1}$, just the strict inequality we wanted.
 
-[^exact_turn]: If $0<x<d\le b$, the reversed recurrence gives $0<d-x<b$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#exact_turn) · [Which Ten? p.130](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#how-much-of-the-winning-place-do-i-need) · [Other End p.58](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#charge-the-square-before-rounding)
+[^exact_turn]: If $0<x<d\le b$, the reversed recurrence gives $0<d-x<b$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#exact_turn) · [Which Ten? p.130](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#how-much-of-the-winning-place-do-i-need) · [Other End p.58](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#charge-the-square-before-rounding) · [String p.42](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#the-fifth-appointment)
 
 <!-- page -->
 
@@ -2219,7 +2219,7 @@ $$
 
 Even equality of the estimates pays for the rise.
 
-[^exact_strict]: A strict upper estimate on the first charge suffices even if it equals the lower estimate on the second. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#exact_strict) · [Which Ten? p.129](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#how-many-of-the-eight-did-you-need) · [Other End p.58](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#charge-the-square-before-rounding)
+[^exact_strict]: A strict upper estimate on the first charge suffices even if it equals the lower estimate on the second. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#exact_strict) · [Which Ten? p.129](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#how-many-of-the-eight-did-you-need) · [Other End p.58](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#charge-the-square-before-rounding) · [String p.41](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#20-how-much-calculation-does-the-string-need)
 
 <!-- page -->
 
@@ -2257,7 +2257,7 @@ $$
 
 Thus $m\ge\max(4096,26r^2)$ buys $1/r$ for every positive integer $r$. At twelve we need only check the first 4095 days. A winning cut on the last bad day is the other half of each date on p.72.
 
-[^exact_clock]: For nonnegative $r,e,m$, $256e^2\le6561m$ and $26r^2\le m$ give $re\le m$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#exact_clock) · [Which Ten? p.130](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#how-much-of-the-winning-place-do-i-need) · [Other End p.60](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#a-drawing-with-a-price-for-every-ray)
+[^exact_clock]: For nonnegative $r,e,m$, $256e^2\le6561m$ and $26r^2\le m$ give $re\le m$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#exact_clock) · [Which Ten? p.130](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#how-much-of-the-winning-place-do-i-need) · [Other End p.60](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#a-drawing-with-a-price-for-every-ray) · [String p.42](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#the-fifth-appointment)
 
 <!-- page -->
 
@@ -2287,7 +2287,7 @@ Take the two rows $(1,p,0)/(1+p)$ and $(0,1-p,1)/(2-p)$. They fit all three colu
 
 It is exactly the half and half mixture that makes his best return smallest. I could have ordered the deliveries myself. If I order that same mixture twice he can use the six tickets on p.65 again. If I change even one grey delivery in one direction, while keeping the numbers of original colours, he cannot pass both counts with those tickets.
 
-[^exact_mixture]: Matching a colour count for two distinct grey fractions by the same two entries forces both entries to be one third. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#exact_mixture) · [Which Ten? p.131](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#two-visits-without-drawing-lots) · [Other End p.59](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#keep-the-totals-and-lose-the-pairings)
+[^exact_mixture]: Matching a colour count for two distinct grey fractions by the same two entries forces both entries to be one third. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#exact_mixture) · [Which Ten? p.131](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#two-visits-without-drawing-lots) · [Other End p.59](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#keep-the-totals-and-lose-the-pairings) · [String p.43](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#the-attendant-hands-back-ten-pins)
 
 <!-- page -->
 

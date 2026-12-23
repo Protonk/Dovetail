@@ -1,3 +1,4 @@
+import Client.ExactString
 import Client.ExactNames
 import Client.ExactSignal
 import Client.ExactPrice
@@ -42,9 +43,33 @@ theorem destinations {m j c B C : Nat} (hm : 100 ≤ m)
   rcases s with ⟨rfl,rfl,_⟩ | ⟨rfl,rfl,rfl⟩
   · omega
   · have : 8*j ≤ j^2 + 16 := by
-      have := Nat.mul_le_mul (show 0 ≤ j by omega) (show 0 ≤ j by omega)
       have := Int.sq_nonneg ((j:Int)-4)
       grind
     omega
+
+/-- A nearest even strip 2*s is on the right side of nine. This also
+applies at m=5..99 with the two bounds supplied by the integer replay. -/
+theorem string {m j s c : Nat} (hm : 0 < m)
+    (win : (c=1 ∧ 14*j^2 ≤ 8*m) ∨ (c=3 ∧ m ≤ j^2 ∧ 10*j^2 ≤ 18*m))
+    (pin : m*(2*s) ≤ 128*j^2+m ∧ 128*j^2 ≤ m*(2*s)+m)
+    (L : R) (budget : 729 ≤ L ∧ L ≤ 904) :
+    (c=1 ∧ 2*s ≤ 74 ∧ 74^2*L < 81*256^2) ∨
+    (c=3 ∧ 128 ≤ 2*s ∧ 2*s ≤ 232 ∧ 81*256^2 < 128^2*L) := by
+  obtain ⟨lo, hi⟩ := ExactString.pins L budget
+  rcases win with ⟨rfl, a⟩ | ⟨rfl, a, b⟩
+  · refine Or.inl ⟨rfl, ?_, lo⟩
+    by_cases h : 75 ≤ 2*s
+    · have := Nat.mul_le_mul_left m h
+      omega
+    · omega
+  · refine Or.inr ⟨rfl, ?_, ?_, hi⟩
+    · by_cases h : 2*s ≤ 126
+      · have := Nat.mul_le_mul_left m h
+        omega
+      · omega
+    · by_cases h : 233 ≤ 2*s
+      · have := Nat.mul_le_mul_left m h
+        omega
+      · omega
 
 end Client.ExactJoin

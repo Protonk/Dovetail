@@ -19,8 +19,9 @@ Try [four ways in](../reports/lantern/README.md#four-ways-in) or [give the autho
 | [Which Ten? pp.128–131](which-ten.md#26-how-soon-could-you-have-told-me-ten) | The first 14 or 44 intervals and the rivals one line earlier. | [ExactNames](../clients/Client/ExactNames.lean) |
 | [Start at the Other End pp.57–60](start-at-the-other-end.md#38-can-the-unmeasured-part-do-that) | Three cosine balances, two signed counts and a specified drawing. | [ExactSignal](../clients/Client/ExactSignal.lean) |
 | [How Deep? pp.70–75](how-deep.md#45-would-you-have-had-to-leave-a-message) | The twist equation, a final failure and the price of a second mixture. | [ExactPrice](../clients/Client/ExactPrice.lean) |
+| [May I Lift the String? pp.41–44](lift-the-string.md#20-how-much-calculation-does-the-string-need) | A decision at equality, a destination on day five and the price of the edges. | [ExactString](../clients/Client/ExactString.lean) |
 
-The [zero calculation](../reports/zero-editor/joint.md) keeps a positive remainder through frequency 49. The [recurrence](../reports/exact-cuts/README.md) puts every later winner in a specified interval. The [counting proof](../reports/tallies/README.md) states who may see the original answer. [Rocq](../Dovetail/Exact.v) checks the footnotes. [Lean](../clients/Client/ExactJoin.lean) joins the printed comparisons. Each calculation records its remaining external inputs.
+The [zero calculation](../reports/zero-editor/joint.md) keeps a positive remainder through frequency 49. The [recurrence](../reports/exact-cuts/README.md) puts every later winner in a specified interval. The [counting proof](../reports/tallies/README.md) states who may see the original answer. [Rocq](../Dovetail/Exact.v) checks the footnotes. [Lean](../clients/Client/ExactJoin.lean) joins the printed comparisons. Each calculation records its remaining external inputs. The eighteen new pages have a checked route from each page to every other, with three choices at each step.
 
 ## Who gets through the seam?
 

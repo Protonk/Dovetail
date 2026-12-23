@@ -87,6 +87,10 @@ class Footnotes(unittest.TestCase):
         self.check_section(['Seam'], [(124, 127), (53, 56), (66, 69), (37, 40)])
         self.check_tour('Seam')
 
+    def test_exact(self):
+        self.check_section(['Exact'], [(128, 131), (57, 60), (70, 75), (41, 44)])
+        self.check_tour('Exact')
+
     def check_tour(self, module):
         # One incoming link per page could still leave two disconnected tours.
         links = check['passages'](self.papers, check['ROUTES'].read_text())

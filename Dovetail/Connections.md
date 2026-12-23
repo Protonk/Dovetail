@@ -1892,3 +1892,27 @@ For nonnegative $r,e,m$, $256e^2\le6561m$ and $26r^2\le m$ give $re\le m$.
 [Statement and proof in Rocq](Exact.v#L100) · [Use on p.75](../paper/how-deep.md#47-did-i-need-a-fair-coin)
 
 Matching a colour count for two distinct grey fractions by the same two entries forces both entries to be one third.
+
+## exact_root
+
+[Statement and proof in Rocq](Exact.v#L106) · [Use on p.41](../paper/lift-the-string.md#20-how-much-calculation-does-the-string-need)
+
+If $r^2=D$, multiplying the pair $(a,b)$ by $1-r$ gives $(a-bD,b-a)$.
+
+## exact_pins
+
+[Statement and proof in Rocq](Exact.v#L112) · [Use on p.42](../paper/lift-the-string.md#the-fifth-appointment)
+
+A paper strip count at most 74 is within reach and one at least 128 is beyond it throughout $729\le L\le904$.
+
+## exact_side
+
+[Statement and proof in Rocq](Exact.v#L120) · [Use on p.43](../paper/lift-the-string.md#the-attendant-hands-back-ten-pins)
+
+Equal unsigned distances and the same side of the station recover the same signed position.
+
+## exact_diagonal
+
+[Statement and proof in Rocq](Exact.v#L128) · [Use on p.44](../paper/lift-the-string.md#may-i-lift-the-string-off-a-joint)
+
+If $d$ is the positive diagonal with $8d^2=1$ and $x\le d$ or $x\le1/4$, the wet fraction is at least $1-2d$.

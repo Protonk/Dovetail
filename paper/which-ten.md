@@ -4116,7 +4116,7 @@ On B the right side of the necessary inequality $3l\le2(a+b+c)$ falls short by 4
 
 **When could you have recovered all eight?** Use all 4,704 choices $|1\pm z^j\pm z^k|^2$, $1\le j<k\le49$. Together with the first tests they leave A alone at 33. Put back the three covers at 13, 17 and 19. It takes 112 lines. In each trial the [account](https://github.com/Protonk/Dovetail/blob/main/reports/zero-editor/joint.md) keeps a second row through the preceding line.
 
-[^exact_nine]: With balances $a,b,c$ on B, the shortfall from $3l$ is exactly 404262504570 in the stated units. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#exact_nine) · [Other End p.57](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#38-can-the-unmeasured-part-do-that) · [How Deep? p.70](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#45-would-you-have-had-to-leave-a-message)
+[^exact_nine]: With balances $a,b,c$ on B, the shortfall from $3l$ is exactly 404262504570 in the stated units. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#exact_nine) · [Other End p.57](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#38-can-the-unmeasured-part-do-that) · [How Deep? p.70](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#45-would-you-have-had-to-leave-a-message) · [String p.41](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#20-how-much-calculation-does-the-string-need)
 
 <!-- page -->
 
@@ -4147,7 +4147,7 @@ $$
 
 All fifty pivots are positive on both rivals. Earlier prefixes add back squares. Even letting you choose the coefficients after seeing the file will not exclude these rivals by positivity. This dates recovery of the whole row by this method. It leaves open whether either rival comes from a curve.
 
-[^exact_pair]: Opposite matrix errors of size at most $d$ cost at most $d(x^2+y^2)$ on coordinates $x,y$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#exact_pair) · [Other End p.58](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#charge-the-square-before-rounding) · [How Deep? p.71](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#may-i-have-the-equation-back)
+[^exact_pair]: Opposite matrix errors of size at most $d$ cost at most $d(x^2+y^2)$ on coordinates $x,y$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#exact_pair) · [Other End p.58](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#charge-the-square-before-rounding) · [How Deep? p.71](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#may-i-have-the-equation-back) · [String p.42](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#the-fifth-appointment)
 
 <!-- page -->
 
@@ -4178,7 +4178,7 @@ $$
 
 At $e=3/7$ send $11/7$ for $m=7$ on the square and $m=9$ on the fourth power. A smaller error leaves the destination certain. No twelfth was required.
 
-[^exact_gap]: Readings at most $8/7$ and at least $2$ can share a report of error at most $e$ only if $7e\ge3$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#exact_gap) · [Other End p.60](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#a-drawing-with-a-price-for-every-ray) · [How Deep? p.74](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#how-much-room-is-there-for-a-tie)
+[^exact_gap]: Readings at most $8/7$ and at least $2$ can share a report of error at most $e$ only if $7e\ge3$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#exact_gap) · [Other End p.60](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#a-drawing-with-a-price-for-every-ray) · [How Deep? p.74](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#how-much-room-is-there-for-a-tie) · [String p.42](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#the-fifth-appointment)
 
 <!-- page -->
 
@@ -4207,7 +4207,7 @@ The ten wrong returns are recoverable from those two excesses. It was the **orig
 
 I had to be sure of the list and of the move. Put a second copy of my name beside the first and I can bring back the same two slips from a drawer of ten.
 
-[^exact_errors]: For $a$ changes up and $b$ down the two excesses of ones recover the error count as $2t-3s$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#exact_errors) · [Other End p.59](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#keep-the-totals-and-lose-the-pairings) · [How Deep? p.75](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#47-did-i-need-a-fair-coin)
+[^exact_errors]: For $a$ changes up and $b$ down the two excesses of ones recover the error count as $2t-3s$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#exact_errors) · [Other End p.59](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#keep-the-totals-and-lose-the-pairings) · [How Deep? p.75](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#47-did-i-need-a-fair-coin) · [String p.43](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#the-attendant-hands-back-ten-pins)
 
 <!-- page -->
 

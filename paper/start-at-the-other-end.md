@@ -1733,7 +1733,7 @@ Twice the three integrals added together must therefore cover three times the re
 
 In §29 you had permission to ask two questions separately. Joining three answers has spared you a wait. How many more questions are in the file?
 
-[^exact_arrows]: Two unit arrows and the unit translation give the three cosine terms by expanding a squared distance. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#exact_arrows) · [Which Ten? p.128](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#26-how-soon-could-you-have-told-me-ten) · [How Deep? p.70](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#45-would-you-have-had-to-leave-a-message)
+[^exact_arrows]: Two unit arrows and the unit translation give the three cosine terms by expanding a squared distance. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#exact_arrows) · [Which Ten? p.128](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#26-how-soon-could-you-have-told-me-ten) · [How Deep? p.70](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#45-would-you-have-had-to-leave-a-message) · [String p.41](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#20-how-much-calculation-does-the-string-need)
 
 <!-- page -->
 
@@ -1760,7 +1760,7 @@ $$
 
 At lines 13 and 43 an alternative survives **every** such square. Put a full pair at each midpoint. The matrix of the remaining cosine totals at differences of indices is positive definite on the alternative. The check uses outward rounding even on this side of the argument.
 
-[^exact_debit]: A lower mass and a nonnegative debit per unit bounded by the Taylor estimate cannot overcharge the true pair. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#exact_debit) · [Which Ten? p.129](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#how-many-of-the-eight-did-you-need) · [How Deep? p.73](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#watch-the-two-shortened-gaps)
+[^exact_debit]: A lower mass and a nonnegative debit per unit bounded by the Taylor estimate cannot overcharge the true pair. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#exact_debit) · [Which Ten? p.129](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#how-many-of-the-eight-did-you-need) · [How Deep? p.73](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#watch-the-two-shortened-gaps) · [String p.41](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#20-how-much-calculation-does-the-string-need)
 
 <!-- page -->
 
@@ -1787,7 +1787,7 @@ If you have a table of replies indexed by record and ticket, try every ticket on
 
 **Change clerks between accounts.** The first can copy the first proportions with two tickets and the second the new proportions with three. Use six for both. They pass both totals while seeing nothing. The square used the same $y$ twice.
 
-[^exact_books]: On a trial with labels $x,y$, the two changes in weighted totals recover the squared error. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#exact_books) · [Which Ten? p.131](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#two-visits-without-drawing-lots) · [How Deep? p.75](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#47-did-i-need-a-fair-coin)
+[^exact_books]: On a trial with labels $x,y$, the two changes in weighted totals recover the squared error. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#exact_books) · [Which Ten? p.131](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#two-visits-without-drawing-lots) · [How Deep? p.75](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#47-did-i-need-a-fair-coin) · [String p.43](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#the-attendant-hands-back-ten-pins)
 
 <!-- page -->
 
@@ -1815,7 +1815,7 @@ $$
 
 Divide by $mT$ for the error in fraction. If I erase the joints as on p.56, even the finest such drawing again admits a dry ray.
 
-[^exact_ray]: If each of $r$ pieces costs at most $3/m$ and the cell allowance is $4T/m$, the stated bound on $r$ gives the time budget. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#exact_ray) · [Which Ten? p.130](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#how-much-of-the-winning-place-do-i-need) · [How Deep? p.74](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#how-much-room-is-there-for-a-tie)
+[^exact_ray]: If each of $r$ pieces costs at most $3/m$ and the cell allowance is $4T/m$, the stated bound on $r$ gives the time budget. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#exact_ray) · [Which Ten? p.130](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#how-much-of-the-winning-place-do-i-need) · [How Deep? p.74](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#how-much-room-is-there-for-a-tie) · [String p.44](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#may-i-lift-the-string-off-a-joint)
 
 <!-- page -->
 

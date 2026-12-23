@@ -1198,3 +1198,125 @@ Your friend drew the last gap. She was still waiting after 54. Had I mailed the 
 Move the dial back by $0<t<d$. The zero wraps round and both sign at 31. Move it forward instead by the same amount and both sign at 24. No other mark can get there first. The neighbouring gaps are at least $d$ wide. Exactly between these trials I kept her waiting until 55.
 
 [^seam_calendar]: Counting the initial placement, the two deadlines over all starts are 31 and 55. Moving $-30z$ back or forward by $0<t<d$ gives both tests first dates 31 or 24 respectively. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#seam_calendar) · [Which Ten? p.124](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#25-which-twenty-four) · [Other End p.56](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#what-comes-with-the-measurement) · [How Deep? p.69](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#the-floor-on-which-you-got-the-bill)
+
+<!-- page -->
+
+## 20. How much calculation does the string need?
+
+On p.11 I left a question mark in the [first record](https://github.com/Protonk/Dovetail/blob/main/reports/lantern/first.txt). At nine places and twelve strips our bounds gave $4\le ma\le40/9$. The string on the roll needed $ma\le\sqrt{17}$. The bounds were honest. I can give you a way to settle this comparison on every one of the author's sheets with rational dimensions.
+
+Take radius $R>0$, height $H>0$, $n\ge3$ places, even $m>0$ strips and rational length $s\ge0$. On the roll the square of the price is
+
+$H^2+[mR(1-\cos(\pi/n))]^2$.
+
+If $s<H$ stop short. Otherwise put $D=(s^2-H^2)/(mR)^2$ and $x=1-\sqrt D$. We reach if $x\le\cos(\pi/n)$. At $x\le0$ sign for the string. At $x\ge1$ send it back.
+
+**Count the turns.** For $0<x<1$ write $x=\cos\phi$. Start $U_0=1$, $U_1=2x$. Form $U_{j+1}=2xU_j-U_{j-1}$. Stop at the first $U_{k-1}\le0$ for $2\le k\le n$ and sign. If none occurs, the string is short.
+
+Indeed $U_{k-1}=\sin(k\phi)/\sin\phi$ by the addition formulas. The first step reaching or passing $\pi$ lands before $2\pi$. It occurs by $n$ exactly when $\phi\ge\pi/n$.
+
+Keep rational pairs $a+b\sqrt D$ throughout. To multiply by $x$ use the following identity at $r=\sqrt D$.[^exact_root]
+
+$$
+\forall a,b,r,D\in\mathbb R,\quad (r^2=D)\Rightarrow (1-r)(a+br)=(a-bD)+(b-a)r
+$$
+
+Check signs before squaring to compare magnitudes. At $(9,12)$ [this test](https://github.com/Protonk/Dovetail/blob/main/experiments/exact_string.py) gives short. With six and eight as before, give me ten units instead. At $(3,2)$ I reach by equality. At $(8,2)$ the very same $x=1/2$ gives $U_2=0$ and $U_7=1$. Reading just the last sign would send the string back.
+
+[^exact_root]: If $r^2=D$, multiplying the pair $(a,b)$ by $1-r$ gives $(a-bD,b-a)$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#exact_root) · [Which Ten? p.129](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#how-many-of-the-eight-did-you-need) · [Other End p.57](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#38-can-the-unmeasured-part-do-that) · [How Deep? p.73](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#watch-the-two-shortened-gaps)
+
+<!-- page -->
+
+## The fifth appointment
+
+Now take the sixteen places and 4096 strips of p.31. Keep the nine units on the paper. The maker has to put the pin at the nearest even strip $q$ to $64u$, ties earlier. I have let her use the bottom itself for zero.
+
+I shall buy the following [calculation from the maker](https://github.com/Protonk/Dovetail/blob/main/reports/exact-cuts/README.md). She has three possible sheets. Each day $m$ she finds the largest charge in magnitude for equally spaced interpolation of degree $2m$ read half a gap from the end. Add the weights in opposite pairs outwards from the centre and multiply each running sum by the drop to the next radius, including the probe with weight $-1$. At any winning gap $j$ she reads $u=2j^2/m$, numbering the cut at the probe $m$.
+
+| Sheet | Destination | All readings from day five |
+|---|---:|---:|
+| $1-t^2$ or $1/(1+25t^2)$ | 1 | $0\le u\le8/7$ |
+| $1-t^4$ | 3 | $2\le u\le18/5$ |
+
+These ranges cost a finite comparison through 99 and bounds on neighbouring charges thereafter. I need only the ranges. On the first row $q\le74$ since $q\le64u+1$. On the second $q\ge128$ since $q\ge127$ and the stop is even. No stop exceeds 232.
+
+The squared price is $q^2L/256^2$ with $729\le L\le904$ as on p.29. Here is the space between the two bills.[^exact_pins]
+
+$$
+\begin{gathered}
+\forall L\in\mathbb R,\quad \\
+(729\le L \land L\le 904)\\
+\Rightarrow 74^2L<81\cdot256^2 \land 81\cdot256^2<128^2L
+\end{gathered}
+$$
+
+From five on I can always name the destination from **one reply**. At four the two powers both have $j=2$ and the pin is at 128 for both. I cannot move this date back even by uncovering the pin. With a lift on the fold both always reach.
+
+The maker will wait until day 3267 before she can promise a twelfth on the fourth power for that and every later day. On day five she sent me $18/5$. She missed three by $3/5$ and the string gave me the right answer.
+
+[^exact_pins]: A paper strip count at most 74 is within reach and one at least 128 is beyond it throughout $729\le L\le904$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#exact_pins) · [Which Ten? p.130](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#how-much-of-the-winning-place-do-i-need) · [Other End p.58](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#charge-the-square-before-rounding) · [How Deep? p.72](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#46-the-last-time-a-twelfth-failed)
+
+<!-- page -->
+
+## The attendant hands back ten pins
+
+Go back to station 82. Write $q=88-12j$, $-4\le j\le5$, as on p.33. I make two tickets, one for either side. For each hidden pin I give the attendant the unsigned distance in strips from 82. Run the same distance out on the side named by the ticket. Try both tickets on every pin.
+
+Of the twenty returns I get two of each pin. Did she ever put my finger in the wrong place?
+
+**I have saved one more count.** Charge one copy to each original pin below 82 and two copies to each original above. On the first account every trial cost one copy. The attendant receives the same request just once. I do the copying.
+
+| | Original below | Returned below | Original above | Returned above |
+|---|---:|---:|---:|---:|
+| One copy | 10 | 10 | 10 | 10 |
+| With the charge | 10 | 15 | 20 | 15 |
+
+Let $s$ be the excess of returns below in the first account and $t$ the excess below in the second. A move up contributes $(-1,-1)$ and a move down contributes $(1,2)$. A correct return contributes nothing. So $2t-3s$ counts mistakes. I get ten.
+
+**Mistakes about what?** I counted the wrong sides. If the attendant respected the distance, the side also specifies the pin. Let $x$ be my position relative to the station and $y$ hers.[^exact_side]
+
+$$
+\begin{gathered}
+\forall x,y\in\mathbb Z,\quad \\
+(x^2=y^2 \land ((x\le 0 \land y\le 0) \lor (0\le x \land 0\le y)))\\
+\Rightarrow x=y
+\end{gathered}
+$$
+
+Suppose instead she could move my finger from 76 to 64 without anyone reading the distance. Both pins are below 82. This move costs nothing in either account of sides. She could even interchange 76 and 64 on every trial of an otherwise faithful return. Both accounts would still pass.
+
+I can afford to forget the distances after checking them. I cannot give her permission to forget them first.
+
+[^exact_side]: Equal unsigned distances and the same side of the station recover the same signed position. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#exact_side) · [Which Ten? p.131](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#two-visits-without-drawing-lots) · [Other End p.59](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#keep-the-totals-and-lose-the-pairings) · [How Deep? p.70](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#45-would-you-have-had-to-leave-a-message)
+
+<!-- page -->
+
+## May I lift the string off a joint?
+
+Lay a string of length $1/2$ straight on a square of side one. Pass out through a side and come in at the same place on the opposite side. Keep the direction. I can choose the start and the direction after the carpenter has finished.
+
+He rules sixteen equal squares, four each way. He wets twelve of them, **including their boundaries**. What fraction of the string is he sure of wetting?
+
+Leave the four squares in a row dry. I lay the string down the middle of the row. He gets nothing.
+
+**Make him move just two squares.** Number the rows and columns from zero. Leave dry the places having both numbers even. Start the previous drawing with row zero dry. The carpenter wets two of its squares and dries two in row two. The measurement of area has not moved at all.
+
+On the repeated drawing any two distinct dry interiors are at least $1/4$ apart. If my string visits more than one, at least $1/4$ is wet between visits. In one dry square the most I can keep dry is the diagonal, of length $\sqrt2/4$. I attain this length by following a diagonal and carrying straight on into the next wet square. Endpoints have zero length.
+
+Write $d=\sqrt2/4$ and $x$ for the dry length. This gives the carpenter his exact lower bound on the wet fraction.[^exact_diagonal]
+
+$$
+\begin{gathered}
+\forall d,x\in\mathbb R,\quad \\
+(0<d \land 8d^2=1 \land (x\le d \lor 4x\le 1))\\
+\Rightarrow 1-2d\le 1-2x
+\end{gathered}
+$$
+
+He gets $1-\sqrt2/2$. This guarantee covers every placement, including my choice after inspecting the drawing.
+
+**Now lift the string.** I have him wipe the ruling dry before I put it down again. He can return the same measurement of area on every square. I follow one joint and the whole string stays dry.
+
+Even if he writes down which twelve squares he chose, there is one more instruction I want him to keep. Who was to have the edges?
+
+[^exact_diagonal]: If $d$ is the positive diagonal with $8d^2=1$ and $x\le d$ or $x\le1/4$, the wet fraction is at least $1-2d$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#exact_diagonal) · [Which Ten? p.131](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#two-visits-without-drawing-lots) · [Other End p.60](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#a-drawing-with-a-price-for-every-ray) · [How Deep? p.71](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#may-i-have-the-equation-back)

@@ -270,17 +270,21 @@ seam_named                     127 55 68 *39
 seam_calendar                  124 56 69 *40
 
 # What could you have settled already?
-exact_nine                    *128 57 70
-exact_pair                    *129 58 71
-exact_gap                     *130 60 74
-exact_errors                  *131 59 75
-exact_arrows                  128 *57 70
-exact_debit                   129 *58 73
-exact_books                   131 *59 75
-exact_ray                     130 *60 74
-exact_desk                    128 57 *70
-exact_index                   129 58 *71
-exact_turn                    130 58 *72
-exact_strict                  129 58 *73
-exact_clock                   130 60 *74
-exact_mixture                 131 59 *75
+exact_nine                    *128 57 70 41
+exact_pair                    *129 58 71 42
+exact_gap                     *130 60 74 42
+exact_errors                  *131 59 75 43
+exact_arrows                  128 *57 70 41
+exact_debit                   129 *58 73 41
+exact_books                   131 *59 75 43
+exact_ray                     130 *60 74 44
+exact_desk                    128 57 *70 41
+exact_index                   129 58 *71 44
+exact_turn                    130 58 *72 42
+exact_strict                  129 58 *73 41
+exact_clock                   130 60 *74 42
+exact_mixture                 131 59 *75 43
+exact_root                    129 57 73 *41
+exact_pins                    130 58 72 *42
+exact_side                    131 59 70 *43
+exact_diagonal                131 60 71 *44

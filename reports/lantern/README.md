@@ -125,3 +125,18 @@ for j in (1, 2, 12, 100):
     assert replies(3, 2) == ["yes", "yes"]
 PY
 ~~~
+
+## Settling a comparison
+
+23 December 2026 · [The string, pp.41–44](../../paper/lift-the-string.md#20-how-much-calculation-does-the-string-need) · [Lean](../../clients/Client/ExactJoin.lean) · [Rocq](../../Dovetail/Exact.v)
+
+Keep the question mark on [the first record](first.txt). Once the horizontal and vertical counts are disclosed, the comparison on any single smooth roll with positive rational radius and height has a terminating test for all rational lengths $s\ge0$. For $s\ge H$ put $D=(s^2-H^2)/(mR)^2$. Reach means $1-\sqrt D\le\cos(\pi/n)$. The cases $D=0$ and $D\ge1$ are immediate for $n\ge3$. Otherwise write $1-\sqrt D=\cos\phi$, $0<\phi<\pi/2$. The recurrence for $U$ starts at $1,2\cos\phi$. By sine addition its term $U_{k-1}$ is $\sin(k\phi)/\sin\phi$. The first nonpositive term occurs at $\lceil\pi/\phi\rceil$ in the index $k$. Test $k=2,\ldots,n$ in order. Testing only the final sign loses the equality at $k=3$ on the way to $k=8$ at $D=1/4$. The two rational coordinates of a value $a+b\sqrt D$ suffice even when $D$ is a rational square. No approximation to $\pi$ enters. This does not date the last agreement of an arbitrary sequence of rolls.
+
+For the stop on p.42 fix the geometry before varying the interpolation half-degree $m$. Use [the charge and probe conventions](../exact-cuts/README.md#what-is-on-a-sheet) and include every tie. At the two destinations the magnified readings $2j^2/m$ lie in $[0,8/7]$ or $[2,18/5]$ respectively from $m=5$. The quadratic and quartic coincide at $m=4$. A stop at the bottom is allowed. Take the nearest even $q$ to $128j^2/m$, ties earlier. Then $-m\le mq-128j^2<m$. The possible stops satisfy $0\le q\le74$ or $128\le q\le232$. The squared cost on paper is $q^2L/256^2$ with $729\le L\le904$. Consequently nine units settle the destination for every winning cut from five onwards. The more expensive accuracy guarantee has its own last failure. Neither assertion holds for arbitrary histories allowed merely to converge.
+
+~~~sh
+python3 -B experiments/exact_string.py
+python3 -B -m unittest discover -s experiments -p test_exact_string.py
+~~~
+
+The [two counts and the closed board calculation](../tallies/README.md) use a fixed response to each trial and closed wet cells respectively. In the first experiment forgetting whether a reply is compatible with the station distance invalidates the inference from wrong sides to wrong pins. In the second, erasing the joints can lose an entire journey while preserving area.

@@ -85,6 +85,7 @@ EXACT = {
     "which-ten": ("ExactNames", {128: ("nine",), 129: ("pair",), 130: ("gap",), 131: ("errors",)}),
     "start-at-the-other-end": ("ExactSignal", {57: ("arrows",), 58: ("debit",), 59: ("books",), 60: ("ray",)}),
     "how-deep": ("ExactPrice", {70: ("desk",), 71: ("index",), 72: ("turn",), 73: ("strict",), 74: ("clock",), 75: ("mixture",)}),
+    "lift-the-string": ("ExactString", {41: ("root",), 42: ("pins",), 43: ("side",), 44: ("diagonal",)}),
 }
 
 
