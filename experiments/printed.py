@@ -2,7 +2,7 @@
 
 One small vocabulary. Only the binder names, single-letter variables,
 numerals, relations, polynomial operations, gcd, absolute values and
-each paper's defined delivery predicate cross the boundary.
+the defined delivery and bill predicates cross the boundary.
 """
 import argparse
 from pathlib import Path
@@ -34,11 +34,23 @@ SLIPS = {
                                    17: ("window",), 18: ("share",), 19: ("marked",),
                                    20: ("readShare",), 21: ("gap",)}),
 }
+TURN = {
+    "lift-the-string": ("Diary", {22: ("pencil",), 23: ("change",), 24: ("blocks",)}),
+    "which-ten": ("MarkFile", {108: ("centre",), 109: ("largest",)}),
+    "start-at-the-other-end": ("GridLabel", {39: ("residual",), 40: ("transfer",)}),
+    "how-deep": ("MarkBill", {48: ("classes",), 49: ("extension",)}),
+}
+
+
+def imports(paper):
+    return PAGES[paper], SLIPS[paper], TURN[paper]
+
+
 BINDER = r"\\(forall|exists)\s+([A-Za-z](?:,[A-Za-z])*)\\in\\mathbb ([ZR]),"
 OPERATORS = {r"\land": "∧", r"\mid": "∣", r"\iff": "↔", r"\Rightarrow": "→",
              r"\ne": "≠", r"\le": "≤", r"\cdot": "*", r"\lor": "∨"}
 GCD = r"\\gcd\(([A-Za-z]),([A-Za-z])\)"
-TOKEN = re.compile(r"(?:" + BINDER + "|" + GCD + r")|\\mathcal\{R\}\(([a-z])\)|\\[A-Za-z]+|[0-9]+|[A-Za-z]|[()+^=<>-]|\|[A-Za-z]\|")
+TOKEN = re.compile(r"(?:" + BINDER + "|" + GCD + r")|\\mathcal\{R\}\(([a-z])\)|\\mathcal\{B\}\(([a-z]),([a-z])\)|\\[A-Za-z]+|[0-9]+|[A-Za-z]|[()+^=<>-]|\|[A-Za-z]\|")
 ORDER = """variable {R : Type} [Lean.Grind.CommRing R] [LE R] [LT R]
   [Std.LawfulOrderLT R] [Std.IsLinearOrder R] [Lean.Grind.OrderedRing R] [DecidableLT R]"""
 
@@ -72,6 +84,8 @@ def statement(source, paper=None):
             words.append("*")
         if m[6] and m[6] in names and paper in SLIPS:
             words.append(f"(Client.{SLIPS[paper][0]}.change {m[6]})")
+        elif m[7] and m[7] in names and m[8] in names and paper == "how-deep":
+            words.append(f"(Client.MarkBill.bill {m[7]} {m[8]})")
         elif m[4] and m[4] in names and m[5] in names:
             words.append(f"(Int.ofNat (Int.gcd {m[4]} {m[5]}))")
         elif t.startswith("|") and t[1] in names:
@@ -88,7 +102,7 @@ def statement(source, paper=None):
 
 def client(paper, source):
     pieces = source.split("<!-- page -->")
-    groups = (PAGES[paper], SLIPS[paper])
+    groups = imports(paper)
     lines = ["import Client."+module for module, _ in groups]
     lines.extend(["open Dovetail.TwoReadings", ORDER])
     for module, pages in groups:
@@ -124,8 +138,8 @@ if __name__ == "__main__":
     if args.show:
         print(client(args.show, read(args.show)), end="")
     else:
-        targets = ([PAGES[args.paper][0], SLIPS[args.paper][0]] if args.paper
-                   else ["Lantern", "FourSlips"])
+        targets = ([name for name, _ in imports(args.paper)] if args.paper
+                   else ["Lantern", "FourSlips", "Turnpike", "Diary"])
         subprocess.run(["lake", "build", *("Client."+t for t in targets)], cwd=ROOT, check=True)
         for title in ([args.paper] if args.paper else PAGES):
             verify(client(title, read(title)))

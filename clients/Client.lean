@@ -1,3 +1,5 @@
+import Client.Diary
+import Client.Turnpike
 import Client.FourSlips
 import Client.ActiveRows
 import Client.Join

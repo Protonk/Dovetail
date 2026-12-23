@@ -1231,6 +1231,90 @@ For all positive integers $a,b$ the two lists of nine marks in the family have t
 
 The separate run inventories agree precisely for $b=2a$. The two least marked errors for positive $a,b$ are $6a+2b$ and $5a+2b$.
 
+## turnpike_file_exhaustive
+
+[Statement and proof in Rocq](TurnpikeFile.v#L167) · [Use on p.109](../paper/which-ten.md#how-do-i-know-when-to-shut-the-drawer)
+
+Among seven strictly increasing interior marks from 1 through 16, the file of 36 distances with endpoints 0 and 17 admits precisely the four stated rulers, counting reflections.
+
+## turnpike_file_prices
+
+[Statement and proof in Rocq](TurnpikeFile.v#L183) · [Use on p.108](../paper/which-ten.md#21-shall-i-send-nine)
+
+The four rulers have least marked costs 10, 9, 9 and 10 respectively.
+
+## turnpike_label_addition
+
+[Statement and proof in Rocq](TurnpikeNoise.v#L18) · [Use on p.40](../paper/start-at-the-other-end.md#can-the-wrong-ruler-pay-the-right-bill)
+
+If three true lengths add and each is within $e$ of an integer label, the labels also add whenever $3e<1$.
+
+## turnpike_grid_price
+
+[Statement and proof in Rocq](TurnpikeNoise.v#L90) · [Use on p.40](../paper/start-at-the-other-end.md#can-the-wrong-ruler-pay-the-right-bill)
+
+If every corresponding marked distance differs by at most $e$, the two attained optimal marked prices differ by at most $e$.
+
+## turnpike_estimated_equality
+
+[Statement and proof in Rocq](TurnpikeNoise.v#L116) · [Use on p.39](../paper/start-at-the-other-end.md#33-which-way-did-the-pencil-slip)
+
+If three real estimates are each within $e$ of their respective integers, their signed addition residual has absolute value at most $3e$ exactly when those integers add, provided $6e<1$.
+
+## turnpike_four_strips
+
+[Statement and proof in Rocq](TurnpikeStrips.v#L48) · [Use on p.48](../paper/how-deep.md#40-how-long-a-strip-shall-i-buy)
+
+All four specified nine-mark rulers have the same complete strip reports through length four, including overlapping strips and allowing each strip to reverse independently. Two have marked cost 10 and two have marked cost 9.
+
+## turnpike_five_strips
+
+[Statement and proof in Rocq](TurnpikeStrips.v#L55) · [Use on p.48](../paper/how-deep.md#40-how-long-a-strip-shall-i-buy)
+
+On those same four rulers, the palindrome 11011 at length five occurs once for both cost-10 rulers and never for either cost-9 ruler. The palindrome 01010 occurs twice for the former and once for the latter. The full reports through five agree for each reflection pair.
+
+## turnpike_bill
+
+[Statement and proof in Rocq](TurnpikeStrips.v#L84) · [Use on p.50](../paper/how-deep.md#a-million-empty-places)
+
+On a nonempty file, a bill agrees for every pair giving the same report exactly when every received report has one possible bill.
+
+## turnpike_ends
+
+[Statement and proof in Rocq](TurnpikeEnds.v#L42) · [Use on p.49](../paper/how-deep.md#what-else-could-be-in-the-drawer)
+
+For two natural-valued symmetric strip profiles satisfying the extension identities with their respective inward-end profiles, given equal empty and singleton counts, equality through length $k$ is equivalent to equality on strips of length two through $k$ with both ends equal to one and on all inward-end counts of length below $k$.
+
+## turnpike_cut
+
+[Statement and proof in Rocq](TurnpikeJoin.v#L23) · [Use on p.49](../paper/how-deep.md#what-else-could-be-in-the-drawer)
+
+For every increasing seven-mark interior realizing the 36 slips between 0 and 17, if an attained price is within $e$ of its grid price and $2e<1$, that price is below $19/2$ exactly when the grid has no 11011.
+
+## turnpike_diaries
+
+[Statement and proof in Rocq](TurnpikeDiary.v#L33) · [Use on p.22](../paper/lift-the-string.md#15-may-i-cut-up-the-diary)
+
+On the four normalized distance-file realizations, keeping the separate sorted left and right run inventories leaves precisely A and B, whose words are 10010111110011000 and 10011111001101000.
+
+## turnpike_permissions
+
+[Statement and proof in Rocq](TurnpikeDiary.v#L76) · [Use on p.23](../paper/lift-the-string.md#what-was-on-the-back-of-my-hint)
+
+For the two surviving diaries, the complete overlapping strip reports first distinguish at allowances 4 with neither permission, 5 with reversal only, 6 with exchange of envelope names only, and 6 with both permissions.
+
+## turnpike_changes
+
+[Statement and proof in Rocq](TurnpikeChanges.v#L106) · [Use on p.23](../paper/lift-the-string.md#what-was-on-the-back-of-my-hint)
+
+For two binary strips of equal length, their adjacent-change words agree up to reversal exactly when the strips agree up to reversal and bitwise complementation.
+
+## turnpike_stretch
+
+[Statement and proof in Rocq](TurnpikeChanges.v#L118) · [Use on p.24](../paper/lift-the-string.md#one-more-letter-than-changes)
+
+For $k$ consecutive blocks of $a$ letters with $k$ at least two and $a$ positive, a strip touching both outside blocks needs at least $(k-2)a+2$ letters. Equality forces the last letter of the first and the first of the last as endpoints.
+
 ## Use the proofs
 
 Use Rocq 9.3.0 with its standard library. In a local file import the module and try a new interval.

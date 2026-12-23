@@ -169,3 +169,19 @@ marked_separation              107 38 46 *19
 first_row                      107 38 46 *20
 cantor_diagonal                99 31 38 *21
 last_cut                        99 31 38 *21
+
+# Which bill can I send?
+turnpike_file_prices          *108 40 48 22
+turnpike_file_exhaustive      *109 40 49 22
+turnpike_estimated_equality    108 *39 48 22
+turnpike_label_addition        109 *40 49 22
+turnpike_grid_price            108 *40 50 23
+turnpike_four_strips           108 39 *48 22
+turnpike_five_strips           109 40 *48 24
+turnpike_cut                   109 40 *49 23
+turnpike_ends                  109 39 *49 24
+turnpike_bill                  109 40 *50 24
+turnpike_diaries               109 40 48 *22
+turnpike_permissions           108 39 48 *23
+turnpike_changes               109 39 49 *23
+turnpike_stretch               109 40 50 *24

@@ -2815,6 +2815,66 @@
           "ocr": true
         }
       ]
+    },
+    "BUHAI": {
+      "author": "AI models, prompted by Rares-Darius Buhai (credits on PDF 1)",
+      "title": "The exact turnpike problem in polynomial time",
+      "version": "Hexagon 2612.00321v2, December 2026",
+      "url": "https://hexagonmath.org/pdf/2612.00321v2#page=2",
+      "passage": "Title and credits PDF 1. Theorem 1.1, printed p.2 = PDF 2. Encoding and restatement printed p.7 = PDF 7",
+      "pdf_page": 2,
+      "question": "Can we list all normalized realizations in time polynomial in the binary input length?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/BUHAI.pdf",
+          "url": "https://hexagonmath.org/pdf/2612.00321v2",
+          "sha256": "22912957e1b6700fa518f71a492f5a042883837cebfb56dba9e4e6a8451b9186",
+          "role": "text",
+          "pages": 36,
+          "ocr": false
+        }
+      ]
+    },
+    "WABIT": {
+      "author": "C. S. Elder, Guillaume Marçais and Carl Kingsford",
+      "title": "Turnpike with Uncertain Measurements: Triangle-Equality Integer Programming with a Deterministic Recovery Guarantee",
+      "version": "WABI 2026, LIPIcs 390, article 20, DOI 10.4230/LIPIcs.WABI.2026.20",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol390-wabi2026/LIPIcs.WABI.2026.20/LIPIcs.WABI.2026.20.pdf#page=10",
+      "passage": "Title printed 20:1 = PDF 1. Separation and additive gaps, Theorem 15 printed 20:10 = PDF 10",
+      "pdf_page": 10,
+      "question": "Which error bound keeps the exact triangle equalities apart from the other triples?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/WABIT.pdf",
+          "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol390-wabi2026/LIPIcs.WABI.2026.20/LIPIcs.WABI.2026.20.pdf",
+          "sha256": "5fcaaa658e85a3f55448a17a5688963cce9bde4d47ce6fac5443fe4faf47afbb",
+          "role": "text",
+          "pages": 20,
+          "ocr": false
+        }
+      ]
+    },
+    "KABEL": {
+      "author": "Juhani Karhumäki, Aleksi Saarela and Luca Q. Zamboni",
+      "title": "Variations of the Morse-Hedlund Theorem for k-Abelian Equivalence",
+      "version": "arXiv:1302.3783v1, 2013",
+      "url": "https://arxiv.org/pdf/1302.3783#page=1",
+      "passage": "Title and abstract, unnumbered first page = PDF 1. Counts through length k",
+      "pdf_page": 1,
+      "question": "What does a shuffled collection of short strips with their directions preserved record?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/KABEL.pdf",
+          "url": "https://arxiv.org/pdf/1302.3783",
+          "sha256": "af54d591159957aa1903c2b1852ea2395cd7cd5e4d05ef78784b382e94f46e0f",
+          "role": "text",
+          "pages": 13,
+          "ocr": false
+        }
+      ]
     }
   }
 }

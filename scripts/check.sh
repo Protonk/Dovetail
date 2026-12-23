@@ -24,6 +24,11 @@ trap 'rm -f "$audit/Audit.lean" "$audit/out" "$audit/small"; rmdir "$audit"' EXI
 {
     echo "import Client"
     for n in Fits Can Ends Reversal band accept doubled keep lost unchanged pair triple single Shift EitherCut translate twoEnds enough firstCut block; do echo "#print axioms Dovetail.Commission.$n"; done
+    for n in pencil change blocks; do echo "#print axioms Client.Diary.$n"; done
+    for n in centre largest; do echo "#print axioms Client.MarkFile.$n"; done
+    for n in residual transfer; do echo "#print axioms Client.GridLabel.$n"; done
+    for n in rulers entry bill table classes extension; do echo "#print axioms Client.MarkBill.$n"; done
+    echo '#print axioms Client.Turnpike.cut'
     for n in parity factor centre change window; do echo "#print axioms Client.SignSlip.$n"; done
     for n in contrast signed precision change window; do echo "#print axioms Client.GaugeSlip.$n"; done
     for n in crossing opening marks factors change window; do echo "#print axioms Client.OrderSlip.$n"; done

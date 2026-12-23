@@ -8,6 +8,19 @@ Start with [the traveller's page](../onboarding/lantern/reader.md). A host can u
 
 Try [four ways in](../reports/lantern/README.md#four-ways-in) or [give the author a word to write](../reports/lantern/README.md#a-moving-question). The [Lean client](../clients/Client/Lantern.lean) takes two signed instructions back to the joint price comparison. The [account of the readings](../reports/lantern/README.md#reading-the-originals) locates the folded letter and Agnesi's construction.
 
+## Which bill can I send?
+
+Try [the drawer](../reports/turnpike/page.md) first. Keep a rival history until you can cross it off.
+
+| Begin here | Try this | Lean client |
+|---|---|---|
+| [Which Ten? pp.108–109](which-ten.md#21-shall-i-send-nine) | Find every possible bill from thirty-six anonymous distances. | [MarkFile](../clients/Client/MarkFile.lean) |
+| [Start at the Other End pp.39–40](start-at-the-other-end.md#33-which-way-did-the-pencil-slip) | Find which way the attendant rounded. | [GridLabel](../clients/Client/GridLabel.lean) |
+| [How Deep? pp.48–50](how-deep.md#40-how-long-a-strip-shall-i-buy) | Pay for a strip without writing a million zeros. | [MarkBill](../clients/Client/MarkBill.lean) |
+| [May I Lift the String? pp.22–24](lift-the-string.md#15-may-i-cut-up-the-diary) | Let the maker turn every strip separately. | [Diary](../clients/Client/Diary.lean) |
+
+[Join the first three readings](../clients/Client/Turnpike.lean) and [check the file in Rocq](../Dovetail/TurnpikeJoin.v). [First accounts and replays](../reports/turnpike/README.md).
+
 ## Bring the slip
 
 I will pay for your estimate if it comes with one possible history. Can a truthful message make you ask for more money?
@@ -31,7 +44,7 @@ Try the [shuffled distances](lift-the-string.md#who-kept-the-ruler) before looki
 
 Each opening uses results that earlier appeared in footnotes. In particular [two clocks](../Dovetail/Connections.md#clock_pair) and [two residues](../Dovetail/Connections.md#paired_residues) now recover two slips. The [fifth gap](../Dovetail/Connections.md#fifth) and [unit reading](../Dovetail/Connections.md#unit_probe) set a price. [Sixteen](../Dovetail/Connections.md#scale_area) turns up when both the arrows and ruler change.
 
-Run `python3 -B experiments/printed.py` to check the sixteen displayed propositions on these pages, ten on the lantern and twenty in *Bring the slip* against independently written Lean theorems. Add `--show lift-the-string` to see the generated goals for one paper. The [joint client](../clients/Client/Join.lean) composes the three proofs. [What is checked, what is supplied and how the tests fail](../reports/split/README.md#reading-the-print).
+Run `python3 -B experiments/printed.py` to check the sixteen displayed propositions on these pages, ten on the lantern, twenty in *Bring the slip* and nine in *Which bill can I send?* against independently written Lean theorems. Add `--show lift-the-string` to see the generated goals for one paper. The [joint client](../clients/Client/Join.lean) composes the three proofs. [What is checked, what is supplied and how the tests fail](../reports/split/README.md#reading-the-print).
 
 ## Seven receipts
 

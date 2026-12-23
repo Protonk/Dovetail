@@ -608,3 +608,103 @@ A request for a positive tolerance tells the maker when she may stop cutting for
 [^cantor_diagonal]: The diary made by reversing letter $i$ in entry $i$ of a list misses that entry in saved length by at least $14\,16^{-i}$, numbering from one. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#cantor_diagonal) · [Which Ten? p.99](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#will-you-give-me-the-factor-or-the-interval) · [Other End p.31](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#30-can-i-ask-for-any-prime) · [How Deep? p.38](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#37-when-is-it-safe-to-forget)
 
 [^last_cut]: With a one at visit one, the total is $15/16$ exactly when every later reply is zero. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#last_cut) · [Which Ten? p.99](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#will-you-give-me-the-factor-or-the-interval) · [Other End p.31](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#30-can-i-ask-for-any-prime) · [How Deep? p.38](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#37-when-is-it-safe-to-forget)
+
+<!-- page -->
+
+## 15. May I cut up the diary?
+
+The maker has kept the timetable on page 19. She has another way to give me a hint. She takes a copy of the diary, writes one for left and zero for right, and gives me every four consecutive letters with their two envelope names. She keeps the places secret. I get all fourteen strips, including overlaps, and all shorter strips too.
+
+First put a price on the drawer. At distance $d$ I read $1-16^{-d}$. Consecutive readings get closer. The last two, at 16 and 17, are $1-16u$ and $1-u$ with $u=16^{-17}$. If the same reading $x$ can stand for both, with error at most $e$, then
+
+$$
+\forall u,x,e\in\mathbb R,\quad
+(1-u-x\le e\land x-(1-16u)\le e)\Rightarrow15u\le2e
+$$
+
+At equality their midpoint does stand for both. I ask for $2e<15u$. This is the cost of reading each slip by itself. Keep the exact run lengths in the two envelopes.
+
+Here are the two possible diaries in the order of the two lines on page 20.[^turnpike_diaries]
+
+~~~text
+A    10010111110011000
+B    10011111001101000
+~~~
+
+I must say whether the fourth and fifth pieces stayed together. For a second bet I choose a run boundary, allowing both ends, and pay the greatest number of visits from there to any boundary. I want to know the least I could pay with the diary open.
+
+**Make a call.** I found 0010. Can you settle both bets?
+
+**The maker objects.** She told me which envelope was which. She never told me which way to read a strip. Show me where she got the very same hint from the other diary.
+
+[^turnpike_diaries]: On the four normalized distance-file realizations, keeping the separate sorted left and right run inventories leaves precisely A and B, whose words are 10010111110011000 and 10011111001101000. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#turnpike_diaries) · [Which Ten? p.109](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#how-do-i-know-when-to-shut-the-drawer) · [Other End p.40](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#can-the-wrong-ruler-pay-the-right-bill) · [How Deep? p.48](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#40-how-long-a-strip-shall-i-buy)
+
+<!-- page -->
+
+## What was on the back of my hint?
+
+On A read visits 2 through 5. On B read visits 13 through 16 backwards. The pieces split on A and stayed together on B. On A the cheapest boundary is 10 and costs ten. On B it is 8 and costs nine. The hint has lost both bets.
+
+Allow the maker two permissions. She may turn a strip round. She may exchange the envelope names on it. She chooses afresh for **each strip**. I see its class under the permitted changes. How long a strip must I buy to settle the bets?[^turnpike_permissions]
+
+| Turn | Exchange | First length | A class to count | A | B |
+|---|---|---:|---|---:|---:|
+| No | No | 4 | 0010 | 1 | 0 |
+| Yes | No | 5 | 01001 | 1 | 0 |
+| No | Yes | 6 | 001100 | 2 | 1 |
+| Yes | Yes | 6 | 001100 | 2 | 1 |
+
+To check the lower bounds, slide each shorter window along both rows. Write the first permitted spelling in dictionary order. Sort the answers. Every shorter list agrees. With both permissions denied this test through length $k$ is called [$k$-abelian equivalence](https://arxiv.org/pdf/1302.3783#page=1).
+
+**Why does the last permission cost nothing?** Mark a change by one, a repetition by zero. Here is what a single pair tells me.
+
+$$
+\begin{gathered}
+\forall x,y,a,b\in\mathbb Z,\quad
+(0\le x\land x\le1\land0\le y\land y\le1\\
+\land0\le a\land a\le1\land0\le b\land b\le1)\\
+\Rightarrow((x=y\iff a=b)\iff
+((x=a\land y=b)\lor(x=1-a\land y=1-b)))
+\end{gathered}
+$$
+
+Choose the first letter. All the others follow from the changes. Reversing a strip reverses its changes.[^turnpike_changes] Both 001100 and 110011 give 01010, which reads the same backwards. Count the overlaps. A single yes to its presence would still let the maker win.
+
+[^turnpike_permissions]: For the two surviving diaries, the complete overlapping strip reports first distinguish at allowances 4 with neither permission, 5 with reversal only, 6 with exchange of envelope names only, and 6 with both permissions. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#turnpike_permissions) · [Which Ten? p.108](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#21-shall-i-send-nine) · [Other End p.39](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#33-which-way-did-the-pencil-slip) · [How Deep? p.48](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#40-how-long-a-strip-shall-i-buy)
+
+[^turnpike_changes]: For two binary strips of equal length, their adjacent-change words agree up to reversal exactly when the strips agree up to reversal and bitwise complementation. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#turnpike_changes) · [Which Ten? p.109](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#how-do-i-know-when-to-shut-the-drawer) · [Other End p.39](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#33-which-way-did-the-pencil-slip) · [How Deep? p.49](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#what-else-could-be-in-the-drawer)
+
+<!-- page -->
+
+## One more letter than changes
+
+Write the changes between visits. The first and last marks on page 20 were put there by hand. Neither records a change.
+
+~~~text
+A    1011100001010100
+B    1010000101011100
+~~~
+
+With both permissions, buying all strips of six visits gives me exactly the reversible strips of five changes. On A find 01010 beginning at the ninth and eleventh gaps. On B begin at the seventh. Keep the shared middle letters. The maker never had to tell me which end was which.
+
+**What if I need a much longer diary?** Repeat each letter $a$ times for a positive integer $a$. Multiply the distances and the run inventories by $a$ too. If I am reading fractions, I must now put $u=16^{-17a}$ in the pencil test. Every possible mark has to be a multiple of $a$ since its distance from zero is in the drawer. Divide through and we are back to the two diaries. The bills are now $10a$ and $9a$. Ask whether visits $4a$ and $4a+1$ went together.
+
+Take a row whose first distinguishing length was $k$. Number positions from one in a stretch of $k$ blocks. Let the strip start at $x$ in the first block and finish at $y$ in the last.[^turnpike_stretch]
+
+$$
+\begin{gathered}
+\forall k,a,x,y\in\mathbb Z,\quad
+(2\le k\land1\le a\land1\le x\land x\le a\\
+\land(k-1)a<y\land y\le ka)
+\Rightarrow ((k-2)a+2\le y+1-x\\
+\land(y+1-x=(k-2)a+2\iff x=a\land y=(k-1)a+1))
+\end{gathered}
+$$
+
+All shorter strips touch fewer than $k$ blocks. For each old strip of blocks, take all cuts of the required length touching both outside blocks. These contributions agree, since a turn pairs the cuts from opposite ends and an exchange changes all their names together.
+
+At equality each old strip of $k$ letters contributes once. Keep one letter at each end and $a$ copies of every letter between. You can read the old strip back, even up to the permitted changes. The contributions from fewer blocks still agree. The first difference survives.
+
+The new lengths are $2a+2,3a+2,4a+2,4a+2$. The maker can give me an arbitrarily long strip and still leave me an arbitrarily large unpaid bill.
+
+[^turnpike_stretch]: For $k$ consecutive blocks of $a$ letters with $k$ at least two and $a$ positive, a strip touching both outside blocks needs at least $(k-2)a+2$ letters. Equality forces the last letter of the first and the first of the last as endpoints. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#turnpike_stretch) · [Which Ten? p.109](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#how-do-i-know-when-to-shut-the-drawer) · [Other End p.40](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#can-the-wrong-ruler-pay-the-right-bill) · [How Deep? p.50](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#a-million-empty-places)

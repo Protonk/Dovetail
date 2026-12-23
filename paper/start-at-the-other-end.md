@@ -1188,6 +1188,67 @@ This may be an expensive kindness. Halve the last height and my guarantee asks f
 
 <!-- page -->
 
+## 33. Which way did the pencil slip?
+
+The attendant brings back a drawer of distances. The figures on the slips are very close to integers. Before you sharpen your pencil, ask him **which were the integers**.
+
+First let the distances be integers. He has written his estimates on the slips. Each can be wrong by at most $e$, in either direction. Does one of three distances equal the sum of the other two?
+
+Put the proposed sum last. Add the first two and subtract the third. Call the true result $r$ and the one you see $s$. Then $|s-r|\le3e$. A nonzero $r$ has magnitude at least one.[^turnpike_estimated_equality]
+
+$$
+\begin{gathered}
+\forall r,s,e\in\mathbb R,\quad
+(6e<1\land(r=0\lor1\le|r|)\\
+\land r-3e\le s\land s\le r+3e)
+\Rightarrow (|s|\le3e\iff r=0)
+\end{gathered}
+$$
+
+A true sum gives a reading within $3e$ of zero. A false one stays at least $1-3e$ away. This is the gap calculation in [Elder, Marçais and Kingsford, Theorem 15](https://doi.org/10.4230/LIPIcs.WABI.2026.20), here for a single triple. Keep the copies. To use two threes you must have two slips.
+
+**Try equality.** With $e=1/6$ start with $1,1,3$. Add $e$ to the first two entries and subtract it from the last. You read $-1/2$. Start with $1,1,2$ and reverse all three errors. You read $-1/2$ again.
+
+I kept the rest of the figures. They still settle the question. Round each estimate separately. That works all the way up to $e<1/2$. At a half even a single slip can have two parents.
+
+Now the attendant tells me that he wrote the integers himself. The marks could have been anywhere on the strip.
+
+[^turnpike_estimated_equality]: If three real estimates are each within $e$ of their respective integers, their signed addition residual has absolute value at most $3e$ exactly when those integers add, provided $6e<1$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#turnpike_estimated_equality) · [Which Ten? p.108](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#21-shall-i-send-nine) · [How Deep? p.48](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#40-how-long-a-strip-shall-i-buy) · [String p.22](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#15-may-i-cut-up-the-diary)
+
+<!-- page -->
+
+## Can the wrong ruler pay the right bill?
+
+There is one positive integer label for each pair of distinct marks on a real line, with all copies and no names. Each label is within $e$ of the true distance. Take $3e<1$.
+
+Stand at the leftmost mark. Put it at zero on a fresh ruler. Put every other mark at the integer on its slip from there. **Who gave us the names?** Nobody. Try this on any proposed history of the drawer.
+
+For three marks in order the true lengths add. The labels must add too. Their discrepancy is an integer of magnitude at most $3e$.[^turnpike_label_addition] So the fresh ruler is strictly increasing and reproduces every label. At $e=1/3$ try lengths $4/3,4/3,8/3$ with labels $1,1,3$.
+
+Choose a mark as cheaply as possible, paying its farthest distance to any other mark. Write $p$ for the price on the real line and $q$ for the price on the fresh ruler. Try each winning mark on the other ruler. Every distance it incurs changes by at most $e$. Thus $|p-q|\le e$.[^turnpike_grid_price]
+
+$$
+\begin{gathered}
+\forall p,q,e\in\mathbb R,\quad
+(2e<1\land(q=9\lor q=10)\land q-e\le p\land p\le q+e)\\
+\Rightarrow (2p<19\iff q=9)
+\end{gathered}
+$$
+
+**Will nine do?** Use the labels from the line below.
+
+~~~text
+0  1  3  8  10  12  13  14  17
+~~~
+
+Move 8 a distance $h$ either way, with $0<h\le e$. Leave every label alone. The mark you moved still wins. Moving it right costs $9-h$. Moving it left costs $9+h$. You can settle the question at nine and a half for this ruler and still be unable to settle it at nine.
+
+[^turnpike_label_addition]: If three true lengths add and each is within $e$ of an integer label, the labels also add whenever $3e<1$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#turnpike_label_addition) · [Which Ten? p.109](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#how-do-i-know-when-to-shut-the-drawer) · [How Deep? p.49](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#what-else-could-be-in-the-drawer) · [String p.22](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#15-may-i-cut-up-the-diary)
+
+[^turnpike_grid_price]: If every corresponding marked distance differs by at most $e$, the two attained optimal marked prices differ by at most $e$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#turnpike_grid_price) · [Which Ten? p.108](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#21-shall-i-send-nine) · [How Deep? p.50](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#a-million-empty-places) · [String p.23](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#what-was-on-the-back-of-my-hint)
+
+<!-- page -->
+
 ## What to keep with the sheets
 
 **For the hand calculation.** The [first replay](https://github.com/Protonk/Dovetail/blob/main/paper/other-end-first.txt) includes the twelve rational visits reduced at four primes and the four finite signals. In the [program](https://github.com/Protonk/Dovetail/blob/main/experiments/other_end.py), `pair` takes a list of positions and weights, a pass and a position. The two answers are fractions. Try the shifted signal on page five. First ask for the two changes beginning at zero. Then give both observers the earlier position too.

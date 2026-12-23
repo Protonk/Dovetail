@@ -1,0 +1,11 @@
+10010111110011000 1011100001010100 10
+10011111001101000 1010000101011100 9
+reverse 0 exchange 0 first 4 0010 [1, 0]
+reverse 1 exchange 0 first 5 01001 [1, 0]
+reverse 0 exchange 1 first 6 001100 [2, 1]
+reverse 1 exchange 1 first 6 001100 [2, 1]
+stretch 1 widths [4, 5, 6, 6]
+stretch 2 widths [6, 8, 10, 10]
+stretch 3 widths [8, 11, 14, 14]
+stretch 7 widths [16, 23, 30, 30]
+last gap 15/295147905179352825856 tie 590295810358705651695/590295810358705651712

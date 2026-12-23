@@ -13,7 +13,8 @@ MODULES = ("Connections", "Paired", "Reflection", "Gaps", "Four",
            "Exclusions", "Anchors", "Transport", "DigitOrder", "Both",
            "Retune", "Exchange", "Tuning", "Reprint", "ReviewSlope", "SevenReview",
            "Receipts", "Observations", "TwoReadings", "Lantern", "StringCuts", "Commission",
-           "RunMarks")
+           "RunMarks", "TurnpikeFile", "TurnpikeNoise", "TurnpikeStrips", "TurnpikeEnds",
+           "TurnpikeJoin", "TurnpikeDiary", "TurnpikeChanges")
 # These are independently reusable and have no printed paper connections.
 LIBRARIES = ("RecordReader", "Comparisons", "Elimination", "Scale", "ActiveRows", "RoundTrip", "RevisionCost")
 CLIENTS = ("ThreeVisits", "HalfStep", "Carry", "Listen", "Album", "Printing", "SevenSlips",

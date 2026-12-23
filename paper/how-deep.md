@@ -1480,6 +1480,90 @@ I could have kept the whole book of distances. What would have told me which fac
 
 <!-- page -->
 
+## 40. How long a strip shall I buy?
+
+Take back the envelopes from page 46. Leave me the thirty-six distances. I must still tell you what you would pay with your diary open. This time I can buy little strips cut from a copy of the line.
+
+Put a one at each mark and a zero at every other integer from 0 through 17. At allowance $k$ I get every strip of every length from one through $k$. Start at every place where it fits. Shuffle the strips and let each be turned round separately.
+
+~~~text
+110111000010101001
+110100001010111001
+~~~
+
+**Try four.** For length four I get the following counts, writing the earlier of each pair in dictionary order. The missing classes have count zero.
+
+~~~text
+0000  0001  0010  0011  0101  0111  1001  1011
+   1     2     2     1     4     2     1     2
+~~~
+
+Either line gives that answer. They agree at all shorter lengths too.[^turnpike_four_strips] Turning a whole line round preserves every report.
+
+**Try five.** I nearly asked whether 01010 occurred. Count it. On the first line start at 9 and again at 11, counting from zero. On the second start at 7. I can use the count. For a yes or no I ask about 11011.[^turnpike_five_strips]
+
+Let $\mathcal{B}(t,x)$ mean that one of the two lines or their reflections has $t$ copies of 11011 and costs $x$ in marked dates.
+
+$$
+\forall t,x\in\mathbb Z,\quad
+\mathcal{B}(t,x)\iff((t=0\land x=9)\lor(t=1\land x=10))
+$$
+
+That checks four lines. What entitles me to send the bill?
+
+[^turnpike_four_strips]: All four specified nine-mark rulers have the same complete strip reports through length four, including overlapping strips and allowing each strip to reverse independently. Two have marked cost 10 and two have marked cost 9. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#turnpike_four_strips) · [Which Ten? p.108](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#21-shall-i-send-nine) · [Other End p.39](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#33-which-way-did-the-pencil-slip) · [String p.22](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#15-may-i-cut-up-the-diary)
+
+[^turnpike_five_strips]: On those same four rulers, the palindrome 11011 at length five occurs once for both cost-10 rulers and never for either cost-9 ruler. The palindrome 01010 occurs twice for the former and once for the latter. The full reports through five agree for each reflection pair. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#turnpike_five_strips) · [Which Ten? p.109](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#how-do-i-know-when-to-shut-the-drawer) · [Other End p.40](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#can-the-wrong-ruler-pay-the-right-bill) · [String p.24](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#one-more-letter-than-changes)
+
+<!-- page -->
+
+## What else could be in the drawer?
+
+Keep the distances between marks still to be charged, crossing off each pair once both marks are in place. If the largest remaining distance is $m$, a missing end of that pair must be at $m$ or $17-m$. Its distance to the farther outside mark is itself still due and cannot exceed $m$.
+
+From 0 and 17 take 1 up to reflection. Two fourteens force 3 and 14. Try 4 or 13. With 4, both 5 and 12 are forced. Only 10 can follow. With 13, trying 5 leaves neither 6 nor 11 possible for the outstanding eleven. Take 12, then only 10 and finally 8 fit. Check each refusal by subtracting the distances to marks already placed. This leaves exactly the four lines.
+
+**Even a slightly different bill.** Suppose the strips refer to that integer ruler. If the price actually paid differs by less than a half, the very same bit decides whether it is below nine and a half.[^turnpike_cut]
+
+Now imagine the marks are very far apart. Can I check that two reports agree without cutting a single strip of zeros?
+
+Count a pattern $p$ in the word and in the reversed word. Call the sum $Q(p)$. This doubles the count for a palindrome. Let $E(p)$ count the ends at which $p$ starts, reading inward. Every occurrence except a start has a preceding letter. So $Q(0p)+Q(1p)+E(p)=Q(p)$. Write the four figures as $u,v,w,d$ and their rivals as $a,b,c,f$.
+
+$$
+\begin{gathered}
+\forall u,v,w,d,a,b,c,f\in\mathbb Z,\quad
+(u+v+w=d\land a+b+c=f\land d=f\land v=b)\\
+\Rightarrow(u=a\iff w=c)
+\end{gathered}
+$$
+
+The full counts through $k$ give every end count below $k$ by subtraction. In the other direction I can buy the ends and save a great many strips.[^turnpike_ends]
+
+[^turnpike_ends]: For two natural-valued symmetric strip profiles satisfying the extension identities with their respective inward-end profiles, given equal empty and singleton counts, equality through length $k$ is equivalent to equality on strips of length two through $k$ with both ends equal to one and on all inward-end counts of length below $k$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#turnpike_ends) · [Which Ten? p.109](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#how-do-i-know-when-to-shut-the-drawer) · [Other End p.39](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#33-which-way-did-the-pencil-slip) · [String p.24](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#one-more-letter-than-changes)
+
+[^turnpike_cut]: For every increasing seven-mark interior realizing the 36 slips between 0 and 17, if an attained price is within $e$ of its grid price and $2e<1$, that price is below $19/2$ exactly when the grid has no 11011. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#turnpike_cut) · [Which Ten? p.109](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#how-do-i-know-when-to-shut-the-drawer) · [Other End p.40](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#can-the-wrong-ruler-pay-the-right-bill) · [String p.23](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#what-was-on-the-back-of-my-hint)
+
+<!-- page -->
+
+## A million empty places
+
+Compare lines of the same span $D$ with the same number of marks. Take $1\le k\le D+1$. I keep just two things.
+
+* Read $k-1$ letters inward at each end. Keep the two words together, without saying which is which. Write only the positions of their ones.
+* For every pair of marks less than $k$ apart write the successive gaps between them, keeping all intervening marks. Turn the list round if that puts it earlier in dictionary order. Count repetitions.
+
+The first entry gives every shorter end count by taking prefixes. The second gives exactly the strips beginning and ending in one, up to reversal, of lengths two through $k$. A gap of $d$ uses $d+1$ letters.
+
+**Why does that suffice?** We know the single letters. Go up one length at a time. For a strip beginning in zero and ending in one, use the subtraction on the last page. Its companion beginning in one is in the second entry. Turn round to get strips beginning in one and ending in zero. Now the same subtraction gives those with two zero ends. Conversely the full report gives both entries. For the first, use the end counts at length $k-1$. At $k=1$ both end words are empty.
+
+**Set the allowance before I choose.** Given a nonempty file of positive integer distances in binary, list all its normalized realizations. Reject an empty list. Group the survivors by the two entries. A bill is safe exactly when it is constant within every group.[^turnpike_bill] At width zero there is one group. At full width only reflection can remain. If the bill still varies, say so. Otherwise bisect to find the first safe width.
+
+By [Theorem 1.1 on exact turnpike](https://hexagonmath.org/pdf/2612.00321v2#page=2) the listing takes polynomial time in the input length. So does the rest for any bill computable in polynomial time. With $n$ marks there are at most $n(n-1)/2$ gap lists per line, each shorter than $n$. Bisection takes only logarithmically many trials in $D+2$. We never pay for the million empty places one by one.
+
+[^turnpike_bill]: On a nonempty file, a bill agrees for every pair giving the same report exactly when every received report has one possible bill. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#turnpike_bill) · [Which Ten? p.109](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#how-do-i-know-when-to-shut-the-drawer) · [Other End p.40](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#can-the-wrong-ruler-pay-the-right-bill) · [String p.24](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#one-more-letter-than-changes)
+
+<!-- page -->
+
 ## What to keep with the paper
 
 **Give someone one page.** For the drawing give the first page with its grid. For the envelope give §14 with [`depth.py`](https://github.com/Protonk/Dovetail/blob/main/experiments/depth.py). Ask the reader to set you a question whose answer they can test. [Tess and Rowan](https://github.com/Protonk/Dovetail/blob/main/reports/sol-19/README.md) asked the questions in §§1 and 15. Rowan pointed out that a copy of our table giving the index of $K,4T$ would defeat the exercise even if we covered the answer for $K,T$.

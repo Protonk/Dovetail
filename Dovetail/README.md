@@ -2,6 +2,8 @@
 
 [Three visits in Lean and Rocq](Connections.md) · [Try a new interval](Connections.md#use-the-proofs) · [Check an integer certificate](../reports/machine/README.md)
 
+For a shuffled bag, [TurnpikeFile](TurnpikeFile.v) enumerates the survivors of one file. [TurnpikeEnds](TurnpikeEnds.v) compares arbitrary words without counting every strip. [TurnpikeJoin](TurnpikeJoin.v) tests the price with one bit. Try [the reader's page](../reports/turnpike/page.md).
+
 If an estimate needs a witness, [Rocq](Commission.v) and [Lean](Commission.lean) give the interval to search. [RunMarks](RunMarks.v) asks whether the reader can recover the witness's dates from anonymous distances. Compare [two diaries](../reports/commission/README.md#whose-ruler) and [four prices](../clients/Client/FourSlips.lean).
 
 For the diagonal, [StringCuts](StringCuts.v) prices the error after any prefix. Compare `real_radius` and `diary_radius` or [ask which piece of string to recover](../reports/string-cuts/README.md#the-earliest-missing-cut).

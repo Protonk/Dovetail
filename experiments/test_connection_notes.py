@@ -57,8 +57,16 @@ class Footnotes(unittest.TestCase):
             check['check_notes'](self.sources, changed, self.guide)
 
     def test_commission(self):
+        self.check_section(('StringCuts', 'Commission', 'RunMarks'),
+                           [(104, 107), (35, 38), (43, 47), (15, 21)])
+
+    def test_turnpike(self):
+        self.check_section([m for m in self.sources if m.startswith('Turnpike')],
+                           [(108, 109), (39, 40), (48, 50), (22, 24)])
+
+    def check_section(self, modules, ranges):
         links = check['passages'](self.papers, check['ROUTES'].read_text())
-        names = {tag for module in ('StringCuts', 'Commission', 'RunMarks')
+        names = {tag for module in modules
                  for _, tag in check['NOTE'].findall(self.sources[module])}
         starts = set()
         for tag in names:
@@ -67,7 +75,7 @@ class Footnotes(unittest.TestCase):
             self.assertEqual([p for p in self.papers if f'/{p}.md#' in destinations],
                              [p for p in self.papers if p != start[0]])
         self.assertEqual(starts, {(p, n) for p, (a, b) in zip(
-            self.papers, [(104, 107), (35, 38), (43, 47), (15, 21)]) for n in range(a, b+1)})
+            self.papers, ranges) for n in range(a, b+1)})
         for p, n in starts:
             anchor = check['headings'](self.papers[p])[n-1]
             self.assertTrue(any(f'/{p}.md#{anchor})' in links[tag][1] for tag in names),

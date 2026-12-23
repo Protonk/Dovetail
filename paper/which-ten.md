@@ -3489,6 +3489,68 @@ What did the trick cost? I had to know that zero was a mark, to choose a special
 
 <!-- page -->
 
+## 21. Shall I send nine?
+
+The clerk has a second drawer. It is too late to change a multiplier. He has already taken the exponents off the slips. I get the following inventory.
+
+~~~text
+distance  1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17
+copies    3 4 3 3 3 1 3 1 3  2  2  2  2  2  0  1  1
+~~~
+
+The clerk knows the marks. He must choose one and pay its greatest distance to any of the others. He chooses as cheaply as he can. **Shall I send him nine?**
+
+The slips came from all pairs of distinct marks on a line. Thirty-six slips mean nine marks. Put the first at zero. The greatest distance puts the last at seventeen. Every mark after the first appears in the drawer as its distance from zero. We got the integers for nothing.
+
+$$
+\forall x\in\mathbb Z,\quad (x\le9\land17-x\le9)\iff(x=8\lor x=9)
+$$
+
+There are three nines and an eight in the drawer. I send nine. The clerk sends back his marks.
+
+~~~text
+0  1  3  4   5  10  12  14  17
+~~~
+
+He needs ten. His eight was the distance from 4 to 12. **Try to get my nine accepted.** You are free to put the eight somewhere else. You must spend every slip exactly once.
+
+Here is a hint. Leave seven marks where they are. Move 4 to the right by four and 5 to the right by eight. Count the distances again. On this line you can pay nine at 8. List these two lines and their reflections in increasing dictionary order.[^turnpike_file_prices]
+
+I should like to know whether I have now seen every possible bill. Checking two proposed sets of marks against the drawer will never tell me that by itself.
+
+[^turnpike_file_prices]: The four rulers have least marked costs 10, 9, 9 and 10 respectively. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#turnpike_file_prices) · [Other End p.40](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#can-the-wrong-ruler-pay-the-right-bill) · [How Deep? p.48](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#40-how-long-a-strip-shall-i-buy) · [String p.22](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#15-may-i-cut-up-the-diary)
+
+<!-- page -->
+
+## How do I know when to shut the drawer?
+
+Cross off the distance between the ends. Every time you enter a mark, cross off its distances to **all** the marks already entered. If a copy is missing, withdraw that entry.
+
+Let $m$ be the largest distance left. Some pair $x<y$ giving it has at least one end still to enter. If $x$ is missing, its distance to the right end $l$ is still in the drawer.
+
+$$
+\begin{gathered}
+\forall x,y,l,m\in\mathbb Z,\quad
+(0\le x\land x\le y\land y\le l\land y-x=m\land l-x\le m)\\
+\Rightarrow (y=l\land x=l-m)
+\end{gathered}
+$$
+
+If $y$ is missing, it must be $m$. So try $17-m$ and $m$, skipping marks already entered. Here is my entire account after taking 1 in place of its reflection 16.
+
+* Two copies of 14 remain. They force 3 and 14 in either order. Now $m=13$.
+* Enter 4. Two twelves force 5 and 12. At $m=10$, entering 7 requires one more three than we have. Enter 10. The drawer is empty.
+* Enter 13 instead. At $m=12$ try 5. Now $m=11$. Both 6 and 11 require an eight already spent. Take back 5.
+* Enter 12 beside 13. At $m=10$ the 7 needs a six already spent. Enter 10. At $m=9$ the 9 needs an eight already spent. Enter 8. The drawer is empty.
+
+Restore the reflections. We have all four lines.[^turnpike_file_exhaustive] The two bills survive. A clerk allowed to answer one question need only say whether a mark lies at 8 or 9.
+
+The [exact enumeration theorem, 1.1](https://hexagonmath.org/pdf/2612.00321v2#page=2) gives a polynomial time bound in the binary length of the input for listing all normalized lines. Our little search makes no such promise. It gives a reader places to catch me if I leave one out.
+
+[^turnpike_file_exhaustive]: Among seven strictly increasing interior marks from 1 through 16, the file of 36 distances with endpoints 0 and 17 admits precisely the four stated rulers, counting reflections. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#turnpike_file_exhaustive) · [Other End p.40](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#can-the-wrong-ruler-pay-the-right-bill) · [How Deep? p.49](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#what-else-could-be-in-the-drawer) · [String p.22](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#15-may-i-cut-up-the-diary)
+
+<!-- page -->
+
 ## Verification and provenance
 
 **Draft of 22 December 2026.** The [Dovetail working files](https://github.com/Protonk/Dovetail) include inputs and corrections. With Python 3.9+ replay the finite arithmetic, descent and interval calculations.

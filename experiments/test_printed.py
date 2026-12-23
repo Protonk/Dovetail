@@ -8,7 +8,7 @@ import printed
 class Printed(TestCase):
     @classmethod
     def setUpClass(cls):
-        subprocess.run(["lake", "build", "Client.Lantern", "Client.FourSlips"],
+        subprocess.run(["lake", "build", "Client.Lantern", "Client.FourSlips", "Client.Turnpike", "Client.Diary"],
                        cwd=printed.ROOT, check=True)
 
     def test_pages(self):
@@ -18,6 +18,15 @@ class Printed(TestCase):
     def test_changes(self):
         # Each variant still parses. The mismatch must be seen by Lean.
         for paper, before, after in [
+            ("lift-the-string", "1-u-x", "1+u-x"),
+            ("lift-the-string", r"x=1-a\land y=1-b", r"x=1-a\land y=b"),
+            ("lift-the-string", r"x=a\land y=(k-1)a+1", r"x=a\land y=(k-1)a+2"),
+            ("which-ten", r"x=8\lor x=9", r"x=7\lor x=9"),
+            ("which-ten", r"l-x\le m", r"l-x\le m+1"),
+            ("start-at-the-other-end", "6e<1", r"6e\le1"),
+            ("start-at-the-other-end", "2p<19", "2p<18"),
+            ("how-deep", r"\mathcal{B}(t,x)", r"\mathcal{B}(x,t)"),
+            ("how-deep", "u+v+w=d", "u+v-w=d"),
             ("which-ten", "t=p-q", "t=p+q"),
             ("which-ten", r"il-jk\ne0\land ", ""),
             ("which-ten", r"3\mid(i-j-k+l)", r"3\mid(i-j+k+l)"),
