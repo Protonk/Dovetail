@@ -5,6 +5,7 @@ To play, start with [a new deal](../onboarding/README.md). These records include
 | Try the question | Inspect what happened |
 |---|---|
 | [Which bill can I send?](turnpike/page.md) | [Three first accounts](turnpike/README.md) and [four permissions](turnpike/README.md#visits-or-changes). |
+| [What would a jump cost?](turnpike/chebyshev-before.md) | [One changed sample](turnpike/chebyshev.md). |
 | [Bring the slip](commission/before.md) | [Four commissions](commission/README.md), [one less than what?](commission/ratio-question.md) and [the turnpike](commission/turnpike-question.md). |
 | [Which piece of string did you lose?](string-cuts/before.md) | [The two envelopes](string-cuts/README.md), [the first word](string-cuts/first.txt) and [the earliest missing cut](string-cuts/README.md#the-earliest-missing-cut). |
 | [May I lift the string?](../onboarding/lantern/reader.md) | [First meshes](lantern/first.txt), [a word on the next sheets](lantern/second.txt) and [the argument for the last date](lantern/README.md#a-moving-question). |

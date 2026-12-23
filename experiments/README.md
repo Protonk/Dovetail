@@ -6,6 +6,8 @@ Run these from the repository root with Python 3.9 or later. Each command prints
 |---|---|---|
 | Which bill can I send? | `python3 -B experiments/turnpike.py` | [Try to discard a branch](../reports/turnpike/README.md#a-file-and-a-verdict). |
 | Who got to turn the strip round? | `python3 -B experiments/diary_strips.py` | [Read between visits](../reports/turnpike/README.md#visits-or-changes). |
+| Can steps price a smooth error? | `python3 -B experiments/chebyshev.py` and `python3 -B experiments/point_value.py` | [Change one sample](../reports/turnpike/chebyshev.md). |
+| What changes under a Chebyshev fold? | `python3 -B experiments/fold_steps.py` | [Pair the samples](../reports/turnpike/chebyshev.md#a-chebyshev-fold-puts-the-smooth-example-in-the-step-theorem). |
 | Can a receipt raise your price? | `python3 -B experiments/commission.py` | [Deliver the same news in another order](../reports/commission/README.md#the-four-desks). |
 | Where did the sixteenth come from? | `python3 -B experiments/run_share.py` | [Change the multiplier](../reports/commission/README.md#one-less-than-what) while keeping every pin. |
 | Can you tell which cuts travelled together? | `python3 -B experiments/run_distances.py` | [Try both rulers](../reports/commission/README.md#whose-ruler). |

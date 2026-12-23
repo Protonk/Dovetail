@@ -4,6 +4,8 @@
 
 For a shuffled bag, [TurnpikeFile](TurnpikeFile.v) enumerates the survivors of one file. [TurnpikeEnds](TurnpikeEnds.v) compares arbitrary words without counting every strip. [TurnpikeJoin](TurnpikeJoin.v) tests the price with one bit. Try [the reader's page](../reports/turnpike/page.md).
 
+For a linear reading, [StepResponse](StepResponse.v) tests a whole class of increasing inputs by cutting at one site at a time. [What happens to a jump?](../reports/turnpike/chebyshev.md)
+
 If an estimate needs a witness, [Rocq](Commission.v) and [Lean](Commission.lean) give the interval to search. [RunMarks](RunMarks.v) asks whether the reader can recover the witness's dates from anonymous distances. Compare [two diaries](../reports/commission/README.md#whose-ruler) and [four prices](../clients/Client/FourSlips.lean).
 
 For the diagonal, [StringCuts](StringCuts.v) prices the error after any prefix. Compare `real_radius` and `diary_radius` or [ask which piece of string to recover](../reports/string-cuts/README.md#the-earliest-missing-cut).
