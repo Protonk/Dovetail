@@ -1,6 +1,6 @@
 # From equations to streams
 
-This is the mathematical contract for [Chase.lean](../Dovetail/Chase.lean). The external results and the constructions here have no Lean implementation. The exact examples implement small parts.
+This is the mathematical contract for [Chase.lean](../Dovetail/Chase.lean). The local Lean proofs take the arithmetic results and constructions as inputs. The exact examples implement small parts.
 
 ## What the searches check
 
@@ -49,7 +49,7 @@ Take T = recursively axiomatized ZFC, in ordinary external mathematics about sta
 
 ## Two ways to force a stop
 
-* Under universal rank equality the first weak encounter is equality and returns the correct rank on every input. Truth suffices in the standard integers, even absent a proof in T. With only $a\le b$, any meeting is decisive but termination is missing. With only $b\le a$, contact is guaranteed but generally does not determine rank.
+* With [OpenAI's rank equality, Theorem 1.1, 19 December 2026](https://github.com/openai/math/blob/da599f2cecbc41da346df8a6f7af76ef37f27771/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf#page=1), the first weak encounter is equality and returns the correct rank on every input. In the [proof of Corollary 16.9, pp. 892–893](https://github.com/openai/math/blob/da599f2cecbc41da346df8a6f7af76ef37f27771/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf#page=892), the two strict tests are a positive height determinant and a nonzero derivative at the corresponding order. Truth suffices in the standard integers, even absent a proof in T. With only $a\le b$, any meeting is decisive but termination is missing. With only $b\le a$, contact is guaranteed but generally does not determine rank.
 * Independently use the Kummer exact sequences [STEIN@31] [KSW@5] and effective computation of finite Selmer groups and transition images, an external descent input [POONEN@9] [FRONTIER@31]. For every prime p and $k\ge1$, map the $p^k$-Selmer group to the p-Selmer group by $p^{k-1}$ on torsion. The left Kummer term maps onto $E(\mathbb Q)/pE(\mathbb Q)$. Modulo it the image is $p^{k-1}\mathrm{Sha}[p^k]$. Thus image dimension minus rational p-torsion dimension is $a+\dim_{\mathbb F_p}p^{k-1}\mathrm{Sha}[p^k]$. Stop when any such cap equals the certified point count of independent generators. A finite p-primary part for **some p depending on E** forces equality at sufficient depth. Conversely equality forces bounded exponent in that primary part, hence finiteness since each finite-level group is finite. Dovetail p, k and the point search. Waiting on one prime could miss success at another.
 
 Consequently noncomputability of rank from equations would imply both a rank-BSD counterexample and a curve with infinite primary part at **every** prime, assuming those effective inputs. A failed run proves neither. Conversely a total rank routine alone gives no analytic identification.

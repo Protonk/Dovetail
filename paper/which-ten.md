@@ -103,12 +103,12 @@ a_p=p-N_p=p+1-\#C(\mathbb F_p).
 $$
 At 17, for example, $a_{17}=17-23=-6$. This count enters the Euler factor $(1-a_p p^{-s}+p^{1-2s})^{-1}$. Which classes at 17 occur together with a given class at 13 does not enter either factor separately.[^count_invert]
 
-**The conjecture.** Form the product over $p\nmid 2\Delta_{\mathrm{cub}}$, where $\Delta_{\mathrm{cub}}$ is the discriminant of the short cubic. Continue it analytically from $\operatorname{Re}s>3/2$ and call the result $L_{\mathrm W}$. Put $\rho=\operatorname{ord}_{s=1}L_{\mathrm W}(C,s)$. The prize question asks whether for every elliptic curve over $\mathbb Q$
+**The rank equality.** Form the product over $p\nmid 2\Delta_{\mathrm{cub}}$, where $\Delta_{\mathrm{cub}}$ is the discriminant of the short cubic. Continue it analytically from $\operatorname{Re}s>3/2$ and call the result $L_{\mathrm W}$. Put $\rho=\operatorname{ord}_{s=1}L_{\mathrm W}(C,s)$. The prize question asks whether for every elliptic curve over $\mathbb Q$
 $$
 L_{\mathrm W}(C,s)=c(s-1)^r+\cdots,\qquad c\ne0,
 \qquad\text{or equivalently}\qquad \rho=r .
 $$
-The formula for $c$ after restoring the omitted factors is a further conjecture.
+OpenAI presents a proof in [Theorem 1.1 of its 19 December 2026 preprint](https://github.com/openai/math/blob/da599f2cecbc41da346df8a6f7af76ef37f27771/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf#page=1). The formula for $c$ after restoring the omitted factors is a further conjecture.
 
 **Which function do we differentiate?** For our curve [Stein (1.4.1)](https://wstein.org/books/bsd/bsd.pdf#page=16), $Z=4x-1,\ Y=8y+4x$ give
 $$
@@ -124,7 +124,7 @@ g(z)=(2\pi/\sqrt N)^{-z}\Gamma(1+z)L(E,1+z).
 $$
 These changes preserve the order of vanishing. Later coefficients can change. In general every omitted local denominator at 1 is nonzero, being $\#C(\mathbb F_p)/p$ at good reduction, $1\pm1/p$ at multiplicative reduction or 1 at additive reduction.
 
-**What follows from 17?** [The theorem on Wiles's p.4](https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf#page=4) gives $r=\rho$ if $\rho=0$ or 1. The two classes $A,B$ and the count at 3 give $r\ge2$, excluding both cases. Hence $L(E,1)=L'(E,1)=0$. The next two rows increase the rank bound. The theorem stops here.
+**What follows from 17?** [The theorem on Wiles's p.4](https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf#page=4) gives $r=\rho$ if $\rho=0$ or 1. The two classes $A,B$ and the count at 3 give $r\ge2$, excluding both cases. Hence $L(E,1)=L'(E,1)=0$. The next two rows increase the rank bound. This low-order theorem stops here.
 
 Return now to 13. We can prove exactly which ten points occur, even if we know nothing about derivatives or upper bounds for the rank.
 
@@ -669,7 +669,7 @@ We used actual halves. On $y^2=x^3+x$ the halves of $(0,0)$ have $x=\pm1$ but $y
 | For every $S$, $\lvert R_S(C)\rvert\le 2^{\rho+t_C}$ | $r\le\rho$ |
 | For some $S$, $\lvert R_S(C)\rvert\ge 2^{\rho+t_C}$ | $\rho\le r$ |
 
-The proof allows $S$ to depend on $C$. It supplies no test for when the largest image has been seen. Given $P$ known to be a non-double, testing successive primes terminates. For a double this prime search runs forever. Divisibility itself is decidable. For $P\ne O$ solve the duplication quartic for rational abscissas, test the ordinates and double the candidates. The identity is already a double.
+The rows correspond respectively to [OpenAI, Theorems 1.2 and 1.3](https://github.com/openai/math/blob/da599f2cecbc41da346df8a6f7af76ef37f27771/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf#page=2). The finite image argument allows $S$ to depend on $C$. By itself it gives no test for when the largest image has been seen. Given $P$ known to be a non-double, testing successive primes terminates. For a double this prime search runs forever. Divisibility itself is decidable. For $P\ne O$ solve the duplication quartic for rational abscissas, test the ordinates and double the candidates. The identity is already a double.
 
 [^isolate_by_tests]: A list isolates a specified admissible candidate exactly when every rival fails some retained test, for a finite list with decidable tests and candidate equality. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#isolate_by_tests) · [Other End p.31](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#30-can-i-ask-for-any-prime) · [How Deep? p.15](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#14-keep-the-date)
 
@@ -715,14 +715,14 @@ Thus a nonzero difference forces rank zero by the low-order theorem. The convers
 
 **Four classes again.** Take $n=1$. Both raw counts are two, so the difference is one and $r=\rho=0$. Yet $R_{\{3\}}(C_1)$ has four elements, just as $R_{\{17\}}(E)$ does. At 3 the whole group consists of $O$ and the reductions of $(0,0),(\pm1,0)$. All four are killed by two. Here $t_{C_1}=2$. This is why subtracting $t_C$ matters.
 
-Our two columns of ten have equal length because each is a coset of the same subgroup. We have no formula relating that equality to a Taylor coefficient. Nor have we proved either comparison with $\max_S |R_S(C)|$ for all curves.
+Our two columns of ten have equal length because each is a coset of the same subgroup. We have no formula relating that equality to a Taylor coefficient. The comparisons with $\max_S |R_S(C)|$ use the two external inequalities on p.19.
 
 **Finding the rank.** [Wiles's Remark 4](https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf#page=2) discusses finding generators under a stronger hypothesis. For the rank alone one can run [two searches](https://github.com/Protonk/Dovetail/blob/main/notes/arithmetic.md) on the input equation. Compare [Claude, operated by Juan Ospina, §4](https://rstation.ai/problems/birch_swinnerton_dyer/papers/3) on the two inequalities.
 
 * Enumerate rational points and good odd primes. Keep the largest dimension of simultaneous classes generated so far, less $t_C$, with a floor of zero. Compute $t_C$ by rational root testing. The proposition and finite generation ensure eventual attainment of $r$.
 * Enclose all Taylor coefficients of the completion in turn, revisiting each at increasing precision. Keep the least index certified nonzero, initially infinity. Modularity and effective tails ensure eventual attainment of $\rho$.
 
-Run both searches together. At a meeting at $k$ we only know $\rho\le k\le r$. Under the rank conjecture we may stop at first equality. Otherwise one search can still change, and if $\rho>r$ they never meet. Under these search hypotheses the conjecture is equivalent to [permanent agreement from some date on each input](https://github.com/Protonk/Dovetail/blob/main/notes/finality.md).
+At a meeting the reports alone give $\rho\le k\le r$. OpenAI's Theorem 1.2 prevents a strict crossing. By Theorem 1.3 the final point bound is at least the final coefficient index. Together they make the first meeting inevitable and final. [OpenAI's proof of Corollary 16.9, pp.892–893](https://github.com/openai/math/blob/da599f2cecbc41da346df8a6f7af76ef37f27771/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf#page=892) uses height determinants in place of our simultaneous classes. Under these search hypotheses rank equality is equivalent to [permanent agreement from some date on each input](https://github.com/Protonk/Dovetail/blob/main/notes/finality.md).
 
 Why permanent? Suppose both entries stay at $k$. Each true value must eventually be entered. Hence both are $k$. Conversely if both true values equal $k$, take the later of their two dates of attainment. Soundness and accumulation prevent either report from ever leaving $k$. Neither search has to announce that date. In [`Dovetail.Finality`](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Finality.lean) supply the three hypotheses to `Reports.equal_iff`. To test a proposed date for the pair, even if the values differ, use `Reports.fixed_iff`.
 
@@ -741,7 +741,7 @@ $$
 $$
 The equality uses both lower vanishings. We doubled the archived bound on $g''(0)/4$ to display the Taylor coefficient. The bound includes the tails and rounding errors of a sum with mesh $1/80$ through log height 12 at 1024 binary fractional places. Its interval includes zero. We count four zeros with multiplicity within $10^{-134}$ of the centre. Either two or four lie at the centre itself.
 
-**Which inequality remains?** We have $\rho\le4\le r$. Thus some finite $S$ already supplies at least $2^\rho$ classes. We still need $r\le\rho$. [Wiles, Remark 3](https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf#page=2) points to Artin and Tate's proof over function fields. There, independent sections supply divisor classes in an eigenspace of one Frobenius. Its dimension is bounded by the multiplicity in the characteristic polynomial, and [the same correction](https://arxiv.org/pdf/1101.1939#page=48) for the base and fibres comes off both counts.
+**Which inequality remains?** We have $\rho\le4\le r$. Thus some finite $S$ already supplies at least $2^\rho$ classes. Using [OpenAI, Theorem 1.2](https://github.com/openai/math/blob/da599f2cecbc41da346df8a6f7af76ef37f27771/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf#page=2), we get $r\le\rho$, hence $r=\rho=4$. Withhold that result. [Wiles, Remark 3](https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf#page=2) points to Artin and Tate's proof over function fields. There, independent sections supply divisor classes in an eigenspace of one Frobenius. Its dimension is bounded by the multiplicity in the characteristic polynomial, and [the same correction](https://arxiv.org/pdf/1101.1939#page=48) for the base and fibres comes off both counts.
 
 **What a third direction already forces.** For $p=5,7$, [Kato's divisibility and the Selmer rank bound](https://wstein.org/papers/mcom2649-iwasawa-alg.pdf#page=22) give, under [the hypotheses checked for $E$](https://github.com/Protonk/Dovetail/blob/main/notes/charles.md),
 $$
@@ -754,7 +754,7 @@ for the ordinary cyclotomic series. Already $P_1,P_2,U$ force its quadratic coef
 
 **Run the question backwards.** At 17, two independent classes and the torsion check at 3 exclude analytic orders zero and one. The point $U$ changes 5 while leaving 17 fixed. Could a complex zero of order two forbid this third direction?
 
-For instance, under [the auxiliary conditions](https://github.com/Protonk/Dovetail/blob/main/notes/third.md), [Castella and Hsieh, Theorem A](https://web.math.ucsb.edu/~castella/Kato.pdf#page=4) show that a nonzero diagonal generalized Kato class forces the 7-adic Selmer space to have dimension two. It contains $E(\mathbb Q)\otimes\mathbb Q_7$. Our third point already rules that class out. Their Theorem B produces a nonzero class from order two of an anticyclotomic 7-adic theta element. The complex implication is missing.
+For instance, under [the auxiliary conditions](https://github.com/Protonk/Dovetail/blob/main/notes/third.md), [Castella and Hsieh, Theorem A](https://web.math.ucsb.edu/~castella/Kato.pdf#page=4) show that a nonzero diagonal generalized Kato class forces the 7-adic Selmer space to have dimension two. It contains $E(\mathbb Q)\otimes\mathbb Q_7$. Our third point already rules that class out. Their Theorem B produces a nonzero class from order two of an anticyclotomic 7-adic theta element. These results alone do not give the complex implication.
 
 A rank bound of two from $L''(E,1)\ne0$ would contradict the third direction. But look again at the table on the second page. We can afford to let $V$ through. How little must we exclude?
 
@@ -898,7 +898,7 @@ b_2(d)=\int_0^\infty v^2 t\sum_{m\ge1}a_m\chi_d(m)e^{-mt}\,dv .
 $$
 Use mesh $1/8$ in $v$ and 1024 fractional bits for the exponentials. The [first four bounds](https://github.com/Protonk/Dovetail/blob/main/reports/three/bounds.md) use 128-bit fractions through height 16 or 18. The [last two](https://github.com/Protonk/Dovetail/blob/main/reports/one/bounds.md) go through 21 with 64 fractional bits for $e^{-t}$ and 18 for Horner evaluation. Up to $6\cdot12582912$ we bound omitted terms with a prime factor above 12582912 separately from those with known factors. The intervals include grid and rounding errors and both tails.
 
-All six complex orders are two. A nonzero coefficient cannot force even one class to fail at the first lift. On 118081 we shall see the first failure at the next lift.
+All six complex orders are two. With [OpenAI, Theorem 1.2](https://github.com/openai/math/blob/da599f2cecbc41da346df8a6f7af76ef37f27771/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf#page=2), all six ranks are two as well. A nonzero coefficient cannot force even one class to fail at the first lift. On 118081 we shall see the first failure at the next lift.
 
 <!-- page -->
 
@@ -919,15 +919,15 @@ We can even keep the same two rational classes. Here are abscissas $X'$ on the t
 | $U$ | 0 | 1 | absent (§11) | $-10664641704/49^2$ |
 | $V$ | 0 | 0 | absent (§11) | $11470680$ |
 
-Only 5 remains after two rows. On 341929 the third row alone defeats it. Taking the ordinate $4222185563505328/49^3$ gives **one rational point** which is a double at 17 and a non-double at 5, 47, 113 and 227. We use 11 to see the fourth direction. All sixteen classes are rational. We make no claim about the complex order on 341929.
+Only 5 remains after two rows. On 341929 the third row alone defeats it. Taking the ordinate $4222185563505328/49^3$ gives **one rational point** which is a double at 17 and a non-double at 5, 47, 113 and 227. We use 11 to see the fourth direction. All sixteen classes are rational. This gives rank four, hence complex order four with OpenAI's Theorem 1.1. We used no numerical enclosure on 341929.
 
 On 118081 the first two rows span the entire rational image, as we prove in §11. On 132697 try the [two abscissas](https://github.com/Protonk/Dovetail/blob/main/reports/one/pair.txt)
 $$
 28983990990068/2303^2,\qquad20386550156661664/67175^2 .
 $$
-They give $A,B$ at 17 and $1,0$ at 5, so only 113 remains possible there. The rank on 132697 remains between two and four. Failure to find a point in the [search](https://github.com/Protonk/Dovetail/blob/main/reports/one/plan.md) supplies no exclusion.
+They give $A,B$ at 17 and $1,0$ at 5, so only 113 remains possible there. The [point search](https://github.com/Protonk/Dovetail/blob/main/reports/one/plan.md) and first pairing give only $2\le r\le4$. With the rank bound on p.26 these classes span $R_d$, so 113 sees only doubles.
 
-There is also a case where all sixteen are rational and we did run the complex calculation. On 23689 the [refined interval](https://github.com/Protonk/Dovetail/blob/main/reports/one/intervals.txt) for $b_2$ is $[-0.001884,0.001878]$. It contains zero.
+There is also a case where all sixteen are rational and we did run the complex calculation. On 23689 the [refined interval](https://github.com/Protonk/Dovetail/blob/main/reports/one/intervals.txt) for $b_2$ is $[-0.001884,0.001878]$. It contains zero. Here again rank four gives order four with Theorem 1.1.
 
 **What would a failure at any depth cost?** With 17 filled, a finite decrease is equivalent to rank two and finiteness of the 2-primary part of $\mathcal X$. In the Kummer sequence multiplication by $2^{n-1}$ carries the point classes onto $R_d$, giving
 $$
@@ -935,9 +935,7 @@ W_n/R_d\simeq 2^{n-1}\mathcal X[2^n]\subseteq\mathcal X[2].
 $$
 At the first strict decrease, say from $W_{n-1}$ to $W_n$, we proved $W_n=R_d$ of dimension two. Equality alone kills the displayed quotient, so there is no element of order $2^n$ or higher 2-power order. Each level is finite. Conversely finiteness gives eventual equality. At rank two this requires a drop. On $d=1$ equality holds immediately at rank four.
 
-Our question allows $V$ as a third rational direction. It also allows classes in $\mathcal X[2]$ divisible by every power of two in $\mathcal X$. We have no implication from $b_2(d)\ne0$ to a later failure, or even to the exclusion of $U$ and $U+V$. On Stein's curve $U$ already defeats all four primes. A positive answer would give $b_2(1)=0$ and hence complex order four.
-
-**When rational points fill 17, what could a nonzero complex quadratic coefficient do that would require at least one of 5, 47, 113 and 227 to see only doubles?**
+**Which conclusion needs finiteness?** Suppose rational points fill 17 and $b_2(d)\ne0$. By [OpenAI, Theorem 1.2](https://github.com/openai/math/blob/da599f2cecbc41da346df8a6f7af76ef37f27771/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf#page=2), the rank is at most two. The two classes above $A,B$ therefore span $R_d$ since there is no rational 2-torsion. Its kernel at 17 is zero. This excludes $U$ and $U+V$, so exactly one of 5, 47, 113 and 227 sees only doubles. For a finite decrease use also [OpenAI's separate finiteness theorem, p.1](https://github.com/openai/math/blob/da599f2cecbc41da346df8a6f7af76ef37f27771/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf#page=1). Neither result dates that decrease.
 
 <!-- page -->
 
@@ -1306,7 +1304,7 @@ Indeed for $n\ge2$ the element $j(u)$ comes from $S_n$ precisely when $u\in W_{n
 
 For example, include any lift of $P_2$ through 4 into $S_3$. Its projection to $S_2$ is $j(P_2)$ and its projection to $W$ is zero. This is what survived through 8. There is no pair of lifts of $L$ there to which the comparison still applies. The rational substitute $j(K)$ continues at every depth, still changing 31 instead of 19.
 
-The decrease on 118081 came from a divisor on a cover. We still have the question of §10. **What could the nonzero complex coefficient alone have told us to exclude?**
+The divisor on a cover dates the decrease on 118081. The external rank bound in §10 excludes the two classes without dating their loss.
 
 <!-- page -->
 
@@ -1367,7 +1365,7 @@ fill 17. We can name them. Take the whole space, the twelve kernels, and the six
 
 We counted possible subspaces. We have no realization theorem for them on twists.
 
-**The weaker question.** Could $b_2(d)\ne0$ force at least one of the twelve primes to see only doubles? This asks exactly that $R_d\ne W$, or equivalently that $U,V$ cannot both be rational. On Stein's curve both are rational. An affirmative answer would suffice for the vanishing sought in §9. We have no such implication. Counting the candidates supplies no exclusion.
+**The weaker question.** Could $b_2(d)\ne0$ force at least one of the twelve primes to see only doubles? This asks exactly that $R_d\ne W$, or equivalently that $U,V$ cannot both be rational. With OpenAI's Theorem 1.2 the answer is yes by §10. On Stein's curve both are rational, so even this weaker implication forces $b_2(1)=0$. Counting the candidates alone supplies no exclusion.
 
 What does the return of 13 in the third row allow us to say about the points themselves?
 
@@ -1961,7 +1959,7 @@ $$
 $$
 Indeed the kernel of multiplication by $2^{n-1}$ on $\mathcal X[2^n]$ is $\mathcal X[2^{n-1}]$. So just the two orders supply the upper count. The lower count comes from adding the four-bit readings of points in hand.
 
-Enumerate rational points by increasing height alongside [finite descent at each fixed level](https://arxiv.org/pdf/2207.05674#page=2). Give both searches unbounded time. Store the finished quotients and compare after every change. **A meeting occurs if and only if the 2-primary group is finite.** One direction follows from the exponent bound since each fixed level is finite. Conversely finiteness eventually gives $W_n=R_d$, and a finite basis of rational classes eventually appears. A wait of any finite length certifies nothing about nontermination.
+Enumerate rational points by increasing height alongside [finite descent at each fixed level](https://arxiv.org/pdf/2207.05674#page=2). Give both searches unbounded time. Store the finished quotients and compare after every change. **A meeting occurs if and only if the 2-primary group is finite.** One direction follows from the exponent bound since each fixed level is finite. Conversely finiteness eventually gives $W_n=R_d$, and a finite basis of rational classes eventually appears. [OpenAI's finiteness theorem](https://github.com/openai/math/blob/da599f2cecbc41da346df8a6f7af76ef37f27771/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf#page=1) guarantees a meeting, without specifying the first successful level.
 
 Here the order ratios give dimensions of **projected** classes after taking logarithms to base two. They need not tell us which classes fill a given coset. Even the first count needs care outside this family. With rational 2-torsion, write $T_i=|E(\mathbb Q)[2^i]|$ on the curve in question. Counting point classes now gives
 $$

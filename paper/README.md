@@ -205,7 +205,7 @@ The [figure readings](other-end-389.txt) are pass, position, left, right and gap
 
 [Read the paper](which-ten.md) · [Typeset copy](which-ten.pdf) · [First reading and corrections](../reports/which-ten/README.md) · [First visit on the descent](../reports/fable-02/README.md) · [Fable's square test](../reports/fable-03/README.md) · [Earlier work on this equation](../notes/which-ten-sources.md)
 
-**Can one rational point supply all four replies?** Try the two starting points on the first page. Then read [Wiles's statement, pp.1–4](https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf). The equation and order conventions on pp.2–3 of our paper let you go directly from his $N_p$ to the two classes at 17 and their consequences for the Taylor series.
+**Can one rational point supply all four replies?** Try the two starting points on the first page. Then read [Wiles's statement, pp.1–4](https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf). For the proof of rank equality see [OpenAI, 19 December 2026, Theorems 1.1–1.3, pp.1–2](https://github.com/openai/math/blob/da599f2cecbc41da346df8a6f7af76ef37f27771/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf#page=1). The equation and order conventions on pp.2–3 of our paper let you go directly from his $N_p$ to the two classes at 17 and their consequences for the Taylor series.
 
 | Pages | Question |
 |---|---|
@@ -293,7 +293,7 @@ Compare the [visitor's output](../reports/which-ten/visitor-run.txt), [independe
 
 ## Checking the six twists
 
-Start with the two points on the twist by 201 on p.26. Try selecting a prime from the table on p.23 before testing the two residues on p.26. The first pairing leaves the last two rows undecided. The second pairing settles 118081 on pp.32–34. The rank on 132697 remains open here.
+Start with the two points on the twist by 201 on p.26. Try selecting a prime from the table on p.23 before testing the two residues on p.26. The first pairing leaves the last two rows undecided. The second pairing settles 118081 on pp.32–34. On 132697 the interval on p.26 and the two points on p.27 give rank two using [OpenAI, Theorem 1.2](https://github.com/openai/math/blob/da599f2cecbc41da346df8a6f7af76ef37f27771/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf#page=2). The first pairing alone still allows all sixteen classes.
 
 ~~~sh
 python3 -B experiments/twist_graphs.py

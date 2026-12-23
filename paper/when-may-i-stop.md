@@ -6,7 +6,7 @@ Adam (<adam@adampunk.com>)
 
 ## Abstract
 
-A conclusion is warranted if it holds in every history consistent with the observer's information. An event may occur long before the observer can establish that it occurred. Let $A_t$ be the largest lower bound obtained by time $t$ on an integer $a$, and $B_t$ the smallest upper bound obtained by then on an integer $b$. Assume the reports eventually attain $a$ and $b$, respectively. Once both reports are present, neither will change again if and only if $a-b\le A_t-B_t$. Knowing the signed difference $a-b$ thus allows an observer following both reports to recognize the final pair at its first appearance. For an elliptic curve $E$ over the rationals, take $a$ to be its rank and $b$ the order of vanishing of $L(E,s)$ at $s=1$. The Birch and Swinnerton-Dyer rank assertion is equivalent to the guarantee that on every such curve the reports eventually agree and neither changes after their first agreement.
+A conclusion is warranted if it holds in every history consistent with the observer's information. An event may occur long before the observer can establish that it occurred. Let $A_t$ be the largest lower bound obtained by time $t$ on an integer $a$, and $B_t$ the smallest upper bound obtained by then on an integer $b$. Assume the reports eventually attain $a$ and $b$, respectively. Once both reports are present, neither will change again if and only if $a-b\le A_t-B_t$. Knowing the signed difference $a-b$ thus allows an observer following both reports to recognize the final pair at its first appearance. For an elliptic curve $E$ over the rationals, take $a$ to be its rank and $b$ the order of vanishing of $L(E,s)$ at $s=1$. The Birch and Swinnerton-Dyer rank equality is equivalent to the guarantee that on every such curve the reports eventually agree and neither changes after their first agreement.
 
 ---
 
@@ -30,7 +30,7 @@ The rank problem for elliptic curves gives us two searches that can be conducted
 
 Finding $k$ independent points gives a lower bound of $k$ on the rank. Establishing that the coefficient of $(s-1)^j$ is nonzero gives an upper bound of $j$ on the order of vanishing. Each search keeps the best bound it has obtained. Both can be arranged to reach the correct numbers in finite time. Neither search need recognize its own success.
 
-The rank assertion of Birch and Swinnerton-Dyer says that the two integers are equal for every such curve. Given this equality, we can stop at the first agreement of the bounds. Each calculation then supplies the other with the evidence it lacks.
+The rank assertion of Birch and Swinnerton-Dyer says that the two integers are equal for every such curve. OpenAI presents a proof in [Theorem 1.1 of its 19 December 2026 preprint](https://github.com/openai/math/blob/da599f2cecbc41da346df8a6f7af76ef37f27771/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf#page=1). An observer who can use it may stop at the first agreement of the bounds. Each calculation then supplies the other with the evidence it lacks.
 
 Even with equality granted, the time at which we can use it depends on what reaches us. Suppose that by Monday we have proved that two points are independent. On Tuesday a calculation places the coefficient of $(s-1)^2$ in an interval entirely above zero. We receive only the midpoint. On Wednesday the dated interval arrives. We can now establish that both searches had reached the answer 2 by Tuesday. The answer alone cannot tell us whether the searches had already agreed on Monday.
 
@@ -252,7 +252,7 @@ For the first search, enumerate tuples of rational points by increasing size of 
 
 Each trial must receive time even if a previous trial has produced only intervals containing zero. For instance, at stage $t$ allow the first $t$ trials $t$ steps each. A trial that requires a finite amount of work will eventually finish. The same precaution applies to the search for a nonzero coefficient.
 
-[^rank]: A. Wiles, [The Birch and Swinnerton-Dyer Conjecture](https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf), pp. 1–2. Only the assertion about rank is used here.
+[^rank]: For the formulation see [A. Wiles, p. 2](https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf#page=2). In OpenAI, [*On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over* $\mathbb Q$](https://github.com/openai/math/blob/da599f2cecbc41da346df8a6f7af76ef37f27771/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf#page=2), 19 December 2026, Theorems 1.2 and 1.3 give $a\le b$ and $b\le a$ respectively. The formula for the leading coefficient is a separate assertion.
 
 [^height]: W. Stein, [The Birch and Swinnerton-Dyer Conjecture, a Computational Approach](https://wstein.org/books/bsd/bsd.pdf#page=9), pp. 3–5, on the canonical height and computable error bounds. For a point $P$ with reduced $x$-coordinate $u/v$, $v>0$, the height $h(P)=\log\max(|u|,v)$ differs from the canonical squared length by a computable bound $C$ independent of $P$. Thus $4^{-m}h(2^mP)$ approximates the squared length within $4^{-m}C$, taking $h(O)=0$. Lengths of sums give inner products by expanding the square.
 
@@ -363,13 +363,13 @@ This observer can infer $b\ge2$ at stage 0, since either smaller value would con
 
 The other observer has the rank at stage 3. The interval for $u_0$ still permits the analytic order zero. Stage 4 supplies the exclusion of small nonzero values. This observer can then certify the same last change at stage 1. Withholding the descent would leave both observers without an upper bound on rank under these rules.
 
-**If rank equality is available for every curve**, both dates of certification move to stage 1 in this example. More generally, for every rational elliptic curve the accumulating reports satisfy
+**With OpenAI's Theorem 1.1 available from the outset**, both dates of certification move to stage 1 in this example. More generally, for every rational elliptic curve the accumulating reports satisfy
 $$
 A_t\le a=b\le B_t
 $$
 once the upper report is present. Eventual attainment guarantees a meeting, and the first meeting certifies both numbers. Conversely, a guarantee for every rational elliptic curve of eventual contact gives $b\le a$ for every curve. A guarantee for every curve against a strict crossing gives $a\le b$ for every curve. Both guarantees are needed for rank equality.
 
-Equality supplies a stopping rule. The work required to reach it depends on the observations. For instance, give both observers rank equality at the outset and delay the positive interval for $u_2$ until stage 6. Keep every other release on schedule. By stage 3 both observers can prove the common value is two, using the points and descent. The upper report is still blank. Its first entry, and hence the first meeting, comes at stage 6.
+OpenAI uses this stopping rule to find the rank before computing a basis modulo torsion [in the proof of Corollary 16.9, pp. 892–893](https://github.com/openai/math/blob/da599f2cecbc41da346df8a6f7af76ef37f27771/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf#page=892). When we can stop depends on the observations. For instance, give both observers rank equality at the outset and delay the positive interval for $u_2$ until stage 6. Keep every other release on schedule. By stage 3 both observers can prove the common value is two, using the points and descent. The upper report is still blank. Its first entry, and hence the first meeting, comes at stage 6.
 
 The date of that meeting cannot be recovered from the final pair. The two schedules give the same curve, the same proof of equality and the same numbers. Recording the date when the pair first appeared preserves exactly the distinction between them.
 

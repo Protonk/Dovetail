@@ -1,12 +1,14 @@
 # Reading the release
 
-**External, pending independent verification.** The reading copy is [openai/math PR 10](https://github.com/openai/math/pull/10), commit [da599f2cecbc41da346df8a6f7af76ef37f27771](https://github.com/openai/math/tree/da599f2cecbc41da346df8a6f7af76ef37f27771). We inspected statements, selected arguments and Lean interfaces. No external proof was compiled or used in the Dovetail build.
+**External to the Dovetail checks.** The reading copy is [openai/math PR 10](https://github.com/openai/math/pull/10), commit [da599f2cecbc41da346df8a6f7af76ef37f27771](https://github.com/openai/math/tree/da599f2cecbc41da346df8a6f7af76ef37f27771). We inspected statements, selected arguments and Lean interfaces. No external proof was compiled or used in the Dovetail build.
 
 The supplied [alphaXiv PDF](https://www.alphaxiv.org/abs/2612.birch-and-swinnerton-dyer-rank-conjecture.pdf) and the Git rank PDF had identical bytes on acquisition, SHA-256 `3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465`. Both have **896 pages**. We have no authenticated copy of the 893-page version described in the invitation. The following crosswalk uses subject matter, without assuming a constant page offset. Printed and one-based PDF page numbers coincide at the cited locations.
 
 | What to look for | Pinned edition |
 |---|---|
+| Rank equality over the rationals | [OAIRANK@1] OpenAI, [Theorem 1.1](https://github.com/openai/math/blob/da599f2cecbc41da346df8a6f7af76ef37f27771/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf#page=1), 19 December 2026. Wiles gives the formulation [WILES@2] and distinguishes the leading-coefficient formula in Remark 1. |
 | From points, from vanishing | [OAIRANK@2] Theorems 1.2, 1.3. The two directions are stated separately. |
+| [Stopping at agreement](computing.md) | [OAIRANK@892] [Corollary 16.9](https://github.com/openai/math/blob/da599f2cecbc41da346df8a6f7af76ef37f27771/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf#page=892) and [OAIRANK@893] [Determining the rank](https://github.com/openai/math/blob/da599f2cecbc41da346df8a6f7af76ef37f27771/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf#page=893). The proof goes on to compute generators. |
 | Joint image and congruences, requested p.4 | [OAIRANK@3] Example 1.4 *Restricting to two curves*, last paragraph on p.3, translation and two bounds p.4 |
 | Two graphs of Frobenius, requested Example 1.4 | [OAIRANK@5] Example 1.5 and the evaluation map just below it |
 | The inequality used here | [OAIRANK@17] Theorem 2.8, [OAIRANK@21] proof of 1.2 and start of Proposition 3.1 |

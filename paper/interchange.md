@@ -178,6 +178,8 @@ For each twist below ask for a rational movement changing both ordinate requirem
 
 On 132697 the remaining question is precisely whether **79 sees a rational non-double**. We already have one at 379 and one at 47. The [search](../reports/one/plan.md) cannot certify a negative answer by exhaustion of its budget.
 
+With [OpenAI, Theorem 1.2, 19 December 2026](https://github.com/openai/math/blob/da599f2cecbc41da346df8a6f7af76ef37f27771/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf#page=2), the [nonzero quadratic coefficient](../reports/one/intervals.txt) bounds the rank by two. The [two independent classes at 17](which-ten.md#keep-all-five-local-curves) exhaust the dimension since there is no rational 2-torsion. The middle bit $D$ vanishes on both generators, hence on the entire rational image. Thus 79 sees only doubles and the exchange is impossible. The larger image from the 4-Selmer group still admits $011$.
+
 ## Can greater precision cost us another movement?
 
 On 118081 fix arbitrary positive integers $a,b$. Prescribe entire points modulo $47^a$ and $991^b$, including points near infinity. **The pair occurs on a single rational point if and only if its two reductions modulo the primes agree on being doubles.** Moreover the pair already fixes the rational class modulo doubles through $u,v$ above.

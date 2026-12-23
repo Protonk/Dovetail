@@ -223,7 +223,7 @@ $$
  t(2\lfloor\sqrt{B/C}\rfloor+1)^r\le N(B)
  \le t(2\lfloor\sqrt{B/c}\rfloor+1)^r .
 $$
-Take logs and divide by $\log B$. Both bounds tend to $r/2$. For $r=0$ the count is constant. Consequently the rank question of Birch and Swinnerton-Dyer asks, on every elliptic curve $E$ over the rationals, whether
+Take logs and divide by $\log B$. Both bounds tend to $r/2$. For $r=0$ the count is constant. Using the Birch and Swinnerton-Dyer rank equality from [OpenAI's preprint of 19 December 2026, Theorem 1.1](https://github.com/openai/math/blob/da599f2cecbc41da346df8a6f7af76ef37f27771/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf#page=1), we obtain for every elliptic curve $E$ over the rationals
 $$
  2\lim_{B\to\infty}\frac{\log N(B)}{\log B}
  =\operatorname{ord}_{s=1}L(E,s).
@@ -389,7 +389,7 @@ What could I have omitted from the calculation that would pay for the extra fact
 
 ## 12. What else comes in pairs?
 
-Here we introduce a hypothesis. [Wiles, Remark 1](https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf#page=2) describes a stronger conjecture than the rank assertion. Assume finiteness of the Tate–Shafarevich group $\mathcal X$ and the [leading-coefficient formula](https://www.wstein.org/books/bsd/bsd/node25.html). In rank two with analytic order two and trivial torsion the formula is
+Here we introduce a hypothesis. [Wiles, Remark 1](https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf#page=2) gives a further conjecture about the leading coefficient. Rank equality alone leaves it undetermined. Use [OpenAI's separate finiteness theorem](https://github.com/openai/math/blob/da599f2cecbc41da346df8a6f7af76ef37f27771/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf#page=1) for the Tate–Shafarevich group $\mathcal X$ and assume the [leading-coefficient formula](https://www.wstein.org/books/bsd/bsd/node25.html). In rank two with analytic order two and trivial torsion the formula is
 $$
  b=|\mathcal X|\cdot\operatorname{Reg}(E)\cdot\Omega\prod_p c_p,
  \qquad \frac bA=\frac{|\mathcal X|}{I^2}.
@@ -517,7 +517,7 @@ Try [`Client.Depth.receipts`](https://github.com/Protonk/Dovetail/blob/main/clie
 On the twist by 118081 withhold the higher descents. Predict the first loss of classes from these data.
 
 * The [complex calculation](https://github.com/Protonk/Dovetail/blob/main/reports/one/bounds.md) gives order two. For the two lower zeros one only needs two independent points and the [low-order theorem](https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf#page=4). The positive determinant in §7 supplies the points.
-* For this prediction assume rank equality to obtain rank two. Now §9 gives $I<8$ without using the later descent. Keep the two receipts 2 and 7. Keep the number of original classes, sixteen.
+* For this prediction use [OpenAI, Theorem 1.2](https://github.com/openai/math/blob/da599f2cecbc41da346df8a6f7af76ef37f27771/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf#page=2). The rank is at most the order, hence exactly two. Now §9 gives $I<8$ without using the later descent. Keep the two receipts 2 and 7. Keep the number of original classes, sixteen.
 * Assume finiteness and the leading-coefficient formula of §12. Take the gap and product intervals in §11 for $K,T$. Give the stranger only the numerical conditions of §14 and the two receipts.
 
 The date is eight. By the pairing and projection in §§12–13, predict that all sixteen classes lift through 4 and just the four rational ones lift through 8. By §15 the ratio $b/A$ is exactly 16 under our assumptions. Multiplying before rounding out, as in the last row of §11, predicts

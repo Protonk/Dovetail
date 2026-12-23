@@ -263,7 +263,7 @@ Our bound $2n$ suffices for absolute convergence here. Analytic continuation giv
 
 Equivalently it equates the dimensions of two spaces, the additive readings in §1 and the polynomials erased by $H_C$ in §4. Omitting finitely many Euler factors as in the Clay statement preserves $\rho$. At one each omitted good denominator is $\#C(\mathbb F_p)/p>0$ and each bad one is $1-a_p/p>0$. Use the full series for the signal and the size of a gap.
 
-The two dimension calculations can be made separately. Equating their answers is the arithmetic assertion. It gives no assignment of a particular polynomial to a particular rational direction.
+The two dimension calculations can be made separately. OpenAI presents a proof of rank equality in [Theorem 1.1 of its 19 December 2026 preprint](https://github.com/openai/math/blob/da599f2cecbc41da346df8a6f7af76ef37f27771/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf#page=1). Equality of dimensions assigns no particular polynomial to a particular rational direction.
 
 <!-- page -->
 
@@ -497,7 +497,7 @@ $$
 $$
 Read $P_1,P_2,R$ at 17 and 11 in §1. At 17 the first two give $A,B$ and $R$ gives zero. At 11 it gives 1. These three points are independent modulo torsion. Doubling the third preserves independence. Thus $P_1,P_2,D$ will do.
 
-**Admit one more result.** Take [OpenAI, Theorem 1.2, p.2](https://github.com/openai/math/blob/da599f2cecbc41da346df8a6f7af76ef37f27771/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf#page=2) as an external input. Three independent points modulo torsion force the first three Taylor coefficients of $L(E,1+z)$ to vanish. Applying it to $P_1,P_2,D$ gives $C_2=0$. Reflection gives agreement through pass four. Pass five has constant gap $K>8$. Remove this input and the calculations leave three and five as possible first failures.
+**Admit one more result.** Take only the direction from points to vanishing in [OpenAI, Theorem 1.2, p.2](https://github.com/openai/math/blob/da599f2cecbc41da346df8a6f7af76ef37f27771/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf#page=2) as an external input. Three independent points modulo torsion force the first three Taylor coefficients of $L(E,1+z)$ to vanish. Applying it to $P_1,P_2,D$ gives $C_2=0$. Reflection gives agreement through pass four. Pass five has constant gap $K>8$. Remove this input and the calculations leave three and five as possible first failures.
 
 **Give me the rational point.** Independently, the fourth direction and the [rank cap](https://github.com/Protonk/Dovetail/blob/main/notes/charles.md) give rank exactly four. So the four points in §1 generate a subgroup of finite index. Given $P$, enumerate integer tuples in increasing sum of absolute values until
 $$

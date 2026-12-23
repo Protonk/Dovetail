@@ -69,14 +69,14 @@ $$
 $$
 The date may depend on $E$. Equality gives a witness by taking the later attainment date. Conversely an agreement that lasts through that later date, or occurs after it, gives equal true values. The Lean variables stand for the family of streams and two numbers. The arithmetic interpretation is external.
 
-A useful way to attack the assertion is to split it as in [Chase](../Dovetail/Chase.lean).
+OpenAI presents the rank proof in [the preprint of 19 December 2026, Theorem 1.1](https://github.com/openai/math/blob/da599f2cecbc41da346df8a6f7af76ef37f27771/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf#page=1). The two directions in [Theorems 1.2 and 1.3](https://github.com/openai/math/blob/da599f2cecbc41da346df8a6f7af76ef37f27771/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf#page=2) have distinct effects on the searches. Theorem 1.2 gives $a\le b$, excluding a crossing. Theorem 1.3 gives $b\le a$, guaranteeing contact. [Chase](../Dovetail/Chase.lean) proves the following equivalences for reports.
 
 Duty | Why it matters | Control if left out
 ---|---|---
 For every input, eventually $B_t\le A_t$ | Equivalent to $b\le a$ | Constant $(0,1)$ never reaches contact. A rule about every meeting holds vacuously.
 For every input and every date, $A_t\le B_t$ | Equivalent to $a\le b$ | A jump from $(0,1)$ to $(2,1)$ reaches contact without equality. A later crossing can also undo a meeting.
 
-Together these imply that first contact is equality and every subsequent pair agrees with it. Either duty alone is insufficient. These controls are stream examples. In signed terms the duties are $D\ge0$ and $D\le0$ on every input. Assuming a zero upper bound at the outset would spend one of the two inequalities we seek.
+Together these imply that first contact is equality and every subsequent pair agrees with it. Either duty alone is insufficient. These controls are stream examples. In signed terms the duties are $D\ge0$ and $D\le0$ on every input. Using a zero upper bound at the outset already uses the first of OpenAI's inequalities.
 
 ## What a certificate would have to supply
 
@@ -90,6 +90,6 @@ Fix the effective searches and their timetable. On all valid equations, three **
 
 Each direction uses only the supplied procedure and ordinary computation. Reject singular equations first. A guessed difference above the truth makes the last procedure run forever. A smaller guess might be skipped entirely or stop the search too soon. Moreover [a rival matching a finite transcript](small.md#odd-prime-reader) may have a different equation. The transcript obstruction leaves algorithms using the whole equation untouched.
 
-Merely deciding whether the numbers are equal need supply neither number. If rank BSD holds, a constant yes decides that bit and the first-contact algorithm separately computes both.
+Merely deciding whether the numbers are equal need supply neither number. With rank equality available, a constant yes decides that bit and the first-contact algorithm separately computes both. See [OpenAI, proof of Corollary 16.9, pp. 892–893](https://github.com/openai/math/blob/da599f2cecbc41da346df8a6f7af76ef37f27771/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf#page=892) for the terminating search with height determinants and derivatives.
 
-Truth in the standard integers, a finite object a reader can check today and a proof in a specified formal theory carry different requirements. [The arithmetic presentation](arithmetic.md#what-logic-this-buys) makes the metatheory explicit. The equivalence above changes the form of the target. It supplies no proof of either missing universal inequality.
+Truth in the standard integers, a finite object a reader can check today and a proof in a specified formal theory carry different requirements. [The arithmetic presentation](arithmetic.md#what-logic-this-buys) makes the metatheory explicit. The equivalence above is a result about reports. The [arithmetic proof](../teaching/reading.md) remains external to the local checks.

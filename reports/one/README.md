@@ -6,7 +6,9 @@
 
 It would suffice for the coefficient to force **even one of the sixteen classes to fail to lift at some finite stage**. We can prove the whole implication from that failure to a particular prime. We can also rule out requiring the failure at the first stage. On two curves the complex coefficient is positive, rational points fill 17, and all sixteen classes lift through 4.
 
-The analytic implication is open. A failure at some finite stage would give more than the original question requires.
+The calculations below use only the original inputs. A failure at some finite stage would give more than the original question requires.
+
+**23 December 2026.** With [OpenAI's rank proof of 19 December, Theorem 1.2](https://github.com/openai/math/blob/da599f2cecbc41da346df8a6f7af76ef37f27771/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf#page=2), $b_2(d)\ne0$ bounds the rank by two. Filling 17 forces rank at least two, so the rational image maps bijectively to the four classes at 17. The two witnesses therefore determine the rule on every rational point. The separate [finiteness theorem](https://github.com/openai/math/blob/da599f2cecbc41da346df8a6f7af76ef37f27771/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf#page=1) gives eventual failure of a lift by the criterion below. The two positive examples still disprove failure at the first lift.
 
 ## A single test
 
@@ -43,13 +45,13 @@ Here $b_2=L''(E^d,1)/2$ at the centre of the full complex $L$-function. The two 
 
 Both twisting factors are prime. On **each** curve the entire first pairing vanishes, as verified on a basis and then by [all 210 ordered pairs](../../experiments/one_pair.py) of distinct nonzero representatives. Every class in $W$ is the image of a 4-Selmer class. In particular, the classes of $U$ and $U+V$ still pass. We have disproved the implication from the analytic and rational hypotheses to the existence of a prime seeing only doubles **on the image of the 4-Selmer group**.
 
-The last column concerns the rational points. On 118081 the two exhibited masks 8 and 9 fill 17 and both give 0 at 5. Thus only the rule $c=0$ is possible. On 132697 the masks 3 and 9 force the candidate $c=a$. Either there is exactly the indicated prime or there is no such prime. We do not know which on either curve. Both rational ranks lie between two and four.
+The last column concerns the rational points. On 118081 the two exhibited masks 8 and 9 fill 17 and both give 0 at 5. Thus only the rule $c=0$ is possible. On 132697 the masks 3 and 9 force the candidate $c=a$. The points and first pairing alone give ranks between two and four. With Theorem 1.2 the indicated primes are conclusive. On 118081 the [later descent](../keep47/README.md) also gives rank two independently.
 
 ### Keep all five local curves
 
 Compare 118081 and 341929. At $17,5,47,113,227$ the square signs of each twist factor are $+,+,+,+,-$. Their ratios are local squares, and the local identifications preserve the labeled bits. On both curves the same masks 8 and 9 are rational, the same two replies fill 17, and the 4-Selmer images inside $W$ are the same sixteen classes.
 
-On 341929 we can also exhibit $U$ and $V$. Thus all sixteen are rational. The [point representing $U$](pair.txt) alone is a non-double at all four test primes and is a double at 17. There is no complex order claim on 341929. This comparison holds the observed local curves, the two lifts and the first Selmer lifting result fixed while showing why those facts allow a third direction.
+On 341929 we can also exhibit $U$ and $V$. Thus all sixteen are rational. The [point representing $U$](pair.txt) alone is a non-double at all four test primes and is a double at 17. We used no complex estimate on 341929. With OpenAI's Theorem 1.1 the rank gives order four. This comparison holds the observed local curves, the two lifts and the first Selmer lifting result fixed while showing why those facts allow a third direction.
 
 On a second rank-four example, 23689, four integral points already suffice. The [quadratic interval](intervals.txt) is $[-0.001884,0.001878]$. It includes zero. Neither rank-four example supplies a counterexample to the original implication.
 
@@ -91,7 +93,7 @@ For these curves, with 17 filled, the following three conditions are equivalent.
 
 The claim proves the first two equivalent. For the third, the Kummer sequences identify $W_n/R_d$ with $2^{n-1}\mathrm{Sha}[2^n]$ inside $\mathrm{Sha}[2]$. If a decrease occurs, this quotient becomes zero, so the 2-primary group has bounded exponent and is finite by finiteness at each level. Conversely finiteness kills the quotient eventually and rank two gives the decrease. If the first form is zero and the rank is two, already $2\mathrm{Sha}[4]=\mathrm{Sha}[2]$ has dimension two. In particular $\mathrm{Sha}[4]$ contains two independent cyclic groups of order four.
 
-**What remains open.** Nonvanishing of $b_2$ forcing a finite decrease would suffice. It would prove a rank bound and a finiteness result together. The four-prime conclusion only asks that $R_d$ miss $U$ and $U+V$. It could still hold in a three-dimensional rational space containing $V$, or in rank two with divisible classes in $\mathrm{Sha}$. The sign calculation proves no implication from a complex coefficient to a later pairing. On Stein all sixteen classes already come from points, so every pairing here vanishes. Forcing any decrease from $b_2\ne0$ would settle the [unresolved quadratic coefficient](../../paper/which-ten.md#the-next-two-coefficients) on that equation.
+**What the pairing alone leaves open.** Nonvanishing of $b_2$ forcing a finite decrease would suffice. It would prove a rank bound and a finiteness result together. The four-prime conclusion only asks that $R_d$ miss $U$ and $U+V$. It could still hold in a three-dimensional rational space containing $V$, or in rank two with divisible classes in $\mathrm{Sha}$. The sign calculation proves no implication from a complex coefficient to a later pairing. On Stein all sixteen classes already come from points, so every pairing here vanishes. Forcing any decrease from $b_2\ne0$ would settle the [quadratic coefficient left unresolved numerically](../../paper/which-ten.md#the-next-two-coefficients) on that equation.
 
 ## Replay
 

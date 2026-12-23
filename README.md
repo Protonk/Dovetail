@@ -2,6 +2,8 @@
 
 Two people are working on the Birch and Swinnerton-Dyer rank problem. Alice raises a lower bound on the rank of an elliptic curve. Bob lowers an upper bound on the order of vanishing of its $L$-function at $s=1$. **[When can they date the last change of both numbers?](notes/finality.md)**
 
+With [OpenAI's 19 December 2026 proof of rank equality](https://github.com/openai/math/blob/da599f2cecbc41da346df8a6f7af76ef37f27771/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf#page=1) available, they can stop at the [first agreement](notes/finality.md#return-to-clay).
+
 [**When May I Stop?**](paper/when-may-i-stop.pdf) introduces the question through four experiments in mathematical observation. It starts with a rotating strip and ends with two ways to certify the same date on an elliptic curve. [Manuscript](paper/when-may-i-stop.md)
 
 ## The papers
