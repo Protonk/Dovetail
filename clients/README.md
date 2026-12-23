@@ -2,6 +2,8 @@
 
 [Three independent paper clients](../paper/README.md#two-readings) · [Join their proofs](Client/Join.lean) · [Check the area conversion in Rocq](Split.v) · [Try a surviving vector](Client/ActiveRows.lean)
 
+[Take it taut?](../reports/seam/card.md) [SeamJoin](Client/SeamJoin.lean) guarantees two first-contact bounds from local movements in a table. [SeamLog](SeamLog.v) supplies the natural logarithm for the [exact Rocq dates](../Dovetail/Connections.md#seam_calendar).
+
 [Can you give it back?](../reports/again/card.md) [AgainJoin](Client/AgainJoin.lean) dates the last guaranteed answer after clearing the probe denominators. [ReturnVisit](ReturnVisit.v) proves in Rocq that a common permitted reading gives exactly the relation of equality in the clerk's drawer and checks what happens on a change of contract.
 
 [Have we reached the same place?](../reports/near/card.md) [Runge](Client/Runge.lean) applies one location theorem to two score rows. [Packet](Client/Packet.lean) computes the contests from integer node products. [LastReading](LastReading.v) rules out every late return after changing one point. [NearJoin](Client/NearJoin.lean) combines the [four papers](../paper/README.md#have-we-reached-the-same-place) to send one bit with a string. The caller supplies a bound on the present reading.

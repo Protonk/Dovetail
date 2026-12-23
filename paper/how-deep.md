@@ -1996,6 +1996,106 @@ The three prices in matches per thirty-six are twelve with the separate checks, 
 
 <!-- page -->
 
+## 44. How many floors shall I order?
+
+I have been quoted two prices for the same tower. The builder charges by the floor. He promises to catch every traveller, wherever she starts on the circle. She arrives at $x$ on floor one, then at $\{x+jz\}$ on floor $j+1$, in turns. His vane covers $[1-e,1)$. On the second estimate it covers $(1-e,1)$.
+
+Take neighbouring fractions $p/a<r/b$ with positive denominators and $ar-bp=1$. Ask for $0<d=r-bz<e=az-p<1$. Put $N=a+b$. You may try $2/7,7/24$ with any $9/31<z<7/24$.
+
+Buy $N$ floors. Of the first $N$ readings choose the least $u$, at index $i$. If $i<a$, go to $i+b$. Otherwise go to $i-a$. You are still in the building. The new reading $v$ is the old one diminished by $g=d$ in the first case and $g=e$ in the second, with a turn added if necessary.[^seam_cover]
+
+$$
+\begin{gathered}
+\forall u,v,g\in\mathbb R,\quad
+(0<g\land0\le u\land u\le v\land(v=u-g\lor v=u-g+1))\\
+\Rightarrow(1-g\le v\land(v=1-g\iff u=0))
+\end{gathered}
+$$
+
+The first estimate is enough. Only $i\ge a$ with $u=0$ can give the second builder trouble. In that case send her on to index $i+b$. She reads $1-d$, strictly inside. At most $b$ more floors will do.
+
+Can either builder be beaten down?
+
+[^seam_cover]: For the stated neighbours, if no strict hit occurs in the first $a+b$ observations, the start is $-iz$ modulo one for some $a\le i<a+b$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#seam_cover) · [Which Ten? p.124](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#25-which-twenty-four) · [Other End p.53](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#37-how-much-of-the-tower-got-wet) · [String p.38](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#would-a-lift-help)
+
+<!-- page -->
+
+## Take the top floor off
+
+Stand on the circle at zero. Put down marks at $\{jz\}$ for $0\le j<N$. The indices in circular order are obtained by adding $a$ modulo $N$. Indeed $a,b$ have no common factor by the determinant. The first $b$ indices in **numerical** order send us forward by $e$ each, the other $a$ by $d$. Since $be+ad=1$ this tour goes round just once.
+
+The mark numbered $N-1$ has an incoming gap $e$ and an outgoing gap $d$. Remove it. Where can I slide the vane so that the remaining floors all miss?
+
+Put the excluded right edge $d/2$ of a turn beyond the absent mark. Write $x$ for that small advance.[^seam_sharp]
+
+$$
+\begin{gathered}
+\forall d,e,x\in\mathbb R,\quad
+(0<d\land d<e\land2x=d)\\
+\Rightarrow(0<x\land x<e\land e<e+d-x)
+\end{gathered}
+$$
+
+The absent mark is well inside the vane. Its predecessor is $e+x$ behind the right edge. Its successor is $d-x$ beyond it. Even with the left edge included, the entire vane fits inside the joined gap. Put the vane back in its old place by starting the traveller at $-(N-1)z-d/2$ modulo one.
+
+She first touches on floor $N$. If you dislike balancing a vane on a point, here is a whole open interval of choices of length $d$ for the same bill. On the second estimate I shall have to be much more careful.
+
+[^seam_sharp]: Under the same hypotheses, the start $-(a+b-1)z-d/2$ first meets the left-closed strip on observation $a+b$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#seam_sharp) · [Which Ten? p.125](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#the-slip-already-in-the-drawer) · [Other End p.54](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#keep-the-little-interval-still) · [String p.39](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#a-receipt-for-a-single-pin)
+
+<!-- page -->
+
+## Buy them one at a time
+
+An open vane of width $e$ can still fit in each of the $b$ gaps of size $e$, with both edges on the marks. Name such a gap by its left index $k$, where $0\le k<b$. Its right index is $i=k+a$. To put that edge at zero start at $-iz$.
+
+The first builder catches this traveller on floor $k+1$. His is the only marked point in the half-open vane. The second has yet to catch her.
+
+![One of the long gaps. The next mark for this gap comes a full turn of the index list after its left neighbour.](seam-split.svg){width=96%}
+
+Since $Nz=p+r+e-d$, mark $N+k$ enters this gap $e-d$ past its left end.[^seam_two_dates]
+
+$$
+\begin{gathered}
+\forall e,d\in\mathbb R,\quad(0<d\land d<e)\Rightarrow\\
+(0<e-d\land e-d<e\land(e-d)+d=e)
+\end{gathered}
+$$
+
+The new marks enter different gaps in order of purchase. None can do the work of another. The second receipt therefore reads $N+k+1=i+b+1$. Choose $k=b-1$ to make the second builder put in his last floor.
+
+How much was the edge worth? The taller building costs $b$ extra floors. Each traveller who had to wait at all for her **first** meeting waited $N$ extra floors. The builder and the traveller have both kept good accounts.
+
+[^seam_two_dates]: At a start $-iz$ modulo one with $a\le i<a+b$, the first inclusive and strict hits are observations $i-a+1$ and $i+b+1$ respectively. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#seam_two_dates) · [Which Ten? p.126](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#the-two-dates-on-each-complaint) · [Other End p.55](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#start-with-the-dry-part) · [String p.40](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#lay-the-string-along-the-gap)
+
+<!-- page -->
+
+## The floor on which you got the bill
+
+Let $z=2-1/\log_2(3/2)$. The comparisons $3^{53}>2^{84}$ and $3^{41}<2^{65}$ give $9/31<z<7/24$. Use the neighbours $2/7,7/24$. The two prices for catching everyone are exactly 31 and 55.[^seam_deadlines]
+
+I can send you the fraction caught to any number of places, or exactly, using ordinary length round the starting circle. From floor 31 on the answer is one on both estimates. Ask instead for the head count of starts still waiting on the second estimate after $n$ floors.
+
+$$
+\begin{gathered}
+\forall n,i\in\mathbb Z,\quad
+(31\le n\land n\le55\land7\le i\land i<31)\Rightarrow\\
+(7\le n-24\land n-24\le31\land\\
+(n\le i+24\iff n-24\le i)\land31-(n-24)=55-n)
+\end{gathered}
+$$
+
+Twenty-four, twenty-three, down to one, then none. Every extra floor saved a traveller. None improved the fraction.
+
+Suppose the only messages are the exact fractions each evening. I know the step and width from the start. The builder has sealed his choice of edge and opens the envelope on evening sixty. When can I certify that everyone **has** been caught?
+
+On evening fifty-five, even with the envelope shut. If he shows me the left-closed vane on evening sixty I can then date completion to thirty-one. If he had shown it on the first evening I could have priced the whole building then. I should still have had to wait for the traveller on the last floor.
+
+Take one inequality off the order. At $z=9/31$ the two gaps agree, $e=d=1/31$. The first thirty-one marks form a regular polygon. The fraction caught is still one. Start at zero. The open vane fits exactly between the last mark in circular order and zero. The whole polygon repeats. How many floors would you order now?
+
+[^seam_deadlines]: Under the stated hypotheses every start is caught within $n$ observations precisely for $n\ge a+b$ with the left end included and $n\ge a+2b$ with it excluded. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#seam_deadlines) · [Which Ten? p.127](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#did-eve-ever-join-the-queue) · [Other End p.56](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#what-comes-with-the-measurement) · [String p.37](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#19-will-you-take-it-taut)
+
+<!-- page -->
+
 ## What to keep with the paper
 
 **Give someone one page.** For the drawing give the first page with its grid. For the envelope give §14 with [`depth.py`](https://github.com/Protonk/Dovetail/blob/main/experiments/depth.py). Ask the reader to set you a question whose answer they can test. [Tess and Rowan](https://github.com/Protonk/Dovetail/blob/main/reports/sol-19/README.md) asked the questions in §§1 and 15. Rowan pointed out that a copy of our table giving the index of $K,4T$ would defeat the exercise even if we covered the answer for $K,T$.

@@ -1669,6 +1669,102 @@ At either station, an equal count and a shared allowed probe reading with the sa
 
 On every day from five onward the pins indexed by $1$ and $t-1$ are distinct, have equal counts at station $88-6t$ for $t=0,1$, and allow the same midpoint despite opposite labels.
 
+## seam_basis
+
+[Statement and proof in Rocq](Seam.v#L47) · [Use on p.124](../paper/which-ten.md#25-which-twenty-four)
+
+If $ar-bp=1$, every integral pair $(h,l)$ is $u(a,p)+v(b,r)$ for integers $u,v$.
+
+## seam_lattice
+
+[Statement and proof in Rocq](Seam.v#L56) · [Use on p.125](../paper/which-ten.md#the-slip-already-in-the-drawer)
+
+For $ar-bp=1$, positive denominators and $0<d=r-bz<e=az-p<1$, the only integer pairs with $-a-b<h<b$ and $-e\le hz-l<d$ are $(-a,-p)$ and $(0,0)$.
+
+## seam_difference
+
+[Statement and proof in Rocq](Seam.v#L219) · [Use on p.126](../paper/which-ten.md#the-two-dates-on-each-complaint)
+
+Under these strip hypotheses, through $n$ observations the two verdicts differ exactly at starts $-iz$ modulo one with $a\le i<a+b$ and $i-a<n\le i+b$.
+
+## seam_forward
+
+[Statement and proof in Rocq](Seam.v#L260) · [Use on p.127](../paper/which-ten.md#did-eve-ever-join-the-queue)
+
+For an irrational step and the stated strip, the two tests agree at every visit from every positive forward multiple of the step.
+
+## seam_cost
+
+[Statement and proof in Rocq](Seam.v#L384) · [Use on p.53](../paper/start-at-the-other-end.md#37-how-much-of-the-tower-got-wet)
+
+If a count $t$ satisfies $qw\le v+t$, the strict budget $v<qw$ forces a positive count.
+
+## seam_clock
+
+[Statement and proof in Rocq](Seam.v#L377) · [Use on p.54](../paper/start-at-the-other-end.md#keep-the-little-interval-still)
+
+For $z=2-\log 2/(\log 3-\log 2)$ the pairs $(7,2),(24,7)$ have determinant one in the stated order and $0<7-24z<7z-2<1$.
+
+## seam_width
+
+[Statement and proof in Rocq](Seam.v#L388) · [Use on p.55](../paper/start-at-the-other-end.md#start-with-the-dry-part)
+
+A nonnegative missed length equal to the larger of zero and $g-e$ vanishes exactly for $g\le e$.
+
+## seam_finite
+
+[Statement and proof in Rocq](Seam.v#L400) · [Use on p.56](../paper/start-at-the-other-end.md#what-comes-with-the-measurement)
+
+For a finite list of cells of widths at least $h>0$, total missed width strictly below $h$ rules out every missed cell.
+
+## seam_cover
+
+[Statement and proof in Rocq](Seam.v#L124) · [Use on p.66](../paper/how-deep.md#44-how-many-floors-shall-i-order)
+
+For the stated neighbours, if no strict hit occurs in the first $a+b$ observations, the start is $-iz$ modulo one for some $a\le i<a+b$.
+
+## seam_sharp
+
+[Statement and proof in Rocq](Seam.v#L177) · [Use on p.67](../paper/how-deep.md#take-the-top-floor-off)
+
+Under the same hypotheses, the start $-(a+b-1)z-d/2$ first meets the left-closed strip on observation $a+b$.
+
+## seam_two_dates
+
+[Statement and proof in Rocq](Seam.v#L149) · [Use on p.68](../paper/how-deep.md#buy-them-one-at-a-time)
+
+At a start $-iz$ modulo one with $a\le i<a+b$, the first inclusive and strict hits are observations $i-a+1$ and $i+b+1$ respectively.
+
+## seam_deadlines
+
+[Statement and proof in Rocq](Seam.v#L192) · [Use on p.69](../paper/how-deep.md#the-floor-on-which-you-got-the-bill)
+
+Under the stated hypotheses every start is caught within $n$ observations precisely for $n\ge a+b$ with the left end included and $n\ge a+2b$ with it excluded.
+
+## seam_string
+
+[Statement and proof in Rocq](Seam.v#L294) · [Use on p.37](../paper/lift-the-string.md#19-will-you-take-it-taut)
+
+For $0<e<1$, the two strip tests at observation $j+1$ agree with testing the paper distance $10-e-\{x+jz\}$ against nine with the corresponding inequalities.
+
+## seam_fold
+
+[Statement and proof in Rocq](Seam.v#L420) · [Use on p.38](../paper/lift-the-string.md#would-a-lift-help)
+
+If the radial and vertical displacements lie between zero and $30/256$, $96/512$ respectively, their squared lengths sum to less than one.
+
+## seam_named
+
+[Statement and proof in Rocq](Seam.v#L440) · [Use on p.39](../paper/lift-the-string.md#a-receipt-for-a-single-pin)
+
+For the stated step, the pin started at $-30z$ first permits contact at 24 and first permits slack at 55.
+
+## seam_calendar
+
+[Statement and proof in Rocq](Seam.v#L504) · [Use on p.40](../paper/lift-the-string.md#lay-the-string-along-the-gap)
+
+Counting the initial placement, the two deadlines over all starts are 31 and 55. Moving $-30z$ back or forward by $0<t<d$ gives both tests first dates 31 or 24 respectively.
+
 ## Use the proofs
 
 Use Rocq 9.3.0 with its standard library. In a local file import the module and try a new interval.
@@ -1709,6 +1805,6 @@ Check printing_pairs.
 Check printing_separates.
 ~~~
 
-Run `./scripts/connections --use myfile.v` from the root. The script compiles in a temporary directory. The clients [ThreeVisits](../clients/ThreeVisits.v), [HalfStep](../clients/HalfStep.v), [Carry](../clients/Carry.v), [Listen](../clients/Listen.v), [Album](../clients/Album.v), [Printing](../clients/Printing.v) and [SevenSlips](../clients/SevenSlips.v) are checked even without your file. The integer results are closed under the global context. The real results use the standard library's classical Dedekind reals. The audit reports dependent functional extensionality and `sig_forall_dec`. No experiment uses a decision procedure for equality of real numbers.
+Run `./scripts/connections --use myfile.v` from the root. The script compiles in a temporary directory. The clients [ThreeVisits](../clients/ThreeVisits.v), [HalfStep](../clients/HalfStep.v), [Carry](../clients/Carry.v), [Listen](../clients/Listen.v), [Album](../clients/Album.v), [Printing](../clients/Printing.v) and [SevenSlips](../clients/SevenSlips.v) are checked even without your file. The integer results are closed under the global context. The real results use the standard library's classical Dedekind reals. The audit reports dependent functional extensionality and `sig_forall_dec`. The [natural logarithm client](../clients/SeamLog.v) is audited separately. Stdlib’s construction also uses `sig_not_dec` and `Classical_Prop.classic`. The [rotation proofs](Seam.v) take the logarithm laws explicitly. The [finite experiment](../experiments/seam.py) resolves each comparison by integer arithmetic.
 
 For Lean run `lake build Client.Connections`. [Import the operations](Connections.lean) or change [the offer and the requested measurement](../clients/Client/Connections.lean). Lean uses exact integer units. The two systems check separate proofs. We compare the operations by hand and on common examples. Neither kernel verifies the translation into the other or the English. The source of the local periods, the height law, the numerical bounds and the analytic gap equation remains visible in the [ledger](../CLAIMS.md).

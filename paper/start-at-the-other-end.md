@@ -1613,6 +1613,102 @@ One last alteration. Give each new observer the fourth slip with its position, a
 
 <!-- page -->
 
+## 37. How much of the tower got wet?
+
+A drop of water goes round the tower. At every storey it advances the same irrational fraction of a turn. A vane occupies the same arc on every floor. I know what fraction of the floor it occupies. Can I promise **this drop** a meeting with the vane before it comes out at the bottom?
+
+Here is one way to buy a promise. On a circle of length one let $w$ be the integral of the indicator of the wet part. Keep its pointwise total variation $v$, counting whatever values you actually assign to the ends. For a single proper arc of positive length I can use two. For a union of $k$ such arcs I can use $2k$.
+
+Pay attention to the number of floors. At a denominator $q$ of a continued fraction convergent of the step, Denjoy–Koksma bounds the error in the count $t$ of meetings by $v$ on either side of $qw$, for every starting point. I am borrowing this theorem from Herman, theorem 3.1, p.73. I need only the lower estimate.[^seam_cost]
+
+$$
+\forall q,w,v,t\in\mathbb R,\quad
+(qw\le v+t\land v<qw)\Rightarrow0<t
+$$
+
+The carpenter may choose where to start the drop after inspecting every vane. The bill is still good.
+
+There are two ways I can do better with a particular tower. I can save floors by inspecting the positions of the vanes. I can sometimes dispense with the estimate altogether by asking the carpenter **which edge he planed away**.
+
+[^seam_cost]: If a count $t$ satisfies $qw\le v+t$, the strict budget $v<qw$ forces a positive count. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#seam_cost) · [Which Ten? p.124](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#25-which-twenty-four) · [How Deep? p.67](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#take-the-top-floor-off) · [String p.37](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#19-will-you-take-it-taut)
+
+<!-- page -->
+
+## Keep the little interval still
+
+Take the scale on which *Landfall* counts halving reports. In There and Back Again, §12, the new opening is either $9/8$ or $3/4$ times the old one. Put $\theta=\log_2(3/2)$. Divide the change in logarithm to base two by $\theta$. The two answers are $z=2-1/\theta$ and $z-1$. Either gives the same turn.
+
+In the book the opening under investigation stays put while further reports cut up the possible openings. The cut from report seven leaves a shaded interval $[1-e,1)$ with $e=7z-2$. Twenty-four consecutive columns carry the same strokes.
+
+Here I bolt a vane over that interval and **move the opening**. The drop arrives at floor one at $x$, then at $\{x+z\}$, then at $\{x+2z\}$ and so on. The second carpenter leaves the very first point of the interval dry. He has the same width, the same variation and the same step.
+
+Check $3^{53}>2^{84}$ and $3^{41}<2^{65}$ to put $\theta$ between $31/53$ and $24/41$. Thus $9/31<z<7/24$. Irrationality follows by comparing powers of two and three.[^seam_clock]
+
+$$
+\begin{gathered}
+\forall z,e,d\in\mathbb R,\quad
+(9<31z\land24z<7\land e=7z-2\land d=7-24z)\\
+\Rightarrow(0<d\land d<e\land e<1\land24e+7d=1)
+\end{gathered}
+$$
+
+What would the variation estimate have cost me? Check $3^{359}>2^{569}$ and $3^{306}<2^{485}$. This puts $z$ between $61/210$ and $52/179$. The continued fraction begins $[0;3,2,3,1,5]$. The convergent denominators are $1,3,7,24,31,179$ so far. Since $31e<2<179e$, the first of these to pay my bill is 179.
+
+I have two sizes of gap which will exactly fill a circle. I have yet to show you the gaps.
+
+[^seam_clock]: For $z=2-\log 2/(\log 3-\log 2)$ the pairs $(7,2),(24,7)$ have determinant one in the stated order and $0<7-24z<7z-2<1$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#seam_clock) · [Which Ten? p.125](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#the-slip-already-in-the-drawer) · [How Deep? p.68](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#buy-them-one-at-a-time) · [String p.38](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#would-a-lift-help)
+
+<!-- page -->
+
+## Start with the dry part
+
+Place marks $\{jz\}$ for $0\le j<31$. Go from index to index by adding seven modulo thirty-one. The move advances the mark by $e$ if $j<24$, by $d$ otherwise. This visits every index once. The positive advances add to one turn, so we have walked the marks in order.
+
+Slide the vane instead of the marks. In a gap of length $g$ the positions in which a vane of width $e$ can miss both ends have length $y=\max(0,g-e)$.[^seam_width]
+
+$$
+\begin{gathered}
+\forall g,e,y\in\mathbb R,\quad
+(0\le y\land g-e\le y\land(y=0\lor y=g-e))\\
+\Rightarrow((y=0\iff g\le e)\land(0<y\iff e<g))
+\end{gathered}
+$$
+
+Remove mark 30. Its neighbours are 23 and 6. There is now one gap of length $e+d$. Both carpenters report dry length $d$ after thirty floors. Put the mark back. Both now report zero.
+
+Will you let me send the drop down?
+
+If both ends of the vane are open I can lodge it exactly between two successive marks in twenty-four ways. If it owns its first point I cannot do it once. Each new mark $31+j$, for $0\le j<24$, goes $e-d$ beyond mark $j$. Each removes just one of the twenty-four difficulties.
+
+For **every** number of floors the two reports of dry length agree. Up to any finite floor only finitely many positions can be affected by the plane.
+
+[^seam_width]: A nonnegative missed length equal to the larger of zero and $g-e$ vanishes exactly for $g\le e$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#seam_width) · [Which Ten? p.126](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#the-two-dates-on-each-complaint) · [How Deep? p.69](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#the-floor-on-which-you-got-the-bill) · [String p.39](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#a-receipt-for-a-single-pin)
+
+<!-- page -->
+
+## What comes with the measurement?
+
+Cut the starting circle at every translated end for a fixed number of floors. If every vane owns its left end and gives up its right, the verdict on a cut belongs to the cell immediately following it. Supply a lower bound $h>0$ on these cell widths and a certified wet fraction $c>1-h$. A missed cell of width $w$ would cost too much.[^seam_finite]
+
+$$
+\forall c,h,w\in\mathbb R,\quad
+(h\le w\land1-h<c)\Rightarrow1<c+w
+$$
+
+At equality one whole cell can escape. Two half circles on one floor, one wet and one dry, will do. Open the wet intervals at both ends and even a wet fraction of one can leave the carpenter his choice of twenty-four dry starts.
+
+![The horizontal trip runs on a joint. The missing lines are exaggerated. The shaded interiors stay put when the joints are removed.](seam-board.svg){width=96%}
+
+Try a square torus. Humbert, Privat and Trélat colour each little **closed** square independently with probability $p$. For fixed travel time greater than zero, the infimum over unit speed straight rays of the fraction of time in colour converges in probability to $p$ as the mesh shrinks (theorem 2, pp.435–436). Even a ray chosen after seeing the board is covered by the bound.
+
+Erase the grid lines. The area of every board survives exactly. A ray running along a joint can now stay dry forever.
+
+I would like the carpenter's drawing back with the measurement. Did he give me the lines?
+
+[^seam_finite]: For a finite list of cells of widths at least $h>0$, total missed width strictly below $h$ rules out every missed cell. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#seam_finite) · [Which Ten? p.127](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#did-eve-ever-join-the-queue) · [How Deep? p.66](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#44-how-many-floors-shall-i-order) · [String p.40](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#lay-the-string-along-the-gap)
+
+<!-- page -->
+
 ## What to keep with the sheets
 
 **For the hand calculation.** The [first replay](https://github.com/Protonk/Dovetail/blob/main/paper/other-end-first.txt) includes the twelve rational visits reduced at four primes and the four finite signals. In the [program](https://github.com/Protonk/Dovetail/blob/main/experiments/other_end.py), `pair` takes a list of positions and weights, a pass and a position. The two answers are fractions. Try the shifted signal on page five. First ask for the two changes beginning at zero. Then give both observers the earlier position too.

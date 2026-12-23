@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="164" viewBox="0 0 720 164" role="img" aria-labelledby="title desc">
+<title id="title">Taut, short and slack</title><desc id="desc">The three distances are nine, ten minus e and nine minus e plus d. A break skips the middle of the scale.</desc>
+<g fill="#192f44" font-family="Helvetica, Arial, sans-serif" font-size="18">
+<rect width="720" height="164" fill="white"/>
+<text x="5" y="33" text-anchor="start" fill="#192f44" font-size="18">Visit 24</text>
+<text x="115" y="33" text-anchor="start" fill="#192f44" font-size="18">9</text>
+<polyline points="242,27 473,27" fill="none" stroke="#b3c3cb" stroke-width="2"/>
+<polyline points="499,27 705,27" fill="none" stroke="#b3c3cb" stroke-width="2"/>
+<polyline points="479,33 485,21" fill="none" stroke="#192f44" stroke-width="1.5"/>
+<polyline points="488,33 494,21" fill="none" stroke="#192f44" stroke-width="1.5"/>
+<polyline points="370,12 370,42" fill="none" stroke="#192f44" stroke-width="2"/>
+<circle cx="370" cy="27" r="5" fill="#192f44"/>
+<text x="5" y="85" text-anchor="start" fill="#192f44" font-size="18">Visit 31</text>
+<text x="115" y="85" text-anchor="start" fill="#192f44" font-size="18">10 − e</text>
+<polyline points="242,79 473,79" fill="none" stroke="#b3c3cb" stroke-width="2"/>
+<polyline points="499,79 705,79" fill="none" stroke="#b3c3cb" stroke-width="2"/>
+<polyline points="479,85 485,73" fill="none" stroke="#192f44" stroke-width="1.5"/>
+<polyline points="488,85 494,73" fill="none" stroke="#192f44" stroke-width="1.5"/>
+<polyline points="370,64 370,94" fill="none" stroke="#192f44" stroke-width="2"/>
+<circle cx="601.391" cy="79" r="5" fill="#973c20"/>
+<text x="5" y="137" text-anchor="start" fill="#192f44" font-size="18">Visit 55</text>
+<text x="115" y="137" text-anchor="start" fill="#192f44" font-size="18">9 − e + d</text>
+<polyline points="242,131 473,131" fill="none" stroke="#b3c3cb" stroke-width="2"/>
+<polyline points="499,131 705,131" fill="none" stroke="#b3c3cb" stroke-width="2"/>
+<polyline points="479,137 485,125" fill="none" stroke="#192f44" stroke-width="1.5"/>
+<polyline points="488,137 494,125" fill="none" stroke="#192f44" stroke-width="1.5"/>
+<polyline points="370,116 370,146" fill="none" stroke="#192f44" stroke-width="2"/>
+<circle cx="294.731" cy="131" r="5" fill="#006a65"/>
+</g>
+</svg>

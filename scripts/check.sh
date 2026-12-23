@@ -24,6 +24,11 @@ audit=$(mktemp -d)
 trap 'rm -f "$audit/Audit.lean" "$audit/out" "$audit/small"; rmdir "$audit"' EXIT
 {
     echo "import Client"
+    for n in basis bounds dates witness; do echo "#print axioms Client.SeamNames.$n"; done
+    for n in budget pitch width mass; do echo "#print axioms Client.SeamSignal.$n"; done
+    for n in least earlier splitGap shelf; do echo "#print axioms Client.SeamGaps.$n"; done
+    for n in meter lifted visit charge; do echo "#print axioms Client.SeamString.$n"; done
+    echo '#print axioms Client.SeamJoin.returns'
     for n in path side rate twice; do echo "#print axioms Client.AgainTen.$n"; done
     for n in outside touch visit repair; do echo "#print axioms Client.AgainSignal.$n"; done
     for n in previous first blind pooled; do echo "#print axioms Client.AgainDesk.$n"; done

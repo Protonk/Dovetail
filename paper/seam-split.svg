@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="112" viewBox="0 0 720 112" role="img" aria-labelledby="title desc">
+<title id="title">One gap, two dates</title><desc id="desc">Mark N plus k is strictly inside the gap from k to k plus a.</desc>
+<g fill="#192f44" font-family="Helvetica, Arial, sans-serif" font-size="18">
+<rect width="720" height="112" fill="white"/>
+<polyline points="64,57 159.089,57" fill="none" stroke="#006a65" stroke-width="4"/>
+<text x="111.54440009783897" y="31" text-anchor="middle" fill="#006a65" font-size="18">e − d</text>
+<polyline points="159.089,57 656,57" fill="none" stroke="#973c20" stroke-width="4"/>
+<text x="407.544400097839" y="31" text-anchor="middle" fill="#973c20" font-size="18">d</text>
+<circle cx="64" cy="57" r="7" fill="#192f44"/>
+<text x="64" y="92" text-anchor="middle" fill="#192f44" font-size="18">k</text>
+<circle cx="159.089" cy="57" r="7" fill="#192f44"/>
+<text x="159.08880019567795" y="92" text-anchor="middle" fill="#192f44" font-size="18">N + k</text>
+<circle cx="656" cy="57" r="7" fill="#192f44"/>
+<text x="656" y="92" text-anchor="middle" fill="#192f44" font-size="18">k + a</text>
+</g>
+</svg>

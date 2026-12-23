@@ -72,8 +72,16 @@ AGAIN = {
 }
 
 
+SEAM = {
+    "which-ten": ("SeamNames", {124: ("basis",), 125: ("bounds",), 126: ("dates",), 127: ("witness",)}),
+    "start-at-the-other-end": ("SeamSignal", {53: ("budget",), 54: ("pitch",), 55: ("width",), 56: ("mass",)}),
+    "how-deep": ("SeamGaps", {66: ("least",), 67: ("earlier",), 68: ("splitGap",), 69: ("shelf",)}),
+    "lift-the-string": ("SeamString", {37: ("meter",), 38: ("lifted",), 39: ("visit",), 40: ("charge",)}),
+}
+
+
 def imports(paper):
-    return PAGES[paper], SLIPS[paper], TURN[paper], CUTS[paper], NEAR[paper], AGAIN[paper]
+    return PAGES[paper], SLIPS[paper], TURN[paper], CUTS[paper], NEAR[paper], AGAIN[paper], SEAM[paper]
 
 
 BINDER = r"\\(forall|exists)\s+([A-Za-z](?:,[A-Za-z])*)\\in\\mathbb ([ZRN]),"
@@ -179,7 +187,7 @@ if __name__ == "__main__":
         print(client(args.show, read(args.show)), end="")
     else:
         targets = ([name for name, _ in imports(args.paper)] if args.paper
-                   else ["Lantern", "FourSlips", "Turnpike", "Diary", "CutJoin", "CutString", "NearJoin", "AgainJoin"])
+                   else ["Lantern", "FourSlips", "Turnpike", "Diary", "CutJoin", "CutString", "NearJoin", "AgainJoin", "SeamJoin"])
         subprocess.run(["lake", "build", *("Client."+t for t in targets)], cwd=ROOT, check=True)
         for title in ([args.paper] if args.paper else PAGES):
             verify(client(title, read(title)))

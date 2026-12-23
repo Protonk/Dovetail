@@ -15,12 +15,12 @@ MODULES = ("Connections", "Paired", "Reflection", "Gaps", "Four",
            "Receipts", "Observations", "TwoReadings", "Lantern", "StringCuts", "Commission",
            "RunMarks", "TurnpikeFile", "TurnpikeNoise", "TurnpikeStrips", "TurnpikeEnds",
            "TurnpikeJoin", "TurnpikeDiary", "TurnpikeChanges",
-           "StepResponse", "CutWager", "CutScale", "CutString", "Near", "Again")
+           "StepResponse", "CutWager", "CutScale", "CutString", "Near", "Again", "Seam")
 # These are independently reusable and have no printed paper connections.
 LIBRARIES = ("Replay", "ReturnGap", "RecordReader", "Comparisons", "Elimination", "Scale", "ActiveRows", "RoundTrip", "RevisionCost")
 CLIENTS = ("ThreeVisits", "HalfStep", "Carry", "Listen", "Album", "Printing", "SevenSlips",
            "ThreeFours", "Machine", "SteinScale", "Split", "CutDistance", "LastReading",
-           "ReturnVisit")
+           "ReturnVisit", "SeamLog")
 PAPERS = ("which-ten", "start-at-the-other-end", "how-deep", "lift-the-string")
 LABELS = ("Which Ten?", "Other End", "How Deep?", "String")
 BOOK = "https://github.com/Protonk/Dovetail/blob/main/paper/"
@@ -146,6 +146,14 @@ def run(work, *args):
                           stdout=subprocess.PIPE).stdout
 
 
+def check_log_assumptions(output):
+    allowed = REAL_AXIOMS | {"ClassicalDedekindReals.sig_not_dec", "Classical_Prop.classic"}
+    used = set(re.findall(r"^([\w.']+)\s*:", output, re.M)) - {"Axioms"}
+    if used - allowed or output.count("Axioms:") != 1:
+        raise ValueError(f"inspect Rocq logarithm dependencies\n{output}")
+    print("Rocq checked seam_natural_log. Assumptions:", *sorted(used))
+
+
 def verify(work, sources, clients, kernel):
     library = work/"Dovetail"
     library.mkdir()
@@ -159,17 +167,26 @@ def verify(work, sources, clients, kernel):
     flags = ("-Q", "Dovetail", "Dovetail")
     audit = "".join(f"From Dovetail Require Import {module}.\n" for module in sources)
     audit += "".join(f"Require Import {module}.\n" for module in clients)
+    # Only the explicit instantiation of the logarithm uses Stdlib's
+    # classical construction. Audit it separately from all other proofs.
+    bridge = ("SeamLog", "seam_natural_log")
+    if names.get(bridge[1]) != bridge[0]:
+        raise ValueError("missing logarithm client")
+    (work/"LogAudit.v").write_text("Require Import SeamLog.\n"
+                                  "Print Assumptions SeamLog.seam_natural_log.\n")
     audit += "".join(f"Print Assumptions {module}.{name}.\n"
-                     for name, module in names.items())
+                     for name, module in names.items() if (module, name) != bridge)
     (work/"Audit.v").write_text(audit)
     for path in files:
         run(work, "compile", "-q", *flags, str(path.relative_to(work)))
     output = run(work, "compile", "-q", *flags, "Audit.v")
     used = set(re.findall(r"^([\w.']+)\s*:", output, re.M)) - {"Axioms"}
     if used - REAL_AXIOMS or output.count("Axioms:") + output.count(
-            "Closed under the global context") != len(names):
+            "Closed under the global context") != len(names)-1:
         raise ValueError(f"inspect Rocq dependencies\n{output}")
-    print(f"Rocq checked {len(names)} declarations. Assumptions:", *sorted(used))
+    print(f"Rocq checked {len(names)-1} declarations. Assumptions:", *sorted(used))
+    log = run(work, "compile", "-q", *flags, "LogAudit.v")
+    check_log_assumptions(log)
     if kernel:
         run(work, "check", "-silent", *flags,
             *(f"Dovetail.{module}" for module in sources), *clients)

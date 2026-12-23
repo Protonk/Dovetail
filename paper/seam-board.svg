@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="122" viewBox="0 0 720 122" role="img" aria-labelledby="title desc">
+<title id="title">Same colouring, two conventions</title><desc id="desc">A ray passes along a horizontal joint. All closed squares along the joint touch it. No square interior does.</desc>
+<g fill="#192f44" font-family="Helvetica, Arial, sans-serif" font-size="18">
+<rect width="720" height="122" fill="white"/>
+<text x="171" y="20" text-anchor="middle" fill="#192f44" font-size="18">Keep the edges</text>
+<rect x="6" y="45" width="30" height="30" fill="#e0eded"/>
+<rect x="6" y="75" width="30" height="30" fill="#006a65"/>
+<rect x="36" y="45" width="30" height="30" fill="#006a65"/>
+<rect x="36" y="75" width="30" height="30" fill="#e0eded"/>
+<rect x="66" y="45" width="30" height="30" fill="#e0eded"/>
+<rect x="66" y="75" width="30" height="30" fill="#006a65"/>
+<rect x="96" y="45" width="30" height="30" fill="#006a65"/>
+<rect x="96" y="75" width="30" height="30" fill="#e0eded"/>
+<rect x="126" y="45" width="30" height="30" fill="#e0eded"/>
+<rect x="126" y="75" width="30" height="30" fill="#006a65"/>
+<rect x="156" y="45" width="30" height="30" fill="#006a65"/>
+<rect x="156" y="75" width="30" height="30" fill="#e0eded"/>
+<rect x="186" y="45" width="30" height="30" fill="#e0eded"/>
+<rect x="186" y="75" width="30" height="30" fill="#006a65"/>
+<rect x="216" y="45" width="30" height="30" fill="#006a65"/>
+<rect x="216" y="75" width="30" height="30" fill="#e0eded"/>
+<rect x="246" y="45" width="30" height="30" fill="#e0eded"/>
+<rect x="246" y="75" width="30" height="30" fill="#006a65"/>
+<rect x="276" y="45" width="30" height="30" fill="#006a65"/>
+<rect x="276" y="75" width="30" height="30" fill="#e0eded"/>
+<rect x="306" y="45" width="30" height="30" fill="#e0eded"/>
+<rect x="306" y="75" width="30" height="30" fill="#006a65"/>
+<polyline points="6,75 336,75" fill="none" stroke="#973c20" stroke-width="3"/>
+<polyline points="325,68 336,75 325,82" fill="none" stroke="#973c20" stroke-width="3"/>
+<text x="543" y="20" text-anchor="middle" fill="#192f44" font-size="18">Remove the edges</text>
+<rect x="382" y="49" width="22" height="22" fill="#e0eded"/>
+<rect x="382" y="79" width="22" height="22" fill="#006a65"/>
+<rect x="412" y="49" width="22" height="22" fill="#006a65"/>
+<rect x="412" y="79" width="22" height="22" fill="#e0eded"/>
+<rect x="442" y="49" width="22" height="22" fill="#e0eded"/>
+<rect x="442" y="79" width="22" height="22" fill="#006a65"/>
+<rect x="472" y="49" width="22" height="22" fill="#006a65"/>
+<rect x="472" y="79" width="22" height="22" fill="#e0eded"/>
+<rect x="502" y="49" width="22" height="22" fill="#e0eded"/>
+<rect x="502" y="79" width="22" height="22" fill="#006a65"/>
+<rect x="532" y="49" width="22" height="22" fill="#006a65"/>
+<rect x="532" y="79" width="22" height="22" fill="#e0eded"/>
+<rect x="562" y="49" width="22" height="22" fill="#e0eded"/>
+<rect x="562" y="79" width="22" height="22" fill="#006a65"/>
+<rect x="592" y="49" width="22" height="22" fill="#006a65"/>
+<rect x="592" y="79" width="22" height="22" fill="#e0eded"/>
+<rect x="622" y="49" width="22" height="22" fill="#e0eded"/>
+<rect x="622" y="79" width="22" height="22" fill="#006a65"/>
+<rect x="652" y="49" width="22" height="22" fill="#006a65"/>
+<rect x="652" y="79" width="22" height="22" fill="#e0eded"/>
+<rect x="682" y="49" width="22" height="22" fill="#e0eded"/>
+<rect x="682" y="79" width="22" height="22" fill="#006a65"/>
+<polyline points="378,75 708,75" fill="none" stroke="#973c20" stroke-width="3"/>
+<polyline points="697,68 708,75 697,82" fill="none" stroke="#973c20" stroke-width="3"/>
+</g>
+</svg>

@@ -250,3 +250,21 @@ again_pins                     120 50 64 *33
 again_station                  121 49 65 *34
 again_pin_early                120 51 62 *35
 again_pin_late                 121 52 63 *36
+
+# Who gets through the seam?
+seam_basis                     *124 54 66 37
+seam_lattice                   *125 55 67 38
+seam_difference                *126 56 68 39
+seam_forward                   *127 53 69 40
+seam_cost                      124 *53 67 37
+seam_clock                     125 *54 68 38
+seam_width                     126 *55 69 39
+seam_finite                    127 *56 66 40
+seam_cover                     124 53 *66 38
+seam_sharp                     125 54 *67 39
+seam_two_dates                 126 55 *68 40
+seam_deadlines                 127 56 *69 37
+seam_string                    125 53 66 *37
+seam_fold                      126 54 67 *38
+seam_named                     127 55 68 *39
+seam_calendar                  124 56 69 *40

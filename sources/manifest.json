@@ -1,6 +1,6 @@
 {
   "retrieved": "2026-12-18",
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "sources": {
     "MANIN": {
       "author": "Ju. I. Manin",
@@ -2872,6 +2872,66 @@
           "sha256": "af54d591159957aa1903c2b1852ea2395cd7cd5e4d05ef78784b382e94f46e0f",
           "role": "text",
           "pages": 13,
+          "ocr": false
+        }
+      ]
+    },
+    "SEAMBOOK": {
+      "author": "Adam Hyland",
+      "title": "Landfall",
+      "version": "Seven-paper collection, Protonk/landfall at 0ae637a, 99 pages",
+      "url": "https://raw.githubusercontent.com/Protonk/landfall/0ae637a90ae33828bc557e74b4085e2343cd1427/papers/book/LANDFALL.pdf#page=33",
+      "passage": "Title PDF 1. There and Back Again §12, printed 32–33 = PDF 32–33. The return angle, shaded strip and 24 columns",
+      "pdf_page": 33,
+      "question": "Which opening phases remain undecided through report thirty?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/SEAMBOOK.pdf",
+          "url": "https://raw.githubusercontent.com/Protonk/landfall/0ae637a90ae33828bc557e74b4085e2343cd1427/papers/book/LANDFALL.pdf",
+          "sha256": "5d88bafe21a27b104e1a6344298ac9e6d31bbe2526d4b87853cab0f60353cd50",
+          "role": "text",
+          "pages": 99,
+          "ocr": false
+        }
+      ]
+    },
+    "SEAMDK": {
+      "author": "Michael R. Herman",
+      "title": "Sur la conjugaison différentiable des difféomorphismes du cercle à des rotations",
+      "version": "Publications mathématiques de l’IHÉS 49 (1979), 5–233",
+      "url": "https://www.numdam.org/article/PMIHES_1979__49__5_0.pdf#page=70",
+      "passage": "Title printed 5 = PDF 2. Denjoy–Koksma, theorem 3.1 printed 73 = PDF 70",
+      "pdf_page": 70,
+      "question": "What does bounded variation buy at every starting phase?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/SEAMDK.pdf",
+          "url": "https://www.numdam.org/article/PMIHES_1979__49__5_0.pdf",
+          "sha256": "f446ae0306be543aa3c5a1e8bc67ef6bb24477d21721421ee2bec7df7092dde4",
+          "role": "text",
+          "pages": 230,
+          "ocr": false
+        }
+      ]
+    },
+    "SEAMHPT": {
+      "author": "Emmanuel Humbert, Yannick Privat and Emmanuel Trélat",
+      "title": "Geometric and probabilistic results for the observability of the wave equation",
+      "version": "Journal de l’École polytechnique — Mathématiques 9 (2022), 431–461",
+      "url": "https://www.numdam.org/item/10.5802/jep.186.pdf#page=7",
+      "passage": "Title printed 431 = PDF 2. Closed squares and theorem 2 printed 435–436 = PDF 6–7. Rotating section, figure 2 printed 438 = PDF 9",
+      "pdf_page": 7,
+      "question": "When can a ray exploit the edges of the instrument?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/SEAMHPT.pdf",
+          "url": "https://www.numdam.org/item/10.5802/jep.186.pdf",
+          "sha256": "e008de87e5168e524bdee76152f8469dbc52a1ea495e6175a9c28c08f991dd5a",
+          "role": "text",
+          "pages": 32,
           "ocr": false
         }
       ]

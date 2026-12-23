@@ -9,7 +9,7 @@ class Printed(TestCase):
     @classmethod
     def setUpClass(cls):
         subprocess.run(["lake", "build", "Client.Lantern", "Client.FourSlips", "Client.Turnpike", "Client.Diary",
-                        "Client.CutJoin", "Client.CutString", "Client.NearJoin", "Client.AgainJoin"],
+                        "Client.CutJoin", "Client.CutString", "Client.NearJoin", "Client.AgainJoin", "Client.SeamJoin"],
                        cwd=printed.ROOT, check=True)
 
     def test_pages(self):
@@ -23,6 +23,22 @@ class Printed(TestCase):
                     if line.startswith("example :")}
         checked = set()
         for paper, before, after in [
+            ("which-ten", r"ar-bp=1\Rightarrow", r"ar-bp=2\Rightarrow"),
+            ("which-ten", r"7u+24v<24", r"7u+24v<25"),
+            ("which-ten", r"i+25\le55", r"i+25\le54"),
+            ("which-ten", r"55\mid16", r"54\mid16"),
+            ("start-at-the-other-end", r"v<qw)\Rightarrow0<t", r"v<qw)\Rightarrow1<t"),
+            ("start-at-the-other-end", r"24e+7d=1", r"24e+7d=2"),
+            ("start-at-the-other-end", r"0<y\iff e<g", r"0<y\iff e\le g"),
+            ("start-at-the-other-end", r"1-h<c)\Rightarrow1", r"1-h<c)\Rightarrow2"),
+            ("how-deep", r"v=1-g\iff u=0", r"v=1-g\iff u=1"),
+            ("how-deep", r"e<e+d-x", r"e<e+d-2x"),
+            ("how-deep", r"(e-d)+d=e", r"(e-d)+d=d"),
+            ("how-deep", r"31-(n-24)=55-n", r"31-(n-24)=56-n"),
+            ("lift-the-string", r"y<9\iff1-e<x", r"y<9\iff1-e\le x"),
+            ("lift-the-string", r"512h\le96", r"512h\le97"),
+            ("lift-the-string", r"x+54z=7-d", r"x+54z=7+d"),
+            ("lift-the-string", r"v=55\iff u=24", r"v=55\iff u=25"),
             ("which-ten", r"b+j=1", r"b+j=2"),
             ("which-ten", r"(j=k\lor j+k=t)", r"(j=k\lor j-k=t)"),
             ("which-ten", r"2p=2s+1-s", r"2p=2s+1+s"),

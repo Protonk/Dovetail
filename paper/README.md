@@ -8,6 +8,19 @@ Start with [the traveller's page](../onboarding/lantern/reader.md). A host can u
 
 Try [four ways in](../reports/lantern/README.md#four-ways-in) or [give the author a word to write](../reports/lantern/README.md#a-moving-question). The [Lean client](../clients/Client/Lantern.lean) takes two signed instructions back to the joint price comparison. The [account of the readings](../reports/lantern/README.md#reading-the-originals) locates the folded letter and Agnesi's construction.
 
+## Who gets through the seam?
+
+Before reading, [choose an attendant](../reports/seam/card.md). You can ask for an exact measurement after every visit.
+
+| Begin here | Try this | Lean client |
+|---|---|---|
+| [Which Ten? pp.124–127](which-ten.md#25-which-twenty-four) | Name every traveller with two different dates. Can Eve be one of them? | [SeamNames](../clients/Client/SeamNames.lean) |
+| [Start at the Other End pp.53–56](start-at-the-other-end.md#37-how-much-of-the-tower-got-wet) | Buy a promise for one drop with a measurement of the whole floor. | [SeamSignal](../clients/Client/SeamSignal.lean) |
+| [How Deep? pp.66–69](how-deep.md#44-how-many-floors-shall-i-order) | Does the traveller pay for as many floors as the builder? | [SeamGaps](../clients/Client/SeamGaps.lean) |
+| [May I Lift the String? pp.37–40](lift-the-string.md#19-will-you-take-it-taut) | Order a receipt for one pin. Turn the dial a hair in either direction. | [SeamString](../clients/Client/SeamString.lean) |
+
+[Follow the proof for neighbouring fractions](../Dovetail/Seam.v), [join the readings in Lean](../clients/Client/SeamJoin.lean) or [inspect the whole diary](../reports/seam/README.md). Each new page carries one checked footnote with a choice of three landings. You can reach any of the sixteen pages from any other by those notes alone.
+
 ## Can you give it back?
 
 [Try one return](../reports/again/card.md) before looking in the drawer. Keep a copy of your answer away from the clerk.
@@ -83,7 +96,7 @@ Try the [shuffled distances](lift-the-string.md#who-kept-the-ruler) before looki
 
 Each opening uses results that earlier appeared in footnotes. In particular [two clocks](../Dovetail/Connections.md#clock_pair) and [two residues](../Dovetail/Connections.md#paired_residues) now recover two slips. The [fifth gap](../Dovetail/Connections.md#fifth) and [unit reading](../Dovetail/Connections.md#unit_probe) set a price. [Sixteen](../Dovetail/Connections.md#scale_area) turns up when both the arrows and ruler change.
 
-Run `python3 -B experiments/printed.py` to check the sixteen displayed propositions on these pages, ten on the lantern, twenty in *Bring the slip*, nine in *Which bill can I send?*, fifteen in *Did the worst cut do it?* and twenty-four in *Have we reached the same place?* against independently written Lean theorems. Add `--show lift-the-string` to see the generated goals for one paper. The [joint client](../clients/Client/Join.lean) composes the three proofs. [What is checked, what is supplied and how the tests fail](../reports/split/README.md#reading-the-print).
+Run `python3 -B experiments/printed.py` to check 126 displayed propositions against independently written Lean theorems. These include sixteen on these pages, ten on the lantern, twenty in *Bring the slip*, nine in *Which bill can I send?*, fifteen in *Did the worst cut do it?*, twenty-four in *Have we reached the same place?* and sixteen apiece in *Can you give it back?* and *Who gets through the seam?*. Add `--show lift-the-string` to see the generated goals for one paper. The [joint client](../clients/Client/Join.lean) composes the three proofs. [What is checked, what is supplied and how the tests fail](../reports/split/README.md#reading-the-print).
 
 ## Seven receipts
 
@@ -247,7 +260,8 @@ The [figure readings](other-end-389.txt) are pass, position, left, right and gap
 | 110–112 | [Did the worst cut do it?](#did-the-worst-cut-do-it) |
 | 113–119 | [Have we reached the same place?](#have-we-reached-the-same-place) |
 | 120–123 | [Can you give it back?](#can-you-give-it-back) |
-| 124–125 | [What can be replayed independently?](which-ten.md#verification-and-provenance) |
+| 124–127 | [Who gets through the seam?](#who-gets-through-the-seam) |
+| 128–129 | [What can be replayed independently?](which-ten.md#verification-and-provenance) |
 
 ## What to replay
 

@@ -1101,3 +1101,100 @@ On day seven open the clause promising the original schedule forever. Now the re
 You have not moved a pin. What did you just let across the fold?
 
 [^again_pin_late]: On every day from five onward the pins indexed by $1$ and $t-1$ are distinct, have equal counts at station $88-6t$ for $t=0,1$, and allow the same midpoint despite opposite labels. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#again_pin_late) · [Which Ten? p.121](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#which-day-did-you-lose-it) · [Other End p.52](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#may-i-see-the-terms-of-hire) · [How Deep? p.63](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#what-did-you-know-at-forty-five)
+
+<!-- page -->
+
+## 19. Will you take it taut?
+
+I shall keep the lantern with sixteen places round a ring and the string nine units long. I have put away the ten pins. I can set a new pin **anywhere** on the line of altitudes, measured from the bottom on the unfolded paper. For the moment the string must stay on the paper.
+
+One attendant takes the string taut. The other wants a little to spare, however little. I have engaged one of them for the whole run. I have sealed the name.
+
+Here is what I pay for before you play. A dial makes $z=2-1/\log_2(3/2)$ turns between visits. Its initial reading is $x$ modulo one. I have set $e=7z-2$. At visit $j+1$, beginning with $j=0$, I put the pin at distance $10-e-\{x+jz\}$. The dial and the setting are exact. You can check my conversion for a dial reading $x$ and distance $y$.[^seam_string]
+
+$$
+\begin{gathered}
+\forall e,x,y\in\mathbb R,\quad y=10-e-x\Rightarrow\\
+((y\le9\iff1-e\le x)\land(y<9\iff1-e<x))
+\end{gathered}
+$$
+
+My first slip says that by visit thirty-one the attendant has accepted a fraction **one** of all starts. I use length on the dial. You may ask for this fraction on every other visit too.
+
+Make an early call. Write down which attendant I employed and whether you would send your friend round the dial on the strength of the slip. Can you make the other attendant sign it?
+
+[^seam_string]: For $0<e<1$, the two strip tests at observation $j+1$ agree with testing the paper distance $10-e-\{x+jz\}$ against nine with the corresponding inequalities. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#seam_string) · [Which Ten? p.125](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#the-slip-already-in-the-drawer) · [Other End p.53](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#37-how-much-of-the-tower-got-wet) · [How Deep? p.66](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#44-how-many-floors-shall-i-order)
+
+<!-- page -->
+
+## Would a lift help?
+
+First check that I have room. On this lantern each strip rises $8/4096$. The radial change across a strip is between $27/256$ and $30/256$ by the bounds on page 11. So ninety-six strips give more than ten units on the paper. The path over the altitudes develops straight.
+
+Every pin in the game lies in those first ninety-six strips. On the fold the path goes in and out in the same radial plane. The radial shortfall $a$ never exceeds one strip's, and the rise $h$ is at most $96/512$.[^seam_fold]
+
+$$
+\begin{gathered}
+\forall a,h\in\mathbb R,\quad
+(0\le a\land256a\le30\land0\le h\land512h\le96)\\
+\Rightarrow a^2+h^2<1
+\end{gathered}
+$$
+
+Give me leave to lift the string clear of the paper on this fold and both attendants accept every pin on the first visit. You have just lost a way of telling them apart.
+
+Put the string down again. The only possible dispute on visit $j+1$ is a pin exactly nine away. That fixes one starting point modulo one. However many visits you order, finitely many individual points will cost nothing in your fraction. Your rival can sign **every** fraction you receive.
+
+Here is a hint you may decline. Set the dial so that you will see zero on visit thirty-one. Count back seven places. Keep going after you have seen zero. Ask the attendant to save the first receipt for that start.
+
+[^seam_fold]: If the radial and vertical displacements lie between zero and $30/256$, $96/512$ respectively, their squared lengths sum to less than one. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#seam_fold) · [Which Ten? p.126](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#the-two-dates-on-each-complaint) · [Other End p.54](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#keep-the-little-interval-still) · [How Deep? p.67](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#take-the-top-floor-off)
+
+<!-- page -->
+
+## A receipt for a single pin
+
+Take the hint. I agree to use $x=-30z$. You may check the following three entries before opening the receipt.[^seam_named]
+
+$$
+\begin{gathered}
+\forall z,x,e,d\in\mathbb R,\quad
+(x=-30z\land e=7z-2\land d=7-24z)\Rightarrow\\
+(x+23z=-2-e\land x+30z=0\land x+54z=7-d)
+\end{gathered}
+$$
+
+![Three visits from the same start. The tick marks nine. The break skips 0.95 units.](seam-pin.svg){width=96%}
+
+Here $0<d<e<1$. Check $9/31<z<7/24$ by $3^{53}>2^{84}$ and $3^{41}<2^{65}$. The first of these three pins takes all nine. The middle pin is out of reach. At the last there is $e-d$ to spare.
+
+I send you a receipt dated **55** for the first acceptance. Make your last call. Have I also shown you the last day on which anybody could still have been waiting?
+
+You can identify my attendant already. Anyone accepting a taut string would have signed by visit 24. To check my honesty you still have some work. I have shown you three entries in a diary of fifty-five. Perhaps I tore out an earlier acceptance. Perhaps I had no right to issue the first slip at all.
+
+[^seam_named]: For the stated step, the pin started at $-30z$ first permits contact at 24 and first permits slack at 55. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#seam_named) · [Which Ten? p.127](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#did-eve-ever-join-the-queue) · [Other End p.55](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#start-with-the-dry-part) · [How Deep? p.68](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#buy-them-one-at-a-time)
+
+<!-- page -->
+
+## Lay the string along the gap
+
+Mark $\{jz\}$ for $0\le j<31$ on a circle. Slide the interval from $1-e$ to one back by the starting phase. An accepted pin is a mark in this interval, the right end always excluded.
+
+Add seven modulo thirty-one to walk the marks in order. From $j<24$ you advance $e$, otherwise $d$. This tour visits all the indices and $24e+7d=1$. There is room to miss every mark only by leaving **both** ends out and fitting exactly into one of the twenty-four gaps of length $e$.[^seam_calendar]
+
+The rival takes taut strings. He catches everyone by visit 31. Remove mark 30 and a gap of length $e+d$ opens, so he needs that last visit. My first slip was honest too. The starts I missed were individual points.
+
+A gap starting at mark $k<24$ ends at $i=k+7$. To fit it, start the dial at $-iz$. My rival accepts at visit $u=k+1$. Mark $31+k$ goes $e-d$ beyond $k$ and is the first new mark in this gap. I sign at $v=32+k$.
+
+$$
+\begin{gathered}
+\forall i,u,v\in\mathbb Z,\quad
+(7\le i\land i<31\land u=i-6\land v=i+25)\Rightarrow\\
+(v-u=31\land(v=55\iff u=24))
+\end{gathered}
+$$
+
+Your friend drew the last gap. She was still waiting after 54. Had I mailed the receipt a week late she would have got through just as soon.
+
+Move the dial back by $0<t<d$. The zero wraps round and both sign at 31. Move it forward instead by the same amount and both sign at 24. No other mark can get there first. The neighbouring gaps are at least $d$ wide. Exactly between these trials I kept her waiting until 55.
+
+[^seam_calendar]: Counting the initial placement, the two deadlines over all starts are 31 and 55. Moving $-30z$ back or forward by $0<t<d$ gives both tests first dates 31 or 24 respectively. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#seam_calendar) · [Which Ten? p.124](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#25-which-twenty-four) · [Other End p.56](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#what-comes-with-the-measurement) · [How Deep? p.69](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#the-floor-on-which-you-got-the-bill)

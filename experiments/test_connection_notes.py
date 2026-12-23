@@ -73,9 +73,24 @@ class Footnotes(unittest.TestCase):
 
     def test_again(self):
         self.check_section(['Again'], [(120, 123), (49, 52), (62, 65), (33, 36)])
+        self.check_tour('Again')
+
+    def test_log_audit(self):
+        self.assertNotIn('Classical_Prop.classic', check['REAL_AXIOMS'])
+        self.assertNotIn('ClassicalDedekindReals.sig_not_dec', check['REAL_AXIOMS'])
+        with self.assertRaises(ValueError):
+            check['check_log_assumptions']("Axioms:\nClassical_Prop.classic : X\nExtra : Y")
+        with self.assertRaises(ValueError):
+            check['check_log_assumptions']("")
+
+    def test_seam(self):
+        self.check_section(['Seam'], [(124, 127), (53, 56), (66, 69), (37, 40)])
+        self.check_tour('Seam')
+
+    def check_tour(self, module):
         # One incoming link per page could still leave two disconnected tours.
         links = check['passages'](self.papers, check['ROUTES'].read_text())
-        pages = dict(links[tag] for _, tag in check['NOTE'].findall(self.sources['Again']))
+        pages = dict(links[tag] for _, tag in check['NOTE'].findall(self.sources[module]))
         headings = {p: check['headings'](text) for p, text in self.papers.items()}
         anchors = {(p, n): f'/{p}.md#{headings[p][n-1]})' for p, n in pages}
         moves = {start: {end for end, url in anchors.items() if url in note}

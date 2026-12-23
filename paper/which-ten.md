@@ -3992,6 +3992,105 @@ There is a second way to go wrong. I can hand you two actual slips on which the 
 
 <!-- page -->
 
+## 25. Which twenty-four?
+
+I have two clerks who agree on the fraction of the customers they have served. Ask them again tomorrow. They will agree tomorrow too. I should like the names of the people who have a complaint.
+
+Give each customer a starting point $x$ on a circle of circumference one. On visit $j+1$ she puts her finger at $\{x+jz\}$, the fractional part, starting with $j=0$. One clerk serves her at the first reading in $[1-e,1)$. His colleague insists on $(1-e,1)$. Use ordinary length for the fraction served by a given day. The only possible disputes are at translates of a single end. A finite list of points costs nothing by this account.
+
+Take $9/31<z<7/24$, $e=7z-2$ and $d=7-24z$. Then $0<d<e<1$. I can already put a name on anybody who might complain. On the disputed visit $j+1$ we have $x=-(j+7)z$ modulo one. There are infinitely many slips to examine if the desk never shuts.
+
+Can you stop after twenty-four?
+
+Give me a signed number $h$ of steps and a whole number $l$ of turns. I shall write the pair on two counters, one worth $(7,2)$ and the other $(24,7)$. I need no change. The determinant is $49-48$.[^seam_basis]
+
+$$
+\begin{gathered}
+\forall a,b,p,r,h,l\in\mathbb Z,\quad ar-bp=1\Rightarrow\\
+(a(rh-bl)+b(al-ph)=h\land p(rh-bl)+r(al-ph)=l)
+\end{gathered}
+$$
+
+Keep the signs. A step back may be the next thing you want.
+
+[^seam_basis]: If $ar-bp=1$, every integral pair $(h,l)$ is $u(a,p)+v(b,r)$ for integers $u,v$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#seam_basis) · [Other End p.54](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#keep-the-little-interval-still) · [How Deep? p.66](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#44-how-many-floors-shall-i-order) · [String p.37](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#19-will-you-take-it-taut)
+
+<!-- page -->
+
+## The slip already in the drawer
+
+Suppose the first clerk serves me on the edge on visit $j+1$. If $j\ge24$, look back twenty-four places. My reading was $1-e+d$, well inside. Both clerks had already served me. Cross out my complaint.
+
+This leaves the names $x=-iz$ modulo one for $7\le i<31$. I owe you the converse. Perhaps I have left some more old slips in the drawer.
+
+Count from the instant $i$ when the finger is at zero. For any visit with index $j$ write $h=j-i$. A reading in the left-closed strip means $-e\le hz-l<0$ for some whole number of turns $l$, signed as before. Let $u,v$ count the two sorts of counter. Then $h=7u+24v$ and $hz-l=ue-vd$.
+
+$$
+\begin{gathered}
+\forall u,v\in\mathbb Z,\quad(-31<7u+24v\land7u+24v<24)\Rightarrow\\
+((u<0\Rightarrow0\le v)\land(0\le u\Rightarrow v\le0))
+\end{gathered}
+$$
+
+With $u$ negative I must pay at least $e$ going backwards. I can afford exactly one counter backwards and none of the other sort. With $u$ nonnegative I cannot get below zero. Indeed in the slightly larger window $-e\le hz-l<d$ the only additional possibility is to take neither counter.[^seam_lattice]
+
+So long as $-31<h<24$ I can get service only at $h=-7$, and there only from the first clerk. What happens when the upper inequality gives way?
+
+[^seam_lattice]: For $ar-bp=1$, positive denominators and $0<d=r-bz<e=az-p<1$, the only integer pairs with $-a-b<h<b$ and $-e\le hz-l<d$ are $(-a,-p)$ and $(0,0)$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#seam_lattice) · [Other End p.55](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#start-with-the-dry-part) · [How Deep? p.67](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#take-the-top-floor-off) · [String p.38](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#would-a-lift-help)
+
+<!-- page -->
+
+## The two dates on each complaint
+
+At $h=24$ the residual is $-d$. Both clerks will serve me. Since $7\le i<31$, the search from my first appearance at $h=-i$ has left nothing out. My receipts are dated $i-6$ and $i+25$. We count the initial placement.
+
+![Read down a column for one name. The upper row starts at one. The lower starts at thirty-two.](seam-dates.svg){width=96%}
+
+The first dates are different from column to column. That proves that the twenty-four names really do name twenty-four different people, even if you have given me a rational step.
+
+I hand you just the two answers to “Have I been served yet?” after $n$ visits. For one of our names, how long can those two answers tell you which clerk you met?[^seam_difference]
+
+$$
+\begin{gathered}
+\forall i,n\in\mathbb Z,\quad(7\le i\land i<31)\Rightarrow\\
+(1\le i-6\land i+25\le55\land\\
+(i-6\le n\land n<i+25\iff i-7<n\land n\le i+24))
+\end{gathered}
+$$
+
+There are thirty-one evenings on which I can make the identification. If you call again after the second date, both answers will be yes. Ask for my first receipt and I can still tell you.
+
+Keep taking readings after service and the clerks can disagree on a later reading even for a customer with no complaint about her first date.
+
+[^seam_difference]: Under these strip hypotheses, through $n$ observations the two verdicts differ exactly at starts $-iz$ modulo one with $a\le i<a+b$ and $i-a<n\le i+b$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#seam_difference) · [Other End p.56](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#what-comes-with-the-measurement) · [How Deep? p.68](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#buy-them-one-at-a-time) · [String p.39](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#a-receipt-for-a-single-pin)
+
+<!-- page -->
+
+## Did Eve ever join the queue?
+
+In *Landfall*, There and Back Again, §12, Eve makes reports as the scale halves. Borrow the return step $z=2-1/\log_2(3/2)$. The inequalities $3^{53}>2^{84}$ and $3^{41}<2^{65}$ put it between $9/31$ and $7/24$. The step is irrational. A rational logarithm would give an equality of positive powers of three and two.
+
+Let Eve start at $\{kz\}$ with $k$ a positive integer. I have just drawn up a list of customers for whom her two clerks will give different dates. **She cannot get on it.** Even an isolated disputed reading would make $(k+j+7)z$ an integer.[^seam_forward]
+
+Try $k=25$. Since $3^{94}<2^{149}$ we have $z<16/55$. Put $t=16-55z$. Then $0<t<d$ by $31z>9$. Eve is $t$ short of our last name $-30z$. Both clerks serve her on visit 31. Indeed at index 30 she reads $1-t$. At an earlier index $j$, a hit would put $(j-30)z-l$ in $[-e+t,t)$ for some integer $l$. Neither pair on page 125 will do.
+
+Now make a very good imitation of the step. Take $z=16/55$. We still have $e=2/55$ and $d=1/55$. All twenty-four pairs of dates stand. Can Eve get the last pair?
+
+$$
+\begin{gathered}
+\forall k\in\mathbb Z,\quad(1\le k\land k\le55)\Rightarrow\\
+(55\mid16(k+30)\iff k=25)
+\end{gathered}
+$$
+
+At the very same twenty-five forward steps she is now at the name we wrote as thirty steps back. Give her the two slips dated 24 and 55.
+
+If I tell you that every start is allowed I can use the same drawer for the two experiments. If I tell you that this woman came here by walking forward, keep the instructions for getting here with her name.
+
+[^seam_forward]: For an irrational step and the stated strip, the two tests agree at every visit from every positive forward multiple of the step. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#seam_forward) · [Other End p.53](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#37-how-much-of-the-tower-got-wet) · [How Deep? p.69](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#the-floor-on-which-you-got-the-bill) · [String p.40](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#lay-the-string-along-the-gap)
+
+<!-- page -->
+
 ## Verification and provenance
 
 **Draft of 23 December 2026.** The [Dovetail working files](https://github.com/Protonk/Dovetail) include inputs and corrections. With Python 3.9+ replay the finite arithmetic, descent and interval calculations.
