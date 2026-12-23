@@ -4,14 +4,11 @@ Run with python3 -B experiments/zero_joint.py. The proof, observation
 contract and replay logs are in reports/zero-editor/joint.md. Analytic
 enclosures are imported from zero_reader and zero_weights. No curve input.
 """
-from fractions import Fraction
-from functools import lru_cache
-
 from zero_editor import intervals
 from zero_reader import Board, N, PRIMES, SCALE, validate, vectors
-from zero_weights import TRIG, UNIT, archimedean, trig, waves, witness
+from zero_weights import UNIT, archimedean, witness
+from zero_square_reader import MODES, debit, slacks
 
-MODES = 49
 # The three indices are signed. Different choices can permute the same terms.
 TRIPLES = tuple((s*j, u*k, s*u*(k-j))
                 for j in range(1, MODES) for k in range(j+1, MODES+1)
@@ -21,25 +18,6 @@ GIVEN = {13: -6, 17: -6, 19: -8}
 # Reference rows for the replay only. The search starts with Board.groups.
 TARGET = (-1, -3, -4, -5, -6, -6, -6, -8)
 ROW_B = (-1, -3, -3, -4, -6, -6, -6, -8)
-
-
-@lru_cache(None)
-def debit(k):
-    """Common mass floor in 10^-12 units. Check every old debit against it."""
-    validate((k,))
-    t = Fraction(2*k+1, 2*SCALE)
-    left, right = trig(t/9, True)
-    # Sine is 1-Lipschitz. Use the far end in the positive denominator.
-    radius = -(-TRIG // (18*SCALE))
-    mag = Fraction(max(0, left-radius, -right-radius), TRIG)
-    weight = (2*UNIT*mag**6 / Fraction(k+1, 9*SCALE)**4) // 1
-    plus, minus = witness(k, SCALE, MODES)
-    for j, (lo, hi) in enumerate(waves(t, MODES), 1):
-        # Phase error j/(40*SCALE). Cosine is 1-Lipschitz.
-        eps = -(-TRIG*j // (40*SCALE))
-        assert 0 <= plus[j-1]*TRIG <= weight*max(0, TRIG+lo-eps)
-        assert 0 <= minus[j-1]*TRIG <= weight*max(0, TRIG-hi-eps)
-    return weight
 
 
 def prefixes(board, starts):
@@ -57,12 +35,6 @@ def prefixes(board, starts):
         lo = tuple(x+y for x, y in zip(lo, minus))
         hi = tuple(x-y for x, y in zip(hi, plus))
         yield (lo, hi), lower
-
-
-def slacks(board, row, bounds):
-    """Use indices +j and -j for the original upper slacks. Zero is unused."""
-    minus, plus = board.marginals(row, bounds)
-    return (0,) + plus + minus[::-1]
 
 
 def certificate(slack, lower):

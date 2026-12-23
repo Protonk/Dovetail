@@ -37,6 +37,9 @@ class StringDecision(TestCase):
         self.assertTrue(reaches(8, 2, 10))
 
     def test_first_bit(self):
+        three = winners(3)
+        self.assertEqual({key: [pin(3, j) for j in group] for key, group in three.items()},
+                         {"quadratic": [42], "Runge": [0], "quartic": [170]})
         four = winners(4)
         self.assertEqual(four["quadratic"], four["quartic"])
         self.assertEqual(pin(4, 2), 128)

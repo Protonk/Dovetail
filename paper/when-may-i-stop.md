@@ -132,7 +132,7 @@ For the four positions a single additional bit, the parity of the position, sepa
 
 ## What can be certified from the counts?
 
-Suppose we want to check a completed set of returns. A supervisor can see the originals when the answers arrive, but will retain only totals. The ordinary counts in the eight trials above are consistent with every answer being right. A second set of counts can determine the number of errors.
+Suppose we want to check a completed set of returns. A supervisor can see the originals when the answers arrive, but will retain only totals. The ordinary counts alone would look the same if every answer were right. A second set of counts can determine the number of errors.
 
 Require the returned position to belong to the indicated row. Within a row the two positions have opposite parity. Give an even position weight one and an odd position weight two. For the second count enter each trial as many times as the weight of its **original** position. Use the very same answer in every copy.
 

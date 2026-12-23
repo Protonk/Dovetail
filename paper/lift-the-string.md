@@ -1231,7 +1231,7 @@ Check signs before squaring to compare magnitudes. At $(9,12)$ [this test](https
 
 Now take the sixteen places and 4096 strips of p.31. Keep the nine units on the paper. The maker has to put the pin at the nearest even strip $q$ to $64u$, ties earlier. I have let her use the bottom itself for zero.
 
-I shall buy the following [calculation from the maker](https://github.com/Protonk/Dovetail/blob/main/reports/exact-cuts/README.md). She has three possible sheets. Each day $m$ she finds the largest charge in magnitude for equally spaced interpolation of degree $2m$ read half a gap from the end. Add the weights in opposite pairs outwards from the centre and multiply each running sum by the drop to the next radius, including the probe with weight $-1$. At any winning gap $j$ she reads $u=2j^2/m$, numbering the cut at the probe $m$.
+I shall buy the following [calculation from the maker](https://github.com/Protonk/Dovetail/blob/main/reports/exact-cuts/README.md). She has three possible sheets. On day $m$ she interpolates at $i/m$, $-m\le i\le m$, in degree at most $2m$ and reads at $1-1/(2m)$. She wants the largest charge in magnitude. Add the weights in opposite pairs outwards from the centre and multiply each running sum by the drop to the next radius, including the probe with weight $-1$. Number the gaps from zero. At any winning gap $j$ she reads $u=2j^2/m$, numbering the cut at the probe $m$.
 
 | Sheet | Destination | All readings from day five |
 |---|---:|---:|
@@ -1250,9 +1250,9 @@ $$
 \end{gathered}
 $$
 
-From five on I can always name the destination from **one reply**. At four the two powers both have $j=2$ and the pin is at 128 for both. I cannot move this date back even by uncovering the pin. With a lift on the fold both always reach.
+Five is the first day from which I can always name the destination from **one current reply**. At four the two powers both have $j=2$ and the pin is at 128 for both. Even uncovering the pin would not separate them. A diary is worth something here. On day three the stops were 42, 0 and 170 in sheet order. Had I kept that reply on a fixed sheet, I would already know the destination on day four.
 
-The maker will wait until day 3267 before she can promise a twelfth on the fourth power for that and every later day. On day five she sent me $18/5$. She missed three by $3/5$ and the string gave me the right answer.
+The maker can certify today that the fourth power stays within a twelfth from day 3267 on, and fails at 3266. On day five she sent me $18/5$. She missed three by $3/5$ and the string gave me the right answer.
 
 [^exact_pins]: A paper strip count at most 74 is within reach and one at least 128 is beyond it throughout $729\le L\le904$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#exact_pins) · [Which Ten? p.130](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#how-much-of-the-winning-place-do-i-need) · [Other End p.58](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#charge-the-square-before-rounding) · [How Deep? p.72](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#46-the-last-time-a-twelfth-failed)
 

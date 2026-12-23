@@ -112,7 +112,7 @@ At $j=m-2$ the second inequality holds directly. The replay may stop at $\lfloor
 | Runge | $0$ at $(5,0)$ | $50/79$ at $(79,5)$ |
 | Quartic | $2$ at $(9,3)$ | $18/5$ at $(5,3)$ |
 
-From five onwards the two ranges $[0,8/7]$ and $[2,18/5]$ therefore separate the sheets with targets one and three. At four both powers have $j=2$ and $u=2$. Only the index and half-degree are available for this comparison. There is no claim about an observer reading the signal.
+From five onwards the two ranges $[0,8/7]$ and $[2,18/5]$ therefore separate the sheets with targets one and three. At four both powers have $j=2$ and $u=2$. Only the current index and half-degree are available for this comparison. At three the values already distinguish the destinations. A retained diary on a fixed sheet can carry that answer past the collision at four. There is no claim about an observer reading the signal.
 
 **A numerical allowance.** Let $m\ge4096$. The bounds give $j\ge1$ and $32j\le m$, since $32j>m$ would give $j>128$ and $2j^2>3m+8$. Put $b=4j+2+2C$. We have $|2j^2-cm|\le b$. For the first two sheets
 $$

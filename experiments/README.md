@@ -5,7 +5,7 @@ Run these from the repository root with Python 3.9 or later. Each command prints
 | Question | Command | Work with the answer |
 |---|---|---|
 | When may I stop? | `python3 -B experiments/stop.py` | [Opening calculations, time of certification and the curve](../reports/stop/README.md). |
-| Can one remainder pay every account? | `python3 -B experiments/zero_joint.py` and `python3 -B experiments/zero_squares.py` | [Sharp prefixes and positive rivals](../reports/zero-editor/joint.md). |
+| Can one remainder pay every account? | `python3 -B experiments/zero_joint.py` and `python3 -B experiments/zero_squares.py` | [Sharp prefixes and positive rivals](../reports/zero-editor/joint.md) and [a reader with only the packet](../reports/zero-editor/joint.md#a-reader-with-only-the-packet). |
 | What can cancel on the twist? | `python3 -B experiments/twist_index.py` | [The equation and the height bound](../paper/how-deep.md#may-i-have-the-equation-back). |
 | When was the last failure? | `python3 -B experiments/twelfth.py` | [Exact comparisons and proof of the cutoff](../reports/exact-cuts/README.md). |
 | Does the string reach? | `python3 -B experiments/exact_string.py` | [Rational comparison and the first reliable bit](../reports/lantern/README.md#settling-a-comparison). |

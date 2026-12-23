@@ -1803,7 +1803,7 @@ The gradient has length at most $\sqrt2$ wherever defined. By continuity across 
 
 Set aside $|t-a|\le1/m$ at cost at most $2/m$ in time. On either side substitute $u=m^2F$. The absolute derivative of the inverse is monotone and at most $1/(2m)$. The periodic interval indicator less its mean has a primitive of oscillation at most one. Start the primitive at zero at the end of larger inverse derivative. Integration by parts then gives cost at most $1/(2m)$ by monotonicity.
 
-Thus each piece costs at most $3/m$. Write $r$ for the number of pieces and $E$ for the absolute error in wet **time**.[^exact_ray]
+Thus each piece costs at most $3/m$. Write $r$ for the number of pieces, $z=\sqrt2$ and $E$ for the absolute error in wet **time**.[^exact_ray]
 
 $$
 \begin{gathered}
@@ -1813,7 +1813,7 @@ $$
 \end{gathered}
 $$
 
-Divide by $mT$ for the error in fraction. If I erase the joints as on p.56, even the finest such drawing again admits a dry ray.
+Divide by $mT$ for the bound $(4+3\sqrt2+9/T)/m$ on the error in fraction. If I erase the joints as on p.56, even the finest such drawing again admits a dry ray.
 
 [^exact_ray]: If each of $r$ pieces costs at most $3/m$ and the cell allowance is $4T/m$, the stated bound on $r$ gives the time budget. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#exact_ray) · [Which Ten? p.130](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#how-much-of-the-winning-place-do-i-need) · [How Deep? p.74](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#how-much-room-is-there-for-a-tie) · [String p.44](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#may-i-lift-the-string-off-a-joint)
 

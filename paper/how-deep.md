@@ -2155,7 +2155,13 @@ $$
 \forall I\in\mathbb Z,\quad (1\le I \land 3\cdot45^2I^2<64\cdot619)\Rightarrow I=1 \lor I=2
 $$
 
-An even index makes $K,T$ or $K+T$ twice a point. Its height would exceed 45. All three are below 44.403. Thus $I=1$, and with the rank cap two we have the full group. The stranger with just the intervals and the old lower bound still needs the receipts for his deductions.
+An even index makes $K,T$ or $K+T$ twice a point. Its height would exceed 45. All three are below 44.403. Thus $I=1$, and with the rank cap two we have the full group.
+
+**Give back only the ruler.** Add to p.15 the lattice with the intervals of §7 and the old minimum $H>3.67$, withholding the equation. Put $Q=i^2+j^2$. Since the two diagonal entries are between 24 and 26 and the pairing has magnitude below three, $21Q<H(iK+jT)<29Q$ for $Q>0$.
+
+If $7\mid I$, one of $(1,0),(0,1),(1,\pm1),(1,\pm2),(2,\pm1)$ gives a seventh multiple. These represent all eight lines modulo seven. Its seventh part has height below $145/49$, impossible. Receipt 2 now suffices for the date by §15.
+
+It is still needed. Keep the same Gram matrix on $K,T$. Allow their lattice or enlarge it by $K/2$. Even there $Q\ge1/4$ off zero. The slips $(I,m)=(1,4),(2,8)$ give the same ratio and dates 8 and 16. The stranger of p.15 received neither the ruler nor the equation.
 
 [^exact_index]: A positive integral index with $3\cdot45^2 I^2<64\cdot619$ is one or two. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#exact_index) · [Which Ten? p.129](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#how-many-of-the-eight-did-you-need) · [Other End p.58](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#charge-the-square-before-rounding) · [String p.44](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#may-i-lift-the-string-off-a-joint)
 
@@ -2207,11 +2213,11 @@ $\delta_{m-1}/t_{m-1}>(2m-1)(m/2-1)>3m^{3/2}$.
 
 This proves the missing endpoint estimate. We now have $t_jd_j\le v_j<t_jd_{j+1}$ for $0\le j\le m-2$.
 
-**Multiply by the drop.** On an ordinary gap take $D_j=(j+1)^p-j^p$ for powers $p=2,4$. For Runge take $(2j+1)/[(m^2+25j^2)(m^2+25(j+1)^2)]$. We have suppressed the same positive factor on every gap of a sheet.
+**Multiply by the drop.** On an ordinary gap the magnitude is $v_j D_j$ up to a common positive factor. Take $D_j=(j+1)^p-j^p$ for powers $p=2,4$. For Runge take $(2j+1)/[(m^2+25j^2)(m^2+25(j+1)^2)]$. We have suppressed the same positive factor on every gap of a sheet.
 
 On $[m-1,a]$ and $[a,m]$ use the corresponding shorter drops. Each is at most twice $D_{m-3}$ by the derivative ratio $(m/(m-3))^3<2$ and the decreasing Runge multiplier. Both responses are below $3m^{3/2}t_{m-1}$, including P at $t_{m-1}a^2/(m^2-a^2)$. Both lose to $m-3$ since $t_{m-3}=(m-1)(2m-1)t_{m-1}$.
 
-For neighbours write $x,y$ for the two charges. To prove a strict rise compare the upper estimate $b$ on the first with the lower estimate $c$ on the second.[^exact_strict]
+For neighbours write $x,y$ for the two charges. Use magnitudes throughout. To prove a strict rise compare the upper estimate $b$ on the first with the lower estimate $c$ on the second.[^exact_strict]
 
 $$
 \forall x,b,c,y\in\mathbb R,\quad (x<b \land b\le c \land c\le y)\Rightarrow x<y
@@ -2229,7 +2235,7 @@ Write $(c,B,C)=(1,2,0),(1,2,25),(3,4,1)$ in the order of the table on p.72. Ever
 
 $2j^2<cm+2B,\qquad 2(j+1)^2>cm-2C$.
 
-For $1\le k\le m-2$ put $x=k^2$. The charge strictly rises from $k-1$ to $k$ if $(m-k)D_k\ge(m+k)D_{k-1}$. The estimates share the factor $d_k$. Clear denominators. The differences have the signs of
+For $1\le k\le m-2$ put $x=k^2$. The magnitude strictly rises from $k-1$ to $k$ if $(m-k)D_k\ge(m+k)D_{k-1}$. The estimates share the factor $d_k$. Clear denominators. The differences have the signs of
 
 * $m-2x$,
 * $(m-2x)(m^2+25(x+1))-50x(2m-1)$,

@@ -96,7 +96,7 @@ $$
 $$
 with the first term bounded downwards and the derivative magnitude upwards. Taylor's inequality applies throughout the bin because the sum bounds $|q''|$. The signed derivative is enclosed before taking the absolute value. The sine multiples use the same recurrence as the cosine multiples, starting at $0,\sin b$. Interval products and rounding use the [original arithmetic](../../experiments/zero_weights.py). Reject if the sum of lower debits strictly exceeds the upper total.
 
-The [nine integer vectors](../../experiments/zero_squares.py) were selected retrospectively using numerical eigenvectors. The reflection sign and first 25 entries determine each entire vector. Only the recorded integers and rational bounds enter the proof. Applying them in order gives the [following counts](squares.txt).
+The [nine integer vectors](../../experiments/zero_square_reader.py) were selected retrospectively using numerical eigenvectors. The reflection sign and first 25 entries determine each entire vector. Only the recorded integers and rational bounds enter the proof. Applying them in order gives the [following counts](squares.txt).
 
 | Cut | Disclosures | After separate tests | After successive squares |
 |---|---|---:|---|
@@ -123,6 +123,17 @@ Twice the lower matrix has integer entries. Fraction-free elimination checks 50 
 There is even a common positive measure for the residual moments. Take vectors $e_0,\ldots,e_{49}$ with Gram matrix $M$ in a complex space. The shift $e_i\mapsto e_{i+1}$ for $i<49$ is isometric by the constant diagonals. Extend it to a unitary operator by matching orthonormal bases of the complements. At each eigenvalue put the squared length of the projection of $e_0$ onto its eigenspace. By the spectral theorem the real parts of the first 50 moments are $r_j$.
 
 Shorter prefixes add back positive contributions. Thus both the rival and A pass every square on every earlier prefix. The rival measures need not arise from zeros of any elliptic curve. Arithmetic requirements on such a measure, additional frequencies, or different observations are outside this lower bound.
+
+## A reader with only the packet
+
+The [reader](../../experiments/zero_square_reader.py) needs only [the original reader](../../experiments/zero_reader.py), [the weight calculations](../../experiments/zero_weights.py) and the lines handed over on standard input. The public lists are fixed in advance. It applies all nine to either packet. It has neither a reference row nor a path to the full record. The host supplies any disclosed traces on the command line.
+
+~~~sh
+head -n 14 reports/zero-editor/positive.txt | python3 -B experiments/zero_square_reader.py --keep 13=-6 --keep 17=-6 --keep 19=-8
+head -n 44 reports/zero-editor/positive.txt | python3 -B experiments/zero_square_reader.py
+~~~
+
+Each command returns the same single row. Decrease either count by one to see a rival. The [isolated test](../../experiments/test_zero_joint.py) copies just the three programs to an empty directory for all four runs. The fuller replays below belong to the host. They consult the reference rows to check the results and prove the obstructions.
 
 ## Replay
 

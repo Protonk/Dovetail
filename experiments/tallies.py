@@ -146,7 +146,7 @@ def run():
     weights = {t: (t-28)//12+1 for t, _ in pins}
     e, f = tallies(pins, weights)
     print("Station 82, squared loss on ten labels", score(e, f, weights))
-    sides = [(x <= 76, y <= 76) for x, y in pins]
+    sides = [(x > 82, y > 82) for x, y in pins]
     weights = {False: 1, True: 2}
     e, f = tallies(sides, weights)
     print("Side errors", score(e, f, weights), "in", len(sides), "trials")

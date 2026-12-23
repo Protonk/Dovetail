@@ -86,11 +86,13 @@ in increasing order. The ordinary totals are $(2,2)$ on both sides.
 Weighted truths are $(2,4)$ and weighted returns $(3,3)$. Thus
 $e=(0,0)$ and $f=(1,-1)$, giving exactly two errors.
 
+**Which entry sets the number of copies?** For binary labels let $a$ denote changes up and $b$ changes down. The original excess of returned ones is $s=b-a$. Copy the whole trial by its true label and the new excess $t=2b-a$ gives $2t-3s=a+b$. Copy it by its reply instead and $t=b-2a$ gives $3s-2t=a+b$. Copying the two columns separately just weights each original histogram. Swapping two opposite replies can then preserve both counts and introduce two mistakes.
+
 **Twenty station trials.** In [String §18](../../paper/lift-the-string.md#six-strips-from-the-station)
 run both tickets $82\pm|q-82|$ at each pin $q=88-12j$, $-4\le j\le5$.
 Each pin appears twice as a return. Weights $1+(q-28)/12$ give squared
-loss 330. To count errors, mark just the side $q\le76$ with weight 2
-and its complement with weight 1. The score is ten. This also counts
+loss 330. To count errors, mark just the side $q>82$ with weight 2
+and its complement with weight 1. Below and above 82 the second counts are $(10,20)$ for the originals and $(15,15)$ for the returns. The score is ten. This also counts
 wrong pins because the two compatible pins for each count lie on
 opposite sides. Arbitrary replies would require checking that premise.
 

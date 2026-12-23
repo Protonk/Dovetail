@@ -92,9 +92,25 @@ class Books(TestCase):
         self.assertFalse(any(e.values()))
         self.assertEqual(t.score(e, f, labels), 330)
         weights = {False: 1, True: 2}
-        e, f = t.tallies(((x <= 76, y <= 76) for x, y in pins), weights)
+        e, f = t.tallies(((x > 82, y > 82) for x, y in pins), weights)
         self.assertFalse(any(e.values()))
+        self.assertEqual((f[False], f[True]), (5, -5))
         self.assertEqual(t.score(e, f, weights), 10)
+
+    def test_which_column_decides_the_copies(self):
+        # Vary the two error counts independently. Weighting a whole trial
+        # by its reply exchanges the two roles. Weighting the columns
+        # separately destroys all dependence on how they were paired.
+        for a, b in product(range(6), repeat=2):
+            trials = [(1, 2)]*a + [(2, 1)]*b
+            s = sum((y == 1) - (x == 1) for x, y in trials)
+            true = sum(x*((y == 1) - (x == 1)) for x, y in trials)
+            reply = sum(y*((y == 1) - (x == 1)) for x, y in trials)
+            self.assertEqual(2*true-3*s, a+b)
+            self.assertEqual(3*s-2*reply, a+b)
+        for trials in ([(1, 1), (2, 2)]*10, list(product((1, 2), repeat=2))*5):
+            for column in zip(*trials):
+                self.assertEqual([column.count(k)*k for k in (1, 2)], [10, 20])
 
 
 class Mixtures(TestCase):

@@ -1,6 +1,11 @@
 """Exact controls for the joint zero tests and their recorded prefix dates."""
 from contextlib import redirect_stdout
 from io import StringIO
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
 import unittest
 
 import zero_joint as joint
@@ -29,6 +34,24 @@ class JointTests(unittest.TestCase):
             self.assertGreater(lower, 0)
         self.assertEqual(self.history[44],
                          tuple(joint.prefixes(self.board, reversed(self.bins[:44])))[-1])
+
+    def test_packet_alone(self):
+        # Neither the original file nor the host's reference row can be imported.
+        with tempfile.TemporaryDirectory() as tmp:
+            for name in ("zero_weights.py", "zero_reader.py", "zero_square_reader.py"):
+                shutil.copyfile(Path(__file__).with_name(name), Path(tmp, name))
+            for n, hints, other in ((14, ["--keep", "13=-6", "--keep", "17=-6",
+                                          "--keep", "19=-8"], "1 -3 -4 -4 -5 -6 -6 -8"),
+                                    (44, [], "-1 -3 -4 -5 -6 -6 -6 -7")):
+                for length in (n-1, n):
+                    packet = "\n".join(map(str, self.bins[:length]))
+                    lines = subprocess.check_output(
+                        [sys.executable, "-B", "-E", "-s", "zero_square_reader.py", *hints],
+                        text=True, input=packet, cwd=tmp).splitlines()
+                    self.assertIn("-1 -3 -4 -5 -6 -6 -6 -8", lines[:-1])
+                    self.assertEqual(other in lines[:-1], length < n)
+                    if length == n:
+                        self.assertEqual(lines[-1], "Surviving rows 1")
 
     def test_singletons_and_triples(self):
         self.assertEqual(len(joint.TRIPLES), 4704)

@@ -4101,7 +4101,7 @@ Each line stands for a pair of zeros. Write $\theta=t/20$ at the positive one. D
 
 The total mass comes from the conductor alone. The Fourier support ends at $2/3<\log 2$. Subtract one lower mass for each of the 37 pairs, **at the actual angle of the pair**. I still have mass at least 224959978394 in units of $10^{-12}$. I never needed to know the angle to do this subtraction.
 
-Each balance above bounds the remainder from above when the corresponding factor is put back. At $z=\exp(i\theta)$ twice the sum of the three factors less three is $|1-z^6+z^{32}|^2$. Add over what remains. Write $a,b,c$ for the balances and $l$ for the lower mass left.[^exact_nine]
+Put back the corresponding factor. The old debit on each line was rounded down even against this lower mass times the factor. Each balance therefore bounds the remaining integral from above. At $z=\exp(i\theta)$ twice the sum of the three factors less three is $|1-z^6+z^{32}|^2$. Add over what remains. Write $a,b,c$ for the balances and $l$ for the lower mass left.[^exact_nine]
 
 $$
 \begin{gathered}
@@ -4124,7 +4124,7 @@ On B the right side of the necessary inequality $3l\le2(a+b+c)$ falls short by 4
 
 There are fifty places from 0 to 49. Write any real numbers $h_i$ in them and charge the square of the length of $\sum h_i z^i$. The products use only differences of place numbers. We already have every cosine we need.
 
-Read the intervals of §18 in file order. The [nine lists of integers](https://github.com/Protonk/Dovetail/blob/main/experiments/zero_squares.py) were found after the event. Hand them to the reader in advance. Here are the numbers of rows after the old tests and then after each extra square. Each debit is good throughout its open interval.
+Read the intervals of §18 in file order. The [nine lists of integers](https://github.com/Protonk/Dovetail/blob/main/experiments/zero_square_reader.py) were found after the event. Hand them to the reader in advance. Here are the numbers of rows after the old tests and then after each extra square. Each debit is good throughout its open interval.
 
 | Traces given | Lines | Old | Successive row counts |
 |---|---:|---:|---|
@@ -4153,16 +4153,16 @@ All fifty pivots are positive on both rivals. Earlier prefixes add back squares.
 
 ## How much of the winning place do I need?
 
-Take the offer on p.113 with only three sheets allowed. The maker must use $1-t^2$, $1/(1+25t^2)$ or $1-t^4$. Give me just $u=2j^2/m$ for a winning place. Write $j=m$ for the extra probe cut. The maker may choose any tie. On each sale I must return the destination, one for the first two sheets and three for the last.
+Keep just the scoring rule on p.113. Withdraw the degree limit, samples and coefficient file. On each sale allow one of three sheets. The maker must use $1-t^2$, $1/(1+25t^2)$ or $1-t^4$. Give me just $u=2j^2/m$ for a winning place. Write $j=m$ for the extra probe cut. The maker may choose any tie. On each sale I must return the destination, one for the first two sheets and three for the last.
 
-At $m=4$ both powers give $j=2$. At $m=5$ their answers are $2/5$ and $18/5$. The sale at five has a property that the sale at four lacked.
+At $m=4$ both powers give $j=2$. At $m=5$ their answers are $2/5$ and $18/5$. Five is the first day from which a single current reading always suffices. A sale at three also works. I have promised you no diary of earlier sales.
 
 | Every sale from five on | Lowest $u$ | Highest $u$ |
 |---|---:|---:|
 | One | $0$ | $8/7$ |
 | Three | $2$ | $18/5$ |
 
-Try $m=5,7,9$ for the four ends. For $5\le m<100$ these are [finite comparisons of all the charges](https://github.com/Protonk/Dovetail/blob/main/reports/exact-cuts/README.md). Here is what we need from the calculation beyond that range. The ordinary charges decrease strictly on entering $2j^2\ge cm+2B$ and rise strictly up to $2j^2\le cm-2C$. The two shortened gaps lose. Use $(c,B,C)=(1,2,0),(1,2,25),(3,4,1)$ respectively.
+Try $m=5,7,9$ for the four ends. For $5\le m<100$ these are [finite comparisons of all the charges](https://github.com/Protonk/Dovetail/blob/main/reports/exact-cuts/README.md). Here is what we need from the calculation beyond that range. The magnitudes of the ordinary charges decrease strictly on entering $2j^2\ge cm+2B$ and rise strictly up to $2j^2\le cm-2C$. The two shortened gaps lose. Use $(c,B,C)=(1,2,0),(1,2,25),(3,4,1)$ respectively.
 
 Thus $2j^2<cm+2B$ and $2(j+1)^2>cm-2C$. At $m\ge100$ the upper ends follow at once. On the fourth power $j^2\le m$ would give $2(j+1)^2\le 2m+4\sqrt m+2<3m-2$.
 
@@ -4201,7 +4201,7 @@ $$
 \forall a,b,s,t\in\mathbb Z,\quad (s=b-a \land t=2b-a)\Rightarrow a+b=2t-3s
 $$
 
-The ten wrong returns are recoverable from those two excesses. It was the **original** that had to settle the number of copies. Copy according to the reply and either column of the first account will predict its own second account.
+The ten wrong returns are recoverable from those two excesses. If the **reply** settles the number of copies of the whole trial instead, $t=b-2a$ and $3s-2t$ still counts the mistakes. But copy each original by its own number and each reply by its own number. Both columns now read $10,20$. We lost the pairing before we used it.
 
 **Could two visits ever tell me whether I was forced?** Give the clerk another rule. Arrange every compatible name once in a circle. Read two neighbours, going round again if necessary. They agree precisely in a drawer of size one. No lottery is needed and even the drawer of five on p.123 causes no trouble.
 
