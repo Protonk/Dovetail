@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="161" viewBox="0 0 720 161" role="img" aria-labelledby="title desc">
+<title id="title">Compatible limits and next estimates</title><desc id="desc">At stage two the smallest possible next estimate is negative. At stage three it is strictly positive. Units are sixteenths.</desc>
+<g fill="#192f44" font-family="Helvetica, Arial, sans-serif" font-size="18">
+<rect width="720" height="161" fill="white"/>
+<polyline points="293,24 293,155" fill="none" stroke="#192f44" stroke-width="1"/>
+<text x="293" y="16" text-anchor="middle" fill="#192f44" font-size="16">0</text>
+<polyline points="433,24 433,155" fill="none" stroke="#b3c3cb" stroke-width="1"/>
+<text x="433" y="16" text-anchor="middle" fill="#192f44" font-size="16">4</text>
+<polyline points="573,24 573,155" fill="none" stroke="#b3c3cb" stroke-width="1"/>
+<text x="573" y="16" text-anchor="middle" fill="#192f44" font-size="16">8</text>
+<text x="6" y="62" text-anchor="start" fill="#192f44" font-size="18">Stage 2</text>
+<text x="206" y="49" text-anchor="end" fill="#192f44" font-size="16">Limit</text>
+<polyline points="328,43 608,43" fill="none" stroke="#006a65" stroke-width="3"/>
+<circle cx="328" cy="43" r="5" fill="#006a65"/>
+<text x="308" y="49" text-anchor="middle" fill="#006a65" font-size="16">1</text>
+<circle cx="608" cy="43" r="5" fill="#006a65"/>
+<text x="628" y="49" text-anchor="middle" fill="#006a65" font-size="16">9</text>
+<text x="206" y="77" text-anchor="end" fill="#192f44" font-size="16">Next estimate</text>
+<polyline points="258,71 678,71" fill="none" stroke="#973c20" stroke-width="3"/>
+<circle cx="258" cy="71" r="5" fill="#973c20"/>
+<text x="238" y="77" text-anchor="middle" fill="#973c20" font-size="16">−1</text>
+<circle cx="678" cy="71" r="5" fill="#973c20"/>
+<text x="698" y="77" text-anchor="middle" fill="#973c20" font-size="16">11</text>
+<text x="6" y="132" text-anchor="start" fill="#192f44" font-size="18">Stage 3</text>
+<text x="206" y="119" text-anchor="end" fill="#192f44" font-size="16">Limit</text>
+<polyline points="363,113 503,113" fill="none" stroke="#006a65" stroke-width="3"/>
+<circle cx="363" cy="113" r="5" fill="#006a65"/>
+<text x="343" y="119" text-anchor="middle" fill="#006a65" font-size="16">2</text>
+<circle cx="503" cy="113" r="5" fill="#006a65"/>
+<text x="523" y="119" text-anchor="middle" fill="#006a65" font-size="16">6</text>
+<text x="206" y="147" text-anchor="end" fill="#192f44" font-size="16">Next estimate</text>
+<polyline points="328,141 538,141" fill="none" stroke="#973c20" stroke-width="3"/>
+<circle cx="328" cy="141" r="5" fill="#973c20"/>
+<text x="308" y="147" text-anchor="middle" fill="#973c20" font-size="16">1</text>
+<circle cx="538" cy="141" r="5" fill="#973c20"/>
+<text x="558" y="147" text-anchor="middle" fill="#973c20" font-size="16">7</text>
+</g>
+</svg>

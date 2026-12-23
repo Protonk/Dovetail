@@ -12,6 +12,7 @@ import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = {
+    "when-may-i-stop": ("Stop", {2: ("gaps", "splitGap"), 7: ("account",)}),
     "which-ten": ("Halves", {101: ("coordinate", "minor"), 102: ("old",),
                              103: ("difference", "cyclic")}),
     "start-at-the-other-end": ("Fifth", {32: ("readings", "price", "reprice"),
@@ -81,6 +82,8 @@ SEAM = {
 
 
 def imports(paper):
+    if paper == "when-may-i-stop":
+        return (PAGES[paper],)
     return PAGES[paper], SLIPS[paper], TURN[paper], CUTS[paper], NEAR[paper], AGAIN[paper], SEAM[paper]
 
 
@@ -158,6 +161,19 @@ def client(paper, source):
     return "\n".join(lines)+"\n"
 
 
+def stop_statement(tex, number, page):
+    """The two mark computations and the signed identity in the introduction."""
+    tex = tex.removesuffix(".")
+    if number == 2:
+        code = statement(tex.replace(r",\qquad", r"\land "))
+        return re.sub(r"\b[0-9]+\b", r"(\g<0> : Int)", code)
+    if number != 7 or "$D=a-b$ and $d_t=A_t-B_t$" not in page:
+        raise ValueError("check signed differences")
+    expanded = tex.replace("D", "(a-b)").replace("d_t", "(A-B)")
+    expanded = expanded.replace("A_t", "A").replace("B_t", "B")
+    return statement(r"\forall a,b,A,B\in\mathbb Z, " + expanded)
+
+
 def goals(module, pages, paper, pieces):
     for number, proofs in pages.items():
         page = pieces[number-1]
@@ -165,7 +181,8 @@ def goals(module, pages, paper, pieces):
         if len(displays) != len(proofs) or page.count("$$") != 2*len(proofs):
             raise ValueError(f"check displays on {paper} p.{number}")
         for tex, name in zip(displays, proofs):
-            yield f"-- {paper} p.{number}\nexample : {statement(tex, paper)} := Client.{module}.{name}"
+            goal = stop_statement(tex, number, page) if module == "Stop" else statement(tex, paper)
+            yield f"-- {paper} p.{number}\nexample : {goal} := Client.{module}.{name}"
 
 
 def read(p):
@@ -187,7 +204,7 @@ if __name__ == "__main__":
         print(client(args.show, read(args.show)), end="")
     else:
         targets = ([name for name, _ in imports(args.paper)] if args.paper
-                   else ["Lantern", "FourSlips", "Turnpike", "Diary", "CutJoin", "CutString", "NearJoin", "AgainJoin", "SeamJoin"])
+                   else ["Lantern", "FourSlips", "Turnpike", "Diary", "CutJoin", "CutString", "NearJoin", "AgainJoin", "SeamJoin", "Stop"])
         subprocess.run(["lake", "build", *("Client."+t for t in targets)], cwd=ROOT, check=True)
         for title in ([args.paper] if args.paper else PAGES):
             verify(client(title, read(title)))

@@ -2,6 +2,8 @@
 
 [Three independent paper clients](../paper/README.md#two-readings) · [Join their proofs](Client/Join.lean) · [Check the area conversion in Rocq](Split.v) · [Try a surviving vector](Client/ActiveRows.lean)
 
+[When May I Stop?](../paper/when-may-i-stop.md) [Stopping](Stopping.v) checks the deadlines and the perpetual miss in Rocq. [Stop](Client/Stop.lean) checks the score example and the signed calculation in Lean. [Proof details](../reports/stop/README.md).
+
 [Take it taut?](../reports/seam/card.md) [SeamJoin](Client/SeamJoin.lean) guarantees two first-contact bounds from local movements in a table. [SeamLog](SeamLog.v) supplies the natural logarithm for the [exact Rocq dates](../Dovetail/Connections.md#seam_calendar).
 
 [Can you give it back?](../reports/again/card.md) [AgainJoin](Client/AgainJoin.lean) dates the last guaranteed answer after clearing the probe denominators. [ReturnVisit](ReturnVisit.v) proves in Rocq that a common permitted reading gives exactly the relation of equality in the clerk's drawer and checks what happens on a change of contract.

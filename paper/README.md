@@ -1,5 +1,9 @@
 # Four papers
 
+**Introduction** · [When May I Stop?](when-may-i-stop.pdf) · [Manuscript](when-may-i-stop.md) · [Calculations and proofs](../reports/stop/README.md)
+
+The introduction assumes elementary algebra. It can be read independently of the four papers below.
+
 [Which Ten?](which-ten.pdf) · [Start at the Other End](start-at-the-other-end.pdf) · [How Deep?](how-deep.pdf) · [May I Lift the String?](lift-the-string.pdf)
 
 ## May I lift the string?
@@ -96,7 +100,7 @@ Try the [shuffled distances](lift-the-string.md#who-kept-the-ruler) before looki
 
 Each opening uses results that earlier appeared in footnotes. In particular [two clocks](../Dovetail/Connections.md#clock_pair) and [two residues](../Dovetail/Connections.md#paired_residues) now recover two slips. The [fifth gap](../Dovetail/Connections.md#fifth) and [unit reading](../Dovetail/Connections.md#unit_probe) set a price. [Sixteen](../Dovetail/Connections.md#scale_area) turns up when both the arrows and ruler change.
 
-Run `python3 -B experiments/printed.py` to check 126 displayed propositions against independently written Lean theorems. These include sixteen on these pages, ten on the lantern, twenty in *Bring the slip*, nine in *Which bill can I send?*, fifteen in *Did the worst cut do it?*, twenty-four in *Have we reached the same place?* and sixteen apiece in *Can you give it back?* and *Who gets through the seam?*. Add `--show lift-the-string` to see the generated goals for one paper. The [joint client](../clients/Client/Join.lean) composes the three proofs. [What is checked, what is supplied and how the tests fail](../reports/split/README.md#reading-the-print).
+Run `python3 -B experiments/printed.py` to check 129 displayed propositions against independently written Lean theorems. These include three in the introduction, sixteen on these pages, ten on the lantern, twenty in *Bring the slip*, nine in *Which bill can I send?*, fifteen in *Did the worst cut do it?*, twenty-four in *Have we reached the same place?* and sixteen apiece in *Can you give it back?* and *Who gets through the seam?*. Add `--show lift-the-string` to see the generated goals for one paper. The [joint client](../clients/Client/Join.lean) composes the three proofs. [What is checked, what is supplied and how the tests fail](../reports/split/README.md#reading-the-print).
 
 ## Seven receipts
 
@@ -441,6 +445,6 @@ The [offline script](../scripts/check.sh) builds the client, checks modules and 
 
 ## Rebuilding the typeset papers
 
-From the repository root, run `python3 paper/typeset.py` for *Which Ten?*. Add `start-at-the-other-end`, `how-deep` or `lift-the-string` to select another paper. Each build compiles the connections with Rocq 9.3.0 and its standard library, then checks the selected manuscript's displayed propositions in Lean 4.33.1. The PDF build uses Python 3.9+, Pandoc 3.12.1, XeLaTeX (TeX Live 2026), `rsvg-convert` and Poppler’s `pdffonts` and `pdfinfo`. If TeX cannot find the four DejaVu Sans Mono faces, set `DEJAVU_FONT_DIR` to the directory containing the TrueType files.
+From the repository root, run `python3 paper/typeset.py` for *Which Ten?*. Add `start-at-the-other-end`, `how-deep`, `lift-the-string` or `when-may-i-stop` to select another paper. Each build compiles the connections with Rocq 9.3.0 and its standard library, then checks the selected manuscript's displayed propositions in Lean 4.33.1. The PDF build uses Python 3.9+, Pandoc 3.12.1, XeLaTeX (TeX Live 2026), `rsvg-convert` and Poppler’s `pdffonts` and `pdfinfo`. If TeX cannot find the four DejaVu Sans Mono faces, set `DEJAVU_FONT_DIR` to the directory containing the TrueType files.
 
 Each manuscript supplies the title, subtitle, linked byline, figures and page breaks. The build follows [Toromi’s article format](https://github.com/Protonk/toromi/blob/main/paper/build-lifetime.sh). It checks the page count against the manuscript and rejects missing characters, overflowing boxes and unembedded fonts before replacing the PDF.

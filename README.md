@@ -2,6 +2,8 @@
 
 Two people are working on the Birch and Swinnerton-Dyer rank problem. Alice raises a lower bound on the rank of an elliptic curve. Bob lowers an upper bound on the order of vanishing of its $L$-function at $s=1$. **[When can they date the last change of both numbers?](notes/finality.md)**
 
+[**When May I Stop?**](paper/when-may-i-stop.pdf) introduces the question through four experiments in mathematical observation. It starts with a rotating strip and ends with two ways to certify the same date on an elliptic curve. [Manuscript](paper/when-may-i-stop.md)
+
 ## The papers
 
 **[*Which Ten?*](paper/which-ten.pdf)** Can four prescribed reductions come from one rational point? Ask for the point at infinity modulo 5 and 11 and for $(7,7)$ modulo 17. Exactly ten points are possible modulo 13. Change the request at 17 to $(8,2)$ and you get the other ten. [Manuscript](paper/which-ten.md)

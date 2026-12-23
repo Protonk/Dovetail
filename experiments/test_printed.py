@@ -9,7 +9,8 @@ class Printed(TestCase):
     @classmethod
     def setUpClass(cls):
         subprocess.run(["lake", "build", "Client.Lantern", "Client.FourSlips", "Client.Turnpike", "Client.Diary",
-                        "Client.CutJoin", "Client.CutString", "Client.NearJoin", "Client.AgainJoin", "Client.SeamJoin"],
+                        "Client.CutJoin", "Client.CutString", "Client.NearJoin", "Client.AgainJoin", "Client.SeamJoin",
+                        "Client.Stop"],
                        cwd=printed.ROOT, check=True)
 
     def test_pages(self):
@@ -23,6 +24,9 @@ class Printed(TestCase):
                     if line.startswith("example :")}
         checked = set()
         for paper, before, after in [
+            ("when-may-i-stop", r"2\cdot55+2", r"2\cdot55+1"),
+            ("when-may-i-stop", r"9\cdot55+1", r"9\cdot55+2"),
+            ("when-may-i-stop", r"(B_t-b)", r"(b-B_t)"),
             ("which-ten", r"ar-bp=1\Rightarrow", r"ar-bp=2\Rightarrow"),
             ("which-ten", r"7u+24v<24", r"7u+24v<25"),
             ("which-ten", r"i+25\le55", r"i+25\le54"),

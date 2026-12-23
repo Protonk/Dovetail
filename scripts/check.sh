@@ -24,6 +24,8 @@ audit=$(mktemp -d)
 trap 'rm -f "$audit/Audit.lean" "$audit/out" "$audit/small"; rmdir "$audit"' EXIT
 {
     echo "import Client"
+    for n in extend positive nonpositive radius; do echo "#print axioms Dovetail.Stopping.$n"; done
+    for n in gaps splitGap account limits reversal noReversal; do echo "#print axioms Client.Stop.$n"; done
     for n in basis bounds dates witness; do echo "#print axioms Client.SeamNames.$n"; done
     for n in budget pitch width mass; do echo "#print axioms Client.SeamSignal.$n"; done
     for n in least earlier splitGap shelf; do echo "#print axioms Client.SeamGaps.$n"; done

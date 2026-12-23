@@ -4,6 +4,7 @@ Run these from the repository root with Python 3.9 or later. Each command prints
 
 | Question | Command | Work with the answer |
 |---|---|---|
+| When may I stop? | `python3 -B experiments/stop.py` | [Opening calculations, time of certification and the curve](../reports/stop/README.md). |
 | Who gets through the seam? | `python3 -B experiments/seam.py` | [Whole diary](../reports/seam/first.txt) and [what survives rounding](../reports/seam/README.md). |
 | Can you give it back? | `python3 -B experiments/again.py` | [Four returns](../reports/again/README.md) and [the first run](../reports/again/first.txt). |
 | Have we reached the same place? | `python3 -B experiments/near.py` | [Count the gaps on three rulers](../reports/near/location.md). |
@@ -23,7 +24,7 @@ Run these from the repository root with Python 3.9 or later. Each command prints
 | Can a convergent sequence of sheets write your word? | `python3 -B experiments/string_dates.py 10110100010` | [Change a letter](../reports/lantern/README.md#a-moving-question). Keep all earlier pins and strings. |
 | Can the clerk exchange an arrow? | `python3 -B experiments/counter_bill.py` | [Try the deal](../reports/counter/deal.md), then [check the bounds](../reports/counter/README.md). |
 | Can two zeros choose two directions? | `python3 -B experiments/split.py` | [Erase the product and try again](../reports/split/README.md). |
-| What did the paper ask Lean to verify? | `python3 -B experiments/printed.py --show how-deep` | [Read the clients](../paper/README.md#two-readings). Omit the option to check all 126 registered displays with Lean. |
+| What did the paper ask Lean to verify? | `python3 -B experiments/printed.py --show how-deep` | [Read the clients](../paper/README.md#two-readings). Omit the option to check all 129 registered displays with Lean. |
 | Which measurements could enter a proof on Stein? | `python3 -B experiments/scale_joint.py` | [Three investigators, a missing third and 451 empty annuli](../reports/scale/README.md). |
 | Can any smaller interval force zero? | `./scripts/certify demo --scale` | [Try your own comparisons](../reports/machine/README.md) or [check one witness for every precision](../reports/machine/scale.md). |
 | Can two lower bounds force order two? | `python3 -B experiments/three_fours.py --slip 50 9 --slip -50 9` | [Replace −50 by 175](../reports/sol-23/two.md) and [meet the detectives](../reports/sol-23/README.md). |

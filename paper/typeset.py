@@ -11,7 +11,7 @@ import tempfile
 from textwrap import indent
 
 ROOT = Path(__file__).resolve().parent
-ARTICLES = ("which-ten", "start-at-the-other-end", "how-deep", "lift-the-string")
+ARTICLES = ("which-ten", "start-at-the-other-end", "how-deep", "lift-the-string", "when-may-i-stop")
 
 # Same article dimensions, title, links and typefaces as Toromi's lifetime paper.
 HEADER = r"""
@@ -39,18 +39,21 @@ MONO = ("Scale=0.85,BoldFont=DejaVuSansMono-Bold.ttf,"
 
 def article(source):
     title, subtitle, author, text = source.split("\n\n", 3)
-    abstract, text = text.split("\n\n---\n\n", 1)
+    abstract, sep, body = text.partition("\n\n---\n\n")
     fields = {"title": title.removeprefix("# "), "subtitle": subtitle, "author": author}
     front = "\n".join(f"{key}: {json.dumps(value, ensure_ascii=False)}"
                       for key, value in fields.items())
-    front += "\nabstract: |\n" + indent(abstract.removeprefix("## Abstract\n\n"), "  ")
+    if sep:
+        front += "\nabstract: |\n" + indent(abstract.removeprefix("## Abstract\n\n"), "  ")
+        text = body
     figures = set(re.findall(r"!\[[^\n]*?\]\(([a-z0-9-]+)\.svg\)", text))
     for name in sorted(figures):
         text = text.replace(f"({name}.svg)", f"({name}.pdf)")
     pages = text.split("<!-- page -->")
-    # Fence only the LaTeX delimiters so Pandoc still typesets both Markdown tables.
-    pages[0] = ("~~~{=latex}\n\\begin{opening}\n~~~\n\n" + pages[0]
-                + "\n~~~{=latex}\n\\end{opening}\n~~~\n")
+    if sep:
+        # Keep the compact opening for articles that start with an abstract.
+        pages[0] = ("~~~{=latex}\n\\begin{opening}\n~~~\n\n" + pages[0]
+                    + "\n~~~{=latex}\n\\end{opening}\n~~~\n")
     return "---\n" + front + "\n---\n\n" + "\n\\clearpage\n".join(pages), len(pages), figures
 
 

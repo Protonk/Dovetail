@@ -2,6 +2,8 @@
 
 [Three visits in Lean and Rocq](Connections.md) · [Try a new interval](Connections.md#use-the-proofs) · [Check an integer certificate](../reports/machine/README.md)
 
+[Stopping](Stopping.lean) proves the two sharp thresholds for keeping the current maximizing index and the best possible error of a numerical estimate. [Finality](Finality.lean) dates two accumulating reports. See [the introduction](../paper/when-may-i-stop.md).
+
 [Seam](Seam.v) finds every starting phase where one edge changes a first meeting. Try [the two prices](Connections.md#seam_deadlines), [the actual logarithm](../clients/SeamLog.v) or [a table of movements](../clients/Client/SeamJoin.lean).
 
 [Replay](Replay.v) constructs a decoder from a finite list, prices a guess and dates the last return when records can only merge. [ReturnGap](ReturnGap.v) dates contact for a moving probe. [Again](Again.v) ties the two to a question about [ten pins](../clients/ReturnVisit.v).

@@ -20,7 +20,7 @@ MODULES = ("Connections", "Paired", "Reflection", "Gaps", "Four",
 LIBRARIES = ("Replay", "ReturnGap", "RecordReader", "Comparisons", "Elimination", "Scale", "ActiveRows", "RoundTrip", "RevisionCost")
 CLIENTS = ("ThreeVisits", "HalfStep", "Carry", "Listen", "Album", "Printing", "SevenSlips",
            "ThreeFours", "Machine", "SteinScale", "Split", "CutDistance", "LastReading",
-           "ReturnVisit", "SeamLog")
+           "ReturnVisit", "SeamLog", "Stopping")
 PAPERS = ("which-ten", "start-at-the-other-end", "how-deep", "lift-the-string")
 LABELS = ("Which Ten?", "Other End", "How Deep?", "String")
 BOOK = "https://github.com/Protonk/Dovetail/blob/main/paper/"
