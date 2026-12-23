@@ -50,8 +50,8 @@ def article(source):
     for name in sorted(figures):
         text = text.replace(f"({name}.svg)", f"({name}.pdf)")
     pages = text.split("<!-- page -->")
-    if sep:
-        # Keep the compact opening for articles that start with an abstract.
+    if sep and not text.startswith("## Introduction\n"):
+        # A multi-page introduction uses the same body type throughout.
         pages[0] = ("~~~{=latex}\n\\begin{opening}\n~~~\n\n" + pages[0]
                     + "\n~~~{=latex}\n\\end{opening}\n~~~\n")
     return "---\n" + front + "\n---\n\n" + "\n\\clearpage\n".join(pages), len(pages), figures

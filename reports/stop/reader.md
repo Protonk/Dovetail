@@ -17,3 +17,11 @@ Additional independent arithmetic replay using only packet instructions, no file
 ## Editorial response
 
 The revised paper states the integrality of the bounds and the two implications about contact and crossing explicitly. It distinguishes finding a nonzero coefficient from certifying its index as least. It also gives the error estimate for computing canonical heights, the derivation from the modular transformation and a second release order. The arithmetic theorems remain cited inputs. The reported finer decimals above are the reader's account. The paper uses only the independently replayed outward bounds in millionths.
+
+## A separate reading before the abstract and introduction
+
+A second model reader saw the paper without the new opening. This is the beginning of that reader's first account.
+
+> My first question was why I should care about one endpoint. I saw the stakes when I imagined being responsible for closing the service. If I promised every traveller a visit, I need to know whether anyone is still waiting when the display reaches 100%. Even a display that stays at 100% forever can leave that question open.
+>
+> I’d explain early that we imagine one traveller at **every possible starting position**, including positions between the numbered marks. The display measures the length of the stretches whose travellers have been served. A single position takes up no length. I initially pictured 55 travellers and wondered how the count could miss 24 of them.

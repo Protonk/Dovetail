@@ -12,7 +12,7 @@ import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = {
-    "when-may-i-stop": ("Stop", {2: ("gaps", "splitGap"), 7: ("account",)}),
+    "when-may-i-stop": ("Stop", {4: ("gaps", "splitGap"), 9: ("account",)}),
     "which-ten": ("Halves", {101: ("coordinate", "minor"), 102: ("old",),
                              103: ("difference", "cyclic")}),
     "start-at-the-other-end": ("Fifth", {32: ("readings", "price", "reprice"),
@@ -161,13 +161,13 @@ def client(paper, source):
     return "\n".join(lines)+"\n"
 
 
-def stop_statement(tex, number, page):
-    """The two mark computations and the signed identity in the introduction."""
+def stop_statement(tex, name, page):
+    """The two mark computations and the signed identity in When May I Stop?"""
     tex = tex.removesuffix(".")
-    if number == 2:
+    if name in ("gaps", "splitGap"):
         code = statement(tex.replace(r",\qquad", r"\land "))
         return re.sub(r"\b[0-9]+\b", r"(\g<0> : Int)", code)
-    if number != 7 or "$D=a-b$ and $d_t=A_t-B_t$" not in page:
+    if name != "account" or "$D=a-b$ and $d_t=A_t-B_t$" not in page:
         raise ValueError("check signed differences")
     expanded = tex.replace("D", "(a-b)").replace("d_t", "(A-B)")
     expanded = expanded.replace("A_t", "A").replace("B_t", "B")
@@ -181,7 +181,7 @@ def goals(module, pages, paper, pieces):
         if len(displays) != len(proofs) or page.count("$$") != 2*len(proofs):
             raise ValueError(f"check displays on {paper} p.{number}")
         for tex, name in zip(displays, proofs):
-            goal = stop_statement(tex, number, page) if module == "Stop" else statement(tex, paper)
+            goal = stop_statement(tex, name, page) if module == "Stop" else statement(tex, paper)
             yield f"-- {paper} p.{number}\nexample : {goal} := Client.{module}.{name}"
 
 

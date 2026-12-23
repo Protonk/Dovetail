@@ -4,6 +4,40 @@
 
 Adam (<adam@adampunk.com>)
 
+## Abstract
+
+A conclusion is warranted if it holds in every history consistent with the observer's information. An event may occur long before the observer can establish that it occurred. Let $A_t$ be the largest lower bound obtained by time $t$ on an integer $a$, and $B_t$ the smallest upper bound obtained by then on an integer $b$. Assume the reports eventually attain $a$ and $b$, respectively. Once both reports are present, neither will change again if and only if $a-b\le A_t-B_t$. Knowing the signed difference $a-b$ thus allows an observer following both reports to recognize the final pair at its first appearance. For an elliptic curve $E$ over the rationals, take $a$ to be its rank and $b$ the order of vanishing of $L(E,s)$ at $s=1$. The Birch and Swinnerton-Dyer rank assertion is equivalent to the guarantee that on every such curve the reports eventually agree and neither changes after their first agreement.
+
+---
+
+## Introduction
+
+In the course of a calculation we make approximations, keep some of the intermediate results and discard others. We may take considerable trouble to establish the accuracy of the numbers we keep. Eventually we decide that we have enough information to proceed. Even if every entry in our table is correct, what entitles us to stop adding to it?
+
+Suppose we want to know whether two quantities are equal. We have established that they differ by less than a millionth. They may in fact be equal. Someone given just this bound can draw every legitimate inference from it and still have no way of establishing the equality. Any smaller positive bound on the absolute difference, taken on its own, would leave the same difficulty. If a theorem tells us that the difference is an integer, the bound we already have suffices.
+
+To specify what an observer knows, we must therefore say which mathematical results are available for interpreting the observations. We must also say what the observer receives, what can be retained and whether a discarded result can be obtained again. A table of values may be the entire evidence available to one person. Another may have the formula from which the table was calculated and be free to evaluate it elsewhere.
+
+To test whether we know enough, we can ask what could vary while everything available to us remained the same. If two such possibilities require different answers, further work with the same information cannot decide between them. We can judge the value of a proposed measurement by asking which of these possibilities it would distinguish.
+
+<!-- page -->
+
+Time enters even when the answer we seek is a single number. Suppose we are finding the minimum of a function on a large finite set. Yesterday we found a point at which the value was 17. Today a separate calculation established that the function is everywhere at least 17. We have learned today that yesterday's search had already attained the minimum.
+
+If we kept a dated record of each improvement, we can say when we first attained it. If we kept only a point giving the least value found so far, we may have lost that date. The proof that allows us to stop looking for a better point can leave us unable to say how long ago we found an optimal one.
+
+The rank problem for elliptic curves gives us two searches that can be conducted independently. To an elliptic curve $E$ over the rational numbers we can attach two nonnegative integers. Its rank is the largest number of independent rational points on the curve. Counting solutions of the equation of the curve modulo primes gives rise to a function $L(E,s)$. The order of vanishing of this function at 1 counts the consecutive zero coefficients at the beginning of its expansion in powers of $s-1$, starting with the constant term.
+
+Finding $k$ independent points gives a lower bound of $k$ on the rank. Establishing that the coefficient of $(s-1)^j$ is nonzero gives an upper bound of $j$ on the order of vanishing. Each search keeps the best bound it has obtained. Both can be arranged to reach the correct numbers in finite time. Neither search need recognize its own success.
+
+The rank assertion of Birch and Swinnerton-Dyer says that the two integers are equal for every such curve. Given this equality, we can stop at the first agreement of the bounds. Each calculation then supplies the other with the evidence it lacks.
+
+Even with equality granted, the time at which we can use it depends on what reaches us. Suppose that by Monday we have proved that two points are independent. On Tuesday a calculation places the coefficient of $(s-1)^2$ in an interval entirely above zero. We receive only the midpoint. On Wednesday the dated interval arrives. We can now establish that both searches had reached the answer 2 by Tuesday. The answer alone cannot tell us whether the searches had already agreed on Monday.
+
+Sometimes the difficulty lies in the choice of what to measure. Suppose we undertake to serve every traveller, with one traveller starting at each point of a circle. We can measure exactly the fraction of the circumference occupied by the starting positions of those already served. A single starting position has length zero. The measured fraction can reach one while someone is still waiting.
+
+<!-- page -->
+
 ## 1. Coverage and individual visits
 
 Two observers measure how much of a circle has been served. Their measurements agree exactly after every visit. After 31 visits everyone has been served under one convention. Under the other, 24 travellers are still waiting, the last of them until visit 55. The difference comes from the treatment of a single endpoint.
