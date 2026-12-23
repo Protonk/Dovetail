@@ -2,6 +2,8 @@
 
 [Three independent paper clients](../paper/README.md#two-readings) · [Join their proofs](Client/Join.lean) · [Check the area conversion in Rocq](Split.v) · [Try a surviving vector](Client/ActiveRows.lean)
 
+[Have we reached the same place?](../reports/near/card.md) [Runge](Client/Runge.lean) applies one location theorem to two score rows. [Packet](Client/Packet.lean) computes the contests from integer node products. [LastReading](LastReading.v) rules out every late return after changing one point.
+
 [Did the worst cut do it?](../paper/README.md#did-the-worst-cut-do-it) The [joint client](Client/CutJoin.lean) compares charges on two orders of the same rises. [CutString](Client/CutString.lean) tests the maker's promises. In Rocq, [CutDistance](CutDistance.v) checks when the two winners can last agree on the folded grid.
 
 [Which bill can I send?](../paper/README.md#which-bill-can-i-send) The [joint client](Client/Turnpike.lean) uses an optimal grid mark and a calibrated price. It combines three local tests. See [what certifies the full file](../reports/turnpike/README.md#a-file-and-a-verdict) before using its answer.

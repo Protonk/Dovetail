@@ -23,6 +23,9 @@ audit=$(mktemp -d)
 trap 'rm -f "$audit/Audit.lean" "$audit/out" "$audit/small"; rmdir "$audit"' EXIT
 {
     echo "import Client"
+    for n in slope exactPeak existsWinner bounds paid response paired lastPair window squared three; do echo "#print axioms Dovetail.CutPeak.$n"; done
+    for n in rise close bounded location polynomial; do echo "#print axioms Client.Runge.$n"; done
+    for n in retreat hundredth; do echo "#print axioms Client.Packet.$n"; done
     for n in Fits Can Ends Reversal band accept doubled keep lost unchanged pair triple single Shift EitherCut translate twoEnds enough firstCut block; do echo "#print axioms Dovetail.Commission.$n"; done
     for n in difference balance bound; do echo "#print axioms Client.CutString.$n"; done
     for n in cubic receipts late fee; do echo "#print axioms Client.CutOrder.$n"; done

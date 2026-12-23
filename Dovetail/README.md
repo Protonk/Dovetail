@@ -2,6 +2,8 @@
 
 [Three visits in Lean and Rocq](Connections.md) · [Try a new interval](Connections.md#use-the-proofs) · [Check an integer certificate](../reports/machine/README.md)
 
+For a moving maximum, [CutPeak](CutPeak.lean) retains ties, [CutResponse](CutResponse.lean) bounds every step and [CutLimit](CutLimit.lean) gives a timetable for all winners. [Near](Near.v) tests what a reader can learn from four sites and three even modes. [Try the packet](../reports/near/card.md).
+
 For a shuffled bag, [TurnpikeFile](TurnpikeFile.v) enumerates the survivors of one file. [TurnpikeEnds](TurnpikeEnds.v) compares arbitrary words without counting every strip. [TurnpikeJoin](TurnpikeJoin.v) tests the price with one bit. Try [the reader's page](../reports/turnpike/page.md).
 
 For a linear reading, [StepResponse](StepResponse.v) tests a whole class of increasing inputs by cutting at one site at a time. [What happens to a jump?](../reports/turnpike/chebyshev.md)

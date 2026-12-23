@@ -1,0 +1,20 @@
+epsilon 1/8 certified intervals 0
+epsilon 1/16 certified intervals 0
+epsilon 1/32 certified intervals 7
+M N L 2 5 7 positive radii 1/2 3/4 1
+F in z 1 -1/32 655/288 -10103/144 23969/36 -3486 99568/9 -199472/9 84544/3 -198400/9 87040/9 -16384/9
+D even modes including constant 0 0 0 1/36 1/48 -1/144 -1/48 -1/24 -1/48 -1/144 1/48 1/36
+F even modes including constant 5/8 -1/2 -1/8 -1/1152 -1/1536 1/4608 1/1536 1/768 1/1536 1/4608 -1/1536 -1/1152
+G even modes including constant 5/8 -1/2 -1/8
+with one lower L, D even modes 0 0 -1/36 -1/48 1/144 1/48 1/24 1/48 1/144 -1/48 -1/36
+interval 0 1/64 lower bound on -F' 1485228248647/791648371998720
+interval 1/64 1/32 lower bound on -F' 503356689281/211106232532992
+interval 1/32 1/16 lower bound on -F' 17415820631/618475290624
+interval 1/16 1/8 lower bound on -F' 8727821/67108864
+interval 1/8 1/4 lower bound on -F' 162149/589824
+interval 1/4 1/2 lower bound on -F' 379/768
+interval 1/2 1 lower bound on -F' 569/576
+radius 0 F G 1 1
+radius 1/2 F G 15/16 15/16
+radius 3/4 F G 175/256 175/256
+radius 1 F G 0 0
