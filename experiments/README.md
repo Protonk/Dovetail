@@ -4,6 +4,8 @@ Run these from the repository root with Python 3.9 or later. Each command prints
 
 | Question | Command | Work with the answer |
 |---|---|---|
+| Did the worst cut do it? | `python3 -B experiments/cut_prices.py` | [Date the last agreement](../reports/cut-prices/README.md#a-last-agreement-on-a-prescribed-sequence). |
+| Can the maker choose the fifth unit? | `python3 -B experiments/cut_drawer.py` | [Drop one promise](../reports/cut-prices/README.md#the-drawer-with-all-the-slips). |
 | Which bill can I send? | `python3 -B experiments/turnpike.py` | [Try to discard a branch](../reports/turnpike/README.md#a-file-and-a-verdict). |
 | Who got to turn the strip round? | `python3 -B experiments/diary_strips.py` | [Read between visits](../reports/turnpike/README.md#visits-or-changes). |
 | Can steps price a smooth error? | `python3 -B experiments/chebyshev.py` and `python3 -B experiments/point_value.py` | [Change one sample](../reports/turnpike/chebyshev.md). |

@@ -1564,6 +1564,151 @@ By [Theorem 1.1 on exact turnpike](https://hexagonmath.org/pdf/2612.00321v2#page
 
 <!-- page -->
 
+## 41. How far apart can the two cuts be?
+
+The most expensive unit on a bill might have been bought in a very small quantity. Can I make the two cuts, the one with the greatest price per unit and the one with the largest actual charge, fall as far apart as I please? Keep the function and the rule fixed.
+
+Take $f(t)=1/(1+25t^2)$. Fit the polynomial of degree at most $2m$ on the equally spaced sites $i/m$, $-m\le i\le m$. Read it at $1-1/(2m)$. Subtract the true value there. This is the [Runge example](https://www.chebfun.org/docs/guide/guide04.html), read halfway across the last gap.
+
+**Fold the ruler once.** Put $s=-T_2(t)=1-2t^2$, using the second Chebyshev polynomial.[^cut_fold]
+
+$$
+\forall s,x\in\mathbb R,\quad s=1-2x^2\Rightarrow27-25s=2(1+25x^2)
+$$
+
+Now $g(s)=2/(27-25s)$ increases. Pair opposite samples. There are $m+1$ distinct sites left. Interpolate there in degree at most $m$ and substitute back. This polynomial fits all $2m+1$ original sites and has degree at most $2m$. Uniqueness proves the rule is unchanged. We can use this argument for any even data. Try it on $t$ itself to see where it fails.
+
+Include the folded probe among the sites, with weight $-1$ beside the interpolation weights. Their total is zero. At a cut just before a site add the weights from there to the right in increasing $s$. This is the error on a unit step at that cut. Multiply by the rise in $g$ across the gap and you have its signed charge. Summing the charges gives the error on $g$ itself, since each rise persists through every later site.
+
+A step starting at $s_j=1-2(j/m)^2$ selects $|t|\le j/m$. Count cuts from the centre by $j=0,\ldots,m-1$. There is one more cut, at the probe. The constant step starting at $s_m$ costs zero. Compare absolute values, keeping the signs on the account.
+
+![The first seventeen indices at $m=64$. Each panel divides by its own largest magnitude over all cuts, including the probe.](cut-charge.svg){width=94%}
+
+The full list of unit prices bounds the error on every increasing signal of total rise at most one. To draw the second panel I had to tell you which function we sampled.
+
+[^cut_fold]: With $s=1-2x^2$, the denominator $27-25s$ is twice $1+25x^2$. The folded function takes the same value as the original. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#cut_fold) · [Which Ten? p.112](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#could-he-send-me-every-coefficient) · [Other End p.43](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#leave-the-jump-where-it-is) · [String p.25](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#16-which-piece-did-you-charge-me-for)
+
+<!-- page -->
+
+## Which unit costs the most?
+
+Use grid units and write $a=m-1/2$ for the probe. Divide every signed response by the weight at zero. That weight is nonzero. Let $z_j$ be the result for the interval from $-j$ to $j$. Thus $z_0=1$.
+
+At site $i$ the interpolation weight is the product of $(a-k)/(i-k)$ over all other sites $k$. Divide by the corresponding product at zero. The factorials give the ratio $(-1)^i p_i a/(a-i)$ for positive $i$, with $p_i=\binom{2m}{m+i}/\binom{2m}{m}$. For $-i$ replace $a-i$ by $a+i$.
+
+For $0\le i<m$ put $d_i=a^2/(a^2-i^2)$ and $r_i=p_i d_i$. Adding the pair at $i$ increases $z$ by $2(-1)^i r_i$. So $v_i=(-1)^i z_i$ obeys $v_0=1$ and $v_i=2r_i-v_{i-1}$.
+
+**Take $m\ge3$.** The $r_i$ strictly decrease from one. Indeed $p_i/p_{i-1}=(m-i+1)/(m+i)$. Clear denominators in $r_i<r_{i-1}$. The difference in favour of the right side is $(2i-1)(a^2-i^2-(m-i+1))$. The last factor is smallest at $i=m-1$, where it is $m-11/4$.
+
+Apply the following step with the old and new $r$ as $a,b$.[^cut_rates]
+
+$$
+\begin{gathered}
+\forall a,b,v\in\mathbb R,\quad
+(0<b\land b<a\land2a-1\le v\land v\le1)\\
+\Rightarrow(2b-1\le2b-v\land2b-v<1)
+\end{gathered}
+$$
+
+Thus $|v_i|<1$ for every positive index. The probe step omits just the two outer weights from the zero sum. Its normalized magnitude is $2a^2/((m^2-a^2)\binom{2m}{m})$, below one since the numerator divided by $m^2-a^2$ is below $2m$ and $\binom{2m}{m}>2m$.
+
+The unique worst step asks for the value at zero alone. At $m=2$ try again. The interval reaching the next pair has magnitude $7/5$.
+
+[^cut_rates]: For a positive strictly decreasing sequence $r$ starting at one, start $v$ at one and replace it at each step by twice the new $r$ minus the previous $v$. At every positive index, $2r-1$ bounds $v$ below and $|v|<1$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#cut_rates) · [Which Ten? p.110](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#22-did-the-worst-cut-do-it) · [Other End p.41](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#34-read-the-weights-from-the-right) · [String p.27](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#the-price-she-could-not-name)
+
+<!-- page -->
+
+## Give me a number of places
+
+Name a positive integer $h$. Take $m\ge64h^2$. I can rule out **every** cut from zero through $h$ as the largest actual charge. I need to exhibit only one rival.
+
+At $j$ the rise is $f(j/m)-f((j+1)/m)$, except at $j=m-1$, where we use the probe in place of the endpoint. Leave that exception aside for the moment. Divide the charge in magnitude by the absolute central weight and by $25/m^2$. We must compare
+
+$|v_j|(2j+1)/((1+25j^2/m^2)(1+25(j+1)^2/m^2))$.
+
+Every candidate through $h$ scores at most $2h+1$.
+
+**Try $j=2h$.** This is safely before the exception. In the product for $p_j$ the $i$th factor loses $(2i-1)/(m+i)$ from one. The loss on multiplying numbers in $[0,1]$ is at most the sum of their losses. The first $j$ odd numbers sum to $j^2$. Hence $m(1-p_j)\le j^2$. Put $p=mp_{2h}$ below.
+
+$$
+\forall m,h,p\in\mathbb R,\quad
+(64h^2\le m\land m-p\le4h^2)\Rightarrow15m\le16p
+$$
+
+Then $r_{2h}\ge p_{2h}\ge15/16$ and $v_{2h}\ge2r_{2h}-1\ge7/8$. Both denominator factors at our trial are at most $17/16$ since $20(2h+1)\le m$. Its score is at least $(224/289)(4h+1)$, strictly above $2h+1$.[^cut_away]
+
+**Here is a check on the arithmetic.** These are the maximizing indices, with the probe cut included in the contest.
+
+~~~text
+m                   8    9   16   32   64   128   512   2048
+unit                0    0    0    0    0     0     0      0
+actual              0    1    1    2    4     6    15     31
+~~~
+
+**When did they agree for the last time?** Try $m=1$ through 8 by the recurrence. Both maxima are at zero except at $m=2$, when the unit winner is one and the actual winner zero. At $m=8$ they agree. That alone gives us no date.
+
+For $m\ge9$ the first neighbour has $v_1=2r_1-1\ge(m-1)/(m+1)\ge4/5$. Its rise divided by the central rise is $3m^2/(m^2+100)$. The product exceeds one.[^cut_after] So degree sixteen was the last agreement. We needed only one rival to certify it.
+
+The gap in places grows beyond every bound. How far have I moved along the original ruler?
+
+[^cut_away]: For half-degree $m$ at least $64h^2$ with $h$ at least one, a normalized response at $2h$ of at least $7/8$ in magnitude gives a larger Runge charge there than at any index from zero through $h$ with response of magnitude at most one. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#cut_away) · [Which Ten? p.111](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#how-much-did-he-put-under-the-cover) · [Other End p.42](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#how-many-signals-must-i-try) · [String p.26](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#she-paid-me-back-to-the-penny)
+
+[^cut_after]: For $m$ at least nine, a normalized magnitude $b$ at the first neighbouring cut with $(m+1)b$ at least $m-1$ satisfies $3m^2 b>m^2+100$. Thus its charge beats the centre when their rises have ratio $3m^2/(m^2+100)$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#cut_after) · [Which Ten? p.111](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#how-much-did-he-put-under-the-cover) · [Other End p.42](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#how-many-signals-must-i-try) · [String p.27](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#the-price-she-could-not-name)
+
+<!-- page -->
+
+## How much did the fold change the count?
+
+We need an estimate good at all the cuts before we choose a winner. Keep $p_j,d_j,v_j$ from page 52. Put $t_j=(1-j/m)p_j$ for $0\le j\le m$. The binomial ratio gives $t_{j-1}=(1+j/m)p_j$. Thus their sum is $2p_j$ and their difference is $2jp_j/m$.
+
+If all the $d$'s were one we should have $v_j=t_j$ exactly. For the real account compare $v_j$ with $t_j d_j$. Here $s,t$ are consecutive $t$'s, $a,b$ consecutive $d$'s and $v,w$ consecutive $v$'s.[^cut_remainder]
+
+$$
+\begin{gathered}
+\forall v,w,p,s,t,a,b\in\mathbb R,\quad
+(w=2pb-v\land2p=s+t)\\
+\Rightarrow w-tb=s(b-a)-(v-sa)
+\end{gathered}
+$$
+
+Pay $t_{i-1}(d_i-d_{i-1})$ for each step $i$ from one through $m-1$. Call the total $K$. The initial error is zero, so $|v_j-t_jd_j|\le K$ everywhere. The $t$'s decrease and the $d$'s increase from one, so $t_j(d_j-1)\le K$ too. It costs at most $2K$ to use $t_j$.
+
+**What have we spent?** Up to $i\le m/2$ both denominators $a^2-i^2$ and $a^2-(i-1)^2$, now with $a=m-1/2$, are at least $4m^2/9$. Subtraction gives $d_i-d_{i-1}\le11i/m^2$. Also $\sum_{i=1}^m i t_{i-1}\le2\sum_{i=1}^m i p_i=m$, by the difference above.
+
+For later steps use $t_j\le p_j\le\exp(-j^2/(2m))$. In each factor bound one minus its loss by the exponential of minus that loss and use $m+i\le2m$. Since $\lfloor m/2\rfloor\ge m/3$ and $d_{m-1}<2m$, the remaining cost is at most $2m\exp(-m/18)$.
+
+Hence $K\le11/m+2m\exp(-m/18)$. We may use the same estimate whoever wins.
+
+[^cut_remainder]: In the recurrence $v_i=2p_i d_i-v_{i-1}$ with $2p_i=t_i+t_{i-1}$, each step adds at most $t_{i-1}(d_i-d_{i-1})$ to the absolute discrepancy from $t_i d_i$ when $t_{i-1}$ is nonnegative and $d$ increases. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#cut_remainder) · [Which Ten? p.110](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#22-did-the-worst-cut-do-it) · [Other End p.41](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#34-read-the-weights-from-the-right) · [String p.27](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#the-price-she-could-not-name)
+
+<!-- page -->
+
+## Farther by count, nearer by distance
+
+Multiply the actual charges in magnitude by $m^{3/2}$ after dividing by the absolute central weight. Set $x=j/\sqrt m$. On each bounded range of $x$ the resulting scores approach
+
+$50x\exp(-x^2)$
+
+uniformly on the grid. Here are the two factors.
+
+* In $\log p_j$ replace each $\log(1-u)$ by $-u$, with $u=(2i-1)/(m+i)$. On $j\le L\sqrt m$ the losses are eventually below a half. Each remainder is bounded by $2u^2$ by integration. Their sum and the cost of replacing each denominator by $m$ are both $O_L(j^3/m^2)$. Thus $p_j$ approaches $\exp(-x^2)$ there. The factor $1-j/m$ tends uniformly to one. Page 54 pays for replacing $|v_j|$ by $t_j$.
+* The rise times $m^{3/2}$ is $25(2j+1)/\sqrt m$ divided by the two factors on page 53. They tend uniformly to one on this range.
+
+**Could a winner escape?** Every rise is at most $25(2j+1)/m^2$, even for the shortened gap by the probe. The cost of $2K$ in the new units is at most $100K\sqrt m$, which tends to zero. The other part is bounded by $25(2x+1/\sqrt m)\exp(-x^2/2)$. The separate probe step vanishes on this scale too, by its formula on page 52 and $\binom{2m}{m}\ge2^m$.
+
+The limiting curve has its unique maximum at $1/\sqrt2$, by differentiation. Try the nearest grid point. Outside any neighbourhood of that maximum there is a fixed loss on a sufficiently large compact interval. The tail estimate deals with the rest. Two errors tending to zero cannot keep paying for a fixed loss.[^cut_peak]
+
+$$
+\forall x,y,u,v,e\in\mathbb R,\quad
+(v\le u\land u-x\le e\land y-v\le e)\Rightarrow y-x\le2e
+$$
+
+Every winning index $j$ therefore satisfies $j/\sqrt m\to1/\sqrt2$. Its radius $j/m$ tends to zero. On the folded ruler the distance $1-s_j$ is asymptotic to $1/m$. What would a clerk with a pencil of fixed precision be able to swear to?
+
+[^cut_peak]: If two scores at every trial are within $e$ of their respective comparison values, a winner can trail the better comparison value by at most $2e$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#cut_peak) · [Which Ten? p.111](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#how-much-did-he-put-under-the-cover) · [Other End p.42](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#how-many-signals-must-i-try) · [String p.27](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#the-price-she-could-not-name)
+
+<!-- page -->
+
 ## What to keep with the paper
 
 **Give someone one page.** For the drawing give the first page with its grid. For the envelope give §14 with [`depth.py`](https://github.com/Protonk/Dovetail/blob/main/experiments/depth.py). Ask the reader to set you a question whose answer they can test. [Tess and Rowan](https://github.com/Protonk/Dovetail/blob/main/reports/sol-19/README.md) asked the questions in §§1 and 15. Rowan pointed out that a copy of our table giving the index of $K,4T$ would defeat the exercise even if we covered the answer for $K,T$.

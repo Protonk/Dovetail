@@ -40,6 +40,7 @@ Proof.
   - rewrite (ih _ (f O)). unfold sr_mass. simpl. ring.
 Qed.
 
+(** Note: For every finite signed row of total weight zero, the reading equals the sum of successive increments times suffix weights. Any starting level gives the same result. *)
 Theorem sr_zero w f prev (unit : sr_mass w = 0) :
   sr_read w f = sr_account w f prev.
 Proof. rewrite (sr_parts w f prev), unit. ring. Qed.
@@ -80,6 +81,7 @@ Qed.
 
 (** All monotone unit-scale tests cost exactly as much as all the
     single steps. No sign or cancellation assumption on the row. *)
+(** Note: An absolute bound holds on every nondecreasing input between zero and one exactly when it holds on every unit step, for any fixed finite row of real weights. *)
 Theorem sr_sharp w b :
   sr_safe w b <->
   (forall f, sr_rising f -> Rabs (sr_read w f) <= b).

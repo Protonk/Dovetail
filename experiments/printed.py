@@ -42,8 +42,17 @@ TURN = {
 }
 
 
+CUTS = {
+    "lift-the-string": ("CutString", {25: ("difference",), 26: ("balance",), 27: ("bound",)}),
+    "which-ten": ("CutOrder", {110: ("cubic",), 111: ("receipts", "late"), 112: ("fee",)}),
+    "start-at-the-other-end": ("CutSum", {41: ("account",), 42: ("three",), 43: ("frequency",)}),
+    "how-deep": ("CutScale", {51: ("fold",), 52: ("rates",), 53: ("trial",),
+                              54: ("remainder",), 55: ("peak",)}),
+}
+
+
 def imports(paper):
-    return PAGES[paper], SLIPS[paper], TURN[paper]
+    return PAGES[paper], SLIPS[paper], TURN[paper], CUTS[paper]
 
 
 BINDER = r"\\(forall|exists)\s+([A-Za-z](?:,[A-Za-z])*)\\in\\mathbb ([ZR]),"
@@ -139,7 +148,7 @@ if __name__ == "__main__":
         print(client(args.show, read(args.show)), end="")
     else:
         targets = ([name for name, _ in imports(args.paper)] if args.paper
-                   else ["Lantern", "FourSlips", "Turnpike", "Diary"])
+                   else ["Lantern", "FourSlips", "Turnpike", "Diary", "CutJoin", "CutString"])
         subprocess.run(["lake", "build", *("Client."+t for t in targets)], cwd=ROOT, check=True)
         for title in ([args.paper] if args.paper else PAGES):
             verify(client(title, read(title)))

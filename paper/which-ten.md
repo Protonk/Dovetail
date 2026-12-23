@@ -3551,9 +3551,112 @@ The [exact enumeration theorem, 1.1](https://hexagonmath.org/pdf/2612.00321v2#pa
 
 <!-- page -->
 
+## 22. Did the worst cut do it?
+
+This time the clerk remembers the answers at the two ends. I must put the middle back. He drew a rising broken line through five stations, at $0,1/2,1,2,3$. It started at zero and finished at 123. He has kept the four rises, once each, in a bag.
+
+~~~text
+5     25     35     58
+~~~
+
+He covered up the station at a half. Through the four uncovered heights $y_0,y_1,y_2,y_3$ he drew the cubic of degree at most three. At a half he read $(5y_0+15y_1-5y_2+y_3)/16$. Try the polynomial $ax^3+bx^2+cx+d$.[^cut_cubic]
+
+$$
+\begin{gathered}
+\forall a,b,c,d\in\mathbb Z,\quad
+5d+15(a+b+c+d)-5(8a+4b+2c+d)\\
++(27a+9b+3c+d)=2a+4b+8c+16d
+\end{gathered}
+$$
+
+The same expansion works over the reals. Four distinct abscissas determine the cubic. **It said 58.** He lifted the cover. The line itself said 58.
+
+I am allowed one more question. I want to know which of the four rises made the largest contribution in magnitude to the error. A colleague laughs at me. There was no error.
+
+Here is my account. Take the estimate less the truth, in sixteenths. Each time I cross a gap I add its rise to every subsequent height. Sum the weights to the right of each cut.
+
+~~~text
+station             0    1/2     1     2     3
+weight              5    -16    15    -5     1
+price of one rise         -5    11    -4     1
+~~~
+
+The second cut has the highest price for one unit. **Did it make the largest charge?** Try to answer either way. You must pay every charge with its sign and come out exactly even.
+
+[^cut_cubic]: On the sites 0, 1, 2, 3 the weights 5, 15, minus 5 and 1 reproduce sixteen times the value at one half of any polynomial of degree at most three. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#cut_cubic) · [Other End p.41](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#34-read-the-weights-from-the-right) · [How Deep? p.51](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#41-how-far-apart-can-the-two-cuts-be) · [String p.25](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#16-which-piece-did-you-charge-me-for)
+
+<!-- page -->
+
+## How much did he put under the cover?
+
+The cover fixes the first rise. It used up 58. Call the other rises $a,b,c$ in order. Here is the whole test.[^cut_receipts]
+
+$$
+\begin{gathered}
+\forall a,b,c\in\mathbb Z,\quad
+((a=5\lor a=25\lor a=35)\land(b=5\lor b=25\lor b=35)\\
+\land(c=5\lor c=25\lor c=35)\land a+b+c=65)\\
+\Rightarrow(-290+11a-4b+c=0\iff\\
+((a=35\land b=25\land c=5)\lor(a=25\land b=5\land c=35)))
+\end{gathered}
+$$
+
+To check it by hand eliminate $c$. You need $2a-b=45$. Try the three possible values of $a$. Here are both accounts in sixteenths.[^cut_winners]
+
+| Rises | First | Second | Third | Fourth | Total |
+|---|---:|---:|---:|---:|---:|
+| 58, 35, 25, 5 | $-290$ | 385 | $-100$ | 5 | 0 |
+| 58, 25, 5, 35 | $-290$ | 275 | $-20$ | 35 | 0 |
+
+**Ask him for a hint.** Let him read the height at one, allowing him to miss by $e$ either way. Give him a chance to say 88.
+
+$$
+\forall x,e\in\mathbb R,\quad (93-x\le e\land x-83\le e)\Rightarrow10\le2e
+$$
+
+With error below five his answer picks a line. At five either line permits 88.[^cut_late] If he can answer just yes or no, ask whether the rise immediately after the cover was more than thirty.
+
+There are two different prices for precision here. Suppose he estimates the **magnitudes of the first two charges** instead. The smaller lead is fifteen sixteenths. Errors strictly below half that lead preserve their order. At equality he could put both estimates at their midpoint.
+
+The clerk knew his net error as soon as he lifted the cover. I can still be waiting for the evidence to say which rise cost the most.
+
+[^cut_receipts]: With first rise 58 and the other three from the bag 5, 25, 35, zero signed error leaves precisely the orders 35, 25, 5 and 25, 5, 35. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#cut_receipts) · [Other End p.42](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#how-many-signals-must-i-try) · [How Deep? p.53](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#give-me-a-number-of-places) · [String p.26](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#she-paid-me-back-to-the-penny)
+
+[^cut_winners]: For the two surviving orders, the largest absolute charges in sixteenths are respectively 385 at the second cut and 290 at the first. The unit charges have their unique largest magnitude at the second. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#cut_winners) · [Other End p.42](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#how-many-signals-must-i-try) · [How Deep? p.55](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#farther-by-count-nearer-by-distance) · [String p.26](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#she-paid-me-back-to-the-penny)
+
+[^cut_late]: The two possible readings at one are 83 and 93. A common estimate with absolute error at most $e$ exists exactly for $e$ at least five. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#cut_late) · [Other End p.41](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#34-read-the-weights-from-the-right) · [How Deep? p.55](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#farther-by-count-nearer-by-distance) · [String p.26](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#she-paid-me-back-to-the-penny)
+
+<!-- page -->
+
+## Could he send me every coefficient?
+
+Let the clerk draw a step instead. On $[-1,1]$ he writes zero to the left of the origin and one to its right. At the origin he may write either. He offers me the whole Chebyshev series before I have to name his answer.
+
+Write $t=\cos\theta$ and $T_j(t)=\cos(j\theta)$. To get a coefficient integrate the step times $\cos(j\theta)$ from zero to $\pi$ in $\theta$, multiplying by $2/\pi$ and halving the constant coefficient. **Where would the clerk's choice enter?** The integrands can differ at only one point. Even the entire list leaves me two histories.
+
+Now he interpolates from the $n+1$ equally spaced sites, ends included, with $n=2m$ positive. I want his polynomial's value at $1-1/n$. This time he used the origin. Let $w$ be its interpolation weight and $r$ his answer if he wrote zero there. My two candidates are $r$ and $r+w$.[^cut_one_site]
+
+$$
+\begin{gathered}
+\forall r,w,z,e\in\mathbb R,\quad
+(r-z\le e\land z-r\le e\land r+w-z\le e\land z-(r+w)\le e)\\
+\Rightarrow (-2e\le w\land w\le2e)
+\end{gathered}
+$$
+
+The midpoint works for $e=|w|/2$. Make me bring an answer from an actual history and I must pay $|w|$.
+
+**How large can one entry be?** In grid units the sites are $0,\ldots,n$, the probe is $n-1/2$ and the hidden site is $m$. Give that site value one and the rest zero. The polynomial is the product of $(x-i)/(m-i)$ over $i\ne m$. At the probe the absolute numerator before omitting $m$ is $(2n)!/(2\cdot4^n n!)$. Divide by $m-1/2$ and by $(m!)^2$.
+
+The result is $\binom{2n}{n}\binom{n}{m}/(4^n(n-1))$. At degree 64 the separation exceeds $2\cdot10^{15}$. I can wait for coefficients for ever. Or I can ask him which end of the jump owns the point.
+
+[^cut_one_site]: If a reading uses weight $w$ at a site which can change by one, with everything else fixed, the two outputs are separated by $|w|$. A common numerical estimate costs exactly $|w|/2$ in worst absolute error. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#cut_one_site) · [Other End p.43](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#leave-the-jump-where-it-is) · [How Deep? p.51](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#41-how-far-apart-can-the-two-cuts-be) · [String p.25](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#16-which-piece-did-you-charge-me-for)
+
+<!-- page -->
+
 ## Verification and provenance
 
-**Draft of 22 December 2026.** The [Dovetail working files](https://github.com/Protonk/Dovetail) include inputs and corrections. With Python 3.9+ replay the finite arithmetic, descent and interval calculations.
+**Draft of 23 December 2026.** The [Dovetail working files](https://github.com/Protonk/Dovetail) include inputs and corrections. With Python 3.9+ replay the finite arithmetic, descent and interval calculations.
 
 ~~~sh
 for name in directions cover_primes parents parent_character half_ideal \

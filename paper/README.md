@@ -8,6 +8,19 @@ Start with [the traveller's page](../onboarding/lantern/reader.md). A host can u
 
 Try [four ways in](../reports/lantern/README.md#four-ways-in) or [give the author a word to write](../reports/lantern/README.md#a-moving-question). The [Lean client](../clients/Client/Lantern.lean) takes two signed instructions back to the joint price comparison. The [account of the readings](../reports/lantern/README.md#reading-the-originals) locates the folded letter and Agnesi's construction.
 
+## Did the worst cut do it?
+
+The clerk's prediction was exactly right. Can you tell which rise contributed most to his error?
+
+| Begin here | Try this | Lean client |
+|---|---|---|
+| [Which Ten? pp.110–112](which-ten.md#22-did-the-worst-cut-do-it) | Find two ways to pay the same bill. Ask for a reading at one. | [CutOrder](../clients/Client/CutOrder.lean) |
+| [Start at the Other End pp.41–43](start-at-the-other-end.md#34-read-the-weights-from-the-right) | Find the first crest. Keep every coefficient and change how you add. | [CutSum](../clients/Client/CutSum.lean) |
+| [How Deep? pp.51–55](how-deep.md#41-how-far-apart-can-the-two-cuts-be) | Name a separation in places. Now measure it on the ruler. | [CutScale](../clients/Client/CutScale.lean) |
+| [May I Lift the String? pp.25–27](lift-the-string.md#16-which-piece-did-you-charge-me-for) | Give the maker a free hand. Can she make the fifth unit cost the most? | [CutString](../clients/Client/CutString.lean) |
+
+[Join the first three readings](../clients/Client/CutJoin.lean), [date the last agreement in Rocq](../clients/CutDistance.v) or [replay the two searches](../reports/cut-prices/README.md).
+
 ## Which bill can I send?
 
 Try [the drawer](../reports/turnpike/page.md) first. Keep a rival history until you can cross it off.
@@ -44,7 +57,7 @@ Try the [shuffled distances](lift-the-string.md#who-kept-the-ruler) before looki
 
 Each opening uses results that earlier appeared in footnotes. In particular [two clocks](../Dovetail/Connections.md#clock_pair) and [two residues](../Dovetail/Connections.md#paired_residues) now recover two slips. The [fifth gap](../Dovetail/Connections.md#fifth) and [unit reading](../Dovetail/Connections.md#unit_probe) set a price. [Sixteen](../Dovetail/Connections.md#scale_area) turns up when both the arrows and ruler change.
 
-Run `python3 -B experiments/printed.py` to check the sixteen displayed propositions on these pages, ten on the lantern, twenty in *Bring the slip* and nine in *Which bill can I send?* against independently written Lean theorems. Add `--show lift-the-string` to see the generated goals for one paper. The [joint client](../clients/Client/Join.lean) composes the three proofs. [What is checked, what is supplied and how the tests fail](../reports/split/README.md#reading-the-print).
+Run `python3 -B experiments/printed.py` to check the sixteen displayed propositions on these pages, ten on the lantern, twenty in *Bring the slip*, nine in *Which bill can I send?* and fifteen in *Did the worst cut do it?* against independently written Lean theorems. Add `--show lift-the-string` to see the generated goals for one paper. The [joint client](../clients/Client/Join.lean) composes the three proofs. [What is checked, what is supplied and how the tests fail](../reports/split/README.md#reading-the-print).
 
 ## Seven receipts
 

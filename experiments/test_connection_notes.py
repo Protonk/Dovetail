@@ -64,6 +64,10 @@ class Footnotes(unittest.TestCase):
         self.check_section([m for m in self.sources if m.startswith('Turnpike')],
                            [(108, 109), (39, 40), (48, 50), (22, 24)])
 
+    def test_cuts(self):
+        self.check_section(['StepResponse', 'CutWager', 'CutScale', 'CutString'],
+                           [(110, 112), (41, 43), (51, 55), (25, 27)])
+
     def check_section(self, modules, ranges):
         links = check['passages'](self.papers, check['ROUTES'].read_text())
         names = {tag for module in modules

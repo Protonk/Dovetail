@@ -1249,6 +1249,99 @@ Move 8 a distance $h$ either way, with $0<h\le e$. Leave every label alone. The 
 
 <!-- page -->
 
+## 34. Read the weights from the right
+
+The attendant has tried a new predictor. He covers the reading at a half and fits a cubic through those at $0,1,2,3$. To try it out he lets me see the true reading too. He gives me the weights of the **error**, estimate less truth, multiplied by sixteen.
+
+~~~text
+position        0      1/2       1       2       3
+weight          5      -16      15      -5       1
+~~~
+
+He reads the heights from the left. I start with the weights at the other end. I add them as I go. From right to left I get $1,-4,11,-5,0$.
+
+Now start the heights at zero and let the successive increases be $a,b,c,d$. The two accounts agree.
+
+$$
+\begin{gathered}
+\forall a,b,c,d\in\mathbb Z,\quad
+-16a+15(a+b)-5(a+b+c)+(a+b+c+d)\\
+=-5a+11b-4c+d
+\end{gathered}
+$$
+
+**Why go backwards?** Suppose the signal increases by one just before the third station, then stays level. The last three weights alone apply to this new unit. Their sum is eleven. Every increase continues to the right end. Once I know its size and the sum waiting for it, I can charge it on arrival.
+
+On any ordered finite file, put weight $-1$ at the probe in addition to the prediction weights. Combine weights if sites coincide. Call the resulting row $r_i$ and put $S_j=\sum_{i\ge j}r_i$. A rule reproducing constants has $\sum r_i=0$. For heights $f_0,\ldots,f_N$ the signed error is the sum of $S_j(f_j-f_{j-1})$ over $1\le j\le N$.[^sr_zero] Expand each height as its starting level plus its successive changes and count where each change occurs.
+
+On a level signal the two of us might wait a long time for a difference. On a rising signal, how many tests will assure us that our error is small?
+
+[^sr_zero]: For every finite signed row of total weight zero, the reading equals the sum of successive increments times suffix weights. Any starting level gives the same result. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#sr_zero) · [Which Ten? p.110](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#22-did-the-worst-cut-do-it) · [How Deep? p.51](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#41-how-far-apart-can-the-two-cuts-be) · [String p.25](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#16-which-piece-did-you-charge-me-for)
+
+<!-- page -->
+
+## How many signals must I try?
+
+Test the steps. For each gap write zero up to it and one thereafter. If every answer is within $b$ of the truth then the same holds for **every** nondecreasing signal between zero and one.[^sr_sharp] Each increment is nonnegative and the increments total at most one. Conversely every test was an allowed signal. A step at a cut of largest absolute response attains the bound.
+
+A row of weights can have a minus sign and still preserve the range of every rising signal. Try $3/4,-1/2,3/4$. The sums from the right are $3/4,1/4,1$. Now feed it $1,0,1$.
+
+**Suppose the net error is zero.** I ask which cut made the largest charge in magnitude. The attendant gives me all the weights. He promises strictly positive increases and no vanishing step response at any gap.
+
+Two charges must tie. With three, find the sign that occurs only once. The charge of that sign must pay for the other two together. Reverse all signs if necessary.[^cut_three]
+
+$$
+\forall a,b,c\in\mathbb R,\quad
+(0<a\land0<b\land a+b+c=0)\Rightarrow(a<-c\land b<-c)
+$$
+
+The signs of the weights accumulated from the right settled my question before I knew any of the heights. Try four gaps. Use the cubic on the preceding page, starting at zero.
+
+~~~text
+increases              signed charges in sixteenths
+58  35  25   5         -290    385   -100     5
+58  25   5  35         -290    275    -20    35
+~~~
+
+Everything adds up. The true and predicted readings are both 58 each time. Even the same bag of increases lets me change the winning cut. Four gaps suffice, and the little sign argument tells us why I could not have played this trick with fewer.
+
+**Which signal did the instrument find expensive?** The second unit step, both times. The actual signal once spent more on the first.
+
+[^sr_sharp]: An absolute bound holds on every nondecreasing input between zero and one exactly when it holds on every unit step, for any fixed finite row of real weights. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#sr_sharp) · [Which Ten? p.111](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#how-much-did-he-put-under-the-cover) · [How Deep? p.52](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#which-unit-costs-the-most) · [String p.26](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#she-paid-me-back-to-the-penny)
+
+[^cut_three]: With three nonzero charges summing to zero, if the first two have the same sign, the third has strictly greater magnitude than either. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#cut_three) · [Which Ten? p.111](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#how-much-did-he-put-under-the-cover) · [How Deep? p.53](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#give-me-a-number-of-places) · [String p.26](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#she-paid-me-back-to-the-penny)
+
+<!-- page -->
+
+## Leave the jump where it is
+
+Use $t=\cos\theta$ on $[-1,1]$. Read zero for $t<0$ and one for $t>0$. Either value at zero will do for the integrals. The Chebyshev expansion is the cosine expansion in $\theta$. Sum degrees zero through $n-1$ with $n$ positive and even.
+
+Put $t=\sin u$. The constant term is a half. Integrating each cosine on $[0,\pi/2]$ gives the rest. For each odd $j<n$ add $(2/\pi)\sin(ju)/j$. The positive even degrees contribute nothing.
+
+**Follow the first crest.** Differentiate with respect to $u$. The sum of cosines telescopes on multiplying by $2\sin u$, leaving derivative $\sin(nu)/(\pi\sin u)$. The first maximum to the right of the jump is at $u=\pi/n$. The odd indices are midpoints with spacing $2\pi/n$ on $[0,\pi]$ after rescaling. Thus the limiting height is
+
+$1/2+(1/\pi)\int_0^\pi(\sin v)/v\,dv$, about $1.08949$.
+
+That is the Gibbs overshoot. The station at which we read it moves towards zero.
+
+**Keep all the coefficients I sent.** Average the $n$ sums ending at degrees zero through $n-1$. A mode of index $k$ occurs $n-k$ times.
+
+$$
+\forall n,k\in\mathbb Z,\quad (0<n\land0\le k\land k<n)
+\Rightarrow(0<n-k\land n-k\le n)
+$$
+
+Positive multipliers on the coefficients alone would prove little. Look at the weights on the signal. On its even periodic extension in $\theta$, the averaging kernel against $dv/(2\pi)$ is $|\sum_{j=0}^{n-1}e^{ijv}|^2/n$. Expand the square. Each difference $k$ occurs $n-|k|$ times. The constant term is one. This kernel has total mass one and is everywhere nonnegative. Just as for a finite weighted average, the reading stays between zero and one.[^cut_average]
+
+We have paid for that guarantee by changing the rule to Fejér averaging. We have spent no additional coefficient.
+
+![The horizontal unit is $\pi/32$ in $u$. The first crest moves from two to one. The dashed curves use the averages of the same partial sums.](cut-crest.svg){width=92%}
+
+[^cut_average]: A finite weighted average of readings between zero and one stays in that interval when its weights are nonnegative and sum to one. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#cut_average) · [Which Ten? p.112](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#could-he-send-me-every-coefficient) · [How Deep? p.54](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#how-much-did-the-fold-change-the-count) · [String p.27](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#the-price-she-could-not-name)
+
+<!-- page -->
+
 ## What to keep with the sheets
 
 **For the hand calculation.** The [first replay](https://github.com/Protonk/Dovetail/blob/main/paper/other-end-first.txt) includes the twelve rational visits reduced at four primes and the four finite signals. In the [program](https://github.com/Protonk/Dovetail/blob/main/experiments/other_end.py), `pair` takes a list of positions and weights, a pass and a position. The two answers are fractions. Try the shifted signal on page five. First ask for the two changes beginning at zero. Then give both observers the earlier position too.

@@ -1,0 +1,5 @@
+# Would the old drawer give the game away?
+
+23 December 2026. Before searching for weights. The two 17-visit histories from the earlier sitting share their entire distance file, the two sorted inventories and the second boundary at 3. Keep the speaker's diary hidden. At index two remove that reading and ask the same signed linear rule to reproduce it on both lists. Offer its estimate and the true answer together. Can the bill still move?
+
+Measure cuts in *boundary number*, indexed one through eight. Seek small integral step responses $S$ with zero dot product against each run list, $\sum S_i=\sum iS_i=0$ to reproduce quadratics in the boundary number, and $S_3>S_2$ to divide by their difference for the held-out weight of $-1$. Try for all nonzero weights and no zero charges. I would like the unique largest absolute step at 5, the largest absolute charge on the first history there too, and on the other at 3. Check other assignments to the file if successful. The rule is to be public before the choice. Do not assume that the distances have restored the names.

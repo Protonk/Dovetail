@@ -76,7 +76,7 @@ def build(work, name):
     original = manuscript.read_text(encoding="utf-8")
     source, pages, figures = article(original)
     # Fix the timestamp at noon UTC on the draft date for reproducible local builds.
-    env = dict(os.environ, SOURCE_DATE_EPOCH="1797940800", FORCE_SOURCE_DATE="1", TZ="UTC")
+    env = dict(os.environ, SOURCE_DATE_EPOCH="1798027200", FORCE_SOURCE_DATE="1", TZ="UTC")
     if "DEJAVU_FONT_DIR" in env:
         for style in ("", "-Bold", "-Oblique", "-BoldOblique"):
             shutil.copy(Path(env["DEJAVU_FONT_DIR"]) / f"DejaVuSansMono{style}.ttf", work)

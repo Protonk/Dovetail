@@ -708,3 +708,117 @@ At equality each old strip of $k$ letters contributes once. Keep one letter at e
 The new lengths are $2a+2,3a+2,4a+2,4a+2$. The maker can give me an arbitrarily long strip and still leave me an arbitrarily large unpaid bill.
 
 [^turnpike_stretch]: For $k$ consecutive blocks of $a$ letters with $k$ at least two and $a$ positive, a strip touching both outside blocks needs at least $(k-2)a+2$ letters. Equality forces the last letter of the first and the first of the last as endpoints. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#turnpike_stretch) · [Which Ten? p.109](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#how-do-i-know-when-to-shut-the-drawer) · [Other End p.40](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#can-the-wrong-ruler-pay-the-right-bill) · [How Deep? p.50](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#a-million-empty-places)
+
+<!-- page -->
+
+## 16. Which piece did you charge me for?
+
+The maker has brought back her drawer from page 19. I get the thirty-six distances and the two sorted lists of runs. I still know that she began on the left. This time she wants to see whether I can check a bill.
+
+Number the nine run boundaries from 0 through 8. Write $y_j$ for the number of visits completed at boundary $j$. There are two possible lines, in visits.
+
+~~~text
+boundary     0  1  2  3   4   5   6   7   8
+A            0  1  3  4   5  10  12  14  17
+B            0  1  3  8  10  12  13  14  17
+~~~
+
+She announces her rule before choosing. She will cover boundary two on her own line and use the other eight readings to predict it. She gives me the weights of her prediction less the truth. The minus one under the cover subtracts the true answer.
+
+~~~text
+boundary     0  1  2   3  4  5  6   7  8
+weight      -1  4 -1  -8  5  2  3  -6  2
+~~~
+
+This rule will return the correct answer for **any quadratic in the boundary number**.[^cut_moments] Add the weights. Then take the sums from the right, beginning at each boundary $j=1,\ldots,8$. Call them $S_j$. You will find both $\sum S_j=0$ and $\sum jS_j=0$. A quadratic rises by
+
+$$
+\begin{gathered}
+\forall a,b,c,j\in\mathbb Z,\quad
+(aj^2+bj+c)-(a(j-1)^2+b(j-1)+c)\\
+=a(2j-1)+b
+\end{gathered}
+$$
+
+Each rise persists. Multiply it by the corresponding sum from the right. Call this its charge. All the charges together give the signed error.
+
+She tells me she predicted three. She uncovers a three. **Did the run with the greatest absolute price per visit make the largest absolute charge?** Make an early call and find a rival.
+
+[^cut_moments]: The public weights, including minus one at the covered boundary, annihilate constants, linear readings and quadratic readings in the boundary number. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#cut_moments) · [Which Ten? p.110](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#22-did-the-worst-cut-do-it) · [Other End p.41](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#34-read-the-weights-from-the-right) · [How Deep? p.51](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#41-how-far-apart-can-the-two-cuts-be)
+
+<!-- page -->
+
+## She paid me back to the penny
+
+**A hint to ask for.** Was there a run of more than three visits before the fourth boundary? Make your last call before adding up the columns.
+
+~~~text
+run            1   2    3    4   5   6   7   8
+price          1  -3   -2    6   1  -1  -4   2
+length A       1   2    1    1   5   2   2   3
+charge A       1  -6   -2    6   5  -2  -8   6
+length B       1   2    5    2   2   1   1   3
+charge B       1  -6  -10   12   2  -1  -4   6
+~~~
+
+Both charge rows total zero. The fourth run has the highest price per visit. On A it is beaten by the seventh. On B it wins.[^cut_diaries] A yes to the hint selects B. The short strip 0010 on page 22 also settles the question if I know which way to read it.
+
+The maker was able to send me the whole distance drawer, the contents of each envelope by run length, her true reading and her estimate. She kept the order of the runs to herself.
+
+**Could she put the highest price wherever she liked?** I asked her to try the fifth run. This seems a friendly request. On A it has five visits to help it along.
+
+Give her complete freedom to choose new signed step prices $a,b,c,d,e,f,g,h$ in run order. Require that her rule still come out exactly right on both diaries. Subtract the two bills.
+
+$$
+\begin{gathered}
+\forall a,b,c,d,e,f,g,h\in\mathbb R,\quad
+(a+2b+c+d+5e+2f+2g+3h=0\\
+\land a+2b+5c+2d+2e+f+g+3h=0)\\
+\Rightarrow4c+d=3e+f+g
+\end{gathered}
+$$
+
+There is still quite a lot of freedom. Which other promises did we make her keep?
+
+[^cut_diaries]: On the two surviving diaries, the announced rule gives zero error in both cases. Its unique largest unit price is at cut four. The largest actual charges are at seven on A and four on B. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#cut_diaries) · [Which Ten? p.111](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#how-much-did-he-put-under-the-cover) · [Other End p.42](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#how-many-signals-must-i-try) · [How Deep? p.53](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#give-me-a-number-of-places)
+
+<!-- page -->
+
+## The price she could not name
+
+She must still reproduce quadratics. Her prices therefore sum to zero, as do the prices multiplied by their run numbers. Try the linear and square readings separately to see the necessity.
+
+Take ten copies of the zero bill on A and one on B. Subtract nine copies of the sum of prices and twice the sum weighted by run number. What remains is $9b-5d+33e-2g+8h=0$.
+
+Let $m$ bound the absolute prices at runs two, four, seven and eight. Use just one side of each bound.
+
+$$
+\begin{gathered}
+\forall b,d,e,g,h,m\in\mathbb R,\quad
+(33e=-9b+5d+2g-8h\\
+\land -m\le b\land d\le m\land g\le m\land -m\le h)
+\Rightarrow11e\le8m
+\end{gathered}
+$$
+
+Change all signs. The fifth price in magnitude is at most **eight elevenths** of the greatest of those four.[^cut_obstruction] She cannot make it the most expensive unit.
+
+**Can she spend the whole allowance?** Try these two price lists. Divide the first by 29 and the second by 16.
+
+~~~text
+run        1    2    3    4    5    6    7    8
+first     -3  -22    7   22   16  -20   22  -22
+second    13  -13    3   13   14   -8   -9  -13
+~~~
+
+To get the error weights put a zero at each end and subtract each price from its predecessor. At boundary two you get minus one after division. Omit this entry to get the prediction rule.
+
+The first list keeps every promise. It attains $16/22=8/11$. On A the fifth charge has magnitude $80/29$. Even the eighth, its nearest rival, reaches only $66/29$.[^cut_attained]
+
+The second list still gives zero on both diaries and reproduces linear readings. Its sum weighted by run number is $-97/16$. We have let go of the square. Now the fifth unit can cost the most.
+
+Which promise would you have asked her to repeat before letting her choose the line?
+
+[^cut_attained]: The row with divisor 29 attains the ratio $8/11$ at five and makes five the sole largest charge on A. With quadratic reproduction dropped, the row with divisor 16 puts the largest unit price at five as well. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#cut_attained) · [Which Ten? p.111](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#how-much-did-he-put-under-the-cover) · [Other End p.42](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#how-many-signals-must-i-try) · [How Deep? p.55](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#farther-by-count-nearer-by-distance)
+
+[^cut_obstruction]: For any step row annihilating both run lists, the constant list and the list of indices, the fifth magnitude is at most eight elevenths of any common bound on magnitudes two, four, seven and eight. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#cut_obstruction) · [Which Ten? p.110](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#22-did-the-worst-cut-do-it) · [Other End p.41](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#34-read-the-weights-from-the-right) · [How Deep? p.52](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#which-unit-costs-the-most)

@@ -1,3 +1,5 @@
+import Client.CutString
+import Client.CutJoin
 import Client.Diary
 import Client.Turnpike
 import Client.FourSlips

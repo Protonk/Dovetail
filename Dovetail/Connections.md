@@ -1315,6 +1315,120 @@ For two binary strips of equal length, their adjacent-change words agree up to r
 
 For $k$ consecutive blocks of $a$ letters with $k$ at least two and $a$ positive, a strip touching both outside blocks needs at least $(k-2)a+2$ letters. Equality forces the last letter of the first and the first of the last as endpoints.
 
+## sr_zero
+
+[Statement and proof in Rocq](StepResponse.v#L44) · [Use on p.41](../paper/start-at-the-other-end.md#34-read-the-weights-from-the-right)
+
+For every finite signed row of total weight zero, the reading equals the sum of successive increments times suffix weights. Any starting level gives the same result.
+
+## sr_sharp
+
+[Statement and proof in Rocq](StepResponse.v#L85) · [Use on p.42](../paper/start-at-the-other-end.md#how-many-signals-must-i-try)
+
+An absolute bound holds on every nondecreasing input between zero and one exactly when it holds on every unit step, for any fixed finite row of real weights.
+
+## cut_receipts
+
+[Statement and proof in Rocq](CutWager.v#L8) · [Use on p.111](../paper/which-ten.md#how-much-did-he-put-under-the-cover)
+
+With first rise 58 and the other three from the bag 5, 25, 35, zero signed error leaves precisely the orders 35, 25, 5 and 25, 5, 35.
+
+## cut_winners
+
+[Statement and proof in Rocq](CutWager.v#L15) · [Use on p.111](../paper/which-ten.md#how-much-did-he-put-under-the-cover)
+
+For the two surviving orders, the largest absolute charges in sixteenths are respectively 385 at the second cut and 290 at the first. The unit charges have their unique largest magnitude at the second.
+
+## cut_late
+
+[Statement and proof in Rocq](CutWager.v#L24) · [Use on p.111](../paper/which-ten.md#how-much-did-he-put-under-the-cover)
+
+The two possible readings at one are 83 and 93. A common estimate with absolute error at most $e$ exists exactly for $e$ at least five.
+
+## cut_three
+
+[Statement and proof in Rocq](CutWager.v#L38) · [Use on p.42](../paper/start-at-the-other-end.md#how-many-signals-must-i-try)
+
+With three nonzero charges summing to zero, if the first two have the same sign, the third has strictly greater magnitude than either.
+
+## cut_one_site
+
+[Statement and proof in Rocq](CutWager.v#L44) · [Use on p.112](../paper/which-ten.md#could-he-send-me-every-coefficient)
+
+If a reading uses weight $w$ at a site which can change by one, with everything else fixed, the two outputs are separated by $|w|$. A common numerical estimate costs exactly $|w|/2$ in worst absolute error.
+
+## cut_average
+
+[Statement and proof in Rocq](CutWager.v#L54) · [Use on p.43](../paper/start-at-the-other-end.md#leave-the-jump-where-it-is)
+
+A finite weighted average of readings between zero and one stays in that interval when its weights are nonnegative and sum to one.
+
+## cut_cubic
+
+[Statement and proof in Rocq](CutWager.v#L69) · [Use on p.110](../paper/which-ten.md#22-did-the-worst-cut-do-it)
+
+On the sites 0, 1, 2, 3 the weights 5, 15, minus 5 and 1 reproduce sixteen times the value at one half of any polynomial of degree at most three.
+
+## cut_fold
+
+[Statement and proof in Rocq](CutScale.v#L7) · [Use on p.51](../paper/how-deep.md#41-how-far-apart-can-the-two-cuts-be)
+
+With $s=1-2x^2$, the denominator $27-25s$ is twice $1+25x^2$. The folded function takes the same value as the original.
+
+## cut_rates
+
+[Statement and proof in Rocq](CutScale.v#L24) · [Use on p.52](../paper/how-deep.md#which-unit-costs-the-most)
+
+For a positive strictly decreasing sequence $r$ starting at one, start $v$ at one and replace it at each step by twice the new $r$ minus the previous $v$. At every positive index, $2r-1$ bounds $v$ below and $|v|<1$.
+
+## cut_away
+
+[Statement and proof in Rocq](CutScale.v#L69) · [Use on p.53](../paper/how-deep.md#give-me-a-number-of-places)
+
+For half-degree $m$ at least $64h^2$ with $h$ at least one, a normalized response at $2h$ of at least $7/8$ in magnitude gives a larger Runge charge there than at any index from zero through $h$ with response of magnitude at most one.
+
+## cut_remainder
+
+[Statement and proof in Rocq](CutScale.v#L117) · [Use on p.54](../paper/how-deep.md#how-much-did-the-fold-change-the-count)
+
+In the recurrence $v_i=2p_i d_i-v_{i-1}$ with $2p_i=t_i+t_{i-1}$, each step adds at most $t_{i-1}(d_i-d_{i-1})$ to the absolute discrepancy from $t_i d_i$ when $t_{i-1}$ is nonnegative and $d$ increases.
+
+## cut_peak
+
+[Statement and proof in Rocq](CutScale.v#L127) · [Use on p.55](../paper/how-deep.md#farther-by-count-nearer-by-distance)
+
+If two scores at every trial are within $e$ of their respective comparison values, a winner can trail the better comparison value by at most $2e$.
+
+## cut_after
+
+[Statement and proof in Rocq](CutScale.v#L132) · [Use on p.53](../paper/how-deep.md#give-me-a-number-of-places)
+
+For $m$ at least nine, a normalized magnitude $b$ at the first neighbouring cut with $(m+1)b$ at least $m-1$ satisfies $3m^2 b>m^2+100$. Thus its charge beats the centre when their rises have ratio $3m^2/(m^2+100)$.
+
+## cut_diaries
+
+[Statement and proof in Rocq](CutString.v#L21) · [Use on p.26](../paper/lift-the-string.md#she-paid-me-back-to-the-penny)
+
+On the two surviving diaries, the announced rule gives zero error in both cases. Its unique largest unit price is at cut four. The largest actual charges are at seven on A and four on B.
+
+## cut_moments
+
+[Statement and proof in Rocq](CutString.v#L35) · [Use on p.25](../paper/lift-the-string.md#16-which-piece-did-you-charge-me-for)
+
+The public weights, including minus one at the covered boundary, annihilate constants, linear readings and quadratic readings in the boundary number.
+
+## cut_attained
+
+[Statement and proof in Rocq](CutString.v#L48) · [Use on p.27](../paper/lift-the-string.md#the-price-she-could-not-name)
+
+The row with divisor 29 attains the ratio $8/11$ at five and makes five the sole largest charge on A. With quadratic reproduction dropped, the row with divisor 16 puts the largest unit price at five as well.
+
+## cut_obstruction
+
+[Statement and proof in Rocq](CutString.v#L60) · [Use on p.27](../paper/lift-the-string.md#the-price-she-could-not-name)
+
+For any step row annihilating both run lists, the constant list and the list of indices, the fifth magnitude is at most eight elevenths of any common bound on magnitudes two, four, seven and eight.
+
 ## Use the proofs
 
 Use Rocq 9.3.0 with its standard library. In a local file import the module and try a new interval.

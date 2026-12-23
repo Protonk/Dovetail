@@ -4,6 +4,7 @@ To play, start with [a new deal](../onboarding/README.md). These records include
 
 | Try the question | Inspect what happened |
 |---|---|
+| [Did the worst cut do it?](../paper/which-ten.md#22-did-the-worst-cut-do-it) | [Opening calculation](cut-prices/before.md), [the maker's wager](cut-prices/string-before.md) and [proofs and corrections](cut-prices/README.md). |
 | [Which bill can I send?](turnpike/page.md) | [Three first accounts](turnpike/README.md) and [four permissions](turnpike/README.md#visits-or-changes). |
 | [What would a jump cost?](turnpike/chebyshev-before.md) | [One changed sample](turnpike/chebyshev.md). |
 | [Bring the slip](commission/before.md) | [Four commissions](commission/README.md), [one less than what?](commission/ratio-question.md) and [the turnpike](commission/turnpike-question.md). |

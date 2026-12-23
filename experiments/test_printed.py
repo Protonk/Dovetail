@@ -8,7 +8,8 @@ import printed
 class Printed(TestCase):
     @classmethod
     def setUpClass(cls):
-        subprocess.run(["lake", "build", "Client.Lantern", "Client.FourSlips", "Client.Turnpike", "Client.Diary"],
+        subprocess.run(["lake", "build", "Client.Lantern", "Client.FourSlips", "Client.Turnpike", "Client.Diary",
+                        "Client.CutJoin", "Client.CutString"],
                        cwd=printed.ROOT, check=True)
 
     def test_pages(self):
@@ -18,6 +19,21 @@ class Printed(TestCase):
     def test_changes(self):
         # Each variant still parses. The mismatch must be seen by Lean.
         for paper, before, after in [
+            ("which-ten", "2a+4b+8c+16d", "2a+4b+8c+15d"),
+            ("which-ten", "-290+11a-4b+c", "-290+11a-5b+c"),
+            ("which-ten", r"x-83\le e", r"x-84\le e"),
+            ("which-ten", r"-2e\le w\land w\le2e", r"-2e\le w\land w\le e"),
+            ("start-at-the-other-end", "-5a+11b-4c+d", "-5a+10b-4c+d"),
+            ("start-at-the-other-end", r"a<-c\land b<-c", r"a<c\land b<-c"),
+            ("start-at-the-other-end", r"0<n-k\land", r"1<n-k\land"),
+            ("how-deep", "27-25s=2", "27-24s=2"),
+            ("how-deep", "2b-v<1", r"2b-v\le1"),
+            ("how-deep", r"15m\le16p", r"16m\le16p"),
+            ("how-deep", "s(b-a)-(v-sa)", "s(b-a)+(v-sa)"),
+            ("how-deep", r"y-x\le2e", r"y-x\le e"),
+            ("lift-the-string", "a(2j-1)+b", "a(2j+1)+b"),
+            ("lift-the-string", "4c+d=3e+f+g", "4c+d=3e-f+g"),
+            ("lift-the-string", r"11e\le8m", r"11e\le7m"),
             ("lift-the-string", "1-u-x", "1+u-x"),
             ("lift-the-string", r"x=1-a\land y=1-b", r"x=1-a\land y=b"),
             ("lift-the-string", r"x=a\land y=(k-1)a+1", r"x=a\land y=(k-1)a+2"),
