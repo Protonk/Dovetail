@@ -3861,6 +3861,137 @@ Try [the column and sign calculations](https://github.com/Protonk/Dovetail/blob/
 
 <!-- page -->
 
+## 24. Can you give me my point again?
+
+I have an entry from the table on the first page. You may look at it once. Tomorrow I shall tell you which column it came from and the first coordinate at 13. If I had $O$ I shall say so. You may leave yourself **one mark on the step number**. Decide how to mark all ten steps before you know which column I shall use.
+
+I keep my copy. I may check your answer. I cannot give you any help.
+
+~~~text
+step       0   1   2   3   4   5   6   7   8   9
+left       O   6   4   3   8   7   8   3   4   6
+right      5   5   9  12   0   1   1   0  12   9
+~~~
+
+Try odd and even. This works beautifully on the right. On the left you would still have to ask me whether the second coordinate above 6 was 8 or 12. Try leaving the remainder after division by five, at considerably greater expense. Now the left works. On the right both $(12,12)$ and $(12,2)$ send 3.
+
+**Take a pencil.** Start with step zero. Draw a line to the other entry with the same first coordinate in the right column. Change columns at each turn and stop when you cannot go on.
+
+![Above each link is the reading which joins the two steps.](again-path.svg){width=96%}
+
+You have used every ambiguity in both columns. Put the letters $a$ through $j$ on the steps in **numerical** order. Use 0 and 1 for your marks. The ends of each line must add to one.[^again_path]
+
+$$
+\begin{gathered}
+\forall a,b,c,d,e,f,g,h,i,j\in\mathbb Z,\\
+(a+b=1\land b+j=1\land j+c=1\land c+i=1\land i+d=1\\
+\land d+h=1\land h+e=1\land e+g=1\land g+f=1)\\
+\Rightarrow (b=1-a\land c=b\land d=b\land e=b\land f=b\\
+\land g=a\land h=a\land i=a\land j=a)
+\end{gathered}
+$$
+
+Mark steps one through five. Your only freedom is which end of the pencil to use for yes.
+
+[^again_path]: If adjacent marks on $0,1,9,2,8,3,7,4,6,5$ sum to one, rows one through five carry the complement of row zero and all the rest carry its mark. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#again_path) · [Other End p.49](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#36-could-you-do-it-again) · [How Deep? p.64](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#may-i-charge-for-looking-at-forty-four) · [String p.33](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#18-can-you-put-the-pin-back)
+
+<!-- page -->
+
+## Which day did you lose it?
+
+Write a step above five as a negative number by subtracting ten. The ten names now run from $-4$ through 5. Call the left column zero and the right column one.
+
+Two different names $j,k$ give the same first coordinate in column $t$ precisely when $j+k=t$. Check this directly on the two rows of figures. Equivalently I could tell you $|2j-t|$. The two instruments give the same partition of the ten names, though the numbers on their dials differ.
+
+The mark you left tells you whether $j$ is positive. If both names are positive their sum is at least two. If neither is positive the only way to reach zero is for both to be zero.[^again_side]
+
+$$
+\begin{gathered}
+\forall j,k,t\in\mathbb Z,\quad
+((t=0\lor t=1)\land(j=k\lor j+k=t)\\
+\land (1\le j\iff1\le k))\Rightarrow j=k
+\end{gathered}
+$$
+
+Now I make a little sale of the contents of your drawer. Each day a different clerk takes over. He knows the column, the table and the terms of the sale. Here is everything else he may see. Count the steps he can guarantee in each column.
+
+| Day | In the drawer | Left | Right |
+|---|---|---:|---:|
+| 0 | Step | 10 | 10 |
+| 1 | First coordinate and mark | 10 | 10 |
+| 2 | First coordinate | 2 | 0 |
+| 3 and later | Nothing | 0 | 0 |
+
+Day one is the last day I can bring **any** entry and be sure you can give it back. Suppose I privately wrote down $O$. I can say day two. So can the owner of $(7,3)$. Every other owner has a rival on day two. No sale can separate the rivals again.
+
+I asked for my entry at 13. I should have had to pay for rather more to get back the rational point I used to write it down.
+
+[^again_side]: For integers $j,k$ and $t=0$ or $1$, equality of $|2j-t|$ and $|2k-t|$ together with agreement on positivity forces $j=k$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#again_side) · [Other End p.50](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#how-much-of-the-middle-do-you-need) · [How Deep? p.62](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#43-can-you-send-me-my-colour-again) · [String p.34](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#six-strips-from-the-station)
+
+<!-- page -->
+
+## He has given it back six times
+
+Put the ten steps in a hat. Draw once, fairly, in a fixed column. Send the clerk what the sale allows. He writes the possible steps on fresh tickets and draws one fairly. Give him fresh independent tickets at every return.
+
+What chance has my step? If the drawer admits $h$ steps, the chance of getting that drawer is $h/10$. Each step in it then has chance $1/h$. The clerk sends every step with probability $1/10$ every day, even after the last sale.
+
+**Now put the two slips side by side.** A drawer with $h$ steps contributes $(h/10)(1/h)=1/10$ to the chance of a match. Count drawers.
+
+| Day | Left | Right |
+|---|---:|---:|
+| 1 | $10/10$ | $10/10$ |
+| 2 | $6/10$ | $5/10$ |
+| 3 | $1/10$ | $1/10$ |
+
+No clerk using just that information and independent coins can do better. Fix the coins. For each drawer his one reply is right on at most one of its steps. Now average over the coins. Drawing from the drawer attains the bound and preserves the old distribution as well.
+
+On day two let $s$ be the fraction of steps the clerk could guarantee and $p$ his chance of a match with our fresh tickets. Every drawer holds one or two steps.[^again_matches]
+
+$$
+\forall s,p\in\mathbb R,\quad 2p=2s+1-s\Rightarrow s=2p-1
+$$
+
+So six in ten means only **two** guaranteed steps. Five in ten means none.
+
+Can I tell which clerk I had? One wrong reply rules out faithful repetition on that visit. Six right replies are possible even on six visits after the last sale. They cost a chance of one in a million there. They do not settle what the clerk could have done for my neighbour.
+
+**Try to catch me with a better test.** Give one clerk my original step, the other an empty drawer. Tell both to use the same rule, a fresh draw from all ten at each visit. With either clerk the chance of any particular list of $r$ returns beside my original is $10^{-r}$. You may choose when to stop by looking at the list. I can deal the very same fresh tickets to both clerks. You will stop on the same visit.
+
+One clerk could have handed me my step on demand. The other could not. Have I offered to test the rule they used or the contents of their drawers?
+
+[^again_matches]: With singleton mass $s$ and all other cells of size two, a uniform redraw in the cell has match rate $p=s+(1-s)/2$, so $s=2p-1$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#again_matches) · [Other End p.49](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#36-could-you-do-it-again) · [How Deep? p.64](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#may-i-charge-for-looking-at-forty-four) · [String p.34](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#six-strips-from-the-station)
+
+<!-- page -->
+
+## Would two visits settle it?
+
+Let me offer you two counts that really would settle something. Choose a day and column in advance by any lottery independent of the original uniform step. Keep the same drawer for both returns. Give the clerk two independent draws from it.
+
+I supply the **exact** fraction $p$ of trials in which the first return matches the original and the fraction $q$ in which both do. You can have these by running through all the tickets with their proper weights if my lottery has rational weights.
+
+Can you tell how often the original was forced?
+
+The only drawer sizes are one, two and ten. Give them probabilities $a,b,c$, measured by the chance of landing in them. The chance of one match in a drawer of size $h$ is $x=1/h$. The chance of both is $x^2$. Write down a polynomial which is zero at a half and a tenth and one at one.
+
+I get $(2x-1)(10x-1)/9$. Average it.[^again_twice]
+
+$$
+\begin{gathered}
+\forall a,b,c,p,q\in\mathbb R,\quad
+(a+b+c=1\land 10p=10a+5b+c\\
+\land100q=100a+25b+c)\Rightarrow 9a=20q-12p+1
+\end{gathered}
+$$
+
+**A wrong answer worth trying.** Keep just the parity of the step. Each drawer has five entries. The calculation would say the fraction forced was $-1/15$. That is what it cost me to forget to tell you which sales were allowed.
+
+There is a second way to go wrong. I can hand you two actual slips on which the clerk has matched me twice. If you put $p=q=1$ you will certify a certainty I never bought. Ask instead to see the two names still possible in his drawer. A single such pair can do what another hundred good replies cannot.
+
+[^again_twice]: For masses $a,b,c$ on sizes one, two and ten summing to one, set $p=a+b/2+c/10$ and $q=a+b/4+c/100$. Then $9a=20q-12p+1$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#again_twice) · [Other End p.49](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#36-could-you-do-it-again) · [How Deep? p.65](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#one-account-for-the-two-evenings) · [String p.36](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#who-kept-the-fourth-slip)
+
+<!-- page -->
+
 ## Verification and provenance
 
 **Draft of 23 December 2026.** The [Dovetail working files](https://github.com/Protonk/Dovetail) include inputs and corrections. With Python 3.9+ replay the finite arithmetic, descent and interval calculations.

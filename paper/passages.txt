@@ -232,3 +232,21 @@ near_strip                     117 47 57 *29
 near_round                     113 48 58 *30
 near_bit                       118 46 60 *31
 near_rehearse                  114 44 61 *32
+
+# Can you give it back?
+again_path                     *120 49 64 33
+again_side                     *121 50 62 34
+again_matches                  *122 49 64 34
+again_twice                    *123 49 65 36
+again_outside                  122 *49 64 33
+again_touch                    121 *50 62 35
+again_fifth                    120 *51 63 35
+again_repair                   121 *52 62 36
+again_last                     121 52 *62 36
+again_receipts                 121 52 *63 36
+again_blind                    122 49 *64 34
+again_pooled                   123 49 *65 34
+again_pins                     120 50 64 *33
+again_station                  121 49 65 *34
+again_pin_early                120 51 62 *35
+again_pin_late                 121 52 63 *36

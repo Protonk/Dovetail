@@ -64,8 +64,16 @@ NEAR = {
 }
 
 
+AGAIN = {
+    "which-ten": ("AgainTen", {120: ("path",), 121: ("side",), 122: ("rate",), 123: ("twice",)}),
+    "start-at-the-other-end": ("AgainSignal", {49: ("outside",), 50: ("touch",), 51: ("visit",), 52: ("repair",)}),
+    "how-deep": ("AgainDesk", {62: ("previous",), 63: ("first",), 64: ("blind",), 65: ("pooled",)}),
+    "lift-the-string": ("AgainPins", {33: ("pins",), 34: ("station",), 35: ("separate",), 36: ("rival",)}),
+}
+
+
 def imports(paper):
-    return PAGES[paper], SLIPS[paper], TURN[paper], CUTS[paper], NEAR[paper]
+    return PAGES[paper], SLIPS[paper], TURN[paper], CUTS[paper], NEAR[paper], AGAIN[paper]
 
 
 BINDER = r"\\(forall|exists)\s+([A-Za-z](?:,[A-Za-z])*)\\in\\mathbb ([ZRN]),"
@@ -171,7 +179,7 @@ if __name__ == "__main__":
         print(client(args.show, read(args.show)), end="")
     else:
         targets = ([name for name, _ in imports(args.paper)] if args.paper
-                   else ["Lantern", "FourSlips", "Turnpike", "Diary", "CutJoin", "CutString", "NearJoin"])
+                   else ["Lantern", "FourSlips", "Turnpike", "Diary", "CutJoin", "CutString", "NearJoin", "AgainJoin"])
         subprocess.run(["lake", "build", *("Client."+t for t in targets)], cwd=ROOT, check=True)
         for title in ([args.paper] if args.paper else PAGES):
             verify(client(title, read(title)))

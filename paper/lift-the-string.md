@@ -977,3 +977,127 @@ The attendant therefore knows which list was used. May she say whether its desti
 Try A. At the second appointment its number is $18/64$. It misses even one by much more than a twelfth. The string has done exactly what I asked it to do. What would entitle me to date the first time I could have used its answer for the other question?
 
 [^near_rehearse]: Throughout $729\le L\le904$ one has $18^2L<81\cdot256^2<162^2L$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#near_rehearse) · [Which Ten? p.114](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#suppose-i-had-said-twelve) · [Other End p.44](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#35-leave-the-coefficient-file-open) · [How Deep? p.61](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#thirteen-steps-out-and-ten-steps-back)
+
+<!-- page -->
+
+## 18. Can you put the pin back?
+
+I am lending you the lantern with sixteen places round each ring. I have marked ten pins on the walk up the altitudes. I shall choose one, let you try the nine units of string from the bottom on the paper, then cover the walk. Tomorrow a new attendant must put my finger back on the pin I chose.
+
+You may keep a diary and check her work. You cannot speak to her.
+
+![The ten pins by strip count. I shall take a reading at one of the two stations below the line.](again-pins.svg){width=96%}
+
+Give each pin a name $j$ from $-4$ through 5. Its strip count is $q=88-12j$. All the counts are even. On this fold the direct chord costs $8q/4096=q/512$. The most expensive chord costs $17/64$. If I let you lift the string at once it reaches every pin.
+
+**Leave it down.** We measured the square of the paper distance to strip 256 in §17. Call it $L$. Each strip costs the same, so the square of the price to my pin is $q^2L/256^2$. We have enough accuracy already.[^again_pins]
+
+$$
+\begin{gathered}
+\forall L\in\mathbb R,\quad (729\le L\land L\le904)\\
+\Rightarrow(76^2 L<81\cdot256^2\land81\cdot256^2<88^2 L)
+\end{gathered}
+$$
+
+There are no pins in my list between 76 and 88. The string answers exactly the question **is the name positive?**
+
+I offer the attendant an unsigned count of strips from station 88 or station 82. I tell her which station I used. You can leave her a single yes or no about the pin. You have to choose the question before I choose the station.
+
+Will you want permission to lift the string?
+
+[^again_pins]: For $729\le L\le904$ the square price $81\cdot256^2$ lies strictly between $76^2 L$ and $88^2 L$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#again_pins) · [Which Ten? p.120](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#24-can-you-give-me-my-point-again) · [Other End p.50](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#how-much-of-the-middle-do-you-need) · [How Deep? p.64](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#may-i-charge-for-looking-at-forty-four)
+
+<!-- page -->
+
+## Six strips from the station
+
+I say 82 and six strips. Write down both places I might have gone. Which one can you reach on the paper?
+
+The two answers are 76 and 88. The first is within reach. The second is beyond it. If the attendant has the reading you took before I covered the walk, she knows where to put my finger.
+
+Let the station be $88-6t$ for $t=0,1$. An unsigned count gives $6|2j-t|$. Two pins equidistant from the station either coincide or add to twice its position.[^again_station]
+
+$$
+\begin{gathered}
+\forall j,k,t\in\mathbb Z,\quad
+(88-12j=88-12k\\
+\lor(88-12j)+(88-12k)=2(88-6t))\\
+\iff(j=k\lor j+k=t)
+\end{gathered}
+$$
+
+Two distinct names adding to zero or one have opposite answers to your question. So the string on the paper always suffices.
+
+**Could you have asked anything else?** Begin at the pin on station 88. Reflect first across 82, then across 88, and continue in turn while you can. Write the names of the pins.
+
+~~~text
+      0     1    −1     2    −2     3    −3     4    −4     5
+~~~
+
+Your answer must change at every step. You may exchange yes and no. That is the whole choice.
+
+Now cover my pin and choose it uniformly from the ten. Always use 82. The attendant sees the count and tosses a fair independent coin for the side. Each count occurs with probability $2/10$ and each side with probability $1/2$ given the count. She returns every pin with probability $1/10$. She gets **my** pin only half the time.
+
+At 88 she can guarantee two pins even if she loses your answer. One is 88. Look for the other at the end of the walk where the reflection first fell off my list.
+
+[^again_station]: The unsigned strip count from station $88-6t$ to pin $88-12j$ is $6|2j-t|$. Equal counts mean $j=k$ or $j+k=t$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#again_station) · [Which Ten? p.121](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#which-day-did-you-lose-it) · [Other End p.49](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#36-could-you-do-it-again) · [How Deep? p.65](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#one-account-for-the-two-evenings)
+
+<!-- page -->
+
+## The attendant gets a better gauge
+
+The attendant can no longer see your yes or no. You set a dial to $v=2$ if the string reached and $v=1$ if it fell short. The maker chooses $u=1$ or 2 independently. She engraves a scale with reading $6u+6v(x^2-1)$ at position $x$. She covers the dial.
+
+On day $d=1,2,\ldots$ a fresh attendant gets the station, the unsigned count, the exact reading $6u$ at the right end and one reading at $x=d/(d+1)$ with any error of magnitude at most $12/(d+8)$. That is all. The pin, dial and scale stay fixed.
+
+**Make an early call.** At station 82 the count is six. The end reads 6. On day five the gauge reads $13/4$. Put my finger back if you can. Write down what could make you change your mind.
+
+**A hint.** How far from the middle of two true readings must you be willing to stray to make both possible? Try the same count a day earlier, with a reading of $42/25$.
+
+On day four the true readings for $v=1,2$ are $96/25$ and $42/25$. An error of one is allowed. The latter reading forces 76. On day five $25/6$ and $7/3$ are each $11/12$ from the reported value. Both pins pass. The error has gone **down**.
+
+Multiply the half separation and the allowance by $(d+1)^2(d+8)$ and call the results $h,e$.[^again_pin_early]
+
+$$
+\begin{gathered}
+\forall d,h,e\in\mathbb Z,\quad
+(h=3(2d+1)(d+8)\land e=12(d+1)^2)\\
+\Rightarrow(h\le e\iff (2d+1)(d+8)\le4(d+1)^2)
+\end{gathered}
+$$
+
+Subtract the left side of the last inequality from the right. The result is $(d-5)(2d+1)+1$. It is negative through four. Until then the two intervals are disjoint. On those four visits the attendant can recover your yes or no and therefore **every** pin at either station.
+
+[^again_pin_early]: At either station, an equal count and a shared allowed probe reading with the same outside value on days one through four force the same pin. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#again_pin_early) · [Which Ten? p.120](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#24-can-you-give-me-my-point-again) · [Other End p.51](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#the-better-instrument-arrives) · [How Deep? p.62](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#43-can-you-send-me-my-colour-again)
+
+<!-- page -->
+
+## Who kept the fourth slip?
+
+You object. I told you the pin stayed put. If you saw $42/25$ on day four you can still point to 76 on day five. Even my new reading checks out. Where is your rival history?
+
+It need only agree on what the **attendant** receives. Send her the midpoint on every visit from five onward. The allowance now covers half the separation. Keep 76 on one walk. On the other use the name $k=t-1$.[^again_pin_late]
+
+$$
+\begin{gathered}
+\forall t,k\in\mathbb Z,\quad
+((t=0\lor t=1)\land k=t-1)\\
+\Rightarrow(k\le0\land76+(88-12k)=2(88-6t))
+\end{gathered}
+$$
+
+At 82 use 88. At 88 use 100. The same two pins work forever at the chosen station. Your old slips can distinguish them. No slip in her hand need do so.
+
+**Can I put all the rivals in boxes?** Take three intervals of radius one about 0, 2 and 4. The first two meet. So do the last two. No reading serves both the first and last. I cannot make sharing a possible reading mean belonging to the same box.
+
+Here I can. Through day four put each pin by itself. Afterwards group by the unsigned count. The two dial settings now share a midpoint, so any two pins with the same count can leave exactly the same report. The readings keep changing. No two pins in a box can ever be separated into different boxes under these terms.
+
+**Last call.** Suppose the maker kept one clause covered. Either she keeps the stated allowances forever or from day six she cuts them to $1-x^2$. That would be less than the half separation $3(1-x^2)$ at every later visit. In both contracts the fourth visit works and the fifth can fail.
+
+Start a fresh diary. Pick 76 and let the gauge happen to read exactly every day. Hand the reader the entire diary, including the answers the attendants gave. They can all have put my finger on 76. Even now the reader cannot decide whether there was a last day on which every pin could be restored. That depends on what else the gauge was allowed to say.
+
+On day seven open the clause promising the original schedule forever. Now the reader can certify day four. Pass the fourth slip to the next attendant with the end reading and the station count and that date ceases to be final.
+
+You have not moved a pin. What did you just let across the fold?
+
+[^again_pin_late]: On every day from five onward the pins indexed by $1$ and $t-1$ are distinct, have equal counts at station $88-6t$ for $t=0,1$, and allow the same midpoint despite opposite labels. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#again_pin_late) · [Which Ten? p.121](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#which-day-did-you-lose-it) · [Other End p.52](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#may-i-see-the-terms-of-hire) · [How Deep? p.63](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#what-did-you-know-at-forty-five)

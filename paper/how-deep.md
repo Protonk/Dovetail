@@ -1869,6 +1869,133 @@ The limit permits me to retire each fixed cut eventually. What receipt did I hav
 
 <!-- page -->
 
+## 43. Can you send me my colour again?
+
+We paid for three slips in §36. There was a white one if nothing arrived by 39, a grey one for 39 alone and a black one if 38 arrived. A remains possible. B is lost on black, on any receipt from 40 through 43, or on the combination of 39 and 44.
+
+I kept the original slip. You took over the desk. Each day I pay you for keeping enough to answer correctly **however the remaining receipts come in**. I should like to add a small duty. Give me back the colour I sent.
+
+Through 43 keep the slip, changing it to black as soon as any of 40 through 43 arrives. At 44 replace it with the final verdict A or AB, which you keep forever. Use no other store. I can check your answer but cannot put my copy in your drawer.
+
+**Price the extra duty.** Fix the later receipts alike for all three original colours. Put originals in the same box when they leave the same record at the desk. If the desired answer is constant in every box you can give it back. In a complete finite file with a test for equal records, search for the first row with today's record and use its answer. If two answers occur in one box you cannot promise both.
+
+Here equal records stay equal. A good day $d$ and **one pair** with unequal answers in the same box on the next day therefore settle the entire calendar.[^again_last] Call the day the pair meet $m$.
+
+$$
+\forall d,m,t\in\mathbb Z,\quad d+1=m\Rightarrow(t\le d\iff t<m)
+$$
+
+Check the two directions. A pair together before $d$ would still be together at $d$. Our pair together at $m$ will never be separated. The same argument works for one particular slip if you ask only about its box.
+
+**Why keep three colours even once?** At 39, if you confused grey with white I could deliver just 44. You would owe two verdicts on the same record. If you confused black with either of the others I could deliver nothing. All three slips have earned their keep.
+
+The instant 42 arrives, say, you can throw away all that work and keep answering me correctly for ever. Show me you can answer every future question. Have you shown me you can answer yesterday's?
+
+[^again_last]: If equal records stay equal, recovery for every history on day $d$ and a pair with equal records but unequal targets the next day certify all days through $d$ and rule out every later day. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#again_last) · [Which Ten? p.121](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#which-day-did-you-lose-it) · [Other End p.52](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#may-i-see-the-terms-of-hire) · [String p.36](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#who-kept-the-fourth-slip)
+
+<!-- page -->
+
+## What did you know at forty-five?
+
+I sent black. My copy of your drawer says black at 39, 40, 41, 42 and 43. From 44 on it says A. What was the last day you could have returned **any** of the three colours?
+
+Let the first receipt among 40 through 43 arrive at $m$. All three colours went into one box that day. If none came, you had all three through 43. At 44 without the last receipt you join white and grey. With it you join grey and black. Either way the extra duty ends.
+
+Here are all 32 choices for 40 through 44, counted once each. My diary survives every one.
+
+| Last day | 39 | 40 | 41 | 42 | 43 |
+|---|---:|---:|---:|---:|---:|
+| Choices | 16 | 8 | 4 | 2 | 2 |
+
+The auditor is willing to open three envelopes. Try to date the loss before opening the next one.
+
+| Opened | Certified fact | Possible last days |
+|---|---|---|
+| 45 | 42 arrived | 39, 40, 41 |
+| 46 | 40 was withheld | 40, 41 |
+| 47 | 41 was withheld | 41 |
+
+With $a,b,c$ recording arrivals at 40, 41, 42, write the alternatives for the last day $d$.[^again_receipts]
+
+$$
+\begin{gathered}
+\forall a,b,c,d\in\mathbb Z,\quad
+((a=1\land d=39)\lor(a=0\land b=1\land d=40)\\
+\lor(a=0\land b=0\land c=1\land d=41)\\
+\lor(a=0\land b=0\land c=0\land42\le d))\\
+\Rightarrow (d=41\iff a=0\land b=0\land c=1)
+\end{gathered}
+$$
+
+Leave out any one envelope and the date can change. We bought no evidence about 43 or 44. The last good day was 41. The pair met at 42. I could prove it at 47.
+
+On the history with nothing after 39, black alone could be recovered forever. And if I ever give you my copy, the rule that kept the boxes together needs checking all over again.
+
+[^again_receipts]: In the first-receipt rule for 40 through 43, last day 41 is equivalent to 40 and 41 absent and 42 present, whatever happened at 43. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#again_receipts) · [Which Ten? p.121](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#which-day-did-you-lose-it) · [Other End p.52](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#may-i-see-the-terms-of-hire) · [String p.36](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#who-kept-the-fourth-slip)
+
+<!-- page -->
+
+## May I charge for looking at forty-four?
+
+Withhold 40 through 43. Let the old colours be equally likely. Try to give me a colour with **exactly the old distribution**, matching my copy as often as you can. You have the final verdict and fresh independent coins.
+
+First I tell you what happened at 44.
+
+| 44 | AB came from | A came from |
+|---|---|---|
+| Withheld | White or grey | Black |
+| Delivered | White | Grey or black |
+
+Pick uniformly from the box you see. Every original colour comes back a third of the time. Your chance of a match is $2/3$. Each box contributes $1/3$. Fix the coins and you can be right on at most one original in each box, so you have done as well as possible.
+
+**Now cover just the receipt.** Leave the verdict in full view. You must use one rule and I shall check your distribution for each ending separately.
+
+Take a single output colour, say grey. Write $u$ for the chance you send grey on seeing AB and $v$ for the chance on seeing A. You have to pass both rows of the table.[^again_blind]
+
+$$
+\forall u,v\in\mathbb R,\quad
+(2u+v=1\land u+2v=1)\Rightarrow(3u=1\land3v=1)
+$$
+
+Every colour can take grey's place in the argument. Whatever verdict I show you, you must draw from all three colours uniformly. Your chance of a match has fallen to $1/3$.
+
+The receipt did not tell you my colour. Reading it doubled your best chance of sending me that colour. You paid to find out **which two colours the verdict joined**.
+
+Would you still pay the full fee if I agreed to check your two accounts together?
+
+[^again_blind]: Checking a single output colour on both endings gives $2u+v=1$ and $u+2v=1$. These force $3u=3v=1$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#again_blind) · [Which Ten? p.122](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#he-has-given-it-back-six-times) · [Other End p.49](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#36-could-you-do-it-again) · [String p.34](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#six-strips-from-the-station)
+
+<!-- page -->
+
+## One account for the two evenings
+
+Choose whether to deliver 44 by a fair coin independent of the old colour. You still cannot see that receipt. I will count your colours **after mixing** the two evenings.
+
+Let $(a,b,c)$ be the probabilities you send white, grey and black on AB. Use $(x,y,z)$ on A. The two verdicts are now equally frequent. Each column must add to $2/3$. White always leaves AB. Black always leaves A. Grey leaves each half the time.
+
+Your chance of returning my colour is $(2a+b+y+2z)/6$. Pay for the two ways you could be wrong on sight, sending white on A and black on AB.[^again_pooled]
+
+$$
+\begin{gathered}
+\forall a,b,c,x,y,z\in\mathbb R,\quad (0\le x\land0\le c\\
+\land3(a+x)=2\land3(b+y)=2\land3(c+z)=2)\\
+\Rightarrow(3(2a+b+y+2z)\le10\\
+\land(3(2a+b+y+2z)=10\iff x=0\land c=0))
+\end{gathered}
+$$
+
+Make six tickets for each verdict. On AB write four white and two grey. On A write two grey and four black. You get $5/9$.
+
+![For each ending count every old colour with all six tickets. Read the two rows separately before adding.](again-tickets.svg){width=94%}
+
+I have a particularly good wrong answer for the previous page. It gives me exactly twelve slips of each colour in thirty-six trials and twenty matches. Yet I get eight whites in eighteen trials on the first evening and four on the second. It fails both checks I originally asked for.
+
+The three prices in matches per thirty-six are twelve with the separate checks, twenty with one common account and twenty-four with the receipt and the separate checks. Which change did I make to your instrument when I let you add the accounts?
+
+[^again_pooled]: If two nonnegative rows $(a,b,c)$ and $(x,y,z)$ have corresponding entries summing to $2/3$, then $2a+b+y+2z\le10/3$, with equality exactly at $x=c=0$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#again_pooled) · [Which Ten? p.123](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#would-two-visits-settle-it) · [Other End p.49](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#36-could-you-do-it-again) · [String p.34](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#six-strips-from-the-station)
+
+<!-- page -->
+
 ## What to keep with the paper
 
 **Give someone one page.** For the drawing give the first page with its grid. For the envelope give §14 with [`depth.py`](https://github.com/Protonk/Dovetail/blob/main/experiments/depth.py). Ask the reader to set you a question whose answer they can test. [Tess and Rowan](https://github.com/Protonk/Dovetail/blob/main/reports/sol-19/README.md) asked the questions in §§1 and 15. Rowan pointed out that a copy of our table giving the index of $K,4T$ would defeat the exercise even if we covered the answer for $K,T$.

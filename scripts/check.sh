@@ -24,6 +24,11 @@ audit=$(mktemp -d)
 trap 'rm -f "$audit/Audit.lean" "$audit/out" "$audit/small"; rmdir "$audit"' EXIT
 {
     echo "import Client"
+    for n in path side rate twice; do echo "#print axioms Client.AgainTen.$n"; done
+    for n in outside touch visit repair; do echo "#print axioms Client.AgainSignal.$n"; done
+    for n in previous first blind pooled; do echo "#print axioms Client.AgainDesk.$n"; done
+    for n in pins station separate rival; do echo "#print axioms Client.AgainPins.$n"; done
+    echo '#print axioms Client.AgainJoin.window'
     for n in ruler rank drop localStep tail quote mask; do echo "#print axioms Client.NearSheet.$n"; done
     for n in lead order rise back crest errors; do echo "#print axioms Client.NearIndex.$n"; done
     for n in slope fourth date peak scale retreat; do echo "#print axioms Client.NearScale.$n"; done

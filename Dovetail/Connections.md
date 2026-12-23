@@ -1573,6 +1573,102 @@ If $729\le L\le904$ and $16Y=v^2L$, then $5\le6v\le7$ implies $Y<81$ and $17\le6
 
 Throughout $729\le L\le904$ one has $18^2L<81\cdot256^2<162^2L$.
 
+## again_path
+
+[Statement and proof in Rocq](Again.v#L8) · [Use on p.120](../paper/which-ten.md#24-can-you-give-me-my-point-again)
+
+If adjacent marks on $0,1,9,2,8,3,7,4,6,5$ sum to one, rows one through five carry the complement of row zero and all the rest carry its mark.
+
+## again_side
+
+[Statement and proof in Rocq](Again.v#L16) · [Use on p.121](../paper/which-ten.md#which-day-did-you-lose-it)
+
+For integers $j,k$ and $t=0$ or $1$, equality of $|2j-t|$ and $|2k-t|$ together with agreement on positivity forces $j=k$.
+
+## again_matches
+
+[Statement and proof in Rocq](Again.v#L23) · [Use on p.122](../paper/which-ten.md#he-has-given-it-back-six-times)
+
+With singleton mass $s$ and all other cells of size two, a uniform redraw in the cell has match rate $p=s+(1-s)/2$, so $s=2p-1$.
+
+## again_twice
+
+[Statement and proof in Rocq](Again.v#L27) · [Use on p.123](../paper/which-ten.md#would-two-visits-settle-it)
+
+For masses $a,b,c$ on sizes one, two and ten summing to one, set $p=a+b/2+c/10$ and $q=a+b/4+c/100$. Then $9a=20q-12p+1$.
+
+## again_outside
+
+[Statement and proof in Rocq](Again.v#L32) · [Use on p.49](../paper/start-at-the-other-end.md#36-could-you-do-it-again)
+
+If $a=6u$ and $b=6(u-v)$, then $2(a-b)=12v$, while $2a=12v$ exactly when $u=v$.
+
+## again_touch
+
+[Statement and proof in Rocq](Again.v#L37) · [Use on p.50](../paper/start-at-the-other-end.md#how-much-of-the-middle-do-you-need)
+
+At $x=n/(n+1)$ for $n\ge1$, the two closed error intervals about $6u+6v(x^2-1)$ for $v=1,2$ meet exactly when their common radius is at least $3(1-x^2)$.
+
+## again_fifth
+
+[Statement and proof in Rocq](Again.v#L43) · [Use on p.51](../paper/start-at-the-other-end.md#the-better-instrument-arrives)
+
+With radius $12/(n+8)$ at $n/(n+1)$ the two readings for a fixed $u$ cannot coincide for $1\le n\le4$. At five with $u=1$ both allow $13/4$.
+
+## again_repair
+
+[Statement and proof in Rocq](Again.v#L49) · [Use on p.52](../paper/start-at-the-other-end.md#may-i-see-the-terms-of-hire)
+
+From five on the scheduled intervals share their midpoint. Shrinking both radii to $1-x^2$ separates them again at every such visit.
+
+## again_last
+
+[Statement and proof in Rocq](Again.v#L59) · [Use on p.62](../paper/how-deep.md#43-can-you-send-me-my-colour-again)
+
+If equal records stay equal, recovery for every history on day $d$ and a pair with equal records but unequal targets the next day certify all days through $d$ and rule out every later day.
+
+## again_receipts
+
+[Statement and proof in Rocq](Again.v#L71) · [Use on p.63](../paper/how-deep.md#what-did-you-know-at-forty-five)
+
+In the first-receipt rule for 40 through 43, last day 41 is equivalent to 40 and 41 absent and 42 present, whatever happened at 43.
+
+## again_blind
+
+[Statement and proof in Rocq](Again.v#L76) · [Use on p.64](../paper/how-deep.md#may-i-charge-for-looking-at-forty-four)
+
+Checking a single output colour on both endings gives $2u+v=1$ and $u+2v=1$. These force $3u=3v=1$.
+
+## again_pooled
+
+[Statement and proof in Rocq](Again.v#L81) · [Use on p.65](../paper/how-deep.md#one-account-for-the-two-evenings)
+
+If two nonnegative rows $(a,b,c)$ and $(x,y,z)$ have corresponding entries summing to $2/3$, then $2a+b+y+2z\le10/3$, with equality exactly at $x=c=0$.
+
+## again_pins
+
+[Statement and proof in Rocq](Again.v#L87) · [Use on p.33](../paper/lift-the-string.md#18-can-you-put-the-pin-back)
+
+For $729\le L\le904$ the square price $81\cdot256^2$ lies strictly between $76^2 L$ and $88^2 L$.
+
+## again_station
+
+[Statement and proof in Rocq](Again.v#L95) · [Use on p.34](../paper/lift-the-string.md#six-strips-from-the-station)
+
+The unsigned strip count from station $88-6t$ to pin $88-12j$ is $6|2j-t|$. Equal counts mean $j=k$ or $j+k=t$.
+
+## again_pin_early
+
+[Statement and proof in Rocq](Again.v#L104) · [Use on p.35](../paper/lift-the-string.md#the-attendant-gets-a-better-gauge)
+
+At either station, an equal count and a shared allowed probe reading with the same outside value on days one through four force the same pin.
+
+## again_pin_late
+
+[Statement and proof in Rocq](Again.v#L118) · [Use on p.36](../paper/lift-the-string.md#who-kept-the-fourth-slip)
+
+On every day from five onward the pins indexed by $1$ and $t-1$ are distinct, have equal counts at station $88-6t$ for $t=0,1$, and allow the same midpoint despite opposite labels.
+
 ## Use the proofs
 
 Use Rocq 9.3.0 with its standard library. In a local file import the module and try a new interval.

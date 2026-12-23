@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="168" viewBox="0 0 720 168" role="img" aria-labelledby="title desc">
+<title id="title">Which pin was it?</title><desc id="desc">Pins every twelve strips from 28 through 136. The stations stand at 82 and 88. Names decrease by one along the walk.</desc>
+<g fill="#192f44" font-family="Helvetica, Arial, sans-serif" font-size="18">
+<rect width="720" height="168" fill="white"/>
+<polyline points="86,60 690,60" fill="none" stroke="#b3c3cb" stroke-width="2"/>
+<text x="5" y="24" text-anchor="start" fill="#192f44" font-size="17">Strip</text>
+<text x="5" y="99" text-anchor="start" fill="#192f44" font-size="17">Name</text>
+<text x="656" y="24" text-anchor="middle" fill="#192f44" font-size="18">136</text>
+<circle cx="656" cy="60" r="7" fill="#192f44"/>
+<text x="656" y="99" text-anchor="middle" fill="#192f44" font-size="18">−4</text>
+<text x="596" y="24" text-anchor="middle" fill="#192f44" font-size="18">124</text>
+<circle cx="596" cy="60" r="7" fill="#192f44"/>
+<text x="596" y="99" text-anchor="middle" fill="#192f44" font-size="18">−3</text>
+<text x="536" y="24" text-anchor="middle" fill="#192f44" font-size="18">112</text>
+<circle cx="536" cy="60" r="7" fill="#192f44"/>
+<text x="536" y="99" text-anchor="middle" fill="#192f44" font-size="18">−2</text>
+<text x="476" y="24" text-anchor="middle" fill="#192f44" font-size="18">100</text>
+<circle cx="476" cy="60" r="7" fill="#192f44"/>
+<text x="476" y="99" text-anchor="middle" fill="#192f44" font-size="18">−1</text>
+<text x="416" y="24" text-anchor="middle" fill="#192f44" font-size="18">88</text>
+<circle cx="416" cy="60" r="7" fill="#192f44"/>
+<text x="416" y="99" text-anchor="middle" fill="#192f44" font-size="18">0</text>
+<text x="356" y="24" text-anchor="middle" fill="#192f44" font-size="18">76</text>
+<circle cx="356" cy="60" r="7" fill="#192f44"/>
+<text x="356" y="99" text-anchor="middle" fill="#192f44" font-size="18">1</text>
+<text x="296" y="24" text-anchor="middle" fill="#192f44" font-size="18">64</text>
+<circle cx="296" cy="60" r="7" fill="#192f44"/>
+<text x="296" y="99" text-anchor="middle" fill="#192f44" font-size="18">2</text>
+<text x="236" y="24" text-anchor="middle" fill="#192f44" font-size="18">52</text>
+<circle cx="236" cy="60" r="7" fill="#192f44"/>
+<text x="236" y="99" text-anchor="middle" fill="#192f44" font-size="18">3</text>
+<text x="176" y="24" text-anchor="middle" fill="#192f44" font-size="18">40</text>
+<circle cx="176" cy="60" r="7" fill="#192f44"/>
+<text x="176" y="99" text-anchor="middle" fill="#192f44" font-size="18">4</text>
+<text x="116" y="24" text-anchor="middle" fill="#192f44" font-size="18">28</text>
+<circle cx="116" cy="60" r="7" fill="#192f44"/>
+<text x="116" y="99" text-anchor="middle" fill="#192f44" font-size="18">5</text>
+<polyline points="386,69 386,119 367,137" fill="none" stroke="#973c20" stroke-width="2"/>
+<text x="359" y="154" text-anchor="end" fill="#973c20" font-size="17">Station 82</text>
+<polyline points="416,107 416,119 435,137" fill="none" stroke="#973c20" stroke-width="2"/>
+<text x="443" y="154" text-anchor="start" fill="#973c20" font-size="17">Station 88</text>
+</g>
+</svg>

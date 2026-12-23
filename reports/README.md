@@ -4,6 +4,7 @@ To play, start with [a new deal](../onboarding/README.md). These records include
 
 | Try the question | Inspect what happened |
 |---|---|
+| [Can you give it back?](again/card.md) | [First approaches](again/before.md), [the joint return](again/README.md) and [the counts](again/first.txt). |
 | [Have we reached the same place?](near/card.md) | [The missing coefficient](near/README.md), [the finite timetable](near/location.md) and [four entrances](near/routes.md). [Try the string](near/README.md#which-pin-carries-the-bit). |
 | [Did the worst cut do it?](../paper/which-ten.md#22-did-the-worst-cut-do-it) | [Opening calculation](cut-prices/before.md), [the maker's wager](cut-prices/string-before.md) and [proofs and corrections](cut-prices/README.md). |
 | [Which bill can I send?](turnpike/page.md) | [Three first accounts](turnpike/README.md) and [four permissions](turnpike/README.md#visits-or-changes). |

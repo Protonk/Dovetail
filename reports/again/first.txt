@@ -1,0 +1,23 @@
+Which Ten? common bits 0111110000 1000001111
+L x at 13 O 6 4 3 8 7 8 3 4 6
+days 0..3 forced:matches/10 10:10/10 10:10/10 2:6/10 0:1/10
+R x at 13 5 5 9 12 0 1 1 0 12 9
+days 0..3 forced:matches/10 10:10/10 10:10/10 0:5/10 0:1/10
+Start at the Other End, files (1,1) (1,2) (2,1) (2,2)
+D3 at zero 12 24 12 24
+twice D5 at 1 12 12 24 24
+days 1..6 half separation less radius 11/12 7/15 39/176 2/25 -1/156 -3/49
+day 5 u=1 midpoint 13/4 day 6 permitted radius 13/49
+How Deep? rows, selections, suffixes 98 128 32
+black diaries 1
+last day 39..43 counts (39, 16) (40, 8) (41, 4) (42, 2) (43, 2)
+cells, matches/18, cases (1, 6, 128) (2, 12, 2) (3, 18, 62)
+audit +42 -40 -41 [39, 40, 41, 42, 43] [39, 40, 41] [40, 41] [41]
+last through 45 without, with restored colour 41 45
+blind, pooled, informed matches/36 12 20 24
+pooled winner AB,A in sixths (4, 2, 0) (0, 2, 4)
+Lift the String, strip counts 88 76 64 52 40 28 136 124 112 100
+station 88 ambiguous pairs at u=1 days 1..5 0 0 0 0 4
+station 82 ambiguous pairs at u=1 days 1..5 0 0 0 0 5
+largest chord 17/64 on paper within nine 76 64 52 40 28
+station 82 day 6 ambiguous pairs with permit 0

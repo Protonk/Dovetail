@@ -15,11 +15,12 @@ MODULES = ("Connections", "Paired", "Reflection", "Gaps", "Four",
            "Receipts", "Observations", "TwoReadings", "Lantern", "StringCuts", "Commission",
            "RunMarks", "TurnpikeFile", "TurnpikeNoise", "TurnpikeStrips", "TurnpikeEnds",
            "TurnpikeJoin", "TurnpikeDiary", "TurnpikeChanges",
-           "StepResponse", "CutWager", "CutScale", "CutString", "Near")
+           "StepResponse", "CutWager", "CutScale", "CutString", "Near", "Again")
 # These are independently reusable and have no printed paper connections.
-LIBRARIES = ("RecordReader", "Comparisons", "Elimination", "Scale", "ActiveRows", "RoundTrip", "RevisionCost")
+LIBRARIES = ("Replay", "ReturnGap", "RecordReader", "Comparisons", "Elimination", "Scale", "ActiveRows", "RoundTrip", "RevisionCost")
 CLIENTS = ("ThreeVisits", "HalfStep", "Carry", "Listen", "Album", "Printing", "SevenSlips",
-           "ThreeFours", "Machine", "SteinScale", "Split", "CutDistance", "LastReading")
+           "ThreeFours", "Machine", "SteinScale", "Split", "CutDistance", "LastReading",
+           "ReturnVisit")
 PAPERS = ("which-ten", "start-at-the-other-end", "how-deep", "lift-the-string")
 LABELS = ("Which Ten?", "Other End", "How Deep?", "String")
 BOOK = "https://github.com/Protonk/Dovetail/blob/main/paper/"
@@ -184,11 +185,13 @@ def main():
     clients = {module: (ROOT/f"clients/{module}.v").read_text() for module in CLIENTS}
     check_notes(sources, {p: (ROOT/f"paper/{p}.md").read_text() for p in PAPERS},
                 (ROOT/"Dovetail/Connections.md").read_text())
+    libraries = {}
     for name in LIBRARIES:
         source = (ROOT/f"Dovetail/{name}.v").read_text()
         if "(** Note:" in source:
             raise ValueError(f"register {name} as a printed module")
-        sources[name] = source
+        libraries[name] = source
+    sources = {**libraries, **sources}
     with tempfile.TemporaryDirectory() as temp:
         work = Path(temp)
         verify(work, sources, clients, not args.paper)

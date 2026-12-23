@@ -4,6 +4,7 @@ Run these from the repository root with Python 3.9 or later. Each command prints
 
 | Question | Command | Work with the answer |
 |---|---|---|
+| Can you give it back? | `python3 -B experiments/again.py` | [Four returns](../reports/again/README.md) and [the first run](../reports/again/first.txt). |
 | Have we reached the same place? | `python3 -B experiments/near.py` | [Count the gaps on three rulers](../reports/near/location.md). |
 | Which pin carries the bit? | `python3 -B experiments/near_stops.py` | [Try the string twice](../reports/near/README.md#which-pin-carries-the-bit) and compare the [exact intervals](../reports/near/stops.txt). |
 | Would one more coefficient do it? | `python3 -B experiments/near_packet.py` and `python3 -B experiments/near_audit.py` | [Name the missing bit](../reports/near/card.md) and [replay the two histories](../reports/near/README.md). |

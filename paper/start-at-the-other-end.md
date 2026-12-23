@@ -1491,6 +1491,128 @@ If the printer rounds before the change of units I must convert the error as wel
 
 <!-- page -->
 
+## 36. Could you do it again?
+
+I once had the third gap. I want you to give it back to me. You may have both individual readings on the fifth pass at $-1$ and 1. My old notebook stays with me.
+
+Call the two rows in §12 $A$ and $B$. At the positions 2 through 6 they were
+
+~~~text
+      A       6     −24      36     −24      6
+      B     119    −416     546    −320     71
+~~~
+
+I use $(u-v)A+vB$, where each of $u,v$ can be one or two. By the moments we computed there the third gap is $12v$ and the fifth is $D_5(x)=6u+6v(x^2-1)$. At either end you receive $(0,-6u)$. You can check both totals. They pass either way.
+
+**Your first offer.** Double the outside gap. Here are four equally likely files if I draw the two numbers fairly and independently.
+
+| $(u,v)$ | $(1,1)$ | $(1,2)$ | $(2,1)$ | $(2,2)$ |
+|---|---:|---:|---:|---:|
+| My old slip | 12 | 24 | 12 | 24 |
+| Your offer | 12 | 12 | 24 | 24 |
+
+I could exchange the two rows of replies without changing either tally. You have given me back my number half the time. Once you have seen the outside readings your offer is fixed. Sending it again gives no fresh draw.
+
+**Your second offer.** Let you have the middle as well. Put $a=D_5(1)$ and $b=D_5(0)$.[^again_outside]
+
+$$
+\begin{gathered}
+\forall u,v,a,b\in\mathbb R,\quad
+(a=6u\land b=6(u-v))\\
+\Rightarrow (2(a-b)=12v\land (2a=12v\iff u=v))
+\end{gathered}
+$$
+
+Suppose I promised to use only the first and last files. Your first offer would have been quite good enough. The promise would have done the work of a third observation.
+
+[^again_outside]: If $a=6u$ and $b=6(u-v)$, then $2(a-b)=12v$, while $2a=12v$ exactly when $u=v$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#again_outside) · [Which Ten? p.122](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#he-has-given-it-back-six-times) · [How Deep? p.64](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#may-i-charge-for-looking-at-forty-four) · [String p.33](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#18-can-you-put-the-pin-back)
+
+<!-- page -->
+
+## How much of the middle do you need?
+
+Choose one more place $0\le x<1$. This time I give you the gap there, with any error from $-e$ to $e$ allowed. Both end readings are still exact. I promise $e\ge0$. My old third gap must be returned exactly.
+
+You know $u$. The two possible new readings before error are $6u-12(1-x^2)$ and $6u-6(1-x^2)$. Call them $a,b$ in that order. Half their distance is $h=3(1-x^2)$.
+
+What will you do with a reading at $a+h$?
+
+If it is allowed, both files may have sent it. If $e<h$ every allowed reading belongs to just one interval. Choose the corresponding value of $v$ and send $12v$. At equality the ends touch and we lose the guarantee.[^again_touch]
+
+$$
+\begin{gathered}
+\forall a,b,h,e\in\mathbb R,\quad (a+2h=b\land0\le h)\\
+\Rightarrow ((\exists z\in\mathbb R,\quad
+a-e\le z\land z\le a+e\\
+\land b-e\le z\land z\le b+e)\iff h\le e)
+\end{gathered}
+$$
+
+I now offer you a more accurate instrument at each visit. There is a condition. Each time you must take it a little nearer the right end.
+
+| Visit $n$ | Position $x$ | Allowed error $e$ |
+|---|---|---|
+| 1 | $1/2$ | $12/9$ |
+| 2 | $2/3$ | $12/10$ |
+| 3 | $3/4$ | $12/11$ |
+| $n$ | $n/(n+1)$ | $12/(n+8)$ |
+
+I keep every reply. The returning observer has only today's readings and the rule. At which visit would you last take the job on those terms?
+
+[^again_touch]: At $x=n/(n+1)$ for $n\ge1$, the two closed error intervals about $6u+6v(x^2-1)$ for $v=1,2$ meet exactly when their common radius is at least $3(1-x^2)$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#again_touch) · [Which Ten? p.121](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#which-day-did-you-lose-it) · [How Deep? p.62](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#43-can-you-send-me-my-colour-again) · [String p.35](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#the-attendant-gets-a-better-gauge)
+
+<!-- page -->
+
+## The better instrument arrives
+
+Clear the positive denominators in $e<h$. The price on the left will overtake the allowance on the right.[^again_fifth]
+
+$$
+\begin{gathered}
+\forall n\in\mathbb Z,\quad 1\le n\Rightarrow\\
+(4(n+1)^2<(2n+1)(n+8)\iff n\le4)
+\end{gathered}
+$$
+
+Subtract the right side of the inequality from the left. The difference is $(n-5)(2n+1)+1$. It is negative through four. At five we lose by a single unit. From then on the product is nonnegative.
+
+![A close look at the ends of the two intervals for $u=1$. The rulers show displacement from the midpoint of each pair.](again-ends.svg){width=96%}
+
+On the fourth visit the margin $h-e$ is $2/25$. On the fifth it is $-1/156$. At $u=1$ the two possible true readings are $7/3$ and $25/6$. Try $13/4$. It is $11/12$ from each and the allowance is $12/13$.
+
+You can send me the right answer on visit five. You can even know you are right. A reading of $25/6$ rules out the file with true reading $7/3$. But if you accept the job you must also tell me what to do with $13/4$.
+
+There was no need to toss a coin to decide which error to send. The question was whether you could always answer. I had only to be entitled to send the same number twice, once on each of two files.
+
+[^again_fifth]: With radius $12/(n+8)$ at $n/(n+1)$ the two readings for a fixed $u$ cannot coincide for $1\le n\le4$. At five with $u=1$ both allow $13/4$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#again_fifth) · [Which Ten? p.120](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#24-can-you-give-me-my-point-again) · [How Deep? p.63](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#what-did-you-know-at-forty-five) · [String p.35](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#the-attendant-gets-a-better-gauge)
+
+<!-- page -->
+
+## May I see the terms of hire?
+
+At each visit from five onward I can still send the midpoint. Today's two files have the same readings at the ends and a common permitted reading inside. This proves the last date even though the places change. I never had to derive tomorrow's readings from today's.
+
+Here is a second agreement I might have made with the instrument maker. Leave everything through visit five alone. Starting on visit six restrict the error to $1-x^2$.[^again_repair]
+
+$$
+\forall x,e\in\mathbb R,\quad
+(x^2<1\land e=1-x^2)\Rightarrow e<3(1-x^2)
+$$
+
+Now the job can be done at every visit from six on. At any finite visit an **exact** reading would have done it too. We never quite reach the right end.
+
+**Give me your diary.** On one file let the instrument happen to read exactly every time. I have two copies of that whole diary, one made under each agreement. Your calculations from the entries can be correct to the last place. Which maker employed you?
+
+Even an endless diary of these readings will leave open whether there was a last visit on which the job could always be done. The difference between the agreements lives in an error the instrument need never make.
+
+Suppose these are the only two agreements. You know the file is fixed, have my exact diary and on visit seven receive a dated copy of the first agreement covering the whole engagement. You can now certify visit four. An argument from the entries alone would have had to work for the second maker too.
+
+One last alteration. Give each new observer the fourth slip with its position, allowed error and outside readings. It still determines the old answer. What I allowed the observer to remember has just bought as much as all the repairs.
+
+[^again_repair]: From five on the scheduled intervals share their midpoint. Shrinking both radii to $1-x^2$ separates them again at every such visit. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#again_repair) · [Which Ten? p.121](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#which-day-did-you-lose-it) · [How Deep? p.62](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#43-can-you-send-me-my-colour-again) · [String p.36](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#who-kept-the-fourth-slip)
+
+<!-- page -->
+
 ## What to keep with the sheets
 
 **For the hand calculation.** The [first replay](https://github.com/Protonk/Dovetail/blob/main/paper/other-end-first.txt) includes the twelve rational visits reduced at four primes and the four finite signals. In the [program](https://github.com/Protonk/Dovetail/blob/main/experiments/other_end.py), `pair` takes a list of positions and weights, a pass and a position. The two answers are fractions. Try the shifted signal on page five. First ask for the two changes beginning at zero. Then give both observers the earlier position too.

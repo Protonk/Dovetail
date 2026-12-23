@@ -71,6 +71,23 @@ class Footnotes(unittest.TestCase):
     def test_near(self):
         self.check_section(['Near'], [(113, 119), (44, 48), (56, 61), (28, 32)])
 
+    def test_again(self):
+        self.check_section(['Again'], [(120, 123), (49, 52), (62, 65), (33, 36)])
+        # One incoming link per page could still leave two disconnected tours.
+        links = check['passages'](self.papers, check['ROUTES'].read_text())
+        pages = dict(links[tag] for _, tag in check['NOTE'].findall(self.sources['Again']))
+        headings = {p: check['headings'](text) for p, text in self.papers.items()}
+        anchors = {(p, n): f'/{p}.md#{headings[p][n-1]})' for p, n in pages}
+        moves = {start: {end for end, url in anchors.items() if url in note}
+                 for start, note in pages.items()}
+        for start in pages:
+            seen, pending = set(), {start}
+            while pending:
+                here = pending.pop()
+                seen.add(here)
+                pending.update(moves[here] - seen)
+            self.assertEqual(seen, set(pages), start)
+
     def check_section(self, modules, ranges):
         links = check['passages'](self.papers, check['ROUTES'].read_text())
         names = {tag for module in modules

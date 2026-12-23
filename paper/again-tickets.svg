@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="145" viewBox="0 0 720 145" role="img" aria-labelledby="title desc">
+<title id="title">The shared ticket rule</title><desc id="desc">Withheld gives eight white, six grey, four black. Delivered gives four white, six grey, eight black. Totals are equal.</desc>
+<g fill="#192f44" font-family="Helvetica, Arial, sans-serif" font-size="18">
+<rect width="720" height="145" fill="white"/>
+<text x="220" y="21" text-anchor="middle" fill="#192f44" font-size="17">White</text>
+<text x="402" y="21" text-anchor="middle" fill="#192f44" font-size="17">Grey</text>
+<text x="584" y="21" text-anchor="middle" fill="#192f44" font-size="17">Black</text>
+<text x="8" y="62" text-anchor="start" fill="#192f44" font-size="18">Withheld</text>
+<circle cx="152" cy="56" r="6" fill="#006a65"/>
+<circle cx="168" cy="56" r="6" fill="#006a65"/>
+<circle cx="184" cy="56" r="6" fill="#006a65"/>
+<circle cx="200" cy="56" r="6" fill="#006a65"/>
+<circle cx="216" cy="56" r="6" fill="#006a65"/>
+<circle cx="232" cy="56" r="6" fill="#006a65"/>
+<circle cx="248" cy="56" r="6" fill="#006a65"/>
+<circle cx="264" cy="56" r="6" fill="#006a65"/>
+<text x="290" y="62" text-anchor="middle" fill="#192f44" font-size="17">8</text>
+<circle cx="334" cy="56" r="6" fill="#566f7e"/>
+<circle cx="350" cy="56" r="6" fill="#566f7e"/>
+<circle cx="366" cy="56" r="6" fill="#566f7e"/>
+<circle cx="382" cy="56" r="6" fill="#566f7e"/>
+<circle cx="398" cy="56" r="6" fill="#566f7e"/>
+<circle cx="414" cy="56" r="6" fill="#566f7e"/>
+<circle cx="430" cy="56" r="6" fill="#e2eaec"/>
+<circle cx="446" cy="56" r="6" fill="#e2eaec"/>
+<text x="472" y="62" text-anchor="middle" fill="#192f44" font-size="17">6</text>
+<circle cx="516" cy="56" r="6" fill="#192f44"/>
+<circle cx="532" cy="56" r="6" fill="#192f44"/>
+<circle cx="548" cy="56" r="6" fill="#192f44"/>
+<circle cx="564" cy="56" r="6" fill="#192f44"/>
+<circle cx="580" cy="56" r="6" fill="#e2eaec"/>
+<circle cx="596" cy="56" r="6" fill="#e2eaec"/>
+<circle cx="612" cy="56" r="6" fill="#e2eaec"/>
+<circle cx="628" cy="56" r="6" fill="#e2eaec"/>
+<text x="654" y="62" text-anchor="middle" fill="#192f44" font-size="17">4</text>
+<text x="8" y="108" text-anchor="start" fill="#192f44" font-size="18">Delivered</text>
+<circle cx="152" cy="102" r="6" fill="#006a65"/>
+<circle cx="168" cy="102" r="6" fill="#006a65"/>
+<circle cx="184" cy="102" r="6" fill="#006a65"/>
+<circle cx="200" cy="102" r="6" fill="#006a65"/>
+<circle cx="216" cy="102" r="6" fill="#e2eaec"/>
+<circle cx="232" cy="102" r="6" fill="#e2eaec"/>
+<circle cx="248" cy="102" r="6" fill="#e2eaec"/>
+<circle cx="264" cy="102" r="6" fill="#e2eaec"/>
+<text x="290" y="108" text-anchor="middle" fill="#192f44" font-size="17">4</text>
+<circle cx="334" cy="102" r="6" fill="#566f7e"/>
+<circle cx="350" cy="102" r="6" fill="#566f7e"/>
+<circle cx="366" cy="102" r="6" fill="#566f7e"/>
+<circle cx="382" cy="102" r="6" fill="#566f7e"/>
+<circle cx="398" cy="102" r="6" fill="#566f7e"/>
+<circle cx="414" cy="102" r="6" fill="#566f7e"/>
+<circle cx="430" cy="102" r="6" fill="#e2eaec"/>
+<circle cx="446" cy="102" r="6" fill="#e2eaec"/>
+<text x="472" y="108" text-anchor="middle" fill="#192f44" font-size="17">6</text>
+<circle cx="516" cy="102" r="6" fill="#192f44"/>
+<circle cx="532" cy="102" r="6" fill="#192f44"/>
+<circle cx="548" cy="102" r="6" fill="#192f44"/>
+<circle cx="564" cy="102" r="6" fill="#192f44"/>
+<circle cx="580" cy="102" r="6" fill="#192f44"/>
+<circle cx="596" cy="102" r="6" fill="#192f44"/>
+<circle cx="612" cy="102" r="6" fill="#192f44"/>
+<circle cx="628" cy="102" r="6" fill="#192f44"/>
+<text x="654" y="108" text-anchor="middle" fill="#192f44" font-size="17">8</text>
+</g>
+</svg>

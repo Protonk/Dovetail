@@ -2,6 +2,8 @@
 
 [Three visits in Lean and Rocq](Connections.md) · [Try a new interval](Connections.md#use-the-proofs) · [Check an integer certificate](../reports/machine/README.md)
 
+[Replay](Replay.v) constructs a decoder from a finite list, prices a guess and dates the last return when records can only merge. [ReturnGap](ReturnGap.v) dates contact for a moving probe. [Again](Again.v) ties the two to a question about [ten pins](../clients/ReturnVisit.v).
+
 For a moving maximum, [CutPeak](CutPeak.lean) retains ties, [CutResponse](CutResponse.lean) bounds every step and [CutLimit](CutLimit.lean) gives a timetable for all winners. [Near](Near.v) tests what a reader can learn from four sites and three even modes. [Try the packet](../reports/near/card.md) or [follow the proofs](Connections.md#near_ruler) to the two stops on the lantern.
 
 For a shuffled bag, [TurnpikeFile](TurnpikeFile.v) enumerates the survivors of one file. [TurnpikeEnds](TurnpikeEnds.v) compares arbitrary words without counting every strip. [TurnpikeJoin](TurnpikeJoin.v) tests the price with one bit. Try [the reader's page](../reports/turnpike/page.md).

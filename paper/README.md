@@ -8,6 +8,19 @@ Start with [the traveller's page](../onboarding/lantern/reader.md). A host can u
 
 Try [four ways in](../reports/lantern/README.md#four-ways-in) or [give the author a word to write](../reports/lantern/README.md#a-moving-question). The [Lean client](../clients/Client/Lantern.lean) takes two signed instructions back to the joint price comparison. The [account of the readings](../reports/lantern/README.md#reading-the-originals) locates the folded letter and Agnesi's construction.
 
+## Can you give it back?
+
+[Try one return](../reports/again/card.md) before looking in the drawer. Keep a copy of your answer away from the clerk.
+
+| Begin here | Try this | Lean client |
+|---|---|---|
+| [Which Ten? pp.120–123](which-ten.md#24-can-you-give-me-my-point-again) | Leave a mark on a step before you know which column I will use. | [AgainTen](../clients/Client/AgainTen.lean) |
+| [Start at the Other End pp.49–52](start-at-the-other-end.md#36-could-you-do-it-again) | Ask for the old third gap as the fifth reading improves. | [AgainSignal](../clients/Client/AgainSignal.lean) |
+| [How Deep? pp.62–65](how-deep.md#43-can-you-send-me-my-colour-again) | Give the clerk one receipt. Then let him add the accounts. | [AgainDesk](../clients/Client/AgainDesk.lean) |
+| [May I Lift the String? pp.33–36](lift-the-string.md#18-can-you-put-the-pin-back) | Try the mark, the gauge and the drawer on one walk. | [AgainPins](../clients/Client/AgainPins.lean) |
+
+[Follow the joint proof in Rocq](../clients/ReturnVisit.v), [check the cleared inequalities in Lean](../clients/Client/AgainJoin.lean) or [replay the four experiments](../reports/again/README.md).
+
 ## Have we reached the same place?
 
 Try [the four readings](../reports/near/card.md) before asking for another coefficient. Write down where you think the largest charge will settle.
@@ -233,7 +246,8 @@ The [figure readings](other-end-389.txt) are pass, position, left, right and gap
 | 108–109 | [Which bill can I send?](#which-bill-can-i-send) |
 | 110–112 | [Did the worst cut do it?](#did-the-worst-cut-do-it) |
 | 113–119 | [Have we reached the same place?](#have-we-reached-the-same-place) |
-| 120–121 | [What can be replayed independently?](which-ten.md#verification-and-provenance) |
+| 120–123 | [Can you give it back?](#can-you-give-it-back) |
+| 124–125 | [What can be replayed independently?](which-ten.md#verification-and-provenance) |
 
 ## What to replay
 
