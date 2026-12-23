@@ -1709,6 +1709,116 @@ I would like the carpenter's drawing back with the measurement. Did he give me t
 
 <!-- page -->
 
+## 38. Can the unmeasured part do that?
+
+On p.56 I asked for the drawing of the wet squares. Sometimes the different measurements themselves will tell me that no drawing could do what I ask.
+
+Try the signal of §28. At 37 lines row B could pay every charge. Look again at the missing ordinates. There is only **one** set of them.
+
+Write $\theta=t/20$ and $z=\exp(i\theta)$. Keep the conductor 234446, the given three traces, modularity and GRH. Count each pair with weight $2W(t)$, where $W(t)=\sin^6(t/9)/(t/9)^4$ and $W(0)=0$. In each interval remove just the lower mass calculated on p.29 before multiplying by the cosine factor. Remove it at the angle of a pair in the interval. All excess and the whole tail stay in a positive measure.
+
+The total before subtraction is known from the conductor since $2/3<\log2$. The measure left has mass at least 224959978394 in units of $10^{-12}$. Against it integrate $1-\cos6\theta$, $1+\cos32\theta$ and $1-\cos26\theta$. The three upper bounds on B are 73123755503, 55788433282 and 6396526521.
+
+**Put two arrows on the circle.** Take $x+iy=z^6$ and $u+iv=z^{32}$. Their scalar product is the third cosine. Square the length from the first arrowhead to the second translated one unit to the right.[^exact_arrows]
+
+$$
+\begin{gathered}
+\forall x,y,u,v\in\mathbb R,\quad \\
+(x^2+y^2=1 \land u^2+v^2=1)\\
+\Rightarrow (1-x+u)^2+(v-y)^2=3-2x+2u-2(xu+yv)
+\end{gathered}
+$$
+
+Twice the three integrals added together must therefore cover three times the remaining mass. Even their upper bounds miss by 404262504570. B cannot pay. Neither 38 nor the combination of 39 and 44 has arrived.
+
+In §29 you had permission to ask two questions separately. Joining three answers has spared you a wait. How many more questions are in the file?
+
+[^exact_arrows]: Two unit arrows and the unit translation give the three cosine terms by expanding a squared distance. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#exact_arrows) · [Which Ten? p.128](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#26-how-soon-could-you-have-told-me-ten) · [How Deep? p.70](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#45-would-you-have-had-to-leave-a-message)
+
+<!-- page -->
+
+## Charge the square before rounding
+
+I can give you a nonnegative test with a large negative coefficient. Try $|1-2z+z^2|^2$. You get $6-8\cos\theta+2\cos2\theta$. For the middle term I must use a **lower** bound on a cosine total when I want an upper bound on the bill.
+
+Take $q(\theta)=|\sum_{i=0}^{49}h_i z^i|^2$ for any real list. The constant is $\sum h_i^2$. At frequency $j>0$ the coefficient $a_j$ is $2\sum_i h_i h_{i+j}$, with zeros beyond the end. Differences never take us outside the original range. Sections 27 and 28 give both ends for each cosine total by subtracting the unmodulated mass from the plus test or subtracting the minus test from that mass.
+
+**What can I charge for one pair?** At the midpoint angle $b$ keep the value and slope of the whole square. The angular radius is $d=1/(40\cdot10^6)$. A bound for the second derivative in magnitude is $K=\sum_{j>0}j^2|a_j|$. By Taylor's theorem twice the value anywhere in the interval is at least $2q(b)-2d|q'(b)|-d^2K$. Take zero instead if this is negative.
+
+Let $v$ bound the midpoint value below, $s$ the absolute slope above. If $l$ is the rounded lower mass and $p$ the actual mass, here is the rule for a proposed nonnegative debit per unit $w$ and true value $y$.[^exact_debit]
+
+$$
+\begin{gathered}
+\forall v,s,d,K,l,p,w,y\in\mathbb R,\quad \\
+(0\le l \land l\le p \land 0\le w\\
+\land 2w\le 2v-2ds-d^2K \land 2v-2ds-d^2K\le 2y)\\
+\Rightarrow lw\le py
+\end{gathered}
+$$
+
+[Try four lists](https://github.com/Protonk/Dovetail/blob/main/reports/zero-editor/joint.md) at line 14. The old separate tests leave 18018 rows. Charging those squares leaves 12043, 3293, 830 and one. Suppress even the three given traces and five lists suffice at 44. The same eight entries survive.
+
+At lines 13 and 43 an alternative survives **every** such square. Put a full pair at each midpoint. The matrix of the remaining cosine totals at differences of indices is positive definite on the alternative. The check uses outward rounding even on this side of the argument.
+
+[^exact_debit]: A lower mass and a nonnegative debit per unit bounded by the Taylor estimate cannot overcharge the true pair. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#exact_debit) · [Which Ten? p.129](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#how-many-of-the-eight-did-you-need) · [How Deep? p.73](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#watch-the-two-shortened-gaps)
+
+<!-- page -->
+
+## Keep the totals and lose the pairings
+
+On p.49 my number was $12v$ and yours was $12u$. Use all four files once. You have returned two twelves and two twenty-fours. So have I.
+
+**Can we count the mistakes from totals?** Let a supervisor also keep a second account. Enter every file with my twelve once, every file with my twenty-four twice. Count the very same replies again. You see only the two outside readings as before.
+
+| | My twelves | My twenty-fours | Your twelves | Your twenty-fours |
+|---|---:|---:|---:|---:|
+| First | 2 | 2 | 2 | 2 |
+| Second | 2 | 4 | 3 | 3 |
+
+For any finite set of possible answers assign distinct positive integer weights. Use one for twelve and two for twenty-four. For each answer of weight $t$ keep the two differences $e_t,f_t$, always **returned less original**. On a line whose original has weight $x$ and reply has weight $y$, the contribution to $\sum_t t^2 e_t$ is $y^2-x^2$. To $\sum_t t f_t$ it is $x(y-x)$. Subtract twice the second number from the first.[^exact_books]
+
+$$
+\forall x,y\in\mathbb Z,\quad y^2-x^2-2x(y-x)=(x-y)^2
+$$
+
+Add down the file. The resulting sum is zero precisely when every line is right. With these two weights each wrong line costs one. The first differences vanish and the second are $1,-1$. We have two mistakes. We can discard all the pairings after posting the entries.
+
+If you have a table of replies indexed by record and ticket, try every ticket on every file. A table giving zero is possible just when the record determines the answer. Otherwise some ticket on a shared record would owe two replies.
+
+**Change clerks between accounts.** The first can copy the first proportions with two tickets and the second the new proportions with three. Use six for both. They pass both totals while seeing nothing. The square used the same $y$ twice.
+
+[^exact_books]: On a trial with labels $x,y$, the two changes in weighted totals recover the squared error. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#exact_books) · [Which Ten? p.131](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#two-visits-without-drawing-lots) · [How Deep? p.75](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#47-did-i-need-a-fair-coin)
+
+<!-- page -->
+
+## A drawing with a price for every ray
+
+Take the unit square torus on p.56. I can offer the carpenter a drawing for a specified fraction $0\le p\le1$ and travel time $T>0$. His work has to stand up to **every** straight ray at unit speed, even along a joint.
+
+For a positive integer $m$ mark the places where the fractional part of $m^2F$ belongs to $[0,p]$, with $F(x,y)$ the sum of the squared distances of $x$ and $y$ to the nearest integers. Wet every closed square of side $m^{-3}$ meeting a mark. For rational $p$ the extreme values of $F$ on each square suffice to make the drawing by rational comparisons.
+
+The gradient has length at most $\sqrt2$ wherever defined. By continuity across the seams the variation of $m^2F$ across a cell is at most $2/m$. The drawing therefore lies between two phase tests whose widths differ by at most $4/m$. Take the whole circle if enlargement fills it.
+
+**Follow one ray.** Cut wherever either coordinate crosses a half-integer. A coordinate fixed on a seam takes no cut. There are at most $3+\sqrt2 T$ pieces by adding the two absolute displacements. On each piece $F=(t-a)^2+b$ since speed is one.
+
+Set aside $|t-a|\le1/m$ at cost at most $2/m$ in time. On either side substitute $u=m^2F$. The absolute derivative of the inverse is monotone and at most $1/(2m)$. The periodic interval indicator less its mean has a primitive of oscillation at most one. Start the primitive at zero at the end of larger inverse derivative. Integration by parts then gives cost at most $1/(2m)$ by monotonicity.
+
+Thus each piece costs at most $3/m$. Write $r$ for the number of pieces and $E$ for the absolute error in wet **time**.[^exact_ray]
+
+$$
+\begin{gathered}
+\forall m,E,T,r,z\in\mathbb R,\quad \\
+(r\le 3+zT \land mE\le 3r+4T)\\
+\Rightarrow mE\le 9+(4+3z)T
+\end{gathered}
+$$
+
+Divide by $mT$ for the error in fraction. If I erase the joints as on p.56, even the finest such drawing again admits a dry ray.
+
+[^exact_ray]: If each of $r$ pieces costs at most $3/m$ and the cell allowance is $4T/m$, the stated bound on $r$ gives the time budget. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#exact_ray) · [Which Ten? p.130](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#how-much-of-the-winning-place-do-i-need) · [How Deep? p.74](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#how-much-room-is-there-for-a-tie)
+
+<!-- page -->
+
 ## What to keep with the sheets
 
 **For the hand calculation.** The [first replay](https://github.com/Protonk/Dovetail/blob/main/paper/other-end-first.txt) includes the twelve rational visits reduced at four primes and the four finite signals. In the [program](https://github.com/Protonk/Dovetail/blob/main/experiments/other_end.py), `pair` takes a list of positions and weights, a pass and a position. The two answers are fractions. Try the shifted signal on page five. First ask for the two changes beginning at zero. Then give both observers the earlier position too.

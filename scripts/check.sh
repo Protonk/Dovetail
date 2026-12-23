@@ -24,6 +24,11 @@ audit=$(mktemp -d)
 trap 'rm -f "$audit/Audit.lean" "$audit/out" "$audit/small"; rmdir "$audit"' EXIT
 {
     echo "import Client"
+    for n in inward turns sandwich powers fraction Sheet.drops neighbours band width date twelfth sharp witnesses; do echo "#print axioms Client.ExactCuts.$n"; done
+    for n in nine pair gap errors; do echo "#print axioms Client.ExactNames.$n"; done
+    for n in arrows debit books ray; do echo "#print axioms Client.ExactSignal.$n"; done
+    for n in desk index turn strict clock mixture; do echo "#print axioms Client.ExactPrice.$n"; done
+    for n in exclude line37 destinations; do echo "#print axioms Client.ExactJoin.$n"; done
     for n in extend positive nonpositive radius; do echo "#print axioms Dovetail.Stopping.$n"; done
     for n in gaps splitGap account limits reversal noReversal; do echo "#print axioms Client.Stop.$n"; done
     for n in basis bounds dates witness; do echo "#print axioms Client.SeamNames.$n"; done

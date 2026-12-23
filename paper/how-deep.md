@@ -2096,6 +2096,201 @@ Take one inequality off the order. At $z=9/31$ the two gaps agree, $e=d=1/31$. T
 
 <!-- page -->
 
+## 45. Would you have had to leave a message?
+
+On p.35 I was going home just after entering 37 receipts. I had to leave enough information for you to cross out B exactly when our rules permitted. At 39 it cost me three different slips.
+
+Let me change one rule before either of us starts. You may demand that all the accounts still open describe **the same missing zeros**. I can leave the whole drawer of slips at home.
+
+Use the weights and assumptions of §35. Call the common weight without the cosine factor $W$. Every positive ordinate $t$ and its reflection carry mass $2W(t)$. Set $z=\exp(it/20)$. Remove one lower mass per interval at the true position of the pair. Keep the excess, every repetition and the whole omitted tail. The centre costs nothing.
+
+For B the [calculation](https://github.com/Protonk/Dovetail/blob/main/reports/zero-editor/joint.md) at 37 gives these bounds, in units of $10^{-12}$.
+
+| Integral against what is left | Bound |
+|---|---:|
+| $1$ | at least 224959978394 |
+| $1-\cos(6t/20)$ | at most 73123755503 |
+| $1+\cos(32t/20)$ | at most 55788433282 |
+| $1-\cos(26t/20)$ | at most 6396526521 |
+
+Twice the sum of the last three integrands less three is $|1-z^6+z^{32}|^2$. Write $M$ for the mass and $V$ for the sum of those three integrals. Here is the condition on any lower bound $l$ and upper bound $b$.[^exact_desk]
+
+$$
+\begin{gathered}
+\forall M,V,l,b\in\mathbb R,\quad \\
+(l\le M \land V\le b \land 3M\le 2V)\\
+\Rightarrow 3l\le 2b
+\end{gathered}
+$$
+
+We fall short by 404262504570. A can pay, as the producing curve witnesses under our assumptions. B is gone before the editor chooses any of the seven receipts. One possible message suffices on **every** day of the handover.
+
+If you hire me to tell you which rows pass the old 98 tests, I still owe you the distinction between receiving 39 and receiving nothing. I can give the right answer about the zeros and fail the terms of my employment.
+
+[^exact_desk]: If the three integrals sum to $V$ with $3M\le2V$, rounding $M$ down and $V$ up preserves this test. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#exact_desk) · [Which Ten? p.128](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#26-how-soon-could-you-have-told-me-ten) · [Other End p.57](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#38-can-the-unmeasured-part-do-that)
+
+<!-- page -->
+
+## May I have the equation back?
+
+Give the stranger on p.15 the equation of the twist and the height intervals of §7. Even before looking at the four receipts of §10 we can settle the index.
+
+Use $x=u/v$ in lowest terms, $v>0$, as on p.9. We know $d=118081$ divides $v$ and $df(x)$ is a square for $f(x)=4x^3-3x^2-316x+1156$. The cubic has no rational root since it has none modulo $d$ and $d$ is odd. Thus we can keep doubling a finite point.
+
+**How much could we cancel?** The divisor $g$ in §8 divides $4p$, $p=117223$ prime. If $p\mid g$ then $p\nmid v$ by the leading term of $F$. The [residue check](https://github.com/Protonk/Dovetail/blob/main/experiments/twist_index.py) gives just two roots of $f$ modulo $p$, namely 7592 and 72734. Only $a=7592$ also zeros $F(x,1)$. There $f'(a)=0\bmod p$ and $f(a)/p=43107\bmod p$. Thus $f(x)=f(a)\bmod p^2$ throughout that class. Exactly one factor of $p$ is impossible in $df(x)$.
+
+So $g\le4$ every time. Without the equation $(7592,1)$ really cancels 468892. Now complete two squares in the numerator.
+
+$F=u^4/32+31(u^2-32v^2)^2/32+((220uv-1156v^2)^2+9184v^4)/220$.
+
+Hence $F\ge M^4/32$ and $F>41v^4$. One doubling loses at most $\log128$ below $4h_x$. Sum the geometric series as on p.9, using the second bound on the first step. In the full height of §7 we obtain
+
+$H\ge\log d+(\log(41/4)-(\log128)/3)/4>\log d>45/4$
+
+since $(41/4)^3>128$, $\exp(1)<11/4$ and $11^{45}<4^{45}d^4$.
+
+In the saturation of $K,T$, §9 and $D<619$ give this restriction.[^exact_index]
+
+$$
+\forall I\in\mathbb Z,\quad (1\le I \land 3\cdot45^2I^2<64\cdot619)\Rightarrow I=1 \lor I=2
+$$
+
+An even index makes $K,T$ or $K+T$ twice a point. Its height would exceed 45. All three are below 44.403. Thus $I=1$, and with the rank cap two we have the full group. The stranger with just the intervals and the old lower bound still needs the receipts for his deductions.
+
+[^exact_index]: A positive integral index with $3\cdot45^2 I^2<64\cdot619$ is one or two. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#exact_index) · [Which Ten? p.129](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#how-many-of-the-eight-did-you-need) · [Other End p.58](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#charge-the-square-before-rounding)
+
+<!-- page -->
+
+## 46. The last time a twelfth failed
+
+On p.60 I could supply a day for two sheets. On the fourth power I could only promise that such a day existed. Let the half-degree $m$ be the day. Count a failure if **any** winner $j$ has $12|2j^2-cm|>m$, with P numbered $m$.
+
+| Sheet | $c$ | Last failure | $j$ | First safe forever | $j$ |
+|---|---:|---:|---:|---:|---:|
+| $1-t^2$ | 1 | 966 | 21 | 967 | 22 |
+| $1/(1+25t^2)$ | 1 | 1969 | 30 | 1970 | 31 |
+| $1-t^4$ | 3 | 3266 | 69 | 3267 | 70 |
+
+On the last sheet try stopping at 3264. You have had ninety-one successes in a row. The [exact calculation](https://github.com/Protonk/Dovetail/blob/main/reports/exact-cuts/README.md) continues through 4095. What lets it stop there?
+
+**Come in from both ends.** Take $m\ge100$, $a=m-1/2$ as on p.52, $d_i=a^2/(a^2-i^2)$. Start $t_0=v_0=1$ and use $t_i=t_{i-1}(m-i)/(m+i)$, $v_i=(t_{i-1}+t_i)d_i-v_{i-1}$ for $1\le i<m$. I want a price between $t_j d_j$ and $t_j d_{j+1}$, strictly below the latter.
+
+Put $E_i=v_i-t_i d_i$ and $\delta_i=t_{i-1}(d_i-d_{i-1})$. Then $E_i=\delta_i-E_{i-1}$. The $\delta_i$ rise then fall. Indeed with $A=a^2-1$ and $x=i^2$, clearing denominators gives $\delta_{i+1}\ge\delta_i$ just when
+
+$(m-2x)(A-x)+(4m-2)x\ge0$.
+
+This convex quadratic is positive at 0 and 1 and negative at $(m-2)^2$. It crosses once in the range. Starting at $E_1=\delta_1<\delta_2$ work forwards on the rise. On the descent work backwards from the far end. Each step uses the following subtraction.[^exact_turn]
+
+$$
+\begin{gathered}
+\forall x,d,b\in\mathbb R,\quad \\
+(0<x \land x<d \land d\le b)\\
+\Rightarrow 0<d-x \land d-x<b
+\end{gathered}
+$$
+
+So $E_i>0$ for $1\le i<m$ provided $0<E_{m-1}<\delta_{m-1}$. Then $E_j<\delta_{j+1}$, just the strict inequality we wanted.
+
+[^exact_turn]: If $0<x<d\le b$, the reversed recurrence gives $0<d-x<b$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#exact_turn) · [Which Ten? p.130](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#how-much-of-the-winning-place-do-i-need) · [Other End p.58](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#charge-the-square-before-rounding)
+
+<!-- page -->
+
+## Watch the two shortened gaps
+
+The absolute central weight on p.59, the sign $(-1)^{m-1}$ of that weight and $t_{m-1}=2/\binom{2m}{m}$ let us read $v_{m-1}$ from the outside. The weights before inserting the probe sum to one. Take off the outer pair as on p.52.
+
+$\displaystyle\frac{v_{m-1}}{t_{m-1}}=\frac{(2m-1)4^{2m}}{2\binom{4m}{2m}}-\frac{a^2}{m^2-a^2}$.
+
+For $n\ge1$, $\sqrt{n+1}\le4^n/\binom{2n}{n}\le2\sqrt n$ by induction using the ratio $(2n+2)/(2n+1)$. Thus the displayed ratio lies between $2m$ and $3m^{3/2}$. Also $m-1<d_{m-1}<m$ and $d_{m-2}<m/2$. Hence
+
+$\delta_{m-1}/t_{m-1}>(2m-1)(m/2-1)>3m^{3/2}$.
+
+This proves the missing endpoint estimate. We now have $t_jd_j\le v_j<t_jd_{j+1}$ for $0\le j\le m-2$.
+
+**Multiply by the drop.** On an ordinary gap take $D_j=(j+1)^p-j^p$ for powers $p=2,4$. For Runge take $(2j+1)/[(m^2+25j^2)(m^2+25(j+1)^2)]$. We have suppressed the same positive factor on every gap of a sheet.
+
+On $[m-1,a]$ and $[a,m]$ use the corresponding shorter drops. Each is at most twice $D_{m-3}$ by the derivative ratio $(m/(m-3))^3<2$ and the decreasing Runge multiplier. Both responses are below $3m^{3/2}t_{m-1}$, including P at $t_{m-1}a^2/(m^2-a^2)$. Both lose to $m-3$ since $t_{m-3}=(m-1)(2m-1)t_{m-1}$.
+
+For neighbours write $x,y$ for the two charges. To prove a strict rise compare the upper estimate $b$ on the first with the lower estimate $c$ on the second.[^exact_strict]
+
+$$
+\forall x,b,c,y\in\mathbb R,\quad (x<b \land b\le c \land c\le y)\Rightarrow x<y
+$$
+
+Even equality of the estimates pays for the rise.
+
+[^exact_strict]: A strict upper estimate on the first charge suffices even if it equals the lower estimate on the second. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#exact_strict) · [Which Ten? p.129](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#how-many-of-the-eight-did-you-need) · [Other End p.58](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#charge-the-square-before-rounding)
+
+<!-- page -->
+
+## How much room is there for a tie?
+
+Write $(c,B,C)=(1,2,0),(1,2,25),(3,4,1)$ in the order of the table on p.72. Every winning $j$ for $m\ge100$ satisfies
+
+$2j^2<cm+2B,\qquad 2(j+1)^2>cm-2C$.
+
+For $1\le k\le m-2$ put $x=k^2$. The charge strictly rises from $k-1$ to $k$ if $(m-k)D_k\ge(m+k)D_{k-1}$. The estimates share the factor $d_k$. Clear denominators. The differences have the signs of
+
+* $m-2x$,
+* $(m-2x)(m^2+25(x+1))-50x(2m-1)$,
+* $(6x+1)m-4x(x+1)$.
+
+All are nonnegative through their respective $x\le cm/2-C$. On the fourth power use $4(x+1)\le6m$.
+
+**Coming down**, it suffices that $(m-k)D_k d_{k+1}<(m+k)D_{k-1}d_{k-1}$. Substitute $d$ and multiply out. With $A=a^2-1$, sufficient tests from $x\ge cm/2+B$ are
+
+$(2-m/x)(A-x)>4m$ for the square and Runge,
+
+$(4-6m/x)(A-x)>8m$ for the fourth power.
+
+Both left sides are concave in $x$. At the lower end $A-x>0.97m^2$ and the first factors are $4/x$ and $16/x$. At $x=(m-2)^2$, $A-x>2.95m$ and $m/x<0.011$. Runge only decreases the ratio on the square. This proves the claim, including ties.
+
+For $m\ge4096$, $|2j^2-cm|\le4\sqrt{cm/2+B}+2+2C\le5\sqrt m+4\le81\sqrt m/16$. Put $e=|2j^2-cm|$.[^exact_clock]
+
+$$
+\begin{gathered}
+\forall m,e,r\in\mathbb R,\quad \\
+(0\le m \land 0\le e \land 0\le r \land 256e^2\le 6561m \land 26r^2\le m)\\
+\Rightarrow re\le m
+\end{gathered}
+$$
+
+Thus $m\ge\max(4096,26r^2)$ buys $1/r$ for every positive integer $r$. At twelve we need only check the first 4095 days. A winning cut on the last bad day is the other half of each date on p.72.
+
+[^exact_clock]: For nonnegative $r,e,m$, $256e^2\le6561m$ and $26r^2\le m$ give $re\le m$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#exact_clock) · [Which Ten? p.130](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#how-much-of-the-winning-place-do-i-need) · [Other End p.60](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#a-drawing-with-a-price-for-every-ray)
+
+<!-- page -->
+
+## 47. Did I need a fair coin?
+
+Look again at the clerk on p.65. Give him equal numbers of old white, grey and black slips. White always leaves AB, black always leaves A. Let a fraction $p$ of grey leave AB. Have him use a fixed table, with the same number of numbered tickets tried on **every** slip. He sees the verdict and the ticket.
+
+In one output column let $u$ be the fraction of tickets returning that colour on AB and $v$ the fraction on A. To give me back the old numbers of slips he needs $(1+p)u+(2-p)v=1$. Change the fraction of grey leaving AB and test again with the same table.[^exact_mixture]
+
+$$
+\begin{gathered}
+\forall p,q,u,v\in\mathbb R,\quad \\
+(p\ne q \land (1+p)u+(2-p)v=1 \land (1+q)u+(2-q)v=1)\\
+\Rightarrow 3u=1 \land 3v=1
+\end{gathered}
+$$
+
+Two different mixtures already cost him the full fee on p.64. Each verdict must return each colour one third of the time. A third of all returns match. Choose the ticket count divisible by three to attain it.
+
+**Keep just one mixture.** As on p.65 use $(a,b,c)$ for the three fractions on AB and $(x,y,z)$ on A in order white, grey, black. In units of one colour we have $a+pb+(1-p)y+z$ matches. Put $b=1-a-c$ and $y=1-x-z$. That leaves $1+(1-p)(a-x)+p(z-c)$.
+
+Solve the white and black column equations for $a,z$. Divide by three to get the fraction of all slips matched.
+
+$\displaystyle\frac59+\frac{2(2p-1)^2}{9(1+p)(2-p)}-\frac{(1-p)x}{1+p}-\frac{pc}{2-p}$.
+
+Take the two rows $(1,p,0)/(1+p)$ and $(0,1-p,1)/(2-p)$. They fit all three columns and attain the upper bound. Clear denominators to make tickets. Every fraction made by a finite pile of slips is rational.
+
+It is exactly the half and half mixture that makes his best return smallest. I could have ordered the deliveries myself. If I order that same mixture twice he can use the six tickets on p.65 again. If I change even one grey delivery in one direction, while keeping the numbers of original colours, he cannot pass both counts with those tickets.
+
+[^exact_mixture]: Matching a colour count for two distinct grey fractions by the same two entries forces both entries to be one third. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#exact_mixture) · [Which Ten? p.131](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#two-visits-without-drawing-lots) · [Other End p.59](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#keep-the-totals-and-lose-the-pairings)
+
+<!-- page -->
+
 ## What to keep with the paper
 
 **Give someone one page.** For the drawing give the first page with its grid. For the envelope give §14 with [`depth.py`](https://github.com/Protonk/Dovetail/blob/main/experiments/depth.py). Ask the reader to set you a question whose answer they can test. [Tess and Rowan](https://github.com/Protonk/Dovetail/blob/main/reports/sol-19/README.md) asked the questions in §§1 and 15. Rowan pointed out that a copy of our table giving the index of $K,4T$ would defeat the exercise even if we covered the answer for $K,T$.

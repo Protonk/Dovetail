@@ -4089,6 +4089,128 @@ If I tell you that every start is allowed I can use the same drawer for the two 
 
 <!-- page -->
 
+## 26. How soon could you have told me ten?
+
+On p.98 we kept both nine and ten at 5. I had given you thirty-seven lines and the traces at 13, 17 and 19. Here are three balances for the nine.
+
+| Test | $-6$ | $+32$ | $-26$ |
+|---|---:|---:|---:|
+| B can still pay | 73123755503 | 55788433282 | 6396526521 |
+
+Each line stands for a pair of zeros. Write $\theta=t/20$ at the positive one. Drop the factor $1\pm\cos(j\theta)$ from the weight on p.98 and call what remains $W$. Count the pair with mass $2W(t)$. Keep the assumptions there, including GRH for each curve being tried.
+
+The total mass comes from the conductor alone. The Fourier support ends at $2/3<\log 2$. Subtract one lower mass for each of the 37 pairs, **at the actual angle of the pair**. I still have mass at least 224959978394 in units of $10^{-12}$. I never needed to know the angle to do this subtraction.
+
+Each balance above bounds the remainder from above when the corresponding factor is put back. At $z=\exp(i\theta)$ twice the sum of the three factors less three is $|1-z^6+z^{32}|^2$. Add over what remains. Write $a,b,c$ for the balances and $l$ for the lower mass left.[^exact_nine]
+
+$$
+\begin{gathered}
+\forall a,b,c,l\in\mathbb Z,\quad \\
+(a=73123755503 \land b=55788433282\\
+\land c=6396526521 \land l=224959978394)\\
+\Rightarrow 3l-2(a+b+c)=404262504570
+\end{gathered}
+$$
+
+On B the right side of the necessary inequality $3l\le2(a+b+c)$ falls short by 404262504570. Cross out nine. The answer is ten. You did not have to wait for line 38.
+
+**When could you have recovered all eight?** Use all 4,704 choices $|1\pm z^j\pm z^k|^2$, $1\le j<k\le49$. Together with the first tests they leave A alone at 33. Put back the three covers at 13, 17 and 19. It takes 112 lines. In each trial the [account](https://github.com/Protonk/Dovetail/blob/main/reports/zero-editor/joint.md) keeps a second row through the preceding line.
+
+[^exact_nine]: With balances $a,b,c$ on B, the shortfall from $3l$ is exactly 404262504570 in the stated units. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#exact_nine) · [Other End p.57](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#38-can-the-unmeasured-part-do-that) · [How Deep? p.70](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#45-would-you-have-had-to-leave-a-message)
+
+<!-- page -->
+
+## How many of the eight did you need?
+
+There are fifty places from 0 to 49. Write any real numbers $h_i$ in them and charge the square of the length of $\sum h_i z^i$. The products use only differences of place numbers. We already have every cosine we need.
+
+Read the intervals of §18 in file order. The [nine lists of integers](https://github.com/Protonk/Dovetail/blob/main/experiments/zero_squares.py) were found after the event. Hand them to the reader in advance. Here are the numbers of rows after the old tests and then after each extra square. Each debit is good throughout its open interval.
+
+| Traces given | Lines | Old | Successive row counts |
+|---|---:|---:|---|
+| 13, 17, 19 | 14 | 18018 | 12043, 3293, 830, 1 |
+| None | 44 | 124 | 79, 59, 57, 25, 1 |
+
+Either way we recover $(-1,-3,-4,-5,-6,-6,-6,-8)$. At 7, for instance, we get thirteen.
+
+**Could you improve the lists?** At 13 lines try $(1,-3,-4,-4,-5,-6,-6,-8)$. At 43 change just the last entry of the true row to $-7$. Put each observed pair at its midpoint at full weight. Write $r_j$ for the remaining cosine totals, including mass $r_0$. Every proposed square has balance $\sum_{i,k}h_i h_k r_{|i-k|}$.
+
+The [interval check](https://github.com/Protonk/Dovetail/blob/main/reports/zero-editor/joint.md) takes the midpoint matrix and subtracts the sum of the entry radii in each row from its diagonal. For an error $e$ of size at most $d$, use this on opposite entries.[^exact_pair]
+
+$$
+\begin{gathered}
+\forall d,e,x,y\in\mathbb R,\quad \\
+(-d\le e \land e\le d)\\
+\Rightarrow -d(x^2+y^2)\le 2exy
+\end{gathered}
+$$
+
+All fifty pivots are positive on both rivals. Earlier prefixes add back squares. Even letting you choose the coefficients after seeing the file will not exclude these rivals by positivity. This dates recovery of the whole row by this method. It leaves open whether either rival comes from a curve.
+
+[^exact_pair]: Opposite matrix errors of size at most $d$ cost at most $d(x^2+y^2)$ on coordinates $x,y$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#exact_pair) · [Other End p.58](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#charge-the-square-before-rounding) · [How Deep? p.71](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#may-i-have-the-equation-back)
+
+<!-- page -->
+
+## How much of the winning place do I need?
+
+Take the offer on p.113 with only three sheets allowed. The maker must use $1-t^2$, $1/(1+25t^2)$ or $1-t^4$. Give me just $u=2j^2/m$ for a winning place. Write $j=m$ for the extra probe cut. The maker may choose any tie. On each sale I must return the destination, one for the first two sheets and three for the last.
+
+At $m=4$ both powers give $j=2$. At $m=5$ their answers are $2/5$ and $18/5$. The sale at five has a property that the sale at four lacked.
+
+| Every sale from five on | Lowest $u$ | Highest $u$ |
+|---|---:|---:|
+| One | $0$ | $8/7$ |
+| Three | $2$ | $18/5$ |
+
+Try $m=5,7,9$ for the four ends. For $5\le m<100$ these are [finite comparisons of all the charges](https://github.com/Protonk/Dovetail/blob/main/reports/exact-cuts/README.md). Here is what we need from the calculation beyond that range. The ordinary charges decrease strictly on entering $2j^2\ge cm+2B$ and rise strictly up to $2j^2\le cm-2C$. The two shortened gaps lose. Use $(c,B,C)=(1,2,0),(1,2,25),(3,4,1)$ respectively.
+
+Thus $2j^2<cm+2B$ and $2(j+1)^2>cm-2C$. At $m\ge100$ the upper ends follow at once. On the fourth power $j^2\le m$ would give $2(j+1)^2\le 2m+4\sqrt m+2<3m-2$.
+
+**Rub out the date.** Allow an error $e$ on either reading. If the same slip $x$ could fit both, I would have this bill.[^exact_gap]
+
+$$
+\begin{gathered}
+\forall u,v,x,e\in\mathbb R,\quad \\
+(7u\le 8 \land 2\le v \land x-u\le e \land v-x\le e)\\
+\Rightarrow 3\le7e
+\end{gathered}
+$$
+
+At $e=3/7$ send $11/7$ for $m=7$ on the square and $m=9$ on the fourth power. A smaller error leaves the destination certain. No twelfth was required.
+
+[^exact_gap]: Readings at most $8/7$ and at least $2$ can share a report of error at most $e$ only if $7e\ge3$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#exact_gap) · [Other End p.60](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#a-drawing-with-a-price-for-every-ray) · [How Deep? p.74](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#how-much-room-is-there-for-a-tie)
+
+<!-- page -->
+
+## Two visits without drawing lots
+
+Go back to the ten steps on p.121. On day two in the right column every drawer contains two names. The clerk is to give me my step back. He gets two numbered tickets, one for each side of the drawer. I try **every step with both tickets**. On a given ticket he must return the corresponding side.
+
+I count two copies of each name. There are twenty trials. How much can I learn if I have already destroyed the pairings between names and returns?
+
+Write one on the smaller name in each drawer and two on the larger. The clerk always stays in the drawer, so a wrong number means precisely a wrong name. Before destroying the pairings let a second counter take each trial once for an original one and twice for an original two. The clerk sees neither the counter nor the original number.
+
+| Count of ones and twos | Originals | Returns |
+|---|---:|---:|
+| Once each | $10,10$ | $10,10$ |
+| With copies | $10,20$ | $15,15$ |
+
+Put $a$ for the number of changes from one to two and $b$ for changes back. The excess of returned ones was $s=b-a$ on the first account and $t=2b-a$ on the second.[^exact_errors]
+
+$$
+\forall a,b,s,t\in\mathbb Z,\quad (s=b-a \land t=2b-a)\Rightarrow a+b=2t-3s
+$$
+
+The ten wrong returns are recoverable from those two excesses. It was the **original** that had to settle the number of copies. Copy according to the reply and either column of the first account will predict its own second account.
+
+**Could two visits ever tell me whether I was forced?** Give the clerk another rule. Arrange every compatible name once in a circle. Read two neighbours, going round again if necessary. They agree precisely in a drawer of size one. No lottery is needed and even the drawer of five on p.123 causes no trouble.
+
+I had to be sure of the list and of the move. Put a second copy of my name beside the first and I can bring back the same two slips from a drawer of ten.
+
+[^exact_errors]: For $a$ changes up and $b$ down the two excesses of ones recover the error count as $2t-3s$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#exact_errors) · [Other End p.59](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#keep-the-totals-and-lose-the-pairings) · [How Deep? p.75](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#47-did-i-need-a-fair-coin)
+
+<!-- page -->
+
 ## Verification and provenance
 
 **Draft of 23 December 2026.** The [Dovetail working files](https://github.com/Protonk/Dovetail) include inputs and corrections. With Python 3.9+ replay the finite arithmetic, descent and interval calculations.

@@ -72,7 +72,6 @@ def check_footnotes(source, pdf):
 
 
 def build(work, name):
-    subprocess.run([ROOT.parent / "scripts/connections", "--paper"], check=True)
     subprocess.run([sys.executable, "-B", ROOT.parent / "experiments/printed.py",
                     "--paper", name], check=True)
     manuscript = ROOT / (name + ".md")
@@ -121,6 +120,10 @@ def build(work, name):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("article", nargs="?", choices=ARTICLES, default=ARTICLES[0])
-    with tempfile.TemporaryDirectory() as directory:
-        build(Path(directory), parser.parse_args().article)
+    parser.add_argument("article", nargs="+", choices=ARTICLES)
+    articles = parser.parse_args(sys.argv[1:] or [ARTICLES[0]]).article
+    # Every article uses the same audited graph. Keep each TeX job isolated.
+    subprocess.run([ROOT.parent / "scripts/connections", "--paper"], check=True)
+    for name in articles:
+        with tempfile.TemporaryDirectory() as directory:
+            build(Path(directory), name)

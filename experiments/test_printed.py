@@ -10,7 +10,7 @@ class Printed(TestCase):
     def setUpClass(cls):
         subprocess.run(["lake", "build", "Client.Lantern", "Client.FourSlips", "Client.Turnpike", "Client.Diary",
                         "Client.CutJoin", "Client.CutString", "Client.NearJoin", "Client.AgainJoin", "Client.SeamJoin",
-                        "Client.Stop"],
+                        "Client.Stop", "Client.ExactJoin"],
                        cwd=printed.ROOT, check=True)
 
     def test_pages(self):
@@ -24,6 +24,20 @@ class Printed(TestCase):
                     if line.startswith("example :")}
         checked = set()
         for paper, before, after in [
+            ("which-ten", r"404262504570", r"404262504571"),
+            ("which-ten", r"2exy", r"3exy"),
+            ("which-ten", r"3\le7e", r"4\le7e"),
+            ("which-ten", r"2t-3s", r"2t-2s"),
+            ("start-at-the-other-end", r"xu+yv", r"xu-yv"),
+            ("start-at-the-other-end", r"lw\le py", r"lw<py"),
+            ("start-at-the-other-end", r"2x(y-x)", r"3x(y-x)"),
+            ("start-at-the-other-end", r"9+(4+3z)", r"8+(4+3z)"),
+            ("how-deep", r"3l\le 2b", r"3l<2b"),
+            ("how-deep", r"3\cdot45^2", r"2\cdot45^2"),
+            ("how-deep", r"d-x<b", r"d-x<0"),
+            ("how-deep", r"x<b \land", r"x\le b \land"),
+            ("how-deep", r"256e^2", r"250e^2"),
+            ("how-deep", r"p\ne q", r"p=q"),
             ("when-may-i-stop", r"2\cdot55+2", r"2\cdot55+1"),
             ("when-may-i-stop", r"9\cdot55+1", r"9\cdot55+2"),
             ("when-may-i-stop", r"(B_t-b)", r"(b-B_t)"),

@@ -6,6 +6,8 @@ Erase the equation, the entire Euler product and every central zero from the rea
 
 **A selection of 102 intervals determines all eight local factors through 19 under GRH.** For the reader below no selection of 101 from the same 195 works. The second statement concerns the reader's inequalities. It makes no assertion that each surviving formal alternative is realized by an elliptic curve.
 
+The [joint tests](joint.md) use the same intervals and frequencies. Requiring one positive remainder for all the moments identifies the traces from the first 44 intervals, or 14 with the three traces below. The separate tests used on this page first succeed at 168 and 38 respectively.
+
 ## Try the exchange
 
 From a plain checkout, keep just the three factors at 13, 17 and 19. The options give their traces. The first 37 intervals leave a question at 5 and 7.

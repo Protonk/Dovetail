@@ -1808,3 +1808,87 @@ Check printing_separates.
 Run `./scripts/connections --use myfile.v` from the root. The script compiles in a temporary directory. The clients [ThreeVisits](../clients/ThreeVisits.v), [HalfStep](../clients/HalfStep.v), [Carry](../clients/Carry.v), [Listen](../clients/Listen.v), [Album](../clients/Album.v), [Printing](../clients/Printing.v) and [SevenSlips](../clients/SevenSlips.v) are checked even without your file. The integer results are closed under the global context. The real results use the standard library's classical Dedekind reals. The audit reports dependent functional extensionality and `sig_forall_dec`. The [natural logarithm client](../clients/SeamLog.v) is audited separately. Stdlib’s construction also uses `sig_not_dec` and `Classical_Prop.classic`. The [rotation proofs](Seam.v) take the logarithm laws explicitly. The [finite experiment](../experiments/seam.py) resolves each comparison by integer arithmetic.
 
 For Lean run `lake build Client.Connections`. [Import the operations](Connections.lean) or change [the offer and the requested measurement](../clients/Client/Connections.lean). Lean uses exact integer units. The two systems check separate proofs. We compare the operations by hand and on common examples. Neither kernel verifies the translation into the other or the English. The source of the local periods, the height law, the numerical bounds and the analytic gap equation remains visible in the [ledger](../CLAIMS.md).
+
+## exact_nine
+
+[Statement and proof in Rocq](Exact.v#L8) · [Use on p.128](../paper/which-ten.md#26-how-soon-could-you-have-told-me-ten)
+
+With balances $a,b,c$ on B, the shortfall from $3l$ is exactly 404262504570 in the stated units.
+
+## exact_pair
+
+[Statement and proof in Rocq](Exact.v#L16) · [Use on p.129](../paper/which-ten.md#how-many-of-the-eight-did-you-need)
+
+Opposite matrix errors of size at most $d$ cost at most $d(x^2+y^2)$ on coordinates $x,y$.
+
+## exact_gap
+
+[Statement and proof in Rocq](Exact.v#L22) · [Use on p.130](../paper/which-ten.md#how-much-of-the-winning-place-do-i-need)
+
+Readings at most $8/7$ and at least $2$ can share a report of error at most $e$ only if $7e\ge3$.
+
+## exact_errors
+
+[Statement and proof in Rocq](Exact.v#L30) · [Use on p.131](../paper/which-ten.md#two-visits-without-drawing-lots)
+
+For $a$ changes up and $b$ down the two excesses of ones recover the error count as $2t-3s$.
+
+## exact_arrows
+
+[Statement and proof in Rocq](Exact.v#L38) · [Use on p.57](../paper/start-at-the-other-end.md#38-can-the-unmeasured-part-do-that)
+
+Two unit arrows and the unit translation give the three cosine terms by expanding a squared distance.
+
+## exact_debit
+
+[Statement and proof in Rocq](Exact.v#L44) · [Use on p.58](../paper/start-at-the-other-end.md#charge-the-square-before-rounding)
+
+A lower mass and a nonnegative debit per unit bounded by the Taylor estimate cannot overcharge the true pair.
+
+## exact_books
+
+[Statement and proof in Rocq](Exact.v#L52) · [Use on p.59](../paper/start-at-the-other-end.md#keep-the-totals-and-lose-the-pairings)
+
+On a trial with labels $x,y$, the two changes in weighted totals recover the squared error.
+
+## exact_ray
+
+[Statement and proof in Rocq](Exact.v#L59) · [Use on p.60](../paper/start-at-the-other-end.md#a-drawing-with-a-price-for-every-ray)
+
+If each of $r$ pieces costs at most $3/m$ and the cell allowance is $4T/m$, the stated bound on $r$ gives the time budget.
+
+## exact_desk
+
+[Statement and proof in Rocq](Exact.v#L65) · [Use on p.70](../paper/how-deep.md#45-would-you-have-had-to-leave-a-message)
+
+If the three integrals sum to $V$ with $3M\le2V$, rounding $M$ down and $V$ up preserves this test.
+
+## exact_index
+
+[Statement and proof in Rocq](Exact.v#L73) · [Use on p.71](../paper/how-deep.md#may-i-have-the-equation-back)
+
+A positive integral index with $3\cdot45^2 I^2<64\cdot619$ is one or two.
+
+## exact_turn
+
+[Statement and proof in Rocq](Exact.v#L81) · [Use on p.72](../paper/how-deep.md#46-the-last-time-a-twelfth-failed)
+
+If $0<x<d\le b$, the reversed recurrence gives $0<d-x<b$.
+
+## exact_strict
+
+[Statement and proof in Rocq](Exact.v#L87) · [Use on p.73](../paper/how-deep.md#watch-the-two-shortened-gaps)
+
+A strict upper estimate on the first charge suffices even if it equals the lower estimate on the second.
+
+## exact_clock
+
+[Statement and proof in Rocq](Exact.v#L93) · [Use on p.74](../paper/how-deep.md#how-much-room-is-there-for-a-tie)
+
+For nonnegative $r,e,m$, $256e^2\le6561m$ and $26r^2\le m$ give $re\le m$.
+
+## exact_mixture
+
+[Statement and proof in Rocq](Exact.v#L100) · [Use on p.75](../paper/how-deep.md#47-did-i-need-a-fair-coin)
+
+Matching a colour count for two distinct grey fractions by the same two entries forces both entries to be one third.

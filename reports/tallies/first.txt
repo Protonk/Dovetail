@@ -1,0 +1,13 @@
+Four files, columns 12 and 24
+Ordinary (0, 0) weighted (1, -1) errors 2
+Station 82, squared loss on ten labels 330
+Side errors 10 in 20 trials
+Grey fraction 0 best match 2/3
+Grey fraction 1/4 best match 61/105
+Grey fraction 1/2 best match 5/9
+Grey fraction 3/4 best match 61/105
+Grey fraction 1 best match 2/3
+Four by four, same horizontal trip 0 1
+Isolated board, along a seam, kept and erased 1 0
+Phase board m=5, p=1/2, wet cells 11225 of 15625
+Closed diagonal trip 99/125

@@ -81,10 +81,18 @@ SEAM = {
 }
 
 
+EXACT = {
+    "which-ten": ("ExactNames", {128: ("nine",), 129: ("pair",), 130: ("gap",), 131: ("errors",)}),
+    "start-at-the-other-end": ("ExactSignal", {57: ("arrows",), 58: ("debit",), 59: ("books",), 60: ("ray",)}),
+    "how-deep": ("ExactPrice", {70: ("desk",), 71: ("index",), 72: ("turn",), 73: ("strict",), 74: ("clock",), 75: ("mixture",)}),
+}
+
+
 def imports(paper):
     if paper == "when-may-i-stop":
         return (PAGES[paper],)
-    return PAGES[paper], SLIPS[paper], TURN[paper], CUTS[paper], NEAR[paper], AGAIN[paper], SEAM[paper]
+    original = PAGES[paper], SLIPS[paper], TURN[paper], CUTS[paper], NEAR[paper], AGAIN[paper], SEAM[paper]
+    return original + ((EXACT[paper],) if paper in EXACT else ())
 
 
 BINDER = r"\\(forall|exists)\s+([A-Za-z](?:,[A-Za-z])*)\\in\\mathbb ([ZRN]),"
@@ -204,7 +212,7 @@ if __name__ == "__main__":
         print(client(args.show, read(args.show)), end="")
     else:
         targets = ([name for name, _ in imports(args.paper)] if args.paper
-                   else ["Lantern", "FourSlips", "Turnpike", "Diary", "CutJoin", "CutString", "NearJoin", "AgainJoin", "SeamJoin", "Stop"])
+                   else ["Lantern", "FourSlips", "Turnpike", "Diary", "CutJoin", "CutString", "NearJoin", "AgainJoin", "SeamJoin", "ExactJoin", "Stop"])
         subprocess.run(["lake", "build", *("Client."+t for t in targets)], cwd=ROOT, check=True)
         for title in ([args.paper] if args.paper else PAGES):
             verify(client(title, read(title)))

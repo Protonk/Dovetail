@@ -268,3 +268,19 @@ seam_string                    125 53 66 *37
 seam_fold                      126 54 67 *38
 seam_named                     127 55 68 *39
 seam_calendar                  124 56 69 *40
+
+# What could you have settled already?
+exact_nine                    *128 57 70
+exact_pair                    *129 58 71
+exact_gap                     *130 60 74
+exact_errors                  *131 59 75
+exact_arrows                  128 *57 70
+exact_debit                   129 *58 73
+exact_books                   131 *59 75
+exact_ray                     130 *60 74
+exact_desk                    128 57 *70
+exact_index                   129 58 *71
+exact_turn                    130 58 *72
+exact_strict                  129 58 *73
+exact_clock                   130 60 *74
+exact_mixture                 131 59 *75

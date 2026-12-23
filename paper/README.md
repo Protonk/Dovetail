@@ -12,6 +12,16 @@ Start with [the traveller's page](../onboarding/lantern/reader.md). A host can u
 
 Try [four ways in](../reports/lantern/README.md#four-ways-in) or [give the author a word to write](../reports/lantern/README.md#a-moving-question). The [Lean client](../clients/Client/Lantern.lean) takes two signed instructions back to the joint price comparison. The [account of the readings](../reports/lantern/README.md#reading-the-originals) locates the folded letter and Agnesi's construction.
 
+## What could you have settled already?
+
+| Begin here | Available evidence | Independent Lean client |
+|---|---|---|
+| [Which Ten? pp.128–131](which-ten.md#26-how-soon-could-you-have-told-me-ten) | The first 14 or 44 intervals and the rivals one line earlier. | [ExactNames](../clients/Client/ExactNames.lean) |
+| [Start at the Other End pp.57–60](start-at-the-other-end.md#38-can-the-unmeasured-part-do-that) | Three cosine balances, two signed counts and a specified drawing. | [ExactSignal](../clients/Client/ExactSignal.lean) |
+| [How Deep? pp.70–75](how-deep.md#45-would-you-have-had-to-leave-a-message) | The twist equation, a final failure and the price of a second mixture. | [ExactPrice](../clients/Client/ExactPrice.lean) |
+
+The [zero calculation](../reports/zero-editor/joint.md) keeps a positive remainder through frequency 49. The [recurrence](../reports/exact-cuts/README.md) puts every later winner in a specified interval. The [counting proof](../reports/tallies/README.md) states who may see the original answer. [Rocq](../Dovetail/Exact.v) checks the footnotes. [Lean](../clients/Client/ExactJoin.lean) joins the printed comparisons. Each calculation records its remaining external inputs.
+
 ## Who gets through the seam?
 
 Before reading, [choose an attendant](../reports/seam/card.md). You can ask for an exact measurement after every visit.
@@ -445,6 +455,6 @@ The [offline script](../scripts/check.sh) builds the client, checks modules and 
 
 ## Rebuilding the typeset papers
 
-From the repository root, run `python3 paper/typeset.py` for *Which Ten?*. Add `start-at-the-other-end`, `how-deep`, `lift-the-string` or `when-may-i-stop` to select another paper. Each build compiles the connections with Rocq 9.3.0 and its standard library, then checks the selected manuscript's displayed propositions in Lean 4.33.1. The PDF build uses Python 3.9+, Pandoc 3.12.1, XeLaTeX (TeX Live 2026), `rsvg-convert` and Poppler’s `pdffonts` and `pdfinfo`. If TeX cannot find the four DejaVu Sans Mono faces, set `DEJAVU_FONT_DIR` to the directory containing the TrueType files.
+From the repository root, run `python3 paper/typeset.py` for *Which Ten?*. Add `start-at-the-other-end`, `how-deep`, `lift-the-string` or `when-may-i-stop` to select another paper. Several names in one command share a single Rocq audit. Each build compiles the connections with Rocq 9.3.0 and its standard library, then checks the selected manuscript's displayed propositions in Lean 4.33.1. The PDF build uses Python 3.9+, Pandoc 3.12.1, XeLaTeX (TeX Live 2026), `rsvg-convert` and Poppler’s `pdffonts` and `pdfinfo`. If TeX cannot find the four DejaVu Sans Mono faces, set `DEJAVU_FONT_DIR` to the directory containing the TrueType files.
 
 Each manuscript supplies the title, subtitle, linked byline, figures and page breaks. The build follows [Toromi’s article format](https://github.com/Protonk/toromi/blob/main/paper/build-lifetime.sh). It checks the page count against the manuscript and rejects missing characters, overflowing boxes and unembedded fonts before replacing the PDF.
