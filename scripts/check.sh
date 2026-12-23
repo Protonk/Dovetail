@@ -31,7 +31,7 @@ trap 'rm -f "$audit/Audit.lean" "$audit/out" "$audit/small"; rmdir "$audit"' EXI
     for n in root pins side diagonal; do echo "#print axioms Client.ExactString.$n"; done
     for n in exclude line37 destinations string; do echo "#print axioms Client.ExactJoin.$n"; done
     for n in extend positive nonpositive radius; do echo "#print axioms Dovetail.Stopping.$n"; done
-    for n in gaps splitGap account limits reversal noReversal; do echo "#print axioms Client.Stop.$n"; done
+    for n in gaps splitGap copy account limits reversal noReversal; do echo "#print axioms Client.Stop.$n"; done
     for n in basis bounds dates witness; do echo "#print axioms Client.SeamNames.$n"; done
     for n in budget pitch width mass; do echo "#print axioms Client.SeamSignal.$n"; done
     for n in least earlier splitGap shelf; do echo "#print axioms Client.SeamGaps.$n"; done

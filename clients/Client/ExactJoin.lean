@@ -9,7 +9,7 @@ open Lean.Grind
 variable {R : Type} [CommRing R] [LE R] [LT R] [Std.LawfulOrderLT R]
     [Std.IsLinearOrder R] [OrderedRing R]
 
-/-- The three balances do not admit a common remainder. The last input
+/-- The three balances exclude a common remainder. The last input
 records just the integration rule needed for the three selected functions.
 No curve or rounding hypotheses are proved here. -/
 theorem exclude {ι : Type} (x y u v : ι → R) (M V a b c l : R)

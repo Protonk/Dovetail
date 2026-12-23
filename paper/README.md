@@ -111,7 +111,7 @@ Try the [shuffled distances](lift-the-string.md#who-kept-the-ruler) before looki
 
 Each opening uses results that earlier appeared in footnotes. In particular [two clocks](../Dovetail/Connections.md#clock_pair) and [two residues](../Dovetail/Connections.md#paired_residues) now recover two slips. The [fifth gap](../Dovetail/Connections.md#fifth) and [unit reading](../Dovetail/Connections.md#unit_probe) set a price. [Sixteen](../Dovetail/Connections.md#scale_area) turns up when both the arrows and ruler change.
 
-Run `python3 -B experiments/printed.py` to check 129 displayed propositions against independently written Lean theorems. These include three in the introduction, sixteen on these pages, ten on the lantern, twenty in *Bring the slip*, nine in *Which bill can I send?*, fifteen in *Did the worst cut do it?*, twenty-four in *Have we reached the same place?* and sixteen apiece in *Can you give it back?* and *Who gets through the seam?*. Add `--show lift-the-string` to see the generated goals for one paper. The [joint client](../clients/Client/Join.lean) composes the three proofs. [What is checked, what is supplied and how the tests fail](../reports/split/README.md#reading-the-print).
+Run `python3 -B experiments/printed.py` to check 148 displayed propositions against Lean theorems. These include four in the introduction, sixteen on these pages, ten on the lantern, twenty in *Bring the slip*, nine in *Which bill can I send?*, fifteen in *Did the worst cut do it?*, twenty-four in *Have we reached the same place?*, sixteen apiece in *Can you give it back?* and *Who gets through the seam?*, and eighteen in *What could you have settled already?*. Add `--show lift-the-string` to see the generated goals for one paper. The [joint client](../clients/Client/Join.lean) composes the three proofs. [What is checked, what is supplied and how the tests fail](../reports/split/README.md#reading-the-print).
 
 ## Seven receipts
 
@@ -276,7 +276,8 @@ The [figure readings](other-end-389.txt) are pass, position, left, right and gap
 | 113–119 | [Have we reached the same place?](#have-we-reached-the-same-place) |
 | 120–123 | [Can you give it back?](#can-you-give-it-back) |
 | 124–127 | [Who gets through the seam?](#who-gets-through-the-seam) |
-| 128–129 | [What can be replayed independently?](which-ten.md#verification-and-provenance) |
+| 128–131 | [What could you have settled already?](#what-could-you-have-settled-already) |
+| 132–133 | [What can be replayed independently?](which-ten.md#verification-and-provenance) |
 
 ## What to replay
 

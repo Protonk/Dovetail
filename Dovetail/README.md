@@ -4,6 +4,8 @@
 
 [Stopping](Stopping.lean) proves the two sharp thresholds for keeping the current maximizing index and the best possible error of a numerical estimate. [Finality](Finality.lean) dates two accumulating reports. See [the introduction](../paper/when-may-i-stop.md).
 
+[Tallies](Tallies.v) computes the total squared error from two signed counts and characterizes when a binary mark counts every wrong return. [Exact](Exact.v) checks the [eighteen footnotes](../paper/README.md#what-could-you-have-settled-already) on the information needed for a decision.
+
 [Seam](Seam.v) finds every starting phase where one edge changes a first meeting. Try [the two prices](Connections.md#seam_deadlines), [the actual logarithm](../clients/SeamLog.v) or [a table of movements](../clients/Client/SeamJoin.lean).
 
 [Replay](Replay.v) constructs a decoder from a finite list, prices a guess and dates the last return when records can only merge. [ReturnGap](ReturnGap.v) dates contact for a moving probe. [Again](Again.v) ties the two to a question about [ten pins](../clients/ReturnVisit.v).

@@ -8,6 +8,8 @@ theorem gaps :
 
 theorem splitGap : (31: Int)*16 = 9*55+1 := by decide
 
+theorem copy (x y : Int) : y^2-x^2-2*x*(y-x)=(x-y)^2 := by grind
+
 theorem account (a b A B : Int) :
     (a-b) - (A-B) = (a-A) + (B-b) := by omega
 

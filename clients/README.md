@@ -2,7 +2,9 @@
 
 [Three independent paper clients](../paper/README.md#two-readings) · [Join their proofs](Client/Join.lean) · [Check the area conversion in Rocq](Split.v) · [Try a surviving vector](Client/ActiveRows.lean)
 
-[When May I Stop?](../paper/when-may-i-stop.md) [Stopping](Stopping.v) checks the deadlines and the perpetual miss in Rocq. [Stop](Client/Stop.lean) checks the score example and the signed calculation in Lean. [Proof details](../reports/stop/README.md).
+[When May I Stop?](../paper/when-may-i-stop.md) [Stopping](Stopping.v) checks the deadlines and the perpetual miss in Rocq. [Stop](Client/Stop.lean) checks the copied trial, the score example and the signed calculation in Lean. [Proof details](../reports/stop/README.md).
+
+[ExactJoin](Client/ExactJoin.lean) combines the printed tests for one common remainder and transfers bounds on winning indices to the sixteen-place lantern. [ExactCuts](Client/ExactCuts.lean) checks the recurrence argument under [the stated endpoint and gap hypotheses](../reports/exact-cuts/README.md#scope-and-replay).
 
 [Take it taut?](../reports/seam/card.md) [SeamJoin](Client/SeamJoin.lean) guarantees two first-contact bounds from local movements in a table. [SeamLog](SeamLog.v) supplies the natural logarithm for the [exact Rocq dates](../Dovetail/Connections.md#seam_calendar).
 

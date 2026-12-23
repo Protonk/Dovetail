@@ -12,7 +12,7 @@ import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = {
-    "when-may-i-stop": ("Stop", {4: ("gaps", "splitGap"), 9: ("account",)}),
+    "when-may-i-stop": ("Stop", {4: ("gaps", "splitGap"), 7: ("copy",), 10: ("account",)}),
     "which-ten": ("Halves", {101: ("coordinate", "minor"), 102: ("old",),
                              103: ("difference", "cyclic")}),
     "start-at-the-other-end": ("Fifth", {32: ("readings", "price", "reprice"),
@@ -171,8 +171,10 @@ def client(paper, source):
 
 
 def stop_statement(tex, name, page):
-    """The two mark computations and the signed identity in When May I Stop?"""
+    """The mark computations, copied trial and signed identity in When May I Stop?"""
     tex = tex.removesuffix(".")
+    if name == "copy":
+        return statement(r"\forall x,y\in\mathbb Z, " + tex)
     if name in ("gaps", "splitGap"):
         code = statement(tex.replace(r",\qquad", r"\land "))
         return re.sub(r"\b[0-9]+\b", r"(\g<0> : Int)", code)

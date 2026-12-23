@@ -44,6 +44,7 @@ class Printed(TestCase):
             ("lift-the-string", r"1-2d\le 1-2x", r"1-d\le 1-2x"),
             ("when-may-i-stop", r"2\cdot55+2", r"2\cdot55+1"),
             ("when-may-i-stop", r"9\cdot55+1", r"9\cdot55+2"),
+            ("when-may-i-stop", r"2x(y-x)", r"2y(y-x)"),
             ("when-may-i-stop", r"(B_t-b)", r"(b-B_t)"),
             ("which-ten", r"ar-bp=1\Rightarrow", r"ar-bp=2\Rightarrow"),
             ("which-ten", r"7u+24v<24", r"7u+24v<25"),

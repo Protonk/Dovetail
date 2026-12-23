@@ -120,17 +120,36 @@ Keep the circle of circumference 55 and use the convention including the left en
 
 The original position is ambiguous in both cases. Nevertheless, always returning the smaller position in the indicated row reproduces the original exactly on two of the four histories.
 
-To express this as a success probability we now add an assumption. Choose the four original positions with equal probabilities. Conditional on either row the two positions are equally likely. A rule using just that row and fresh randomness independent of the original choice can succeed with probability at most one half. Whatever probabilities it assigns to the two positions, their sum is at most one. Averaging the two chances of success divides this sum by two.
+Suppose $N$ possible originals have been divided into $r$ nonempty groups by their records. Try each original once. A fixed rule using just the record is right on at most one original in each group. Choosing a representative of each group gives exactly $r$ correct returns. If several originals have the same target value, the best count in each group is the largest number having one value. Choosing that value attains the bound in every group at once.
 
-In general, let $N$ equally likely originals be divided into $r$ nonempty groups by their records. A group of size $m$ occurs with probability $m/N$ and permits success with probability at most $1/m$. Its contribution is at most $1/N$. Adding the contributions gives a sharp bound of $r/N$, attained by choosing one representative from each group. Exact recovery of every original requires $r=N$.
+The same count applies separately to each of a finite list of rules. For example, try both the smaller and the larger position in the indicated row, once each on every original. There are eight trials. Each starting position occurs twice among the answers, exactly as often as among the originals. Only four answers are correct.
 
-Returning a fresh uniform choice from the indicated group has a further property. Each particular original appears as output with probability
+A probability statement requires a choice of weights. If all $N$ originals are equally likely and a rule is selected independently of the original, its chance of reproducing the original is at most $r/N$. Condition on the rule and apply the count. Choosing uniformly within the indicated group attains this bound. Each original in a group of size $m$ then occurs as output with probability $(m/N)(1/m)=1/N$.
+
+For the four positions a single additional bit, the parity of the position, separates both pairs. The parity must be recorded while the position is available. Computing a bit from the surviving yes or no alone leaves each pair together.
+
+<!-- page -->
+
+## What can be certified from the counts?
+
+Suppose we want to check a completed set of returns. A supervisor can see the originals when the answers arrive, but will retain only totals. The ordinary counts in the eight trials above are consistent with every answer being right. A second set of counts can determine the number of errors.
+
+Require the returned position to belong to the indicated row. Within a row the two positions have opposite parity. Give an even position weight one and an odd position weight two. For the second count enter each trial as many times as the weight of its **original** position. Use the very same answer in every copy.
+
+| | Even originals | Even returns | Odd originals | Odd returns |
+|:---|---:|---:|---:|---:|
+| Ordinary count | 4 | 4 | 4 | 4 |
+| Weighted count | 4 | 6 | 8 | 6 |
+
+Let $a$ count the changes from even to odd and $b$ those from odd to even. The excess of even returns over even originals is $b-a=0$ in the first count and $2b-a=2$ in the second. Thus $a=b=2$. We can certify four errors after discarding every individual pairing. The requirement on the row matters. Returning 54 for 0 would leave the parity unchanged.
+
+For a general finite set of answers, assign distinct positive integer weights. In the column of weight $t$ write $e_t$ for returns less originals in the ordinary count and $f_t$ for the same difference in the weighted count. A trial with original weight $x$ and returned weight $y$ contributes $y^2-x^2$ to $\sum_t t^2e_t$ and $x(y-x)$ to $\sum_t tf_t$. Subtraction gives
 $$
-\frac{m}{N}\,\frac{1}{m}=\frac{1}{N}.
+y^2-x^2-2x(y-x)=(x-y)^2.
 $$
-The output has exactly the original distribution. Its probability of agreeing with the particular lost observation is still only $r/N$.
+Consequently $\sum_t(t^2e_t-2tf_t)$ is zero exactly when every recorded answer is correct. With weights one and two it counts the errors.
 
-On the four positions a single additional bit, the parity of the position, separates both pairs. The parity must be recorded while the position is available. Computing a bit from the surviving yes or no alone leaves each pair together. The same distinction applies when the lost observation is a date. Knowing that service has occurred by now can convey less than recording when it first occurred.
+The second count had to be made while the original and its return were still together. Repeating the calculation later could produce different returns. The certificate covers precisely the trials counted. To certify a finite table of possible replies by this means one must include every admissible input with every choice the table permits.
 
 <!-- page -->
 
