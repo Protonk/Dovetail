@@ -88,7 +88,7 @@ $$
 $$
 For the quadratic this is precisely negativity of the increment polynomial above. For Runge the ratio of drops only decreases. For the quartic the corresponding sign is that of
 $$
-[(6x+1)m-4x(x+1)](A-x)+8mx(x+1)-12x^2-2x.
+[(6x+1)m-4x(x+1)]\cdot(A-x)+8mx(x+1)-12x^2-2x.
 $$
 Divide by $x>0$ in the quadratic case and by $x^2$ in the quartic. Sufficient conditions respectively are
 $$
