@@ -57,8 +57,13 @@ let run verbose solver =
     trial solver verbose more width "aperture" aperture Rings.show) [2;3] in
   small,large
 
-let () =
+let run_all () =
   let first = run true (module Recovery.Reference) in
+  let one = (None,Some 4), (None,Some 3), (None,Some 3) in
+  let middle = (None,Some 4), (Some 3,Some 3), (Some 3,Some 3) in
+  let wide = (Some 4,Some 4), (Some 4,None), (Some 4,None) in
+  if first <> ([one;middle;middle;wide;wide;wide], [(None,None);(Some 10,None)]) then
+    failwith "necklace verdicts or class counts changed";
   List.iter (fun solver ->
     if run false solver <> first then failwith "different verdict or row count")
     [(module Recovery.Extracted : Recovery.RECOVERY); (module Alternative)]
