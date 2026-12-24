@@ -33,6 +33,14 @@ theorem line37 (a b c l : Int)
   have := ExactNames.nine a b c l h
   omega
 
+/-- The certificate returns twice the slack sum less the required mass.
+The shortfall printed in the paper is its negative. -/
+theorem signed37 (a b c l : Int)
+    (h : a=73123755503 ∧ b=55788433282 ∧ c=6396526521 ∧ l=224959978394) :
+    2*(a+b+c)-3*l = -404262504570 ∧ 2*(a+b+c)-3*l < 0 := by
+  have := ExactNames.nine a b c l h
+  omega
+
 /-- For m ≥ 100 the ordinary winner bounds force separated intervals.
 The finite cases 5..99 use the complete integer replay. -/
 theorem destinations {m j c B C : Nat} (hm : 100 ≤ m)
@@ -71,5 +79,16 @@ theorem string {m j s c : Nat} (hm : 0 < m)
       · have := Nat.mul_le_mul_left m h
         omega
       · omega
+
+
+/-- Substitute the concrete tie rule in the separation result. -/
+theorem rounded {m j c : Nat} (hm : 0 < m)
+    (win : (c=1 ∧ 14*j^2 ≤ 8*m) ∨ (c=3 ∧ m ≤ j^2 ∧ 10*j^2 ≤ 18*m))
+    (L : R) (budget : 729 ≤ L ∧ L ≤ 904) :
+    let q := 2*ExactString.station m j
+    (c=1 ∧ q ≤ 74 ∧ 74^2*L < 81*256^2) ∨
+    (c=3 ∧ 128 ≤ q ∧ q ≤ 232 ∧ 81*256^2 < 128^2*L) := by
+  have h := (ExactString.station_iff (m:=m) (j:=j) hm).mp rfl
+  exact string hm win ⟨Nat.le_of_lt h.1, h.2⟩ L budget
 
 end Client.ExactJoin

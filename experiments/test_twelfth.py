@@ -8,6 +8,7 @@ from unittest import TestCase
 import chebyshev
 import near
 import twelfth as t
+import twelfth_audit
 
 RECORD = Path(__file__).resolve().parents[1] / "reports" / "exact-cuts" / "checked.txt"
 
@@ -19,6 +20,24 @@ class Twelfth(TestCase):
         with redirect_stdout(out):
             cls.rows = t.main()
         cls.printed = out.getvalue()
+
+    def test_unpruned(self):
+        # Independent signed binomial sums. Even if the cutoff changes or
+        # a winning price is skipped, every actual winner must agree.
+        failures = {}
+        for m in range(1, 4096):
+            independent = twelfth_audit.audit(m)
+            self.assertEqual(independent, self.rows[m], m)
+            for name, group in independent.items():
+                target = 3 if name == "quartic" else 1
+                for j in group:
+                    safe = abs(F(2*j*j, m)-target) <= F(1, 12)
+                    self.assertEqual(safe, t.passes(m, target, j))
+                    if not safe:
+                        failures[name] = m
+        self.assertEqual(failures, {"quadratic": 966, "Runge": 1969, "quartic": 3266})
+        with self.assertRaises(ArithmeticError):
+            twelfth_audit.audit(100, unit=1)
 
     def test_last_failures(self):
         self.assertEqual(self.printed, RECORD.read_text())
@@ -96,6 +115,8 @@ class Twelfth(TestCase):
     def test_boundaries(self):
         for bad in (0, -1, True, 1.5):
             self.assertRaises(ValueError, t.winners, bad)
+        for malformed in ([(2, 3)], [(2, 0)]*3, [(2, -1)]*3, [(2.5, 3)]*3):
+            self.assertRaises(ValueError, t.maxima, [(1, malformed)])
         self.assertEqual(len(list(t.cuts(99))), 100)
         self.assertEqual(len(list(t.cuts(100))), isqrt(154)+1)
         # P wins alone on the quartic and ties on the quadratic.

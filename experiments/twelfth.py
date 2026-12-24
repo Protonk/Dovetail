@@ -48,11 +48,20 @@ def bills(m, full=False):
 
 
 def maxima(rows):
-    """All indices tying for largest magnitude, by cross-multiplication."""
+    """Keep every tie. The cross products require unbounded integers.
+
+    Already on Runge at m=5, two signed 63-bit operands have product
+    4861756219320000000. A wrapping comparison would choose P over zero.
+    """
     best = {key: (-1, 1) for key in SHEETS}
     keep = {key: [] for key in SHEETS}
     for j, row in rows:
+        row = tuple(row)
+        if len(row) != len(SHEETS):
+            raise ValueError("one price per sheet required")
         for key, (num, den) in zip(SHEETS, row):
+            if type(num) is not int or type(den) is not int or den <= 0:
+                raise ValueError("integer prices and positive denominators required")
             a, b = best[key]
             left, right = abs(num)*b, a*den
             if left > right:

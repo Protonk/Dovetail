@@ -80,4 +80,65 @@ set_option maxHeartbeats 5000000 in
 theorem hundredth : leads 139 false 7 = true ∧ leads 139 true 7 = true ∧
     leads 140 false 7 = true ∧ leads 140 true 0 = true := by decide +kernel
 
+
+/-- Every other valid index has strictly smaller absolute charge. -/
+def StrictWinner (xs : List Int) (j : Nat) : Prop :=
+  ∃ hj : j < xs.length, ∀ i (hi : i < xs.length), i ≠ j → xs[i].natAbs < xs[j].natAbs
+
+theorem strict_iff (xs : List Int) (j : Nat) :
+    strict xs j = true ↔ StrictWinner xs j := by
+  simp only [strict, Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true]
+  constructor
+  · rintro ⟨hj,h⟩
+    refine ⟨hj, ?_⟩
+    intro i hi ne
+    have a := List.getElem_mem (l:=xs.zipIdx) (n:=i) (by simpa using hi)
+    rw [List.getElem_zipIdx, Nat.zero_add] at a
+    simpa [ne, List.getElem?_eq_getElem hj] using h _ a
+  · rintro ⟨hj,h⟩
+    refine ⟨hj, ?_⟩
+    rintro ⟨x,i⟩ a
+    obtain ⟨_,hi,hx⟩ := List.mem_zipIdx a
+    simp only [Nat.zero_add, Nat.sub_zero] at hi hx
+    rw [hx]
+    by_cases ne : i = j
+    · simp [ne]
+    · simp [List.getElem?_eq_getElem hj, h i hi ne]
+
+/-- The executable predicate checks the supplied indices on the two
+separate rows, as well as the cleared weight, lengths and net errors. -/
+theorem check_iff (m j k : Nat) :
+    check m j k = true ↔
+    ((List.range (m+1)).map (pair m)).sum = ((fac (2*m):Int)*2^(2*m)) ∧
+    (bills m true).length = m+1 ∧ (bills m false).length = m+1 ∧
+    (bills m true).sum = 0 ∧ (bills m false).sum = 0 ∧
+    StrictWinner (bills m true) j ∧ StrictWinner (bills m false) k := by
+  simp only [check, Bool.and_eq_true, beq_iff_eq, strict_iff, and_assoc]
+
+theorem unique {xs : List Int} {j k : Nat} (a : StrictWinner xs j)
+    (b : StrictWinner xs k) : j = k := by
+  obtain ⟨hj, u⟩ := a
+  obtain ⟨hk, v⟩ := b
+  by_cases p : j = k
+  · exact p
+  · have := u k hk (Ne.symm p)
+    have := v j hj p
+    omega
+
+theorem rejects {m j k : Nat} (good : check m j k = true) (a b : Nat)
+    (bad : a ≠ j ∨ b ≠ k) : check m a b = false := by
+  have g := (check_iff m j k).mp good
+  apply Bool.eq_false_iff.mpr
+  intro t
+  have x := (check_iff m a b).mp t
+  exact bad.elim
+    (fun h => h (unique x.2.2.2.2.2.1 g.2.2.2.2.2.1))
+    (fun h => h (unique x.2.2.2.2.2.2 g.2.2.2.2.2.2))
+
+theorem negative :
+    check 63 13 0 = false ∧ check 64 3 0 = false ∧
+    check 63 3 9 = false ∧ check 64 13 9 = false :=
+  ⟨rejects retreat.1 13 0 (by decide), rejects retreat.2 3 0 (by decide),
+    rejects retreat.1 3 9 (by decide), rejects retreat.2 13 9 (by decide)⟩
+
 end Client.Packet

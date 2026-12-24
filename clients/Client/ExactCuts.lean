@@ -631,4 +631,31 @@ theorem drops (s : Sheet) {n : Nat} {Q : Nat → Rat} (hn : 100 ≤ n)
 
 end Sheet
 
+/-- The floor-square-root scan keeps exactly the same set of maximizers,
+including equality at a maximum. It suffices to certify the first omitted
+index. The first inequality excludes a scan past the end of the row. -/
+theorem pruned {n cap j : Nat} {Q : Nat → Rat} (s : Sheet) (hn : 100 ≤ n)
+    (endpoint : 0 < error n (n-1) ∧ error n (n-1) < delta n (n-1))
+    (ordinary : ∀ i, i+2 ≤ n → Q i = (v n i).abs * s.drop n i)
+    (ends : Q (n-1) < Q (n-3) ∧ Q n < Q (n-3))
+    (size : cap ≤ n) (omitted : 3*n+8 ≤ 2*(cap+1)^2) :
+    Wins cap Q j ↔ Wins n Q j := by
+  have inside : ∀ i, Wins n Q i → i ≤ cap := by
+    intro i w
+    have hc : 1 ≤ s.c ∧ s.c ≤ 3 := by cases s <;> simp [Sheet.c]
+    have p := (band hn hc ⟨turns hn, endpoint⟩ (s.drops hn ordinary ends) w).1
+    have k := Nat.mul_le_mul_right n hc.2
+    have b : s.B ≤ 4 := by cases s <;> simp [Sheet.B]
+    by_cases h : i ≤ cap
+    · exact h
+    · have := Nat.pow_le_pow_left (show cap+1 ≤ i by omega) 2
+      omega
+  constructor
+  · intro w
+    obtain ⟨a,ha⟩ := existsWinner n Q
+    exact ⟨Nat.le_trans w.1 size, fun i hi =>
+      Rat.le_trans (ha.2 i hi) (w.2 a (inside a ha))⟩
+  · intro w
+    exact ⟨inside j w, fun i hi => w.2 i (Nat.le_trans hi size)⟩
+
 end Client.ExactCuts
