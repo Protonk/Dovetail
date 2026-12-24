@@ -98,6 +98,12 @@ let () =
       | _ -> failwith "Unexpected lookup"
 ~~~
 
+`Recovery.lookup` takes the comparison from the experiment supplied
+at lookup. To keep the validated comparison with a table, use
+[`Observation.Decoder.validate` and `Decoder.lookup`](OBSERVATIONS.md#what-can-another-contributor-check).
+The companion library also lets a recipient pair, compose and restrict
+validated tables without calling a solver.
+
 ## Replacing the solver
 
 The client takes a module satisfying `RECOVERY`. Either solver works in

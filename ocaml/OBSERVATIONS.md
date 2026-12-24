@@ -50,13 +50,42 @@ let () =
       let second = ok (Decoder.validate (experiment p number odd)
                          [0,false; 1,true; 2,false; 3,true]) in
       let joined = ok (Decoder.compose (experiment p both odd) first second) in
-      match Decoder.lookup joined (1,1), Decoder.lookup joined (2,0) with
-      | Some true, None -> print_endline "11 is odd. (2,0) was never observed."
+      let report = experiment p both (pair number odd) in
+      let combined = ok (Decoder.pair report first joined) in
+      let smaller = ok (restrict report [1;3]) in
+      let saved = ok (Decoder.restrict smaller combined) in
+      match Decoder.lookup saved (1,1), Decoder.lookup saved (1,0) with
+      | Some (3,true), None -> print_endline "11 is three and odd. We dropped 10."
       | _ -> failwith "wrong lookup"
 ~~~
 
 Run `dune exec --root . ./sample.exe`. Substitute `Recovery.Reference` or
 a module implementing `Recovery.RECOVERY` without changing the experiment.
+
+## Which way does refinement go?
+
+Fix a population. Write $R_A$ for the pairs of listed histories whose A
+readings agree. **A refines B** when $R_A \subseteq R_B$. For instance,
+the number determines its low bit, while 0 and 2 witness the failure of
+the reverse direction in the sample.
+
+* Inclusion is reflexive and transitive. Inclusion both ways means
+  equality of the relations, an equivalence relation on instruments.
+  When the reading comparisons are equivalences this says exactly that
+  the two partitions coincide.
+* A pair agrees precisely on the intersection of the two relations.
+  It refines both components. Anything refining both refines their pair.
+  Intersection is associative, commutative and idempotent, so these laws
+  hold for pairs up to mutual refinement, even with different OCaml types.
+* Taking fewer histories preserves inclusion. Applying a transformation
+  that respects the input comparison preserves each old agreement and
+  can add new ones. See [what goes wrong](#where-an-assumption-matters)
+  if that condition fails.
+
+For a finite population with decidable equivalences, take one row per
+observed A class. Its B reply works for the entire class precisely when
+inclusion holds. If inclusion fails, two histories in the same A class
+with different B replies give a checkable conflict.
 
 ## What can another contributor check?
 
@@ -83,6 +112,20 @@ a module implementing `Recovery.RECOVERY` without changing the experiment.
   key outside its domain. A total join can also give incorrect answers
   if two instruments of the same OCaml type mean different things.
   Either failure concerns these tables. A different AC decoder may work.
+* `Decoder.pair destination ab ac` takes two tables **from the same
+  source**. For each AB key, it asks AC for the other reply, even if AC
+  stores a different representative or has another row order. It checks
+  the result on `experiment p a (pair b c)`. A missing key gives
+  `Missing_middle key`. Both operations keep AB's keys in order.
+  The dual question, whether a pair of **sources** recovers a target,
+  needs its own evidence. Two individual conflicts may involve different
+  histories. See the [cutting and printing experiment](exchange/strips.ml).
+* `Decoder.restrict smaller d` filters the old rows by the keys observed
+  in the destination experiment, keeping their order and representatives.
+  It validates the remaining rows there. This differs from
+  `Observation.restrict`, which selects the histories to measure.
+  None of the three decoder operations calls a recovery solver. All three
+  return a fresh checked decoder using the destination comparison on success.
 
 ## Which conclusions travel?
 
@@ -107,8 +150,15 @@ representatives. A missing member returns an error. To apply a different
 instrument to the same smaller population use
 `{ members = small.histories; same = small.equal_history }` with
 `small` the resulting experiment. A checked lookup still describes its
-original domain. For a checked decoder on a different file, validate
-the appropriate rows there.
+original domain. Pruning is guaranteed to work on a restriction with the
+same instruments. Its type cannot certify inclusion. On any other file,
+success certifies the returned rows on that file alone.
+
+One conflict can serve several purposes. If A agrees and B disagrees
+on two histories, every coarsening of A still agrees there and every
+refinement of B still disagrees. Keep the same witnesses and check
+them on the new experiment. A finer source or coarser target can
+remove that conflict.
 
 ## Where an assumption matters
 
@@ -143,4 +193,7 @@ The [executable controls](test/composition.ml) exhibit these cases.
 From the package directory run `dune runtest --root .` for all controls,
 `dune exec --root . exchange/visit.exe` for the first contributors'
 instruments and `dune exec --root . exchange/verify.exe` for a separate
-check of tables and witnesses.
+check of tables and witnesses. To try an exchange using the
+[raw strip tables](exchange/strip_evidence.ml), run
+`dune exec --root . exchange/receive.exe`. The [recipient](exchange/receive.ml)
+uses only the public interfaces, the instruments and the supplied evidence.

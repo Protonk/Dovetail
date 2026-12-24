@@ -2,6 +2,11 @@
 
 [Public interface](../../ocaml/observation/observation.mli) · [Build a client](../../ocaml/OBSERVATIONS.md) · [First run with tables and conflicts](first-run.txt) · [Ledger](../../CLAIMS.md)
 
+In a [second exchange](strips/README.md), the microscope reads two
+work orders. A third contributor can validate the supplied rows and
+identify a strip without running the search. The two orders together
+settle the question on eight beads and fail on ten.
+
 ## Exchange of instruments
 
 A calibration strip has two kinds of patch. A reader sees consecutive
@@ -81,6 +86,7 @@ zero. All multiplicities agree.
 The [executable control](../../ocaml/exchange/aperture.ml) computes from
 the pictures alone at the least sufficient width for n from 1 to 6.
 It checks the displayed conflict at every smaller positive width.
+The same threshold gives [the entire cutting list](strips/README.md#what-the-microscope-can-supply).
 The argument for all n is elementary and has not been formalized.
 
 ## Joint sufficiency
@@ -128,7 +134,7 @@ supplied complementary directions.
 | Marker carriage | [south.ml](../../ocaml/exchange/south.ml) | [Predictions](south.txt) |
 
 All three first sources compiled unchanged and were committed at
-`180fedb`. The earlier microscope needed a [small adapter](../../ocaml/exchange/necklaces.ml).
+`180fedb`. The earlier microscope needed a [small adapter](../../ocaml/exchange/optics.ml).
 It takes the observation fields from the old experiment and the
 identification fields separately. The old constructor still asks for
 a convention when we only want a photograph. Its unused fields are
@@ -157,22 +163,36 @@ Interpreting them on history classes additionally requires congruence of
 the measurements. A map on readings gives a coarsening when it respects
 the input and output comparisons.
 
-* [Lean](../../Dovetail/Composition.lean) proves these laws and relates
-  refinement to `Recovery.Valid`. Its `compose` takes valid tables on
-  the same list. The lookup requires a decidable middle comparison.
-  Equivalence on the source and middle readings lets the proof handle
-  nonidentical representatives. Every row finds a middle entry, all keys
-  survive in order and the resulting table is valid.
-* [Rocq](../../Dovetail/Composition.v) connects refinement with the two
-  verdicts of `recover`. Its `table_answers` proves lookup correctness
-  on equivalent queries. The premise of `chain_answers` is precisely
-  that the first reply can be used in this way. The existing extracted
-  solver is unchanged.
-* [OCaml](../../ocaml/observation/observation.ml) joins existing rows
-  by lookup without calling a solver. A common middle type alone cannot
-  establish compatibility. The checker therefore validates the joined
-  table on the supplied destination experiment. Neither kernel verifies
-  the OCaml adapter, checker, runtime, callbacks or adequacy of a population.
+For valid tables on the same list the constructions below preserve
+representatives. A lookup needs a decidable comparison on the queried
+keys. Both kernels use literal membership on histories. The OCaml client
+resolves requests and conflict witnesses to listed members first.
+
+| Operation | [Lean](../../Dovetail/Composition.lean) | [Rocq](../../Dovetail/Composition.v) |
+|---|---|---|
+| Existence of a table iff refinement, given both equivalences | `table_iff` | `usable_iff`, `refinement_decoder` |
+| Chain A to B and B to C, retaining A keys in order, given A and B equivalences | `relabel_valid`, `compose` | `join_usable` for tables and `chain_answers` for partial functions |
+| Read B and C from the same A | `pair_tables` uses A equivalence and keeps the first key order | `paired_answers` queries both partial decoders at the same representative |
+| Keep only keys observed on a sublist, given A equivalence | `prune_valid` | `prune_usable` |
+| Keep a conflict under source coarsening and target refinement | `transport_conflict` | `transport_conflict` |
+
+There are two useful table guarantees. A generated Rocq table has
+each row literally measured at one history. The public contract permits
+equivalent representatives. On histories 0 and 2, read each integer
+unchanged and compare by parity at all three stages. The tables
+[0 ↦ 0] and [2 ↦ 2] each use a measured row. Their join [0 ↦ 2]
+is correct, though no history produced that row. See
+`join_loses_literal_origin`. The weaker predicate `usable` matches
+the mathematical clauses of the public contract. `generated_usable`
+passes from the stronger guarantee to this one. `usable_answers`
+shows why lookup may use any equivalent representative.
+
+The [OCaml implementation](../../ocaml/observation/observation.ml)
+rechecks the proposed table against the destination experiment after
+each operation. Matching types alone cannot establish compatibility
+of the middle comparisons or populations. The existing extracted solver
+is unchanged. Neither kernel verifies the OCaml adapter, checker, runtime,
+callbacks or adequacy of a population.
 
 Run these commands from the repository root.
 
