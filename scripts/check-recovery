@@ -76,6 +76,21 @@ def standalone(work):
         "(executable (name verify) (libraries dovetail-recovery dovetail-recovery.observation))\n")
     run(exchange, "dune", "exec", "--root", ".", "./verify.exe", env=env)
 
+    # Compile the two authors separately. Give the recipient just the
+    # microscope, its adapter and the submitted data. No search client.
+    recipient = work / "recipient"
+    recipient.mkdir()
+    for name in ("face", "stock", "optics", "strip_evidence", "receive"):
+        shutil.copyfile(project / "exchange" / f"{name}.ml", recipient / f"{name}.ml")
+    shutil.copyfile(project / "interop/experiment.ml", recipient / "experiment.ml")
+    (recipient / "dune-project").write_text("(lang dune 3.0)\n")
+    (recipient / "dune").write_text(
+        "(library (name face) (modules face) (libraries dovetail-recovery.observation))\n"
+        "(library (name stock) (modules stock) (libraries dovetail-recovery.observation))\n"
+        "(executable (name receive) (modules receive strip_evidence experiment optics)"
+        " (libraries dovetail-recovery dovetail-recovery.observation face stock))\n")
+    run(recipient, "dune", "exec", "--root", ".", "./receive.exe", env=env)
+
     # Keep the two-stage recovery client independent of the new library.
     published_sample(work / "sample", project / "README.md", 2, env)
     published_sample(work / "instruments", project / "OBSERVATIONS.md", 1, env)
