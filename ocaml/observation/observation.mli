@@ -64,6 +64,13 @@ module Decoder : sig
   val rows : ('a, 'b) t -> ('a * 'b) list
   val lookup : ('a, 'b) t -> 'a -> 'b option
 
+  (** Keep the rows whose keys occur according to the destination experiment,
+      preserving order and representatives. Validate there without a solver.
+      Success is guaranteed for a restriction with unchanged instruments.
+      On other populations success certifies only the resulting table there. *)
+  val restrict : ('h, 'a, 'b) Recovery.experiment -> ('a, 'b) t ->
+    (('a, 'b) t, ('h, 'a, 'b) Recovery.error) result
+
   type ('h, 'a, 'b, 'c) composition_error =
     | Missing_middle of 'b
     | Invalid_result of ('h, 'a, 'c) Recovery.error
@@ -76,4 +83,12 @@ module Decoder : sig
       attempted composition and does not disprove refinement. *)
   val compose : ('h, 'a, 'c) Recovery.experiment -> ('a, 'b) t -> ('b, 'c) t ->
     (('a, 'c) t, ('h, 'a, 'b, 'c) composition_error) result
+
+  (** [pair destination ab ac] keeps AB keys in order and pairs each reply
+      with the AC lookup at that key. [Missing_middle x] identifies an AB
+      key absent under AC's comparison. Validate against A to (B,C) without
+      a solver. Success is guaranteed on the same population with the same
+      instruments and comparisons accepting all proposed representatives. *)
+  val pair : ('h, 'a, 'b * 'c) Recovery.experiment -> ('a, 'b) t -> ('a, 'c) t ->
+    (('a, 'b * 'c) t, ('h, 'a, 'a, 'b * 'c) composition_error) result
 end

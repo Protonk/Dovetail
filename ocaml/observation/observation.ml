@@ -74,15 +74,33 @@ module Decoder = struct
     | Missing_middle of 'b
     | Invalid_result of ('h, 'a, 'c) Recovery.error
 
-  let compose ac ab bc =
-    let rec join acc = function
+  let restrict e d =
+    let observed (key, _) =
+      List.exists (fun h -> e.Recovery.equal_record (e.observe h) key) e.histories
+    in
+    validate e (List.filter observed (rows d))
+
+  let join destination first combine =
+    let rec visit acc = function
       | [] ->
           Result.map_error (fun error -> Invalid_result error)
-            (validate ac (List.rev acc))
+            (validate destination (List.rev acc))
       | (x, y) :: rest ->
-          match lookup bc y with
-          | None -> Error (Missing_middle y)
-          | Some z -> join ((x, z) :: acc) rest
+          match combine x y with
+          | Error _ as failure -> failure
+          | Ok z -> visit ((x, z) :: acc) rest
     in
-    join [] (rows ab)
+    visit [] (rows first)
+
+  let compose ac ab bc =
+    join ac ab (fun _ y ->
+      match lookup bc y with
+      | None -> Error (Missing_middle y)
+      | Some z -> Ok z)
+
+  let pair destination ab ac =
+    join destination ab (fun x y ->
+      match lookup ac x with
+      | None -> Error (Missing_middle x)
+      | Some z -> Ok (y, z))
 end

@@ -34,6 +34,41 @@ let comparisons () =
   let none = table empty [] in
   require (Decoder.rows (ok (Decoder.compose empty none none)) = []) "empty join"
 
+let transport () =
+  let file = all [0;1] in
+  let exact = experiment file int int and coarse = experiment file mod2 int in
+  let source = table exact [1,1; 0,0] and aliases = table coarse [2,0; 3,1] in
+  let joined = ok (Decoder.compose coarse source source) in
+  require (Decoder.lookup joined 2 = Some 0) "destination comparison";
+  let small = ok (restrict exact [0]) and large = experiment (all [0;1;2]) int int in
+  (match Decoder.compose small source source with
+   | Error (Decoder.Invalid_result (Recovery.Unobserved_record 1)) -> ()
+   | _ -> failwith "extra joined key");
+  (match Decoder.compose large source source with
+   | Error (Decoder.Invalid_result (Recovery.Uncovered_history 2)) -> ()
+   | _ -> failwith "missing joined key");
+  require (Decoder.rows (ok (Decoder.restrict (ok (restrict coarse [1])) aliases)) = [3,1])
+    "retain an equivalent key";
+  require (Decoder.rows (ok (Decoder.restrict coarse source)) = [1,1; 0,0])
+    "retain order";
+  require (Decoder.restrict large source = Error (Recovery.Uncovered_history 2))
+    "enlarged domain";
+  let joint = experiment file mod2 (pair int int) in
+  let paired = ok (Decoder.pair joint source aliases) in
+  require (Decoder.rows paired = [1,(1,1); 0,(0,0)] &&
+           Decoder.lookup paired 3 = Some (1,1)) "pair by equivalent key";
+  (match Decoder.pair joint aliases source with
+   | Error (Decoder.Missing_middle 2) -> ()
+   | _ -> failwith "missing shared key");
+  let reversed = { int with read = (fun h -> 1 - h) } in
+  (match Decoder.pair (experiment file int (pair int reversed)) source source with
+   | Error (Decoder.Invalid_result (Recovery.Wrong_target _)) -> ()
+   | _ -> failwith "wrong paired target");
+  let empty = experiment (all []) int int in
+  let none = ok (Decoder.restrict empty source) in
+  require (Decoder.rows (ok (Decoder.pair (experiment (all []) int (pair int int)) none none)) = [])
+    "empty restriction and pair"
+
 let populations () =
   let e = experiment (all [0;1;2]) mod2 int in
   let small = ok (restrict e [0;1]) and singleton = ok (restrict e [0;0]) in
@@ -107,6 +142,14 @@ let algebra solver =
       each (fun c ->
         require (mutual (pair (pair a b) c) (pair a (pair b c))) "associativity";
         require (holds c (pair a b) = (holds c a && holds c b)) "joint sufficiency";
+        (match solve a b, solve a c with
+         | Some ab, Some ac ->
+             let joint = experiment p a (pair b c) in
+             let paired = ok (Decoder.pair joint ab ac) in
+             let sub = ok (restrict joint [2;0;2]) in
+             let trimmed = ok (Decoder.restrict sub paired) in
+             require (accepted sub (Decoder (Decoder.rows trimmed))) "restricted pairing"
+         | _ -> ());
         match solve a b, solve b c with
         | Some ab, Some bc ->
             let ac = experiment p a c in
@@ -115,5 +158,5 @@ let algebra solver =
         | _ -> ())))
 
 let () =
-  comparisons (); populations (); laws ();
+  comparisons (); transport (); populations (); laws ();
   List.iter algebra Solvers.all
