@@ -1,5 +1,39 @@
 open Contract
 
+type ('r, 't) row = { key : 'r; reply : 't; mutable used : bool }
+
+let check_decoder experiment entries =
+  (* Marks belong to this check alone. A hit proves the row occurs, but
+     another history with the same record still needs its own target check. *)
+  let check_rows rows =
+    let rec visit = function
+      | [] ->
+          (match List.find_opt (fun row -> not row.used) rows with
+           | None -> Ok ()
+           | Some row -> Error (Unobserved_record row.key))
+      | h :: rest -> search h (experiment.observe h) rest rows
+    and search h record rest = function
+      | [] -> Error (Uncovered_history h)
+      | row :: later ->
+          if not (experiment.equal_record record row.key)
+          then search h record rest later
+          else if not (experiment.equal_target (experiment.target h) row.reply)
+          then Error (Wrong_target (h, row.reply))
+          else (row.used <- true; visit rest)
+    in
+    visit experiment.histories
+  in
+  (* Compare each pair of keys once. Restoring the proposed order lets
+     clients put frequent records first. No history list is copied. *)
+  let rec prepare reversed = function
+    | [] -> check_rows (List.rev reversed)
+    | (key, reply) :: rest ->
+        if List.exists (fun (other, _) -> experiment.equal_record key other) rest
+        then Error (Duplicate_record key)
+        else prepare ({ key; reply; used = false } :: reversed) rest
+  in
+  prepare [] entries
+
 let check experiment = function
   | Conflict (left, right) ->
       (* A proposed witness can be another representative of a history.
@@ -16,31 +50,4 @@ let check experiment = function
            else if experiment.equal_target (experiment.target h) (experiment.target k)
            then Error (Equal_targets (h, k))
            else Ok ())
-  | Decoder entries ->
-      let observations =
-        List.map (fun h -> h, experiment.observe h) experiment.histories
-      in
-      (* Check both directions of coverage. Even after finding an entry for
-         one history, later histories in its class can contradict the reply. *)
-      let rec check_histories = function
-        | [] -> Ok ()
-        | (h, record) :: rest ->
-            let matches (key, _) = experiment.equal_record record key in
-            (match List.find_opt matches entries with
-             | None -> Error (Uncovered_history h)
-             | Some (_, reply) ->
-                 if experiment.equal_target (experiment.target h) reply
-                 then check_histories rest
-                 else Error (Wrong_target (h, reply)))
-      in
-      let rec check_entries = function
-        | [] -> check_histories observations
-        | (key, _) :: rest ->
-            let same = experiment.equal_record key in
-            if List.exists (fun (other, _) -> same other) rest
-            then Error (Duplicate_record key)
-            else if List.exists (fun (_, record) -> same record) observations
-            then check_entries rest
-            else Error (Unobserved_record key)
-      in
-      check_entries entries
+  | Decoder entries -> check_decoder experiment entries

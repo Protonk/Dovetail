@@ -96,3 +96,35 @@ let () =
     (Uncovered_history (start 53));
   reject "correct for the first history in each class only" three (Decoder [yes; no])
     (Wrong_target (start 1, position 0))
+
+(* All proposals below are valid. Repeated zeros put every other class late
+   in the history list. Scanning that list separately for each key exceeds
+   even the general comparison budget when the common key comes last. *)
+let () =
+  let m = 8 in
+  let keys = List.init m Fun.id in
+  let histories = List.init 512 (fun _ -> 0) @ keys in
+  let rows = List.map (fun key -> key, key) keys in
+  let n = List.length histories in
+  let measure name entries expected =
+    let observations = ref 0 and targets = ref 0 in
+    let records = ref 0 and replies = ref 0 in
+    let e = {
+      histories;
+      observe = (fun h -> incr observations; h);
+      target = (fun h -> incr targets; h);
+      equal_history = Int.equal;
+      equal_record = (fun x y -> incr records; Int.equal x y);
+      equal_target = (fun x y -> incr replies; Int.equal x y);
+    } in
+    accept name e (Decoder entries);
+    if !observations <> n || !targets <> n || !replies <> n
+    then failwith (name ^ ": expected one measurement and one target check per history");
+    if !records <> expected then
+      failwith (Printf.sprintf "%s: %d record comparisons, expected %d" name !records expected)
+  in
+  let pairs = m * (m - 1) / 2 in
+  measure "common key last" (List.rev rows) (pairs + (n - m) * m + m + pairs);
+  (* With the common key first, each extra zero costs one comparison.
+     The final pass through all m keys costs 1 + ... + m. *)
+  measure "common key first" rows (pairs + n + pairs)
