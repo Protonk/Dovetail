@@ -4,13 +4,29 @@
     by each history and the target to recover. An observation suffices iff
     every two listed histories with equal records have equal targets.
 
+    A client can take its solver as an argument.
+    {[
+      let run (module S : RECOVERY) e =
+        let evidence = S.recover e in
+        match check e evidence with
+        | Ok () -> Ok evidence
+        | Error defect -> Error defect
+      (* run (module Reference) e or run (module Extracted) e *)
+    ]}
+
     The types distinguish the three roles and the two forms of evidence.
     The caller supplies terminating, deterministic functions and equivalence
     relations. Histories, records, targets and comparisons must remain stable
     throughout construction, checking and use. Equal histories must give
     equal records and equal targets. The list may be empty or contain repeats.
     The guarantee concerns this list. Only the caller can justify that it
-    covers an intended population. *)
+    covers an intended population.
+
+    [observe] and [target] need only accept listed histories. Comparisons
+    must also handle representatives offered as evidence or lookup keys.
+    A solver need not call [equal_history] at all. A checker uses it to
+    recognize witnesses in the list. Callbacks may be called more than
+    once and in any order. Exceptions propagate to the caller. *)
 
 type ('h, 'r, 't) experiment = {
   histories : 'h list;
@@ -24,9 +40,13 @@ type ('h, 'r, 't) experiment = {
 (** Equality in every clause means the corresponding supplied comparison.
     A decoder contains exactly one entry per observed record class, in any
     order. Every history in that class must have the indicated target.
+    The row count is the number of record classes. Distinct classes may
+    give the same target. Representatives need only be equivalent.
     There are no extra entries. The empty experiment has the empty decoder.
     A conflict gives two histories in the list with equal records and
-    unequal targets. Either order and any valid pair are acceptable. *)
+    unequal targets. Either order and any valid pair are acceptable.
+    Compare answers by checking both and comparing their constructors.
+    Never use OCaml structural equality on the evidence. *)
 type ('h, 'r, 't) answer =
   | Decoder of ('r * 't) list
   | Conflict of 'h * 'h
@@ -62,6 +82,7 @@ val lookup : ('h, 'r, 't) experiment -> ('r * 't) list -> 'r -> 't option
 (** Independently written implementations of the same signature.
     [Extracted] adapts a Rocq construction proved for equivalence relations.
     The proof concerns the construction before extraction. The OCaml
-    compiler, adapter, callbacks, resource limits and checker lie outside it. *)
+    compiler, adapter, callbacks, resource limits and checker lie outside it.
+    No check runs implicitly. Use [check] on the original experiment. *)
 module Reference : RECOVERY
 module Extracted : RECOVERY

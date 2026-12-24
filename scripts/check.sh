@@ -10,6 +10,7 @@ if sys.version_info < (3, 9) or not __debug__:
     sys.exit("requires Python 3.9+ with assertions")
 PY
 ./scripts/connections
+./scripts/check-recovery
 lake env python3 -B scripts/lean_audit.py
 python3 -B experiments/near_bridge.py
 audit=$(mktemp -d)

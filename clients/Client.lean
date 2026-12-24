@@ -32,6 +32,7 @@ import Client.LocalCosets
 import Client.ResidualChord
 import Client.UsingLocalSigns
 import Client.UsingJointImage
+import Client.Recovery
 import Client.VanishingTests
 import Client.Continuation
 import Client.Exchange

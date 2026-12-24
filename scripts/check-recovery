@@ -1,0 +1,64 @@
+#!/usr/bin/env python3
+"""Replay the extraction and try the installed public library in isolation."""
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[1]
+LIBRARY = ROOT / "ocaml"
+
+
+def run(cwd, *args, **options):
+    return subprocess.run(args, cwd=cwd, check=True, **options)
+
+
+def extraction(work):
+    flags = ("-q", "-Q", "Dovetail", "Dovetail")
+    (work / "Dovetail").mkdir()
+    for name in ("RecordReader", "Replay", "Recovery"):
+        source = Path("Dovetail") / (name + ".v")
+        shutil.copyfile(ROOT / source, work / source)
+        run(work, "rocq", "compile", *flags, source)
+    run(work, "rocq", "check", "-silent", "-Q", "Dovetail", "Dovetail",
+        "Dovetail.Recovery")
+    shutil.copyfile(LIBRARY / "extract/Extract.v", work / "Extract.v")
+    run(work, "rocq", "compile", *flags, "-output-directory", ".", "Extract.v")
+    for name in ("recovery_core.ml", "recovery_core.mli"):
+        if (work / name).read_bytes() != (LIBRARY / "lib" / name).read_bytes():
+            raise SystemExit(f"stale extraction in ocaml/lib/{name}")
+    print("Both shipped OCaml files match fresh Rocq extraction.", flush=True)
+
+
+def standalone(work):
+    project = work / "library"
+    shutil.copytree(LIBRARY, project, ignore=shutil.ignore_patterns("_build", "extract"))
+    prefix = work / "installed"
+    run(project, "dune", "build", "@install")
+    run(project, "dune", "runtest")
+    run(project, "dune", "install", "--prefix", prefix)
+    # Build the unedited contributions as outsiders, with no private modules
+    # or Dovetail workspace on their source path.
+    client = work / "client"
+    client.mkdir()
+    for name in ("alternative.ml", "experiment.ml", "meeting.ml"):
+        shutil.copyfile(project / "interop" / name, client / name)
+    (client / "dune-project").write_text("(lang dune 3.0)\n")
+    example = (project / "README.md").read_text().split("~~~ocaml\n")[1].split("\n~~~")[0]
+    (client / "sample.ml").write_text(example)
+    (client / "dune").write_text(
+        "(executable (name meeting) (modules meeting alternative experiment)"
+        " (libraries dovetail-recovery))\n"
+        "(executable (name sample) (modules sample) (libraries dovetail-recovery))\n")
+    env = dict(os.environ, OCAMLPATH=str(prefix / "lib"))
+    run(client, "dune", "exec", "./meeting.exe", env=env)
+    run(client, "dune", "exec", "./sample.exe", env=env)
+    print("Independent client and README example ran against the temporary installation.")
+
+
+if __name__ == "__main__":
+    with tempfile.TemporaryDirectory() as tmp:
+        extraction(Path(tmp))
+    with tempfile.TemporaryDirectory() as tmp:
+        standalone(Path(tmp))

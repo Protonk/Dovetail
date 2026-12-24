@@ -2,6 +2,12 @@
 
 Use [source keys](sources/README.md). @ denotes the one-based PDF page. Replay of an external result opens a passage or exercises a consequence. It does not verify its proof. All curve claims below concern nonsingular integral models over Q.
 
+## Finite recovery in OCaml · 23 December 2026
+
+For every finite list of histories, fixed observation and target functions, and decidable equivalences on records and targets, [Rocq](Dovetail/Recovery.v) constructs a decoder exactly when equal observations imply equivalent targets on the list. Otherwise it returns two listed histories witnessing failure. With ordinary equality and complete enumeration this specializes at each date to [replay_good](Dovetail/Replay.v). [Lean](Dovetail/Recovery.lean) proves the alternative and exclusion independently. The [OCaml checker](ocaml/lib/checker.ml) also accepts representatives equivalent to actual histories, assuming the supplied history equality respects both functions.
+
+Run [the extraction and installation check](scripts/check-recovery) and `./scripts/check.sh`. The [first submissions and counterexamples](reports/ocaml/README.md) include the two clock periods, a client using unordered photographs, an exhaustive finite graph comparison and two simultaneous local successes under a nontransitive comparison. Proofs concern the stated mathematics and the Rocq construction. Extraction, compilation, adaptation, executable checking, the lawfulness of callbacks and coverage of an intended population remain separate obligations.
+
 ## What evidence survived the replay? · 23 December 2026
 
 | Status | Inputs and conclusion | Controls and limits |
