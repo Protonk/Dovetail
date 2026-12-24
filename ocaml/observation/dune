@@ -1,0 +1,4 @@
+(library
+ (name observation)
+ (public_name dovetail-recovery.observation)
+ (libraries dovetail-recovery))

@@ -1,0 +1,88 @@
+type 'h population = { members : 'h list; same : 'h -> 'h -> bool }
+type ('h, 'a) t = { read : 'h -> 'a; equal : 'a -> 'a -> bool }
+
+let experiment p a b = {
+  Recovery.histories = p.members;
+  equal_history = p.same;
+  observe = a.read;
+  equal_record = a.equal;
+  target = b.read;
+  equal_target = b.equal;
+}
+
+let refines (module Solver : Recovery.RECOVERY) p a b =
+  Solver.recover (experiment p a b)
+
+let equivalent solver p a b =
+  let forward = refines solver p a b in
+  let backward = refines solver p b a in
+  forward, backward
+
+let pair a b = {
+  read = (fun h -> a.read h, b.read h);
+  equal = (fun (x, y) (u, v) -> a.equal x u && b.equal y v);
+}
+
+let restrict (e : (_, _, _) Recovery.experiment) requests =
+  let rec select members = function
+    | [] -> Ok { e with histories = List.rev members }
+    | x :: rest ->
+        match List.find_opt (e.equal_history x) e.histories with
+        | None -> Error x
+        | Some h -> select (h :: members) rest
+  in
+  select [] requests
+
+let forget a ~map ~equal = { read = (fun h -> map (a.read h)); equal }
+
+type 'a violation =
+  | Not_reflexive of 'a
+  | Not_symmetric of 'a * 'a
+  | Not_transitive of 'a * 'a * 'a
+
+let check_equivalence equal sample =
+  let rec all test = function
+    | [] -> Ok ()
+    | x :: rest ->
+        match test x with
+        | Ok () -> all test rest
+        | Error _ as failure -> failure
+  in
+  let ( let* ) = Result.bind in
+  let* () = all (fun x ->
+    if equal x x then Ok () else Error (Not_reflexive x)) sample in
+  let* () = all (fun x -> all (fun y ->
+    if equal x y && not (equal y x) then Error (Not_symmetric (x, y))
+    else Ok ()) sample) sample in
+  all (fun x -> all (fun y ->
+    if not (equal x y) then Ok ()
+    else all (fun z ->
+      if equal y z && not (equal x z) then Error (Not_transitive (x, y, z))
+      else Ok ()) sample) sample) sample
+
+module Decoder = struct
+  type ('a, 'b) t = { rows : ('a * 'b) list; decode : 'a -> 'b option }
+
+  let validate e rows =
+    Result.map (fun () -> { rows; decode = Recovery.lookup e rows })
+      (Recovery.check e (Recovery.Decoder rows))
+
+  let rows d = d.rows
+  let lookup d = d.decode
+
+  type ('h, 'a, 'b, 'c) composition_error =
+    | Missing_middle of 'b
+    | Invalid_result of ('h, 'a, 'c) Recovery.error
+
+  let compose ac ab bc =
+    let rec join acc = function
+      | [] ->
+          Result.map_error (fun error -> Invalid_result error)
+            (validate ac (List.rev acc))
+      | (x, y) :: rest ->
+          match lookup bc y with
+          | None -> Error (Missing_middle y)
+          | Some z -> join ((x, z) :: acc) rest
+    in
+    join [] (rows ab)
+end
