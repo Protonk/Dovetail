@@ -185,3 +185,18 @@ function on records, you can check smaller experiments if equivalent
 records always land in the same part. Every conflicting pair then occurs
 in one part. If every part decodes, concatenate their tables. Splitting one
 class across parts can hide a conflict.
+
+## Verification from the repository root
+
+Run `./scripts/check-recovery` offline in a plain copy with Rocq 9.3.0,
+OCaml and Dune. It checks extraction and installation, including an external
+client using a validated decoder and a second client that must fail to
+compile when it tries to build the private record directly. This probe
+targets the current field names.
+
+For an OCaml release run `./scripts/check-recovery-release` or give it
+a trusted commit as its argument. It exports that commit (default `HEAD`) to a
+fresh directory and executes that revision’s own installation check there. This
+excludes working-tree additions such as a local solver missing from the
+commit. The release command needs Git. The repository-wide
+`./scripts/check.sh` also checks work outside the OCaml package.
