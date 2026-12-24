@@ -1,0 +1,12 @@
+Alternative
+Width 2 recovers 3 necklaces up to reflection.
+Width 3 cannot distinguish AABABB and AABBAB.
+Width 4 recovers 4 necklaces up to rotation.
+Reference
+Width 2 recovers 3 necklaces up to reflection.
+Width 3 cannot distinguish AABABB and AABBAB.
+Width 4 recovers 4 necklaces up to rotation.
+Extracted
+Width 2 recovers 3 necklaces up to reflection.
+Width 3 cannot distinguish AABBAB and AABABB.
+Width 4 recovers 4 necklaces up to rotation.

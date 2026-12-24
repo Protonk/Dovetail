@@ -1,0 +1,3 @@
+(tests
+ (names defects exhaustive)
+ (libraries dovetail-recovery contributions))

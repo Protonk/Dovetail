@@ -1,0 +1,33 @@
+First reading of recovery.mli, before compiling
+
+I take recover to decide whether the observed record determines the target on
+the listed histories. I can scan the list once, keeping the first history,
+record and target for each class encountered. When a record matches, its
+target must agree with that representative's target. If it disagrees I can
+return those two actual histories immediately. Otherwise, after the scan,
+dropping the histories leaves exactly the required decoder. Transitivity of
+the supplied comparisons justifies using one representative. The empty
+input leaves an empty decoder. Repeats need no special handling.
+
+I see no ambiguity affecting the implementation. Order, choice of a valid
+conflict and comparison cost are unconstrained. I will output classes in
+order of first appearance. I need equal_record and equal_target only, since
+I construct every witness directly from the list. I assume the stated
+caller laws, with no attempt to validate them or extend coverage.
+
+After compiling
+
+I saved the first source as initial.ml, copied it to alternative.ml and
+ran ocamlc -c alternative.ml followed by ocamlc -c conform.ml. Both
+succeeded on the first attempt. conform.ml checks Alternative against
+Recovery.RECOVERY. No type errors or revisions. cmp confirmed that
+initial.ml and alternative.ml are identical.
+
+I also ran three examples locally in the OCaml 5.5.2 toplevel with
+alternative.cmo. Histories were integer pairs with componentwise equality.
+The record and target were functions of unit returning the first integer
+modulo 2 and the second modulo 3 respectively, compared by their results.
+The empty list gave Decoder []. The list [(1,2); (1,2); (3,5); (2,7)] gave
+two entries evaluating to [(1,2); (0,1)]. The list [(1,2); (2,7); (3,4)]
+gave Conflict ((1,2), (3,4)). All three checks passed. These examples
+test my chosen ordering only for this implementation.

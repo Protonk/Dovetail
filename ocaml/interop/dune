@@ -1,0 +1,14 @@
+(library
+ (name contributions)
+ (wrapped false)
+ (modules alternative experiment)
+ (libraries dovetail-recovery))
+
+(executable
+ (name meeting)
+ (modules meeting)
+ (libraries dovetail-recovery contributions))
+
+(rule
+ (alias runtest)
+ (action (run %{exe:meeting.exe})))

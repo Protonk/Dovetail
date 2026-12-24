@@ -1,0 +1,49 @@
+Sol's first reading, before writing or compiling the client
+
+Recovery asks whether a target is constant on each class of observations
+of the supplied histories. I provide the list, functions and all three
+equalities. The solver supplies a complete table with one row per observed
+class or a single pair witnessing ambiguity. I must allow any representatives
+equal by my comparisons, any row order and any valid pair. I can pass a
+first-class module of type RECOVERY to run. I plan to use check on the answer
+before trying lookup. Neither check nor the solver certifies my domain or
+comparison laws.
+
+My experiment is a microscope looking clockwise through a fixed-width window
+at a necklace of three amber beads A and three blue beads B. It takes one
+picture from every bead and loses the order of the pictures. Multiplicities
+and the order within a picture survive. Histories are all 20 strings with
+that inventory, with a marked start. Targets forget the start. I will vary
+whether the target treats a mirror image as the same necklace.
+
+Predictions, before typechecking
+
+The four rotation classes have representatives AAABBB, AABABB, AABBAB and
+ABABAB. The number of runs of A separates the first, middle two and last.
+For two A-runs and two B-runs, each color splits into a single and a double.
+Starting at the double A leaves exactly two choices for the next B-run.
+Reflection swaps these choices. This accounts for every class.
+
+Pairs suffice up to reflection (three decoder rows) since the number of AB
+pictures counts A-runs. Even triples fail for rotations alone. The two
+middle words have the very same six triples AAB ABA BAB ABB BBA BAA. The
+AABABB class has AABA as a four-bead picture, unlike AABBAB. Four-bead
+pictures still determine all pairs by taking prefixes. Thus width four
+suffices up to rotation (four rows). I expect lookup to handle a reordered
+deck and to return None for the empty deck.
+
+My only interface doubt is the caller's preferred invocation. I will expose
+run (module Solver : RECOVERY), with no solver chosen at module load.
+
+First attempt and typecheck
+
+I saved initial.ml, copied it to experiment.ml and ran ocamlc -c experiment.ml.
+This passed on the first attempt without diagnostics. cmp confirmed identical
+sources. ocamlc -i experiment.ml reports
+  val run : (module Recovery.RECOVERY) -> unit
+There were no type errors or revisions. I did not link or run a solver.
+The predictions above are deductions, not measured output. Pass a solver
+as in Experiment.run (module Recovery.Extracted). The client checks each
+answer, exercises lookup on reordered and absent decks for each decoder,
+and prints the row counts or the actual conflicting pair. The helper
+microscope assumes nonnegative widths, and strings takes nonnegative counts.

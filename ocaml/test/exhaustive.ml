@@ -1,0 +1,112 @@
+(* For small finite inputs build the mathematical relation explicitly.
+   Quantify over all pairs, independently of each solver and the checker. *)
+open Recovery
+
+let solvers : (module RECOVERY) list =
+  [(module Reference); (module Extracted); (module Alternative)]
+
+let require condition msg = if not condition then failwith msg
+
+let cross xs ys =
+  List.concat_map (fun x -> List.map (fun y -> x, y) ys) xs
+
+let rec words alphabet n use =
+  if n = 0 then use []
+  else words alphabet (n - 1) (fun tail ->
+    List.iter (fun head -> use (head :: tail)) alphabet)
+
+let enumeration () =
+  let files = ref 0 and proposals = ref 0 in
+  let labels = [0; 1; 2] in
+  let entries = cross labels labels in
+  let inspect rows =
+    incr files;
+    let e = {
+      histories = rows; observe = fst; target = snd;
+      equal_history = (fun (r, a) (s, b) -> r = s && a = b);
+      equal_record = Int.equal; equal_target = Int.equal
+    } in
+    let conflicts =
+      List.filter (fun ((r,a), (s,b)) -> r = s && a <> b) (cross rows rows) in
+    let possible = conflicts = [] in
+    (* Here all values are integers. The graph is just the set of distinct
+       (key, answer) pairs. A table cannot repeat even an identical entry. *)
+    let graph = List.sort_uniq Stdlib.compare rows in
+    let valid = function
+      | Conflict (x,y) -> List.mem (x,y) conflicts
+      | Decoder table -> possible && List.sort Stdlib.compare table = graph
+    in
+    List.iter (fun (module S : RECOVERY) ->
+      let result = S.recover e in
+      require (valid result) "answer differs from graph";
+      require (Result.is_ok (check e result)) "checker rejected solver";
+      match result with
+      | Conflict _ -> ()
+      | Decoder table ->
+          List.iter (fun r ->
+            require (lookup e table r = List.assoc_opt r graph) "lookup differs from graph")
+            (3 :: labels)) solvers;
+    if List.length rows <= 3 then begin
+      let inspect_answer answer =
+        incr proposals;
+        require (Result.is_ok (check e answer) = valid answer) "checker disagrees with graph"
+      in
+      for n = 0 to 3 do
+        words entries n (fun table -> inspect_answer (Decoder table))
+      done;
+      List.iter (fun (x,y) -> inspect_answer (Conflict (x,y))) (cross entries entries)
+    end
+  in
+  for n = 0 to 5 do words entries n inspect done;
+  require (!files = 66430 && !proposals = 738820) "incomplete enumeration";
+  Printf.printf "Three solvers on %d lists, checker on %d proposals.\n" !files !proposals
+
+(* Deliberately opaque histories. The comparison laws ignore the extra
+   bit in each record and target. Functional values cannot be compared
+   by structural equality. *)
+let opaque () =
+  let wrap n () = n in
+  let equal n x y = x () mod n = y () mod n in
+  let run histories target classes =
+    let e = {
+      histories = List.map wrap histories;
+      observe = (fun h -> wrap (h () mod 4));
+      target = (fun h -> wrap (target (h ())));
+      equal_history = equal 8; equal_record = equal 2; equal_target = equal 2
+    } in
+    List.iter (fun (module S : RECOVERY) ->
+      let result = S.recover e in
+      require (Result.is_ok (check e result)) "bad opaque evidence";
+      match result, classes with
+      | Conflict _, None -> ()
+      | Decoder t, Some n when List.length t = n ->
+          List.iter (fun h ->
+            match lookup e t (wrap (h () + 2)) with
+            | Some answer when e.equal_target answer (e.target h) -> ()
+            | _ -> failwith "opaque lookup failed") e.histories
+      | _ -> failwith "opaque verdict") solvers
+  in
+  run [] Fun.id (Some 0);
+  run [0; 2; 8; 2] (fun _ -> 5) (Some 1);
+  run [0; 2; 1; 3; 8] Fun.id (Some 2);
+  run [0; 2; 1; 3; 8] (fun h -> h / 2) None
+
+let constant () =
+  let e = {
+    histories = [1; 1; 2]; observe = (fun _ -> ()); target = Fun.id;
+    equal_history = Int.equal; equal_record = Unit.equal; equal_target = Int.equal
+  } in
+  List.iter (fun (module S : RECOVERY) ->
+    let expect x n =
+      let out = S.recover x in
+      require (Result.is_ok (check x out)) "bad constant evidence";
+      match out, n with
+      | Decoder table, Some k when List.length table = k -> ()
+      | Conflict _, None -> ()
+      | _ -> failwith "constant verdict"
+    in
+    expect e None;
+    expect { e with histories = [1; 1] } (Some 1);
+    expect { e with target = (fun _ -> 0) } (Some 1)) solvers
+
+let () = enumeration (); opaque (); constant ()
