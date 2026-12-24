@@ -99,7 +99,9 @@ R(h)=R(k)\quad\Longrightarrow\quad T(h)=T(k)
 $$
 Indeed, any rule must return the same answer on identical records. Conversely, for each record that occurs, take the common value of $T$ over the histories giving that record. The implication makes this value unique. The rule is defined on every record that can be presented.
 
-There is an algorithm when we have a complete finite list of histories, can compute both entries for each history and can decide equality of records. Search the list for the first matching record and return the corresponding observation. Prior proof of agreement permits us to stop at the first match. Otherwise the answer may depend on the order of the list. If equality of observations is also decidable, compare each further match with the first. Two different values prove ambiguity. Exhaustion with one value certifies it, and exhaustion without a match establishes that the record is impossible. An effective enumeration of an infinite list still works on a promised possible record. On an impossible input that search may run forever.
+Suppose we can enumerate the histories, compute both entries and decide equality of records. With agreement already proved, take the observation from the first matching history. Even an infinite enumeration suffices if the record is promised to occur. On an impossible input the search may run forever.
+
+Without prior agreement the first answer may depend on the order of the list. If equality of observations is also decidable, compare each further match with the first. Two different values prove ambiguity. A complete finite list lets us finish the test. Exhaustion with one value certifies it. Exhaustion without a match establishes that the record is impossible.
 
 For a particular record we only need agreement among the histories giving that record. For instance, if we keep the service date for one start and ask for the boundary convention, a start outside the 24 exceptional positions gives no information. The date for 15 suffices.
 

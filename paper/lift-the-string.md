@@ -1231,9 +1231,11 @@ At $(9,12)$ [this test](https://github.com/Protonk/Dovetail/blob/main/experiment
 
 ## The fifth appointment
 
-Now take the sixteen places and 4096 strips of p.31. Keep the nine units on the paper. The maker has to put the pin at the nearest even strip $q$ to $64u$, ties earlier. Thus $q-1<64u\le q+1$. Try the rounding alone at $m=128,j=1$. The pin goes to zero. The price comparison below works even if I allow either pin at a tie.
+Now take the sixteen places and 4096 strips of p.31. Keep the nine units on the paper. The maker has to put the pin at the nearest even strip $q$ to $64u$, ties earlier. Thus $q-1<64u\le q+1$.
 
 I shall buy the following [calculation from the maker](https://github.com/Protonk/Dovetail/blob/main/reports/exact-cuts/README.md). She has three possible sheets. On day $m$ she interpolates at $i/m$, $-m\le i\le m$, in degree at most $2m$ and reads at $1-1/(2m)$. She wants the largest charge in magnitude. Add the weights in opposite pairs outwards from the centre and multiply each running sum by the drop to the next radius, including the probe with weight $-1$. Number the gaps from zero. At any winning gap $j$ she reads $u=2j^2/m$, numbering the cut at the probe $m$.
+
+Try the rounding alone at $m=128,j=1$. Here $64u=1$, so the pin goes to zero. The price comparison below works even if I allow either pin at a tie.
 
 | Sheet | Destination | All readings from day five |
 |---|---:|---:|
