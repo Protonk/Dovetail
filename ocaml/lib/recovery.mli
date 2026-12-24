@@ -65,12 +65,12 @@ end
 (** A failed check returns a counterexample to one of the evidence clauses.
     More than one clause can fail. No priority among errors is required. *)
 type ('h, 'r, 't) error =
-  | Missing_history of 'h
-  | Different_records of 'h * 'h
-  | Equal_targets of 'h * 'h
-  | Duplicate_record of 'r
-  | Unobserved_record of 'r
-  | Uncovered_history of 'h
+  | Missing_history of 'h  (** Submitted witness without a listed match. *)
+  | Different_records of 'h * 'h  (** Resolved, listed histories. *)
+  | Equal_targets of 'h * 'h  (** Resolved, listed histories. *)
+  | Duplicate_record of 'r  (** Proposed key with an equivalent second entry. *)
+  | Unobserved_record of 'r  (** Proposed key outside the observed classes. *)
+  | Uncovered_history of 'h  (** Listed history without a matching row. *)
   | Wrong_target of 'h * 't  (** Listed history and proposed target. *)
 
 (** Check the proposed evidence directly against the experiment. Membership

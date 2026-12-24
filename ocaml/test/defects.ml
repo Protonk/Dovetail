@@ -14,6 +14,18 @@ let same_start h k = Int.equal (coordinate h) (coordinate k)
 let same_visit (Visit f) (Visit g) = Int.equal (f () mod 2) (g () mod 2)
 let same_position (Position f) (Position g) = Int.equal (f () mod 55) (g () mod 55)
 
+(* Compare raw coordinates here. Equivalence alone would let a submitted
+   alias masquerade as a listed member in a callback or a diagnostic. *)
+let listed e (Start f) =
+  List.exists (fun (Start g) -> Int.equal (f ()) (g ())) e.histories
+
+let guarded e =
+  let measure fn h =
+    if not (listed e h) then failwith "measured an unlisted representative";
+    fn h
+  in
+  { e with observe = measure e.observe; target = measure e.target }
+
 (* All diagnostics below have a unique failing clause. For conflicts either
    ordering of the witnesses suffices. *)
 let same_pair h k x y =
@@ -37,31 +49,34 @@ let accept name experiment evidence =
   | Error _ -> failwith (name ^ ": rejected valid evidence")
 
 let reject name experiment evidence expected =
-  match check experiment evidence with
-  | Error actual when same_error expected actual -> ()
+  let member = listed experiment in
+  let origin = function
+    | Different_records (h,k) | Equal_targets (h,k) -> member h && member k
+    | Uncovered_history h | Wrong_target (h,_) -> member h
+    | Missing_history h -> not (member h)
+    | Duplicate_record _ | Unobserved_record _ -> true
+  in
+  match check (guarded experiment) evidence with
+  | Error actual when same_error expected actual && origin actual -> ()
   | Error _ -> failwith (name ^ ": incorrect counterexample")
   | Ok () -> failwith (name ^ ": accepted invalid evidence")
 
 let () =
   let starts = [0; 1; 53; 54; 0] in
-  let unlisted = ref false in
-  let measured (Start f as h) =
-    if not (List.exists (Int.equal (f ())) starts) then unlisted := true;
-    coordinate h
-  in
   let original = {
     histories = List.map start starts;
-    observe = (fun h -> visit (if Int.compare (measured h) 53 < 0 then 0 else 1));
-    target = (fun h -> position (measured h));
+    observe = (fun h -> visit (if coordinate h < 53 then 0 else 1));
+    target = (fun h -> position (coordinate h));
     equal_history = same_start;
     equal_record = same_visit;
     equal_target = same_position;
   } in
   let smaller = { original with
-    target = (fun h -> position (if Int.compare (measured h) 53 < 0 then 0 else 53))
+    target = (fun h -> position (if coordinate h < 53 then 0 else 53))
   } in
   let no = visit 0, position 0 and yes = visit 1, position 53 in
   let conflict x y = Conflict (start x, start y) in
+  let accept name e = accept name (guarded e) in
   accept "two rejected starts" original (conflict 0 1);
   accept "reversed accepted starts" original (conflict 54 53);
   accept "other representatives of both starts" original (conflict 55 56);
@@ -73,7 +88,6 @@ let () =
     (Equal_targets (start 0, start 0));
   reject "two starts with the same smaller answer" smaller (conflict 53 54)
     (Equal_targets (start 53, start 54));
-  if !unlisted then failwith "measured a witness outside the supplied list";
 
   let empty = { smaller with histories = [] } in
   accept "no starts" empty (Decoder []);
@@ -123,8 +137,22 @@ let () =
     if !records <> expected then
       failwith (Printf.sprintf "%s: %d record comparisons, expected %d" name !records expected)
   in
-  let pairs = m * (m - 1) / 2 in
-  measure "common key last" (List.rev rows) (pairs + (n - m) * m + m + pairs);
+  let positions = m * (m + 1) / 2 in
+  measure "common key last" (List.rev rows) ((n - m) * m + positions);
   (* With the common key first, each extra zero costs one comparison.
      The final pass through all m keys costs 1 + ... + m. *)
-  measure "common key first" rows (pairs + n + pairs)
+  measure "common key first" rows (n - m + positions)
+
+(* One history, many surplus keys. Look for its first match, then
+   diagnose the first unused row against the single used key. *)
+let () =
+  let calls = ref 0 in
+  let e = {
+    histories = [0]; observe = Fun.id; target = Fun.id;
+    equal_history = Int.equal; equal_target = Int.equal;
+    equal_record = (fun a b -> incr calls; Int.equal a b)
+  } in
+  let entries = List.init 4096 (fun i -> i, i) in
+  match check e (Decoder entries) with
+  | Error (Unobserved_record 1) when !calls = 2 -> ()
+  | _ -> failwith "unexpected cost or diagnosis for surplus keys"

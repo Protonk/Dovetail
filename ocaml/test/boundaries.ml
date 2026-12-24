@@ -57,7 +57,7 @@ let exceptions () =
   let unreadable = { e with equal_record = stop } in
   List.iter (fun broken ->
     List.iter (fun (module S : RECOVERY) ->
-      expect (fun () -> S.recover broken)) Solvers.supplied;
+      expect (fun () -> S.recover broken)) Solvers.all;
     expect (fun () -> check broken (Decoder [(), 0])))
     [{ e with observe = stop }; { e with target = stop };
      unreadable; { e with equal_target = stop }];

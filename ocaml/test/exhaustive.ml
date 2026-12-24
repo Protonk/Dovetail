@@ -57,7 +57,9 @@ let enumeration () =
     List.iter (test ~bounded:true) Solvers.supplied;
     List.iter (test ~bounded:false) Solvers.candidates;
     if not possible then begin
-      require (not (valid (Credulous.recover e))) "graph accepted a false decoder";
+      let answer = Credulous.recover e in
+      require (not (valid answer)) "graph accepted a false decoder";
+      require (Result.is_error (check e answer)) "checker accepted a false decoder";
       incr rejected
     end;
     if n <= 3 then begin
@@ -78,6 +80,55 @@ let enumeration () =
   require (!rejected = 59796) "missed negative control";
   Printf.printf "%d solvers on %d lists, checker on %d proposals. Rejected %d false decoders.\n"
     (List.length Solvers.all) !files !proposals !rejected
+
+(* Histories use the canonical labels 0 and 1. Proposals can also use
+   2 and 3 for either coordinate. Reduce to the canonical graph, retaining
+   every proposed row so that even equivalent duplicates must fail. *)
+let quotient () =
+  let proposals = ref 0 and decoders = ref 0 and conflicts = ref 0 in
+  let labels = [0; 1] and representatives = [0; 1; 2; 3] in
+  let entries = cross representatives representatives in
+  let same x y = x mod 2 = y mod 2 in
+  let reduce (r, a) = r mod 2, a mod 2 in
+  let inspect rows =
+    let e = {
+      histories = rows; observe = fst; target = snd;
+      equal_history = (fun (r, a) (s, b) -> same r s && same a b);
+      equal_record = same; equal_target = same
+    } in
+    let check_verdict answer valid =
+      incr proposals;
+      require (Result.is_ok (check e answer) = valid) "checker disagrees with quotient"
+    in
+    let graph = List.sort_uniq Stdlib.compare rows in
+    let ambiguous r = List.mem (r, 0) graph && List.mem (r, 1) graph in
+    let possible = not (List.exists ambiguous labels) in
+    let table entries =
+      let valid = possible && List.sort Stdlib.compare (List.map reduce entries) = graph in
+      check_verdict (Decoder entries) valid;
+      if valid then begin
+        incr decoders;
+        List.iter (fun key ->
+          let reply = Option.map (fun a -> a mod 2) (lookup e entries key) in
+          require (reply = List.assoc_opt (key mod 2) graph) "lookup disagrees with quotient")
+          representatives
+      end
+    in
+    for n = 0 to 3 do words entries n table done;
+    List.iter (fun (x, y) ->
+      let r, a = reduce x and s, b = reduce y in
+      let valid = r = s && a <> b && ambiguous r in
+      check_verdict (Conflict (x, y)) valid;
+      if valid then incr conflicts) (cross entries entries)
+  in
+  for n = 0 to 3 do words (cross labels labels) n inspect done;
+  (* 85 lists, each with 1 + 16 + 256 + 4096 tables and 256 witness pairs.
+     Good lists have 0, 1 or 2 keys in 1, 12 or 32 cases, respectively.
+     The other 40 lists have one ambiguous key, each with 2*4*4 witnesses. *)
+  require (!proposals = 393125 && !decoders = 1073 && !conflicts = 1280)
+    "incomplete quotient enumeration";
+  Printf.printf "Modulo two, %d proposals yielded %d decoders and %d conflicts.\n"
+    !proposals !decoders !conflicts
 
 (* Deliberately opaque histories. The comparison laws ignore the extra
    bit in each record and target. Functional values cannot be compared
@@ -127,4 +178,4 @@ let constant () =
     expect { e with histories = [1; 1] } (Some 1);
     expect { e with target = (fun _ -> 0) } (Some 1)) Solvers.all
 
-let () = enumeration (); opaque (); constant ()
+let () = enumeration (); quotient (); opaque (); constant ()

@@ -3,36 +3,32 @@ open Contract
 type ('r, 't) row = { key : 'r; reply : 't; mutable used : bool }
 
 let check_decoder experiment entries =
-  (* Marks belong to this check alone. A hit proves the row occurs, but
-     another history with the same record still needs its own target check. *)
-  let check_rows rows =
-    let rec visit = function
-      | [] ->
-          (match List.find_opt (fun row -> not row.used) rows with
-           | None -> Ok ()
-           | Some row -> Error (Unobserved_record row.key))
-      | h :: rest -> search h (experiment.observe h) rest rows
-    and search h record rest = function
-      | [] -> Error (Uncovered_history h)
-      | row :: later ->
-          if not (experiment.equal_record record row.key)
-          then search h record rest later
-          else if not (experiment.equal_target (experiment.target h) row.reply)
-          then Error (Wrong_target (h, row.reply))
-          else (row.used <- true; visit rest)
-    in
-    visit experiment.histories
+  (* Private marks, in proposal order. Only the first row of each key
+     class can be used. Keep conversion tail-recursive on older OCaml. *)
+  let rows = List.rev_map (fun (key, reply) -> { key; reply; used = false })
+      (List.rev entries) in
+  let finish () =
+    match List.find_opt (fun row -> not row.used) rows with
+    | None -> Ok ()
+    | Some row ->
+        (* An observed key must have a used representative. It follows
+           that this row duplicates one, or its key was never observed. *)
+        let matches r = r.used && experiment.equal_record row.key r.key in
+        if List.exists matches rows then Error (Duplicate_record row.key)
+        else Error (Unobserved_record row.key)
   in
-  (* Compare each pair of keys once. Restoring the proposed order lets
-     clients put frequent records first. No history list is copied. *)
-  let rec prepare reversed = function
-    | [] -> check_rows (List.rev reversed)
-    | (key, reply) :: rest ->
-        if List.exists (fun (other, _) -> experiment.equal_record key other) rest
-        then Error (Duplicate_record key)
-        else prepare ({ key; reply; used = false } :: reversed) rest
+  let rec visit = function
+    | [] -> finish ()
+    | h :: rest ->
+        let record = experiment.observe h in
+        match List.find_opt (fun row -> experiment.equal_record record row.key) rows with
+        | None -> Error (Uncovered_history h)
+        | Some row ->
+            if experiment.equal_target (experiment.target h) row.reply
+            then (row.used <- true; visit rest)
+            else Error (Wrong_target (h, row.reply))
   in
-  prepare [] entries
+  visit experiment.histories
 
 let check experiment = function
   | Conflict (left, right) ->
