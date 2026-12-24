@@ -194,6 +194,14 @@ client using a validated decoder and a second client that must fail to
 compile when it tries to build the private record directly. This probe
 targets the current field names.
 
+In a second disposable build the check replaces Reference, Extracted and
+Alternative with distinct fatal exits. It exercises each entry point,
+then runs the same `verify` and `receive` programs with those traps live.
+Two further builds change one submitted reply and one conflict separately.
+Each must compile and fail at the corresponding evidence check. These
+controls cover those calls and proposals on the tested inputs. Other
+implementations of search could escape the traps.
+
 For an OCaml release run `./scripts/check-recovery-release` or give it
 a trusted commit as its argument. It exports that commit (default `HEAD`) to a
 fresh directory and executes that revision’s own installation check there. This

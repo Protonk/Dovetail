@@ -29,10 +29,15 @@
  (modules strips)
  (libraries dovetail-recovery.observation dovetail-recovery contributions instruments face stock))
 
+(library
+ (name strip_evidence)
+ (modules strip_evidence)
+ (libraries dovetail-recovery contributions face))
+
 (executable
  (name receive)
- (modules receive strip_evidence)
- (libraries dovetail-recovery.observation dovetail-recovery contributions optics face stock))
+ (modules receive)
+ (libraries dovetail-recovery.observation dovetail-recovery contributions optics face stock strip_evidence))
 
 (rule
  (alias runtest)

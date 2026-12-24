@@ -32,7 +32,10 @@ let check_proposals () =
   check (pair stock Face.coarse) stock_alone;
   check (pair Stock.coarse face) face_alone;
   let identify = experiment p both rotation in
-  let d = ok (Decoder.validate identify four) in
+  let d = match Decoder.validate identify four with
+    | Error (Recovery.Wrong_target _) -> failwith "wrong target in four"
+    | result -> ok result
+  in
   let inverse = List.map (fun (key, word) -> word, key) four in
   ok (Recovery.check (experiment p rotation both) (Decoder inverse));
   (* A change of convention must be caught even if all keys are present. *)
@@ -43,7 +46,9 @@ let check_proposals () =
    | _ -> failwith "accepted reversed face convention");
   ok (Recovery.check (experiment (population 3) both rotation) (Decoder three));
   let more = { p with members = p.members @ (population 5).members } in
-  ok (Recovery.check (experiment more both rotation) five);
+  (match Recovery.check (experiment more both rotation) five with
+   | Error (Recovery.Equal_targets _) -> failwith "equal targets in five"
+   | result -> ok result);
   d
 
 (* The submitted words encode two microscope tables. Deliberately

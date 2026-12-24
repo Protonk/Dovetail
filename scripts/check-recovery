@@ -111,14 +111,59 @@ def standalone(work):
     (recipient / "dune").write_text(
         "(library (name face) (modules face) (libraries dovetail-recovery.observation))\n"
         "(library (name stock) (modules stock) (libraries dovetail-recovery.observation))\n"
-        "(executable (name receive) (modules receive strip_evidence experiment optics)"
-        " (libraries dovetail-recovery dovetail-recovery.observation face stock))\n")
+        "(library (name experiment) (modules experiment) (libraries dovetail-recovery))\n"
+        "(library (name strip_evidence) (modules strip_evidence)"
+        " (libraries dovetail-recovery experiment face))\n"
+        "(executable (name receive) (modules receive optics)"
+        " (libraries dovetail-recovery dovetail-recovery.observation"
+        " experiment face stock strip_evidence))\n")
     run(recipient, "dune", "exec", "--root", ".", "./receive.exe", env=env)
 
     # Keep the two-stage recovery client independent of the new library.
     published_sample(work / "sample", project / "README.md", 2, env)
     published_sample(work / "instruments", project / "OBSERVATIONS.md", 1, env)
-    print("Installed recovery clients and observation examples passed.")
+    print("Installed recovery clients and observation examples passed.", flush=True)
+    verification_only(work / "verification")
+
+
+def verification_only(project):
+    """Repeat the recipient runs with fatal substitutes for all three solvers."""
+    shutil.copytree(LIBRARY, project, ignore=shutil.ignore_patterns("_build", "extract"))
+    exchange = project / "exchange"
+    fixtures = project / "test/verification"
+    shutil.copyfile(fixtures / "solver_probe.ml", exchange / "solver_probe.ml")
+    with (exchange / "dune").open("a") as dune:
+        dune.write("\n(executable (name solver_probe) (modules solver_probe)"
+                   " (libraries dovetail-recovery contributions))\n")
+
+    def build(name):
+        run(project, "dune", "build", "--root", ".", f"exchange/{name}.exe")
+        return project / "_build/default/exchange" / f"{name}.exe"
+
+    traps = [("Reference", "lib/reference.ml", 81),
+             ("Extracted", "lib/extracted.ml", 82),
+             ("Alternative", "interop/alternative.ml", 83)]
+    for solver, path, code in traps:
+        (project / path).write_text(
+            f'let recover _ = prerr_endline "forbidden solver: {solver}"; exit {code}\n')
+    probe = build("solver_probe")
+    for solver, _, code in traps:
+        result = subprocess.run([probe, solver], capture_output=True, text=True)
+        if result.returncode != code or result.stderr.strip() != f"forbidden solver: {solver}":
+            raise SystemExit(f"Inactive or misdirected solver trap: {solver}\n{result.stderr}")
+    run(project, build("verify"))
+    run(project, build("receive"))
+
+    # Build first. Only the recipient's specific runtime rejection counts.
+    submission = exchange / "strip_evidence.ml"
+    submitted = submission.read_text()
+    for name, reason in [("bad_row", "wrong target in four"),
+                         ("false_conflict", "equal targets in five")]:
+        submission.write_text(submitted + "\n" + (fixtures / f"{name}.ml").read_text())
+        result = subprocess.run([build("receive")], capture_output=True, text=True)
+        if result.returncode != 2 or f'Failure("{reason}")' not in result.stderr:
+            raise SystemExit(f"Expected rejection of {name}: {reason}\n{result.stderr}")
+    print("Both recipients passed with live traps. Both corruptions were rejected.")
 
 
 def published_sample(sample_dir, path, count, env):
@@ -147,6 +192,8 @@ def published_sample(sample_dir, path, count, env):
 
 
 if __name__ == "__main__":
+    # Each project owns its temporary _build, including the guarded binaries.
+    os.environ.pop("DUNE_BUILD_DIR", None)
     with tempfile.TemporaryDirectory() as tmp:
         extraction(Path(tmp))
     with tempfile.TemporaryDirectory() as tmp:
