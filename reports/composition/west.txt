@@ -1,0 +1,12 @@
+A parcel moves straight along x to a receiving rack on the west wall.
+I want to light the chute mouth where the parcel will arrive. Its projection
+gives bay y and tier z, with both numbered from zero. Mouths agree exactly
+when both numbers agree. For positioning a cart that can catch either tier
+in one bay, I need just the bay. Two cart calls agree exactly when their
+bay numbers agree. Equal mouths therefore always give equal cart calls.
+
+For the 18 distinct sites I predict six mouths, each fed by three sites,
+and three cart positions, each serving six sites. The mouth determines
+the cart position. The reverse fails for (1,2,0) and (1,2,1), which call
+the cart to bay 2 but light different tiers. Even the mouth cannot tell
+(0,2,1) from (2,2,1). Neither reading measures how far the parcel travels.

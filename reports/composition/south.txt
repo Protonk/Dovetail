@@ -1,0 +1,15 @@
+Sol's south wall
+
+I want to mark the tile where a site projects onto the south wall. The
+carriage slides horizontally to column x, then moves its marker to height
+z. The full reading is (x,z). Two readings agree exactly when both integers
+agree. For positioning the carriage before the marker moves, the operator
+only needs the column. The coarse reading keeps x by taking the first
+component. Full agreement implies column agreement for all pairs.
+
+I predict six full readings on the 18 sites, with three sites apiece, and
+three column readings with six sites apiece. Each full reading determines
+the column. The reverse fails because (1,0,0) and (1,0,1) both put the
+carriage in column 1 but require different marker heights. Neither reading
+can tell how far a site lies along y. For example, (1,0,1) and (1,2,1)
+both project to the same tile (1,1).

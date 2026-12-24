@@ -1,0 +1,30 @@
+I want to size a reader for a circular calibration strip with A and B
+patches of equal size. The strip can stop with any slot under the leading
+edge of the reader. How many consecutive whole slots must fit in the
+aperture to guarantee that both references are visible in one exposure?
+
+A reading is the least such width in slots, with at most one lap allowed.
+I print that integer in decimal. None prints as "impossible" and means
+the strip lacks at least one reference. I put the empty strip here too
+because it offers no exposure. Input strings are over A and B.
+
+On a mixed ring a longest single-letter run defeats every width up to
+its own length by starting at its first slot. Any longer exposure has
+both letters, so I add one. Scanning twice catches a run across the
+written seam. A full lap of one letter can occur only on a uniform ring.
+
+Predictions before compiling
+  ""  "A"  "BBBB"       impossible
+  "AB"  "ABABAB"        2
+  "AABABB"              3
+  "AAABBB"              4
+  "AABBAA"  "AAAABB"    5
+
+The last line is a check on the seam. The A patches at the two ends
+of AABBAA form one run. Rotation, reversal and exchanging A and B
+preserve the width. Reading equality compares widths exactly and
+groups all impossible cases. I cannot infer the circumference from
+the width, or even which reference is missing when it is impossible.
+The population comparison must only identify words with the same
+reading. The packet made it straightforward to publish a function and
+its reading comparison without choosing a population.
