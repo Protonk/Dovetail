@@ -100,54 +100,80 @@ def literal(xs):
     return "[" + "; ".join(map(str, xs)) + "]"
 
 
-def rocq_source(problem, proof):
-    """Emit a closed theorem about the actual integer table. Only render integers."""
-    check(problem, proof)
+def _client(problem, facts, claim, use, scale=False):
+    # Include the actual labels in the proposition. Never splice a name into code.
+    names = literal(literal(c.encode("utf-8")) for c in problem["columns"])
     m = literal(literal(row) for row in problem["rows"])
-    if "weights" in proof:
-        claim = "forall x, rival_vector packet x -> False"
-        use = "exclusion_sound packet " + literal(proof["weights"])
-    else:
-        v = literal(proof["vector"])
-        claim = f"rival_vector packet (map IZR {v})"
-        use = "survivor_sound packet " + v
+    modules = "Comparisons Scale" if scale else "Comparisons"
+    pre = " /\\\n  ".join([f"named_table {names} packet = true", *facts])
     return f"""From Stdlib Require Import List ZArith Reals.
-From Dovetail Require Import Comparisons.
+From Dovetail Require Import {modules}.
 Import ListNotations.
 Open Scope Z_scope.
 Definition packet : list (list Z) := {m}.
-Theorem replay : {claim}.
-Proof. apply ({use}). vm_compute. reflexivity. Qed.
+Theorem replay :
+  ({pre}) /\\
+  ({claim}).
+Proof.
+  split.
+  - vm_compute. repeat split.
+  - {use}
+Qed.
 """
+
+
+def rocq_source(problem, proof, scale=False):
+    """Bind the ordered labels, dimensions and reported sums or slack to the verdict."""
+    result = check(problem, proof)
+    facts = []
+    if scale:
+        facts.append("column_eqb (nth 1 " + literal(
+            literal(c.encode("utf-8")) for c in problem["columns"]) +
+            " []) [115;99;97;108;101] = true")
+    if "weights" in proof:
+        w = literal(proof["weights"])
+        facts.append(f"weighted_rows packet {w} = {literal(result['sum'])}")
+        claim = "forall x, rival_vector packet x -> False"
+        use = f"apply (exclusion_sound packet {w}). vm_compute. reflexivity."
+    else:
+        v = literal(proof["vector"])
+        facts += [f"length {v} = {len(problem['columns'])}%nat",
+                  f"integer_slack packet {v} = {literal(result['slack'])}"]
+        claim = f"rival_vector packet (map IZR {v})"
+        use = f"apply (survivor_sound packet {v}). vm_compute. reflexivity."
+    return _client(problem, facts, claim, use, scale)
 
 
 def scale_source(problem, proof):
     """Replay the hypothetical refinement or prove survival at every precision."""
     verdict = check_scale(problem, proof)
     if verdict["result"] == "excluded":
-        return rocq_source(problem, proof["base"])
-    m = literal(literal(row) for row in problem["rows"])
+        return rocq_source(problem, proof["base"], scale=True)
     v = literal(proof["base"]["vector"])
+    names = literal(literal(c.encode("utf-8")) for c in problem["columns"])
+    facts = [f"column_eqb (nth 1 {names} []) [115;99;97;108;101] = true",
+             f"row_width {names} {v} = true",
+             f"integer_slack packet {v} = {literal(check(problem, proof['base'])['slack'])}"]
     if verdict["result"] == "unbounded":
         y = literal(proof["direction"]["vector"])
+        lifted = literal(verdict["direction"])
+        facts += [f"row_width {names} {lifted} = true", f"0 :: {y} = {lifted}"]
         claim = "forall d, exists z, survivor (sharpen d packet) z = true"
         use = f"apply (scale_escape packet {v} {y}); vm_compute; reflexivity."
     else:
         d = verdict["if_added"][0]
         w = literal(verdict["conditional_weights"])
         ray = literal(proof["direction"]["weights"])
+        row = literal(verdict["if_added"])
+        facts += [f"row_width {names} {row} = true",
+                  f"weighted_rows packet {ray} = {literal(verdict['bound']+[0]*(len(problem['columns'])-2))}",
+                  f"weighted_rows ({row} :: packet) {w} = {literal(verdict['conditional_sum'])}"]
         claim = (f"survivor packet {v} = true /\\ "
                  f"exclusion (directions packet) {ray} = true /\\ "
+                 f"exclusion ({row} :: packet) {w} = true /\\ "
                  f"exclusion (sharpen {d} packet) {w} = true")
         use = "vm_compute. repeat split."
-    return f"""From Stdlib Require Import List ZArith.
-From Dovetail Require Import Comparisons Scale.
-Import ListNotations.
-Open Scope Z_scope.
-Definition packet : list (list Z) := {m}.
-Theorem replay : {claim}.
-Proof. {use} Qed.
-"""
+    return _client(problem, facts, claim, use, scale=True)
 
 
 def kernel(problem, proof, scale=False):

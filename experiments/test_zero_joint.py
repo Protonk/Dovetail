@@ -53,6 +53,16 @@ class JointTests(unittest.TestCase):
                     if length == n:
                         self.assertEqual(lines[-1], "Surviving rows 1")
 
+    def test_empty_or_invalid(self):
+        for reader in ("zero_reader.py", "zero_square_reader.py"):
+            for trace, status in ((0, 1), (-999, 2)):
+                run = subprocess.run([sys.executable, "-B", Path(__file__).with_name(reader),
+                                      "--keep", "13="+str(trace)], capture_output=True,
+                                     input=" ".join(map(str, self.bins[:44])), text=True)
+                self.assertEqual(run.returncode, status, run.stderr)
+                if status == 1:
+                    self.assertIn("Inconsistent data or assumptions", run.stderr)
+
     def test_singletons_and_triples(self):
         self.assertEqual(len(joint.TRIPLES), 4704)
         self.assertEqual(joint.certificate((0,)+(1,)*98, 2)[0], 0)  # equality passes

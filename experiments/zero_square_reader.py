@@ -202,5 +202,7 @@ if __name__ == "__main__":
             print(*row)
             count += 1
         print("Surviving rows", count)
+        if not count:
+            sys.exit("Inconsistent data or assumptions.")
     except ValueError as error:
         parser.error(str(error))

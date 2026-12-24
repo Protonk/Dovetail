@@ -81,7 +81,11 @@ def main():
             propose = search_scale if args.scale else search
             proof = propose(problem, args.budget, args.order)
         except Unfinished as stop:
-            print(json.dumps({"result": "open", "pairs": stop.args[0]}))
+            partial = {"result": "open", "stage": stop.stage, "pairs": stop.pairs}
+            if stop.base is not None:
+                check(problem, stop.base)
+                partial["base"] = stop.base
+            print(json.dumps(partial))
             return 2
         (check_scale if args.scale else check)(problem, proof)
         print(json.dumps(proof))
@@ -94,7 +98,11 @@ def main():
         else:
             verdict = (check_scale if args.scale else check)(problem, proof)
             if args.rocq:
-                kernel(problem, proof, args.scale)
+                try:
+                    kernel(problem, proof, args.scale)
+                except (OSError, subprocess.CalledProcessError) as error:
+                    print(f"Kernel replay failed. {error}", file=sys.stderr)
+                    return 3
                 verdict["kernel"] = "passed"
             print(json.dumps(verdict))
     return 0

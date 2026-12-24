@@ -179,3 +179,32 @@ Proof.
   destruct (Req_dec t 0) as [yes|no]; [exact yes|].
   exact (False_rect _ (via_comparisons (t = 0) m w translate pass no)).
 Qed.
+
+(** The interchange format names columns by their UTF-8 bytes.
+    The integer lemmas above still allow implicit trailing zeroes. *)
+Open Scope Z_scope.
+Definition column_eqb (a b : list Z) :=
+  if list_eq_dec Z.eq_dec a b then true else false.
+
+Fixpoint distinct_columns (names : list (list Z)) :=
+  match names with
+  | [] => true
+  | c::rest => negb (column_eqb c []) &&
+               negb (existsb (column_eqb c) rest) && distinct_columns rest
+  end.
+
+Definition row_width (names : list (list Z)) (row : list Z) :=
+  Nat.eqb (length names) (length row).
+
+Definition named_table (names m : list (list Z)) :=
+  column_eqb (hd [] names) [109;97;103;110;105;116;117;100;101] &&
+  distinct_columns names && forallb (row_width names) m.
+
+Definition integer_slack (m : list (list Z)) (v : list Z) :=
+  map (fun r => - integer_dot r v) m.
+
+Example short_row_zero_padding :
+  let names := [[109;97;103;110;105;116;117;100;101];[120]] in
+  survivor [[0]] [1;1] = true /\ named_table names [[0]] = false /\
+  named_table names [[0;0]] = true /\ named_table (names ++ [[120]]) [] = false.
+Proof. repeat split. Qed.

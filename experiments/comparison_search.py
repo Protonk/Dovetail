@@ -6,7 +6,13 @@ from comparison_check import direction_table, table
 
 
 class Unfinished(Exception):
-    """The number of charged opposite-sign pairs reached the caller's budget."""
+    """Count only the exhausted stage. A finished base search retains its proof."""
+
+    def __init__(self, pairs, base=None):
+        super().__init__(pairs)
+        self.pairs = pairs
+        self.base = base
+        self.stage = "base" if base is None else "direction"
 
 
 def _primitive(xs):
@@ -93,4 +99,7 @@ def search_scale(problem, budget=None, order="sparse"):
     base = search(problem, budget, order)
     if "weights" in base:
         return {"base": base}
-    return {"base": base, "direction": search(directions, budget, order)}
+    try:
+        return {"base": base, "direction": search(directions, budget, order)}
+    except Unfinished as stop:
+        raise Unfinished(stop.pairs, base) from stop

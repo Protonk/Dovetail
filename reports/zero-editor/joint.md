@@ -145,4 +145,6 @@ python3 -B experiments/zero_squares.py
 python3 -B -m unittest discover -s experiments -p test_zero_joint.py -v
 ~~~
 
+Both readers exit 0 for a nonempty set of formal survivors, 1 for inconsistent data or assumptions and 2 for invalid input. A singleton still needs the stated arithmetic premises to identify the row of a curve.
+
 The [tests](../../experiments/test_zero_joint.py) reproduce both logs, compare the separate bounds with the earlier reader, check the coefficient expansion at three phases, and exercise duplicate bins, a bin crossing a sine zero and failures of strict matrix positivity. These are finite arithmetic checks. The analytic derivation and the positive measure arguments are given on paper.

@@ -136,6 +136,37 @@ class Machine(unittest.TestCase):
                                         text=True, capture_output=True)
                 self.assertEqual(replay.returncode, code)
 
+    def test_partial_evidence(self):
+        for p, stage in ((packet(["scale"], [[1, 1], [-1, -1]]), "base"),
+                         (packet(["scale", "z"], [[0, 1, 1], [0, 1, -1]]), "direction")):
+            result = subprocess.run([RUN, "search", "-", "--scale", "--budget", "0"],
+                                    input=json.dumps(p), text=True, capture_output=True)
+            self.assertEqual(result.returncode, 2)
+            receipt = json.loads(result.stdout)
+            self.assertEqual(receipt["stage"], stage)
+            self.assertEqual(receipt["pairs"], 0)
+            if stage == "base":
+                self.assertNotIn("base", receipt)
+            else:
+                self.assertEqual(check(p, receipt["base"])["result"], "survives")
+                self.assertEqual(receipt["base"]["vector"], [1, 0, 0])
+
+    def test_kernel_unavailable(self):
+        import sys
+        for proof, status in (([1, 10], 3), ([1, 9], 1)):
+            proc = subprocess.run([sys.executable, RUN, "check", "@389-period", "-", "--rocq"],
+                                  input=json.dumps({"weights": proof}), text=True,
+                                  capture_output=True, env={"PATH": ""})
+            self.assertEqual(proc.returncode, status)
+            self.assertEqual(proc.stdout, "")
+
+    def test_columns_and_slack(self):
+        def render(name):
+            return rocq_source(packet([name], [[0, 1]]), {"vector": [1, -1]})
+        self.assertNotEqual(render("outward"), render("return"))
+        self.assertIn("integer_slack packet [1; -1] = [1]", render("return"))
+        self.assertIn("named_table", render("return"))
+
     def test_precision(self):
         run = subprocess.check_output([RUN, "demo", "--scale", "--json"], text=True)
         self.assertEqual(run, (ROOT/"reports/machine/scale-first.txt").read_text())
