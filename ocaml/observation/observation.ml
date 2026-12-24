@@ -75,10 +75,26 @@ module Decoder = struct
     | Invalid_result of ('h, 'a, 'c) Recovery.error
 
   let restrict e d =
-    let observed (key, _) =
-      List.exists (fun h -> e.Recovery.equal_record (e.observe h) key) e.histories
+    (* A destination comparison can merge old keys. Mark every matching
+       row so that validation still sees any duplicates, in proposal order. *)
+    let pending = List.rev_map (fun row -> row, ref false) (rows d) in
+    let remaining = ref (List.length pending) in
+    let rec mark = function
+      | [] -> ()
+      | _ when !remaining = 0 -> ()
+      | h :: rest ->
+          let reading = e.Recovery.observe h in
+          List.iter (fun ((key, _), seen) ->
+            if not !seen && e.equal_record reading key then begin
+              seen := true;
+              decr remaining
+            end) pending;
+          mark rest
     in
-    validate e (List.filter observed (rows d))
+    mark e.histories;
+    let retained = List.fold_left (fun acc (row, seen) ->
+      if !seen then row :: acc else acc) [] pending in
+    validate e retained
 
   let join destination first combine =
     let rec visit acc = function

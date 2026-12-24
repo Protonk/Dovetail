@@ -127,6 +127,40 @@ with different B replies give a checkable conflict.
   None of the three decoder operations calls a recovery solver. All three
   return a fresh checked decoder using the destination comparison on success.
 
+## How much work does restriction take?
+
+With $m$ old rows and $n$ destination histories, `Decoder.restrict` marks
+each row whose key matches some destination reading. It measures a history
+once during this pass, compares the reading with each unmarked key and
+stops when every row is marked or the histories run out. It uses $O(m)$
+auxiliary space and at most $mn$ record comparisons before validation.
+Only the current reading needs to be held. The ordinary checker then uses
+at most $n$ more source measurements and $n$ target measurements. Thus
+even a rejected restriction costs at most $2n$ source measurements.
+These counts concern the roles of callbacks. A target may itself use
+the same instrument as the source.
+
+The [counting control](test/composition.ml) uses ordered keys 0 through
+511 and replies modulo two. On the same list the old row-by-row filter
+and validation take 131,840 source measurements. Marking and validation
+take 1,024. On the two histories 0 and 511 the counts are 1,025 and 4.
+If the destination compares by parity, both keys 2 and 0 match a single
+reading of 0. Retaining both in that order lets validation report
+`Duplicate_record 0`. Keeping just the first would certify a different
+proposal.
+
+## How should a recipient handle a rejection?
+
+Both joins query the second table before validating the destination.
+Composing identity tables on [0;1] and [0] for a destination [0] gives
+`Missing_middle 1` even though the destination never needs 1. Restrict
+the first table to [0] before joining to eliminate that query.
+For `Wrong_target (h, (y,z))` in a paired proposal, measure the paired
+target once at h. Compare its first reading to y using the first target's
+comparison and its second to z using the second comparison. This reveals
+which components disagree. Neither diagnostic assigns blame to a
+contributor. Check the population and the measurement conventions too.
+
 ## Which conclusions travel?
 
 All statements below fix the instruments and their comparisons. Supply
@@ -135,7 +169,13 @@ Equal histories must give equivalent readings. Measurement need only work
 on listed histories. Comparisons must work on all relevant representatives
 including externally supplied evidence and lookup arguments. Copy mutable
 input before publication if it could change. A checked decoder retains
-its comparison and raw rows. It cannot freeze closures or client values,
+its comparison and raw rows. Comparisons can receive arguments in either
+order. Symmetry lets validation and lookup agree even when one compares
+reading to key and the other key to query. A checked decoder contains a
+function. Polymorphic equality on decoders or successful results can raise
+when the rows agree. Default marshalling also fails. To exchange a table,
+send the raw rows in a format appropriate to their types and revalidate
+on receipt. A checked decoder cannot freeze closures or client values,
 establish the laws of callbacks or justify coverage of an intended population.
 
 | Change | What survives |

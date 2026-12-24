@@ -2,7 +2,8 @@
     The two records can be published independently. Applying either
     observation to a population requires stable, terminating callbacks,
     equivalences and agreement of readings on equal members. Repetitions
-    and empty lists are allowed. Conclusions concern only listed histories. *)
+    and empty lists are allowed. Comparisons may receive arguments in either
+    order and must be symmetric. Conclusions concern only listed histories. *)
 
 type 'h population = { members : 'h list; same : 'h -> 'h -> bool }
 type ('h, 'a) t = { read : 'h -> 'a; equal : 'a -> 'a -> bool }
@@ -53,7 +54,10 @@ val check_equivalence : ('a -> 'a -> bool) -> 'a list -> (unit, 'a violation) re
 
 module Decoder : sig
   (** A table validated with its input comparison. No values are copied.
-      The caller must keep all relevant values and callbacks stable. *)
+      The caller must keep all relevant values and callbacks stable.
+      Checked decoders contain functions. Polymorphic equality and default
+      marshalling can raise, including on results containing a decoder.
+      Inspect [rows] or transmit the rows and validate them on receipt. *)
   type ('a, 'b) t
 
   (** Run [Recovery.check] on the proposed decoder. Only success creates
@@ -67,10 +71,19 @@ module Decoder : sig
   (** Keep the rows whose keys occur according to the destination experiment,
       preserving order and representatives. Validate there without a solver.
       Success is guaranteed for a restriction with unchanged instruments.
-      On other populations success certifies only the resulting table there. *)
+      On other populations success certifies only the resulting table there.
+      If several old keys match one reading, all go to validation.
+      For m rows and n histories, marking uses O(m) auxiliary space, at
+      most n source measurements and at most m*n record comparisons.
+      Validation adds at most n source and n target measurements. *)
   val restrict : ('h, 'a, 'b) Recovery.experiment -> ('a, 'b) t ->
     (('a, 'b) t, ('h, 'a, 'b) Recovery.error) result
 
+  (** Both joins look up the first table's rows before checking the
+      destination. A missing key can stop the join even for an irrelevant
+      row. Neither error identifies a contributor at fault. For a paired
+      [Recovery.Wrong_target], compare the proposed components with a fresh
+      destination measurement using their respective target comparisons. *)
   type ('h, 'a, 'b, 'c) composition_error =
     | Missing_middle of 'b
     | Invalid_result of ('h, 'a, 'c) Recovery.error

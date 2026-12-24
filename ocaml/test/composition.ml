@@ -41,6 +41,11 @@ let transport () =
   let joined = ok (Decoder.compose coarse source source) in
   require (Decoder.lookup joined 2 = Some 0) "destination comparison";
   let small = ok (restrict exact [0]) and large = experiment (all [0;1;2]) int int in
+  let one = table small [0,0] in
+  (match Decoder.compose small source one with
+   | Error (Decoder.Missing_middle 1) -> ()
+   | _ -> failwith "lookup precedes destination validation");
+  ignore (ok (Decoder.compose small (ok (Decoder.restrict small source)) one));
   (match Decoder.compose small source source with
    | Error (Decoder.Invalid_result (Recovery.Unobserved_record 1)) -> ()
    | _ -> failwith "extra joined key");
@@ -51,8 +56,9 @@ let transport () =
     "retain an equivalent key";
   require (Decoder.rows (ok (Decoder.restrict coarse source)) = [1,1; 0,0])
     "retain order";
-  require (Decoder.restrict large source = Error (Recovery.Uncovered_history 2))
-    "enlarged domain";
+  (match Decoder.restrict large source with
+   | Error (Recovery.Uncovered_history 2) -> ()
+   | _ -> failwith "enlarged domain");
   let joint = experiment file mod2 (pair int int) in
   let paired = ok (Decoder.pair joint source aliases) in
   require (Decoder.rows paired = [1,(1,1); 0,(0,0)] &&
@@ -61,13 +67,63 @@ let transport () =
    | Error (Decoder.Missing_middle 2) -> ()
    | _ -> failwith "missing shared key");
   let reversed = { int with read = (fun h -> 1 - h) } in
-  (match Decoder.pair (experiment file int (pair int reversed)) source source with
-   | Error (Decoder.Invalid_result (Recovery.Wrong_target _)) -> ()
+  let destination = experiment file int (pair int reversed) in
+  (match Decoder.pair destination source source with
+   | Error (Decoder.Invalid_result (Recovery.Wrong_target (h, (y,z)))) ->
+       let b,c = destination.target h in
+       require (int.equal b y && not (reversed.equal c z)) "second half disagrees"
    | _ -> failwith "wrong paired target");
   let empty = experiment (all []) int int in
   let none = ok (Decoder.restrict empty source) in
   require (Decoder.rows (ok (Decoder.pair (experiment (all []) int (pair int int)) none none)) = [])
     "empty restriction and pair"
+
+let pruning () =
+  (* Count source reads separately from target reads. Use the old filter as
+     an oracle for both row representatives and the checker's error payload. *)
+  let reads = ref 0 and targets = ref 0 in
+  let source = { int with read = (fun x -> incr reads; x) } in
+  let reply = { int with read = (fun x -> incr targets; x mod 2) } in
+  let keys = List.init 512 Fun.id in
+  let full = experiment (all keys) source reply in
+  let d = table full (List.map (fun x -> x, x mod 2) keys) in
+  let check e decoder old_reads expected_reads expected_targets =
+    let rows = Decoder.rows decoder in
+    let observed (key, _) =
+      List.exists (fun h -> e.Recovery.equal_record (e.observe h) key) e.histories
+    in
+    reads := 0;
+    let reference = Decoder.validate e (List.filter observed rows) in
+    require (!reads = old_reads) "reference measurement count";
+    reads := 0;
+    targets := 0;
+    let result = Decoder.restrict e decoder in
+    require (!reads = expected_reads && !targets = expected_targets)
+      "streaming measurement count";
+    require (Result.map Decoder.rows result = Result.map Decoder.rows reference)
+      "restriction differs from filter then validate";
+    result
+  in
+  ignore (ok (check full d 131840 1024 512));
+  ignore (ok (check (ok (restrict full [0;511])) d 1025 4 2));
+  ignore (ok (check (ok (restrict full [])) d 0 0 0));
+  let two = table (experiment (all [0;2]) int reply) [2,0; 0,0] in
+  let merged = experiment (all [0]) { source with equal = parity } reply in
+  (match check merged two 3 2 1 with
+   | Error (Recovery.Duplicate_record 0) -> ()
+   | _ -> failwith "destination merged both old keys");
+  let aliases = table (experiment (all [0;1]) mod2 reply) [3,1; 2,0] in
+  let repeated = { merged with histories = [0;0;1;0] } in
+  let saved = ok (check repeated aliases 8 7 4) in
+  require (Decoder.rows saved = [3,1; 2,0] && Decoder.lookup saved 5 = Some 1)
+    "retain aliases in original order with destination comparison";
+  (match check { repeated with equal_record = Int.equal } aliases 9 5 0 with
+   | Error (Recovery.Uncovered_history 0) -> ()
+   | _ -> failwith "destination distinguishes the old representatives");
+  let wrong = { merged with target = (fun x -> incr targets; x + 1) } in
+  match check wrong two 3 2 1 with
+  | Error (Recovery.Wrong_target (0,0)) -> ()
+  | _ -> failwith "first target error precedes duplicate diagnosis"
 
 let populations () =
   let e = experiment (all [0;1;2]) mod2 int in
@@ -158,5 +214,5 @@ let algebra solver =
         | _ -> ())))
 
 let () =
-  comparisons (); transport (); populations (); laws ();
+  comparisons (); transport (); pruning (); populations (); laws ();
   List.iter algebra Solvers.all

@@ -2,6 +2,14 @@
 
 Use [source keys](sources/README.md). @ denotes the one-based PDF page. Replay of an external result opens a passage or exercises a consequence. It does not verify its proof. All curve claims below concern nonsingular integral models over Q.
 
+## Restricting a decoder and checking a release · 24 December 2026
+
+For $m$ old rows and $n$ listed destination histories, [`Decoder.restrict`](ocaml/observation/observation.ml) makes at most $2n$ source and $n$ target measurements, including validation. Assume stable terminating callbacks, equivalence comparisons and agreement on equal histories. One pass marks **every** matching row with at most $mn$ record comparisons and $O(m)$ auxiliary space. The [checker](ocaml/lib/checker.ml) then reads the destination again using the retained rows in original order. This counts callback invocations, excluding their internal cost. The [controls](ocaml/test/composition.ml) compare rows and errors with the old filter, including a change to parity that exposes a duplicate. On ordered keys 0 through 511 the source count falls from 131,840 to 1,024. This is a code argument with executable controls.
+
+The [installation check](scripts/check-recovery) accepts a validated use of the installed decoder and requires direct construction with the current private fields to fail compilation. In a separate build it probes fatal replacements for Reference, Extracted and Alternative, then runs `verify` and `receive` with those replacements. Two [changed submissions](ocaml/test/verification) must build separately and trigger the recipient’s specific rejections for a wrong reply and a conflict with equal targets. These probes cover this representation, these solver entry points and these inputs. They leave other search code and other proposals open.
+
+From the root run `./scripts/check-recovery` on the working files, including in a plain copy without Git. Run [`./scripts/check-recovery-release HEAD`](scripts/check-recovery-release) to export the commit with Git and run its own check. Substitute a trusted commit for `HEAD` to test that revision. The composition tests include the measurement controls. Run `(cd ocaml && dune exec --root . test/composition.exe)`.
+
 ## Independent software review · 24 December 2026
 
 On [the submitted OCaml package at cea9c8e](reports/ocaml-review/observations/README.md), both evidence clients made zero calls to the three instrumented solvers. In separate scratch copies, the installation check also passed after regenerating a table, adding a solver run, or exposing the checked decoder representation. An untracked test module changed the result between a working tree and its archive. These are software controls on specific inputs. See [the exact changes](reports/ocaml-review/observations/installation-reply.txt) and replay each separately with `./scripts/check-recovery`. The report separates the producer’s checks from Fable’s findings and proposals.
