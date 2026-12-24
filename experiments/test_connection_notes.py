@@ -1,6 +1,9 @@
 """Printing a connection requires a reviewed claim and a checked theorem."""
 from pathlib import Path
 import runpy
+import shutil
+import subprocess
+import tempfile
 import unittest
 
 
@@ -154,19 +157,153 @@ class Footnotes(unittest.TestCase):
             with self.assertRaises(ValueError):
                 check['check_notes'](self.sources, self.papers, wrong)
 
-    def test_duplicate_declarations(self):
-        for duplicate in ('Definition second (x : nat) := x.',
-                          'Theorem replay : True. Proof. exact I. Qed.'):
-            sources = dict(self.sources)
-            sources['Paired'] += '\n' + duplicate
-            with self.assertRaisesRegex(ValueError, 'duplicate declaration'):
-                check['declarations'](sources)
+    def test_proposition_and_context(self):
+        original = self.sources['Exact']
+        start = original.index('Theorem exact_nine')
+        end = original.index('Qed.', start) + 4
+        # Preserve the comment, name, and line numbers of all the other proofs.
+        replacement = 'Theorem exact_nine : True. Proof. exact I. Qed.'
+        replacement += '\n' * original[start:end].count('\n')
+        sources = dict(self.sources, Exact=original[:start]+replacement+original[end:])
+        with self.assertRaisesRegex(ValueError, 'exact_nine: changed statement'):
+            check['check_notes'](sources, self.papers, self.guide)
+        with self.assertRaisesRegex(ValueError, 'exact_nine: changed guide'):
+            check['check_notes'](self.sources, self.papers,
+                                 self.guide.replace('404262504570', '0'))
+        text = self.papers['which-ten']
+        moved = text.replace('balances and $l$ for the lower mass left.[^exact_nine]',
+                             'balances and $l$ for the lower mass left.')
+        moved = moved.replace('The total mass comes from the conductor alone.',
+                              'The total mass comes from the conductor alone.[^exact_nine]')
+        with self.assertRaisesRegex(ValueError, 'exact_nine: changed paragraph'):
+            check['check_notes'](self.sources, {**self.papers, 'which-ten': moved}, self.guide)
+
+    def test_index(self):
+        index = "DIGEST hash\nFLeft\ndef 12:12 <> f\n"
+        self.assertEqual(check['declarations']("Left", index), {"Left.f": 12})
+        self.assertEqual(check['declarations']("Right", index.replace("Left", "Right")),
+                         {"Right.f": 12})
+        for bad in ("def 26:26 <> f", "ax 58:58 <> h", "new 32:32 <> g", "malformed"):
+            with self.assertRaises(ValueError):
+                check['declarations']("Left", index+bad)
+        with self.assertRaises(ValueError):
+            check['declarations']("Right", index)
+
+    @unittest.skipUnless(shutil.which("rocq"), "the offline suite supplies Rocq")
+    def test_compiler_names_and_section_hypotheses(self):
+        with tempfile.TemporaryDirectory() as temp:
+            work = Path(temp)
+            (work/'Dovetail').mkdir()
+            path = work/'Dovetail/Example.v'
+            source = """
+Module Left. Definition f := 1. End Left.
+Module Right. Definition f := 2. End Right.
+  Inductive verdict := yes | no.
+  Theorem a' : True. Proof. exact I. Qed.
+Section Inside.
+  Variable n : nat.
+  Hypothesis h : n = 0.
+  Theorem same : n = 0. Proof. exact h. Qed.
+End Inside.
+"""
+            digests = []
+            for code in (source, source.replace('Variable n : nat.', 'Variable n : N.')
+                         .replace('Module Left.', 'From Stdlib Require Import NArith.\n'
+                                  'Open Scope N_scope.\nModule Left.')):
+                path.write_text(code)
+                check['run'](work, "compile", "-q", *check['FLAGS'], "Dovetail/Example.v")
+                names = check['declarations']("Dovetail.Example", path.with_suffix(".glob").read_text())
+                for name in ("Left.f", "Right.f", "verdict", "yes", "no", "a'", "same"):
+                    self.assertIn("Dovetail.Example."+name, names)
+                self.assertNotIn("Dovetail.Example.a", names)
+                statements = {"same": {"module": "Example"}}
+                check['audit'](work, ["Dovetail.Example"], names, statements)
+                digests.append(statements['same']['type_sha256'])
+            self.assertNotEqual(*digests)
+
+    def test_registration(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            for folder, modules in (('Dovetail', check['MODULES']+check['LIBRARIES']),
+                                    ('clients', check['CLIENTS'])):
+                (root/folder).mkdir()
+                for name in modules:
+                    (root/folder/f"{name}.v").touch()
+            check['registration'](root)
+            for name in ('Dovetail/Fresh.v', 'clients/Other/Fresh.v'):
+                path = root/name
+                path.parent.mkdir(exist_ok=True)
+                path.write_text("invalid file")
+                with self.assertRaisesRegex(ValueError, "unregistered .*Fresh"):
+                    check['registration'](root)
+                path.unlink()
+            (root/'clients/SeamLog.v').unlink()
+            with self.assertRaisesRegex(ValueError, "missing .*SeamLog"):
+                check['registration'](root)
+
+    def test_guest(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp)/"Guest.v"
+            path.write_text("Theorem scratch : False. Admitted.\nPrint Assumptions scratch.")
+            result = subprocess.run([ROOT/'scripts/connections', '--paper', '--use', path],
+                                    capture_output=True, text=True)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn('unchecked declaration in Reader', result.stderr)
+
+    def test_assumptions(self):
+        for output in ("Axioms:\n    Example.extra : True", "Axioms:",
+                       "Axioms:\nClassical_Prop.classic : X\n    Example.extra : True",
+                       "Axioms:\n    unexpected format", "Closed under the global context\nextra"):
+            with self.assertRaises(ValueError):
+                check["assumptions"]("test", output)
+            with self.assertRaises(ValueError):
+                check["check_log_assumptions"](output)
+        with self.assertRaises(ValueError):
+            check["assumptions"]("test", "Axioms:\nClassical_Prop.classic : X")
+        self.assertEqual(check["assumptions"]("test", "Closed under the global context"), set())
+
+    @unittest.skipUnless(shutil.which("rocq"), "the offline suite supplies Rocq")
+    def test_guest_importing_an_unapproved_dependency(self):
+        with tempfile.TemporaryDirectory() as temp:
+            work = Path(temp)
+            (work/'Dovetail').mkdir()
+            (work/'Reader.v').write_text("From Stdlib Require Import Classical_Prop.\n"
+                                         "  Definition scratch := classic.\n")
+            check['run'](work, "compile", "-q", *check['FLAGS'], "Reader.v")
+            names = check['declarations']("Reader", (work/'Reader.glob').read_text())
+            with self.assertRaisesRegex(ValueError, "Reader.scratch"):
+                check['audit'](work, ["Reader"], names, {})
+
+    def test_kernel_context(self):
+        output = """CONTEXT SUMMARY
+===============
+* Theory: Set is predicative
+* Theory: Rewrite rules are not allowed
+* Axioms:
+    Stdlib.Logic.Classical_Prop.classic
+    Stdlib.Reals.ClassicalDedekindReals.sig_not_dec
+    Stdlib.Reals.ClassicalDedekindReals.sig_forall_dec
+    Stdlib.Logic.FunctionalExtensionality.functional_extensionality_dep
+* Constants/Inductives relying on type-in-type: <none>
+* Constants/Inductives relying on unsafe (co)fixpoints: <none>
+* Inductives whose positivity is assumed: <none>
+* Inductives relying on indices not mattering:
+    Corelib.Init.Logic.eq
+    Corelib.Init.Datatypes.eq_true
+    Stdlib.Logic.EqdepFacts.eq_dep
+    Stdlib.btauto.Algebra.null
+"""
+        check['check_context'](output)
+        for bad in ("", output.replace("Axioms:", "Axioms:\n    Reader.scratch"),
+                    output.replace("<none>", "Reader.unsafe"), output + "Reader.unknown"):
+            with self.assertRaises(ValueError):
+                check['check_context'](bad)
 
     def test_unchecked_new_module(self):
         sources = dict(self.sources)
         sources['Gaps'] += '\nAxiom hidden : False.'
         with self.assertRaisesRegex(ValueError, 'unchecked declaration in Gaps'):
-            check['declarations'](sources)
+            check['preflight'](sources)
 
     def test_malformed_note_and_duplicate_guide(self):
         sources = dict(self.sources)

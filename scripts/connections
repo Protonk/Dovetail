@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Check each printed footnote against a named, compiled Rocq declaration."""
 from argparse import ArgumentParser
+from hashlib import sha256
+import json
 from pathlib import Path
 import re
-import shutil
 import subprocess
 import tempfile
 
@@ -17,7 +18,7 @@ MODULES = ("Connections", "Paired", "Reflection", "Gaps", "Four",
            "TurnpikeJoin", "TurnpikeDiary", "TurnpikeChanges",
            "StepResponse", "CutWager", "CutScale", "CutString", "Near", "Again", "Seam", "Exact")
 # These are independently reusable and have no printed paper connections.
-LIBRARIES = ("Tallies", "Replay", "ReturnGap", "RecordReader", "Comparisons", "Elimination", "Scale", "ActiveRows", "RoundTrip", "RevisionCost")
+LIBRARIES = ("Tallies", "RecordReader", "Replay", "ReturnGap", "Comparisons", "Elimination", "Scale", "ActiveRows", "RoundTrip", "RevisionCost")
 CLIENTS = ("ThreeVisits", "HalfStep", "Carry", "Listen", "Album", "Printing", "SevenSlips",
            "ThreeFours", "Machine", "SteinScale", "Split", "CutDistance", "LastReading",
            "ReturnVisit", "SeamLog", "Stopping")
@@ -25,27 +26,62 @@ PAPERS = ("which-ten", "start-at-the-other-end", "how-deep", "lift-the-string")
 LABELS = ("Which Ten?", "Other End", "How Deep?", "String")
 BOOK = "https://github.com/Protonk/Dovetail/blob/main/paper/"
 ROUTES = ROOT/"paper/passages.txt"
+PINS = ROOT/"Dovetail/connection-pins.json"
 BODY_LINK = re.compile(r"(?:\b(?:which-ten|how-deep|start-at-the-other-end|lift-the-string)\.(?:md|pdf)"
                        r"|Dovetail/Connections\.md|\b(?:Which Ten\?|How Deep\?|Start at the Other End|May I Lift the String\?))")
-NOTE = re.compile(r"\(\*\* Note: (.+?) \*\)\nTheorem (\w+)\b")
-DECL = re.compile(r"^(?:Lemma|Theorem|Corollary|Example|Definition|Fixpoint) (\w+)", re.M)
+NOTE = re.compile(r"^[ \t]*\(\*\* Note: (.+?) \*\)\n[ \t]*Theorem[ \t]+(\w+)\b", re.M)
 UNFINISHED = re.compile(r"\b(?:Admitted|admit|Axioms?|Parameters?|Conjectures?|"
                         r"Abort|exact_no_check|vm_cast_no_check|native_cast_no_check)\b")
 REAL_AXIOMS = {"ClassicalDedekindReals.sig_forall_dec",
                "FunctionalExtensionality.functional_extensionality_dep"}
+LOG_AXIOMS = REAL_AXIOMS | {"ClassicalDedekindReals.sig_not_dec", "Classical_Prop.classic"}
+BRIDGE = "SeamLog.seam_natural_log"
+FLAGS = ("-Q", "Dovetail", "Dovetail")
 
 
-def declarations(sources):
-    """Require unambiguous declaration names across the checked modules."""
-    seen = {}
+def registration(root):
+    """Require an explicit place in the compilation order for every .v."""
+    for folder, modules in (("Dovetail", LIBRARIES + MODULES), ("clients", CLIENTS)):
+        path = root/folder
+        found = {file.relative_to(path).as_posix() for file in path.rglob("*.v")}
+        expected = {f"{name}.v" for name in modules}
+        if len(expected) != len(modules) or found != expected:
+            raise ValueError(f"{folder} registration: unregistered {sorted(found-expected)}, "
+                             f"missing {sorted(expected-found)}, check for duplicates")
+
+
+def preflight(sources):
     for module, source in sources.items():
         if UNFINISHED.search(source):
             raise ValueError(f"unchecked declaration in {module}.v")
-        for name in DECL.findall(source):
-            if name in seen:
-                raise ValueError(f"duplicate declaration {name} in {seen[name]} and {module}")
-            seen[name] = module
-    return seen
+
+
+def declarations(module, index):
+    """Read qualified global names and byte offsets from Rocq 9.3 .glob files.
+
+    The compiler distinguishes module paths from section binders. Refuse
+    unfamiliar declaration kinds until their audit policy is reviewed.
+    """
+    lines = index.splitlines()
+    if len(lines) < 2 or not lines[0].startswith("DIGEST ") or lines[1] != "F"+module:
+        raise ValueError(f"missing or mismatched compiler index for {module}")
+    result = {}
+    for line in lines[2:]:
+        if re.match(r"R\d+:\d+ ", line):  # A reference to a name.
+            continue
+        fields = line.split()
+        if len(fields) != 4 or not re.fullmatch(r"\d+:\d+", fields[1]):
+            raise ValueError(f"inspect {module}.glob: {line}")
+        kind, offset, scope, name = fields
+        if kind in {"binder", "sec", "mod", "var"}:
+            continue
+        if kind not in {"def", "prf", "ind", "rec", "constr", "proj", "scheme"}:
+            raise ValueError(f"unreviewed declaration in {module}.glob: {line}")
+        qualified = ".".join(s for s in (module, scope, name) if s != "<>")
+        if not re.fullmatch(r"[\w']+(?:\.[\w']+)*", qualified) or qualified in result:
+            raise ValueError(f"bad or duplicate declaration {qualified}")
+        result[qualified] = int(offset.split(":")[0])
+    return result
 
 
 def headings(paper):
@@ -95,12 +131,22 @@ def passages(papers, routes):
     return links
 
 
-def check_notes(sources, papers, guide, routes=None):
+def check_pins(actual, fields):
+    expected = json.loads(PINS.read_text())
+    if set(actual) != set(expected):
+        raise ValueError(f"review changed footnotes {sorted(set(expected) ^ set(actual))}")
+    for name, row in actual.items():
+        for field in fields:
+            if row[field] != expected[name].get(field):
+                raise ValueError(f"review {name}: changed {field} in connection pins")
+
+
+def check_notes(sources, papers, guide, routes=None, *, refresh=False):
     """Claim text is reviewed alongside its theorem. Do not infer textual
     equivalence from a green build. These comparisons catch later drift."""
-    declarations(sources)
+    preflight(sources)
     links = passages(papers, ROUTES.read_text() if routes is None else routes)
-    remaining = {}
+    remaining, records = {}, {}
     for module, source in sources.items():
         matches = list(NOTE.finditer(source))
         if source.count("(** Note:") != len(matches):
@@ -118,6 +164,12 @@ def check_notes(sources, papers, guide, routes=None):
                 raise ValueError(f"missing destinations for {name}")
             origin, destinations = links.pop(name)
             remaining[name] = (origin, f"{text} [Proof]({LINK}{name}) · {destinations}")
+            start = source.rfind("Theorem", match.start(), match.start(2))
+            statement, proof, _ = source[start:].partition("Proof.")
+            if not proof or not statement.rstrip().endswith("."):
+                raise ValueError(f"missing proof for {module}.{name}")
+            records[name] = {"module": module, "statement": statement.rstrip(),
+                             "note": text, "guide": section.strip()}
     if links:
         raise ValueError(f"unknown passage {sorted(links)}")
     if not remaining:
@@ -137,8 +189,15 @@ def check_notes(sources, papers, guide, routes=None):
                 if (main.count(f"[^{name}]") != 1 or
                         remaining.pop(name, None) != ((title, number), body)):
                     raise ValueError(f"check printed text, reference and proof for {title}/{name}")
+                # Pin the paragraph including the marker, even if two
+                # neighbouring sentences share the same paragraph.
+                records[name]["paragraph"] = next(
+                    p for p in re.split(r"\n[ \t]*\n", main) if f"[^{name}]" in p)
     if remaining:
         raise ValueError(f"unprinted notes {sorted(remaining)}")
+    if not refresh:
+        check_pins(records, ("module", "statement", "note", "guide", "paragraph"))
+    return records
 
 
 def run(work, *args):
@@ -146,76 +205,147 @@ def run(work, *args):
                           stdout=subprocess.PIPE).stdout
 
 
+def assumptions(name, output, allowed=REAL_AXIOMS):
+    """One Redirect file per query. Wide printing gives one line per axiom."""
+    if output.strip() == "Closed under the global context":
+        return set()
+    lines = output.strip().splitlines()
+    if len(lines) < 2 or lines[0] != "Axioms:":
+        raise ValueError(f"inspect Rocq dependencies for {name}\n{output}")
+    used = set()
+    for line in lines[1:]:
+        match = re.fullmatch(r"\s*([\w.']+)\s*:\s+\S.*", line)
+        if not match or match[1] not in allowed or match[1] in used:
+            raise ValueError(f"inspect Rocq dependencies for {name}\n{output}")
+        used.add(match[1])
+    return used
+
+
 def check_log_assumptions(output):
-    allowed = REAL_AXIOMS | {"ClassicalDedekindReals.sig_not_dec", "Classical_Prop.classic"}
-    used = set(re.findall(r"^([\w.']+)\s*:", output, re.M)) - {"Axioms"}
-    if used - allowed or output.count("Axioms:") != 1:
-        raise ValueError(f"inspect Rocq logarithm dependencies\n{output}")
+    used = assumptions(BRIDGE, output, LOG_AXIOMS)
+    if used != LOG_AXIOMS:
+        raise ValueError(f"review changed logarithm dependencies\n{output}")
     print("Rocq checked seam_natural_log. Assumptions:", *sorted(used))
 
 
-def verify(work, sources, clients, kernel):
-    library = work/"Dovetail"
-    library.mkdir()
-    names = declarations({**sources, **clients})
-    if any(NOTE.search(source) for source in clients.values()):
-        raise ValueError("printed notes must belong to library modules")
-    files = ([library/f"{module}.v" for module in sources] +
-             [work/f"{module}.v" for module in clients])
-    for source, path in zip([*sources.values(), *clients.values()], files):
+def check_context(output):
+    """Include imported objects and any generated objects absent from .glob."""
+    lines = [line.strip() for line in output.splitlines() if line.strip()]
+    permitted = {"Stdlib.Reals.ClassicalDedekindReals.sig_not_dec",
+                 "Stdlib.Reals.ClassicalDedekindReals.sig_forall_dec",
+                 "Stdlib.Logic.FunctionalExtensionality.functional_extensionality_dep",
+                 "Stdlib.Logic.Classical_Prop.classic"}
+    # These are the two unordered lists in Rocq 9.3's -o summary. Check all
+    # other fields literally, including the successful safety checks.
+    header = ["CONTEXT SUMMARY", "===============", "* Theory: Set is predicative",
+              "* Theory: Rewrite rules are not allowed", "* Axioms:"]
+    safety = ["* Constants/Inductives relying on type-in-type: <none>",
+              "* Constants/Inductives relying on unsafe (co)fixpoints: <none>",
+              "* Inductives whose positivity is assumed: <none>",
+              "* Inductives relying on indices not mattering:"]
+    indices = {"Corelib.Init.Datatypes.eq_true", "Stdlib.btauto.Algebra.null",
+               "Stdlib.Logic.EqdepFacts.eq_dep", "Corelib.Init.Logic.eq"}
+    n, m = len(header), len(header) + len(permitted)
+    if (len(lines) != m+len(safety)+len(indices) or
+            lines[:n] != header or set(lines[n:m]) != permitted or
+            lines[m:m+len(safety)] != safety or set(lines[m+len(safety):]) != indices):
+        raise ValueError(f"review changed Rocq kernel context\n{output}")
+
+
+def audit(work, modules, names, statements):
+    """Ask Rocq about every compiler-indexed object by its full name."""
+    program = ["Require " + " ".join(modules) + ".",
+               "Set Printing All.", "Set Printing Width 1000000.",
+               "Set Printing Depth 1000000."]
+    for i, name in enumerate(names):
+        program.append(f'Redirect "dep{i}" Print Assumptions {name}.')
+    for tag, record in statements.items():
+        name = "Dovetail." + record["module"] + "." + tag
+        program.append(f'Redirect "type_{tag}" Check @{name}.')
+    (work/"Audit.v").write_text("\n".join(program)+"\n")
+    run(work, "compile", "-q", *FLAGS, "-output-directory", ".", "Audit.v")
+    used = set()
+    for i, name in enumerate(names):
+        output = (work/f"dep{i}.out").read_text()
+        if name == BRIDGE:
+            check_log_assumptions(output)
+        else:
+            used.update(assumptions(name, output))
+    for tag, record in statements.items():
+        # Check includes generalized section hypotheses. Bind the review
+        # to the expanded type as well as the readable source statement.
+        output = (work/f"type_{tag}.out").read_text().strip()
+        if not output or "..." in output:
+            raise ValueError(f"missing or truncated Rocq type for {tag}")
+        record["type_sha256"] = sha256(output.encode()).hexdigest()
+    print(f"Rocq checked {len(names) - int(BRIDGE in names)} declarations. Assumptions:",
+          *sorted(used))
+
+
+def verify(work, sources, clients, statements, guest=None):
+    (work/"Dovetail").mkdir()
+    files = {f"Dovetail.{module}": source for module, source in sources.items()}
+    files.update(clients)
+    if guest is not None:
+        if "Reader" in files:
+            raise ValueError("guest name Reader is occupied")
+        files["Reader"] = guest
+    preflight(files)
+    names = {}
+    for module, source in files.items():
+        if "(** Note:" in source and module not in {"Dovetail."+m for m in MODULES}:
+            raise ValueError(f"register {module} as a printed module")
+        path = work/(module.replace(".", "/")+".v")
         path.write_text(source)
-    flags = ("-Q", "Dovetail", "Dovetail")
-    audit = "".join(f"From Dovetail Require Import {module}.\n" for module in sources)
-    audit += "".join(f"Require Import {module}.\n" for module in clients)
-    # Only the explicit instantiation of the logarithm uses Stdlib's
-    # classical construction. Audit it separately from all other proofs.
-    bridge = ("SeamLog", "seam_natural_log")
-    if names.get(bridge[1]) != bridge[0]:
+        output = run(work, "compile", "-q", *FLAGS, str(path.relative_to(work)))
+        if module == "Reader":
+            print(output, end="")
+        names.update(declarations(module, path.with_suffix(".glob").read_text()))
+        for note in NOTE.finditer(source):
+            name = module + "." + note[2]
+            if names.get(name) != len(source[:note.start(2)].encode()):
+                raise ValueError(f"missing compiler entry at reviewed location for {name}")
+    if BRIDGE not in names:
         raise ValueError("missing logarithm client")
-    (work/"LogAudit.v").write_text("Require Import SeamLog.\n"
-                                  "Print Assumptions SeamLog.seam_natural_log.\n")
-    audit += "".join(f"Print Assumptions {module}.{name}.\n"
-                     for name, module in names.items() if (module, name) != bridge)
-    (work/"Audit.v").write_text(audit)
-    for path in files:
-        run(work, "compile", "-q", *flags, str(path.relative_to(work)))
-    output = run(work, "compile", "-q", *flags, "Audit.v")
-    used = set(re.findall(r"^([\w.']+)\s*:", output, re.M)) - {"Axioms"}
-    if used - REAL_AXIOMS or output.count("Axioms:") + output.count(
-            "Closed under the global context") != len(names)-1:
-        raise ValueError(f"inspect Rocq dependencies\n{output}")
-    print(f"Rocq checked {len(names)-1} declarations. Assumptions:", *sorted(used))
-    log = run(work, "compile", "-q", *flags, "LogAudit.v")
-    check_log_assumptions(log)
-    if kernel:
-        run(work, "check", "-silent", *flags,
-            *(f"Dovetail.{module}" for module in sources), *clients)
+    audit(work, files, names, statements)
+    result = subprocess.run(["rocq", "check", "-silent", "-o", *FLAGS, *files],
+                            cwd=work, text=True, stderr=subprocess.PIPE)
+    if result.returncode:
+        raise ValueError(f"Rocq kernel replay failed\n{result.stderr}")
+    check_context(result.stderr)
+    print(f"Rocq kernel replay and context check passed for {len(files)} modules.")
 
 
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--paper", action="store_true",
-                        help="compile and audit before typesetting, omit separate kernel replay")
-    parser.add_argument("--use", type=Path, help="also compile your own client in a scratch directory")
+                        help="typesetter entry point, identical to the full audit")
+    options = parser.add_mutually_exclusive_group()
+    options.add_argument("--use", type=Path, help="include your own client in the full audit")
+    options.add_argument("--refresh-pins", action="store_true",
+                         help="replace reviewed text and type pins after checking the proofs")
     args = parser.parse_args()
-    sources = {module: (ROOT/f"Dovetail/{module}.v").read_text() for module in MODULES}
-    clients = {module: (ROOT/f"clients/{module}.v").read_text() for module in CLIENTS}
-    check_notes(sources, {p: (ROOT/f"paper/{p}.md").read_text() for p in PAPERS},
-                (ROOT/"Dovetail/Connections.md").read_text())
-    libraries = {}
-    for name in LIBRARIES:
-        source = (ROOT/f"Dovetail/{name}.v").read_text()
-        if "(** Note:" in source:
-            raise ValueError(f"register {name} as a printed module")
-        libraries[name] = source
-    sources = {**libraries, **sources}
+    if args.paper and args.refresh_pins:
+        parser.error("typesetting requires the existing reviewed pins")
+    registration(ROOT)
+    sources = {m: (ROOT/f"Dovetail/{m}.v").read_text() for m in LIBRARIES + MODULES}
+    clients = {m: (ROOT/f"clients/{m}.v").read_text() for m in CLIENTS}
+    guest = args.use.read_text() if args.use else None
+    statements = check_notes({m: sources[m] for m in MODULES},
+                             {p: (ROOT/f"paper/{p}.md").read_text() for p in PAPERS},
+                             (ROOT/"Dovetail/Connections.md").read_text(),
+                             refresh=args.refresh_pins)
     with tempfile.TemporaryDirectory() as temp:
-        work = Path(temp)
-        verify(work, sources, clients, not args.paper)
-        if args.use:
-            shutil.copyfile(args.use, work/"Reader.v")
-            print(run(work, "compile", "-q", "-Q", "Dovetail", "Dovetail", "Reader.v"), end="")
+        verify(Path(temp), sources, clients, statements, guest)
+    if args.refresh_pins:
+        PINS.write_text(json.dumps(statements, ensure_ascii=False, indent=2, sort_keys=True)+"\n")
+        print(f"Review the changed text and types in {PINS.name}.")
+    else:
+        check_pins(statements, ("type_sha256",))
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except ValueError as error:
+        raise SystemExit(str(error))
