@@ -133,6 +133,7 @@ def standalone(work):
     # Keep the two-stage recovery client independent of the new library.
     published_sample(work / "sample", project / "README.md", 2, env)
     published_sample(work / "instruments", project / "OBSERVATIONS.md", 1, env)
+    published_sample(work / "recordings", project / "RECORDINGS.md", 1, env)
     print("Installed recovery clients and observation examples passed.", flush=True)
     verification_only(work / "verification")
 

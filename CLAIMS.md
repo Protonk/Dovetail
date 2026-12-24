@@ -2,6 +2,16 @@
 
 Use [source keys](sources/README.md). @ denotes the one-based PDF page. Replay of an external result opens a passage or exercises a consequence. It does not verify its proof. All curve claims below concern nonsingular integral models over Q.
 
+## Recording an instrument and checking contributed rows · 24 December 2026
+
+[Client guide and replay](ocaml/RECORDINGS.md) · [Recording](ocaml/observation/observation.ml) · [Witness](ocaml/observation/witness.ml)
+
+For a finite requested list and one list of submitted readings, assume stable data, terminating callbacks and equivalence comparisons covering the supplied representatives. Replay succeeds exactly when every requested history class occurs and all its matching readings agree. It visits each requested class once, compares every match with the first and ignores other classes. The resulting observation uses the first submitted reading in each covered class. Repeated occurrences need separate identifiers if they matter. A witnessed row checks one listed member. A candidate conflict must also pass the existing checker on the receiving experiment. These are OCaml code arguments and executable controls. They add no kernel guarantees.
+
+The [finite comparison](ocaml/test/exhaustive.ml) reduces histories and readings modulo two. All 4,369 recordings of length at most three over pairs in 0 through 3 were checked against each of the 15 lists of bits of length at most three. Replay agreed with the independent test for exactly one reported bit per requested class in all 65,535 cases. The witness operations also agreed with the existing comparison on 393,125 table and conflict proposals.
+
+The [parallel cache example](ocaml/recordings/parallel.ml) uses four source measurements across two domains. Both installed solvers recover the bundle and exhibit a conflict between the two executables sharing key 17. On [four microscope samples](ocaml/transfer/packet.ml) the recipient checks three aperture rows and a face conflict across two successful local tables. Substituting five for four in both a reading and the proposed reply passes replay and fails a live check. The [destination experiment](ocaml/diagnostics/destination.ml) validates joins on listed keys and exhibits a disagreement that fails to establish a conflict. From the root run `(cd ocaml && dune runtest --root .)` on OCaml 5 and `./scripts/check-recovery` for the external clients, solver traps and changed submissions.
+
 ## Reusing recorded readings · 24 December 2026
 
 In the [OCaml design visit](reports/ocaml-design/README.md), a client reused one recording for an artifact table and a licence table with zero additional live measurements. For each requested history the client required a matching entry in each recording and agreement among all its matches under the supplied comparisons. Removing the same job from both submissions passed on the reduced list and failed on the independently supplied list. These are executable controls on the listed fixtures under the existing callback and equality assumptions. They establish neither execution of the scheduled jobs nor authenticity of the recordings. [Replay both clients](reports/ocaml-design/README.md#replay) against the installed library.

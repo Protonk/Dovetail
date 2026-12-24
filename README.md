@@ -20,7 +20,7 @@ With [OpenAI's 19 December 2026 proof of rank equality](https://github.com/opena
 
 ## The libraries
 
-[OCaml recovery](ocaml/README.md) · [Composable observations](ocaml/OBSERVATIONS.md) · [Lean](Dovetail/README.md) · [Rocq](Dovetail/Connections.md) · [Examples](clients/README.md) · [Experiments](experiments/README.md)
+[OCaml recovery](ocaml/README.md) · [Composable observations](ocaml/OBSERVATIONS.md) · [Recording and replay](ocaml/RECORDINGS.md) · [Lean](Dovetail/README.md) · [Rocq](Dovetail/Connections.md) · [Examples](clients/README.md) · [Experiments](experiments/README.md)
 
 Try [two clocks](Dovetail/README.md) or ask [whether more digits could settle a question](reports/machine/README.md). Run `./scripts/check.sh` offline with Python 3.9+, Lean 4.33.1, Rocq 9.3.0 with its standard library, OCaml 5.5.2 and Dune 3.25.0. The [standalone library](ocaml/) needs only OCaml and Dune.
 

@@ -7,6 +7,8 @@ observation leaves indistinguishable despite their different answers.
 To publish a measurement, compare two instruments or compose validated
 tables, see [Composable observations](OBSERVATIONS.md). The original
 recovery interface remains independently usable.
+To reuse measurements in a later experiment or diagnose disagreement
+between workers, see [recording and replay](RECORDINGS.md).
 
 This directory builds on its own. It uses the OCaml standard library
 and Dune language 3.0. We tested OCaml 5.5.2 and Dune 3.25.0. The use of
@@ -20,6 +22,10 @@ dune exec --root . examples/circle.exe
 dune exec --root . examples/clocks.exe
 dune exec --root . interop/meeting.exe
 ~~~
+
+The [parallel measurement example](recordings/parallel.ml) uses domains
+and is enabled only with OCaml 5 or later. The installed libraries do
+not depend on domains.
 
 To use it from a different Dune project, install it into your chosen
 prefix and put that prefix's `lib` directory on `OCAMLPATH`. For example,
@@ -196,11 +202,14 @@ targets the current field names.
 
 In a second disposable build the check replaces Reference, Extracted and
 Alternative with distinct fatal exits. It exercises each entry point,
-then runs the same `verify` and `receive` programs with those traps live.
-Two further builds change one submitted reply and one conflict separately.
-Each must compile and fail at the corresponding evidence check. These
-controls cover those calls and proposals on the tested inputs. Other
-implementations of search could escape the traps.
+then runs `verify`, `receive`, [the replay recipient](transfer/replay.ml)
+and the two [diagnostic clients](diagnostics/) with those traps live.
+Four further builds separately change a reply, a conflict, the coverage
+of all recordings and the key of a witnessed row. Each must compile and
+fail at the corresponding check. Changing an aperture and its proposed
+reply together must pass replay and fail a live comparison. These controls
+cover those calls and proposals on the tested inputs. Other implementations
+of search could escape the traps.
 
 For an OCaml release run `./scripts/check-recovery-release` or give it
 a trusted commit as its argument. It exports that commit (default `HEAD`) to a

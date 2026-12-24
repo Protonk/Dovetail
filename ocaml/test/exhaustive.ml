@@ -106,6 +106,15 @@ let quotient () =
     let table entries =
       let valid = possible && List.sort Stdlib.compare (List.map reduce entries) = graph in
       check_verdict (Decoder entries) valid;
+      (match Observation.Witness.attach e entries with
+       | Error _ -> require (not valid) "rejected valid witness table"
+       | Ok rows ->
+           require valid "witnesses attached to an invalid table";
+           List.iter2 (fun (key,reply) (row : (_,_,_) Observation.Witness.row) ->
+             require ((row.key,row.reply) = (key,reply) &&
+                      row.history = reduce (key,reply)) "wrong row representative";
+             require (Observation.Witness.check_row e row = Ok row.history)
+               "witness did not check on its file") entries rows);
       if valid then begin
         incr decoders;
         List.iter (fun key ->
@@ -119,6 +128,9 @@ let quotient () =
       let r, a = reduce x and s, b = reduce y in
       let valid = r = s && a <> b && ambiguous r in
       check_verdict (Conflict (x, y)) valid;
+      let row (key,reply) = { Observation.Witness.history = key,reply; key; reply } in
+      require (Result.is_ok (Observation.Witness.conflict e (row x) (row y)) = valid)
+        "witnessed conflict disagrees with quotient";
       if valid then incr conflicts) (cross entries entries)
   in
   for n = 0 to 3 do words (cross labels labels) n inspect done;
@@ -178,4 +190,36 @@ let constant () =
     expect { e with histories = [1; 1] } (Some 1);
     expect { e with target = (fun _ -> 0) } (Some 1)) Solvers.all
 
-let () = enumeration (); quotient (); opaque (); constant ()
+(* The recipient asks for classes of histories. An independent oracle
+   records which bits were reported for each class, ignoring repetitions. *)
+let recordings () =
+  let count = ref 0 in
+  let values = [0;1;2;3] in
+  let same h k = h mod 2 = k mod 2 in
+  let inspect rows =
+    let bits = List.map (fun (h,x) -> h mod 2, x mod 2) rows in
+    let covered h = List.mem (h,0) bits <> List.mem (h,1) bits in
+    let request members =
+      incr count;
+      let p = { Observation.members; same } in
+      let result = Observation.Recording.replay p ~equal:same rows in
+      require (Result.is_ok result = List.for_all covered members)
+        "replay disagrees with submitted bits";
+      match result with
+      | Ok a ->
+          List.iter (fun h ->
+            let expected = snd (List.find (fun (k,_) -> same h k) rows) in
+            require (a.read (h + 2) = expected) "wrong first reading") members
+      | Error (Missing h) ->
+          require (List.mem h members && not (List.mem_assoc h bits)) "false omission"
+      | Error (Disagree (((h,x) as left), ((k,y) as right))) ->
+          require (List.mem left rows && List.mem right rows && List.mem (h mod 2) members
+                   && same h k && not (same x y)) "false disagreement"
+    in
+    for n = 0 to 3 do words [0;1] n request done
+  in
+  for n = 0 to 3 do words (cross values values) n inspect done;
+  require (!count = 65535) "incomplete recording enumeration";
+  Printf.printf "Checked %d combinations of recordings and requests.\n" !count
+
+let () = enumeration (); quotient (); opaque (); constant (); recordings ()
