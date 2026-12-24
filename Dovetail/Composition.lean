@@ -88,20 +88,22 @@ theorem table_iff (ra : Equivalence a.same) (rb : Equivalence b.same) :
 
 /-- Relabel each row using an existing partial function, failing on any
 missing middle reading. No enumeration of histories occurs here. -/
-def join (rows : List (A × B)) (d : B → Option C) : Option (List (A × C)) :=
-  rows.mapM fun p => (d p.2).map fun z => (p.1, z)
+def relabel (rows : List (A × B)) (d : A × B → Option C) : Option (List (A × C)) :=
+  rows.mapM fun p => (d p).map fun z => (p.1, z)
 
-private theorem join_spec {rows : List (A × B)} {d : B → Option C}
-    (total : ∀ p ∈ rows, ∃ z, d p.2 = some z) :
-    ∃ out, join rows d = some out ∧ out.map Prod.fst = rows.map Prod.fst ∧
-      ∀ q ∈ out, ∃ p ∈ rows, p.1 = q.1 ∧ d p.2 = some q.2 := by
+def join (rows : List (A × B)) (d : B → Option C) := relabel rows (fun p => d p.2)
+
+private theorem relabel_spec {rows : List (A × B)} {d : A × B → Option C}
+    (total : ∀ p ∈ rows, ∃ z, d p = some z) :
+    ∃ out, relabel rows d = some out ∧ out.map Prod.fst = rows.map Prod.fst ∧
+      ∀ q ∈ out, ∃ p ∈ rows, p.1 = q.1 ∧ d p = some q.2 := by
   induction rows with
   | nil => exact ⟨[], rfl, rfl, by simp⟩
   | cons p ps ih =>
     obtain ⟨z, dz⟩ := total p List.mem_cons_self
     obtain ⟨qs, found, keys, origin⟩ := ih (fun u hu => total u (List.mem_cons_of_mem _ hu))
     refine ⟨(p.1, z) :: qs, ?_, by simp [keys], ?_⟩
-    · unfold join at *
+    · unfold relabel at *
       simp [List.mapM_cons, dz, found]
     intro q hq
     rcases List.mem_cons.mp hq with rfl | hq
@@ -128,17 +130,19 @@ theorem lookup_correct [DecidableRel b.same] (rb : Equivalence b.same)
     exact ⟨p.2, rfl, valid.correct x hx p (List.mem_of_find?_eq_some f)
       (rb.trans hr (rb.symm hit))⟩
 
-theorem compose [DecidableRel b.same] (ra : Equivalence a.same) (rb : Equivalence b.same)
-    {first : List (A × B)} {second : List (B × C)}
-    (ab : Table xs a b first) (bc : Table xs b c second) :
-    ∃ out, join first (lookup b.same second) = some out ∧ Table xs a c out := by
-  have total : ∀ p ∈ first, ∃ z, lookup b.same second p.2 = some z := by
+theorem relabel_valid (ra : Equivalence a.same) {first : List (A × B)}
+    (ab : Table xs a b first) (d : A × B → Option C)
+    (answers : ∀ x ∈ xs, ∀ p ∈ first, a.same (a.read x) p.1 →
+      ∃ z, d p = some z ∧ c.same (c.read x) z) :
+    ∃ out, relabel first d = some out ∧ out.map Prod.fst = first.map Prod.fst ∧
+      Table xs a c out := by
+  have total : ∀ p ∈ first, ∃ z, d p = some z := by
     intro p hp
     obtain ⟨x, hx, key⟩ := ab.represented p hp
-    obtain ⟨z, dz, _⟩ := lookup_correct rb bc hx (ab.correct x hx p hp (ra.symm key))
+    obtain ⟨z, dz, _⟩ := answers x hx p hp (ra.symm key)
     exact ⟨z, dz⟩
-  obtain ⟨out, built, keys, origin⟩ := join_spec total
-  refine ⟨out, built, ?_, ?_, ?_, ?_⟩
+  obtain ⟨out, built, keys, origin⟩ := relabel_spec total
+  refine ⟨out, built, keys, ?_, ?_, ?_, ?_⟩
   · have unique : (out.map Prod.fst).Pairwise (fun u v => ¬ a.same u v) := by
       rw [keys, List.pairwise_map]
       exact ab.unique
@@ -154,8 +158,56 @@ theorem compose [DecidableRel b.same] (ra : Equivalence a.same) (rb : Equivalenc
     exact ⟨q, hq, eq.symm ▸ hit⟩
   · intro x hx q hq hit
     obtain ⟨p, hp, key, val⟩ := origin q hq
-    obtain ⟨z, dz, good⟩ := lookup_correct rb bc hx (ab.correct x hx p hp (key.symm ▸ hit))
+    obtain ⟨z, dz, good⟩ := answers x hx p hp (key.symm ▸ hit)
     rw [val] at dz
     exact (Option.some.inj dz).symm ▸ good
+
+theorem compose [DecidableRel b.same] (ra : Equivalence a.same) (rb : Equivalence b.same)
+    {first : List (A × B)} {second : List (B × C)}
+    (ab : Table xs a b first) (bc : Table xs b c second) :
+    ∃ out, join first (lookup b.same second) = some out ∧ Table xs a c out := by
+  obtain ⟨out, built, _, valid⟩ := relabel_valid (c := c) ra ab
+    (fun p => lookup b.same second p.2)
+    (fun x hx p hp hit => lookup_correct rb bc hx (ab.correct x hx p hp hit))
+  exact ⟨out, built, valid⟩
+
+/-- Filter the old rows in their original order, retaining their representatives. -/
+def prune (ys : List H) (a : Instrument H A) [DecidableRel a.same]
+    (rows : List (A × B)) :=
+  rows.filter fun p => ys.any fun x => decide (a.same p.1 (a.read x))
+
+theorem prune_valid [DecidableRel a.same] (ra : Equivalence a.same)
+    (sub : ys ⊆ xs) {rows : List (A × B)} (valid : Table xs a b rows) :
+    Table ys a b (prune ys a rows) := by
+  refine ⟨valid.unique.sublist (List.filter_sublist), ?_, ?_, ?_⟩
+  · intro p hp
+    obtain ⟨x, hx, hit⟩ := List.any_eq_true.mp (List.mem_filter.mp hp).2
+    exact ⟨x, hx, of_decide_eq_true hit⟩
+  · intro x hx
+    obtain ⟨p, hp, hit⟩ := valid.covers x (sub hx)
+    exact ⟨p, List.mem_filter.mpr ⟨hp, List.any_eq_true.mpr
+      ⟨x, hx, decide_eq_true (ra.symm hit)⟩⟩, hit⟩
+  · intro x hx p hp
+    exact valid.correct x (sub hx) p (List.mem_filter.mp hp).1
+
+/-- Keep the first table's keys and answers. Query the second at those keys. -/
+theorem pair_tables [DecidableRel a.same] (ra : Equivalence a.same)
+    {first : List (A × B)} {second : List (A × C)}
+    (ab : Table xs a b first) (ac : Table xs a c second) :
+    ∃ out, relabel first (fun p => (lookup a.same second p.1).map fun z =>
+      (p.2, z)) = some out ∧ out.map Prod.fst = first.map Prod.fst ∧
+      Table xs a (pair b c) out := by
+  let d := fun p : A × B => (lookup a.same second p.1).map fun z => (p.2, z)
+  apply relabel_valid (c := pair b c) ra ab d
+  intro x hx p hp hit
+  obtain ⟨z, dz, good⟩ := lookup_correct ra ac hx hit
+  exact ⟨(p.2, z), by simp [d, dz], ab.correct x hx p hp hit, good⟩
+
+theorem transport_conflict {x y : H} {D : Type} {u : Instrument H D} {v : Instrument H C}
+    (source : Refines xs a u) (target : Refines xs v b)
+    (bad : Recovery.Conflict a.read b.read a.same b.same xs x y) :
+    Recovery.Conflict u.read v.read u.same v.same xs x y := by
+  obtain ⟨hx, hy, hit, miss⟩ := bad
+  exact ⟨hx, hy, source x hx y hy hit, fun h => miss (target x hx y hy h)⟩
 
 end Dovetail.Composition
