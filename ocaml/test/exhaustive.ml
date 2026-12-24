@@ -2,8 +2,10 @@
    Quantify over all pairs, independently of each solver and the checker. *)
 open Recovery
 
-let solvers : (module RECOVERY) list =
-  [(module Reference); (module Extracted); (module Alternative)]
+(* Negative control. This solver ignores every disagreement on targets. *)
+module Credulous : RECOVERY = struct
+  let recover e = Reference.recover { e with equal_target = (fun _ _ -> true) }
+end
 
 let require condition msg = if not condition then failwith msg
 
@@ -16,7 +18,7 @@ let rec words alphabet n use =
     List.iter (fun head -> use (head :: tail)) alphabet)
 
 let enumeration () =
-  let files = ref 0 and proposals = ref 0 in
+  let files = ref 0 and proposals = ref 0 and rejected = ref 0 in
   let labels = [0; 1; 2] in
   let entries = cross labels labels in
   let inspect rows =
@@ -36,8 +38,13 @@ let enumeration () =
       | Conflict (x,y) -> List.mem (x,y) conflicts
       | Decoder table -> possible && List.sort Stdlib.compare table = graph
     in
-    List.iter (fun (module S : RECOVERY) ->
-      let result = S.recover e in
+    let n = List.length rows in
+    let u = List.length (List.sort_uniq Int.compare (List.map fst rows)) in
+    let test ~bounded (module S : RECOVERY) =
+      let calls = ref 0 in
+      let count x y = incr calls; Int.equal x y in
+      let result = S.recover { e with equal_record = count } in
+      if bounded then require (!calls <= n * u) "record comparison bound exceeded";
       require (valid result) "answer differs from graph";
       require (Result.is_ok (check e result)) "checker rejected solver";
       match result with
@@ -45,8 +52,15 @@ let enumeration () =
       | Decoder table ->
           List.iter (fun r ->
             require (lookup e table r = List.assoc_opt r graph) "lookup differs from graph")
-            (3 :: labels)) solvers;
-    if List.length rows <= 3 then begin
+            (3 :: labels)
+    in
+    List.iter (test ~bounded:true) Solvers.supplied;
+    List.iter (test ~bounded:false) Solvers.candidates;
+    if not possible then begin
+      require (not (valid (Credulous.recover e))) "graph accepted a false decoder";
+      incr rejected
+    end;
+    if n <= 3 then begin
       let inspect_answer answer =
         incr proposals;
         require (Result.is_ok (check e answer) = valid answer) "checker disagrees with graph"
@@ -59,7 +73,11 @@ let enumeration () =
   in
   for n = 0 to 5 do words entries n inspect done;
   require (!files = 66430 && !proposals = 738820) "incomplete enumeration";
-  Printf.printf "Three solvers on %d lists, checker on %d proposals.\n" !files !proposals
+  (* Each word of keys admits three target choices per distinct key.
+     Across lengths 0..5 this gives 1 + 9 + 63 + 333 + 1359 + 4869 good lists. *)
+  require (!rejected = 59796) "missed negative control";
+  Printf.printf "%d solvers on %d lists, checker on %d proposals. Rejected %d false decoders.\n"
+    (List.length Solvers.all) !files !proposals !rejected
 
 (* Deliberately opaque histories. The comparison laws ignore the extra
    bit in each record and target. Functional values cannot be compared
@@ -84,7 +102,7 @@ let opaque () =
             match lookup e t (wrap (h () + 2)) with
             | Some answer when e.equal_target answer (e.target h) -> ()
             | _ -> failwith "opaque lookup failed") e.histories
-      | _ -> failwith "opaque verdict") solvers
+      | _ -> failwith "opaque verdict") Solvers.all
   in
   run [] Fun.id (Some 0);
   run [0; 2; 8; 2] (fun _ -> 5) (Some 1);
@@ -107,6 +125,6 @@ let constant () =
     in
     expect e None;
     expect { e with histories = [1; 1] } (Some 1);
-    expect { e with target = (fun _ -> 0) } (Some 1)) solvers
+    expect { e with target = (fun _ -> 0) } (Some 1)) Solvers.all
 
 let () = enumeration (); opaque (); constant ()

@@ -14,7 +14,8 @@
       (* run (module Reference) e or run (module Extracted) e *)
     ]}
 
-    The types distinguish the three roles and the two forms of evidence.
+    Type parameters name three roles, which may use the same OCaml type.
+    Constructors distinguish the two forms of evidence.
     The caller supplies terminating, deterministic functions and equivalence
     relations. Histories, records, targets and comparisons must remain stable
     throughout construction, checking and use. Equal histories must give
@@ -38,13 +39,16 @@ type ('h, 'r, 't) experiment = {
 }
 
 (** Equality in every clause means the corresponding supplied comparison.
-    A decoder contains exactly one entry per observed record class, in any
+    A decoder is a finite list with one entry per observed record class, in any
     order. Every history in that class must have the indicated target.
     The row count is the number of record classes. Distinct classes may
     give the same target. Representatives need only be equivalent.
     There are no extra entries. The empty experiment has the empty decoder.
-    A conflict gives two histories in the list with equal records and
-    unequal targets. Either order and any valid pair are acceptable.
+    Conflict witnesses must match listed histories with equal records and
+    unequal targets. Either order and any valid pair are acceptable. The
+    supplied solvers return actual list members. For arbitrary evidence,
+    resolve a checked witness [x] to a member before measuring it, using
+    [List.find_opt (e.equal_history x) e.histories].
     Compare answers by checking both and comparing their constructors.
     Never use OCaml structural equality on the evidence. *)
 type ('h, 'r, 't) answer =
@@ -76,13 +80,17 @@ val check : ('h, 'r, 't) experiment -> ('h, 'r, 't) answer ->
   (unit, ('h, 'r, 't) error) result
 
 (** Look up a record in a valid decoder with the experiment's comparison.
-    [None] means the record was unobserved. Validate proposed data first. *)
+    [None] means the record was unobserved. Validate proposed data first.
+    [let decode = lookup e rows] needs only [e.equal_record] and the rows.
+    Use the same comparison for validation and decoding. *)
 val lookup : ('h, 'r, 't) experiment -> ('r * 't) list -> 'r -> 't option
 
 (** Independently written implementations of the same signature.
     [Extracted] adapts a Rocq construction proved for equivalence relations.
     The proof concerns the construction before extraction. The OCaml
     compiler, adapter, callbacks, resource limits and checker lie outside it.
-    No check runs implicitly. Use [check] on the original experiment. *)
+    No check runs implicitly. Use [check] on the original experiment.
+    Only the supplied implementations undertake the cost bounds in the
+    README. A replacement has no ordering or hash function to rely on. *)
 module Reference : RECOVERY
 module Extracted : RECOVERY

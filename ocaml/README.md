@@ -4,9 +4,9 @@ Give the library the possible histories, what can still be seen, and what
 you want to know. It returns a finite decoder or two histories that the
 observation leaves indistinguishable despite their different answers.
 
-This directory builds on its own. The only requirements are OCaml with
-its standard library and Dune. The tested versions are OCaml 5.5.2 and
-Dune 3.25.0. From this directory run
+This directory builds on its own. The code uses OCaml's standard library
+including `List.find_map` (OCaml 4.10 or later) and Dune language 3.0.
+We tested OCaml 5.5.2 and Dune 3.25.0. From this directory run
 
 ~~~sh
 dune build
@@ -22,12 +22,14 @@ from this directory run
 
 ~~~sh
 prefix=$(mktemp -d)
+dune build @install
 dune install --prefix "$prefix"
 export OCAMLPATH="$prefix/lib${OCAMLPATH:+:$OCAMLPATH}"
 ~~~
 
 The library name in a Dune stanza is `dovetail-recovery`. Its public
-OCaml module is [Recovery](lib/recovery.mli). The generated sources are
+OCaml module is [Recovery](lib/recovery.mli). Give your own files names
+other than `recovery.ml` to avoid shadowing it. The generated sources are
 included. Neither a proof assistant nor a connection to a server is needed.
 
 ## A client
@@ -37,7 +39,7 @@ Save the following as `sample.ml` in a fresh directory.
 ~~~ocaml
 open Recovery
 
-let e = {
+let by_length = {
   histories = ["ash"; "oak"; "elm"];
   observe = String.length;
   target = Fun.id;
@@ -46,16 +48,16 @@ let e = {
   equal_target = String.equal;
 }
 
-let run (module S : RECOVERY) =
+let run (module S : RECOVERY) e =
   let answer = S.recover e in
-  match check e answer, answer with
-  | Error _, _ -> failwith "Invalid evidence"
-  | Ok (), Conflict (x, y) ->
-      Printf.printf "%s and %s both have length %d.\n" x y (e.observe x)
-  | Ok (), Decoder table ->
-      List.iter (fun (length, word) -> Printf.printf "%d gives %s.\n" length word) table
+  match check e answer with
+  | Error _ -> failwith "Invalid evidence"
+  | Ok () -> answer
 
-let () = run (module Reference)
+let () =
+  match run (module Reference) by_length with
+  | Conflict (x, y) -> Printf.printf "%s and %s have equal lengths.\n" x y
+  | Decoder _ -> failwith "The lengths should coincide"
 ~~~
 
 In that directory run
@@ -67,25 +69,45 @@ dune exec ./sample.exe
 ~~~
 
 The three names all have length three. Any two distinct names certify
-failure. Change `observe` to `(fun s -> s.[0])` and `equal_record` to
-`Char.equal`. Now each letter determines its word. For a checked decoder
-`table`, use `lookup e table 'a'` to obtain `Some "ash"`. An unobserved
-letter gives `None`.
+failure. A first letter distinguishes them. Append this code to `sample.ml`
+and run `dune exec ./sample.exe` again.
+
+~~~ocaml
+let by_initial = {
+  by_length with
+  observe = (fun s -> s.[0]);
+  equal_record = Char.equal;
+}
+
+let () =
+  match run (module Extracted) by_initial with
+  | Conflict _ -> failwith "The initials should differ"
+  | Decoder table ->
+      let decode = lookup by_initial table in
+      match decode 'a', decode 'z' with
+      | Some "ash", None -> print_endline "a gives ash. No name starts with z."
+      | _ -> failwith "Unexpected lookup"
+~~~
 
 ## Replacing the solver
 
-The client takes a module satisfying `RECOVERY`. Pass `(module Extracted)`
-to use the Rocq construction. A new implementation in `other.ml` need
+The client takes a module satisfying `RECOVERY`. Either solver works in
+both calls. A new implementation in `other.ml` need
 only open `Recovery` and define the polymorphic function `recover`. Pass
 `(module Other)` at the call site. The [two independent contributions](interop/)
 meet in a [client](interop/meeting.ml). The third solver is a
-test participant and stays outside the installed library.
+test participant and stays outside the installed library. To exercise a
+new solver, save it as `test/other.ml`, add `(module Other)` to `candidates`
+in [solvers.ml](test/solvers.ml) and run `dune runtest`. The controls
+include a solver that groups histories starting from the end of the list.
 
 Check an answer against the original experiment. If it is valid, its
 constructor settles the question. Order of entries, representatives,
 order of witnesses and the choice among conflicts may all differ.
-An invalid answer says something about the proposal. It leaves the
-mathematical question open.
+A rejected proposal leaves the mathematical question open. If a supplied
+solver's answer fails validation, check the experiment's laws as well as
+the software. For example, OCaml's `(=)` fails reflexivity on a floating
+point NaN. Use `Float.equal` if all NaNs belong in one class.
 
 ## What a caller supplies
 
@@ -102,12 +124,36 @@ mathematical question open.
   The library cannot copy arbitrary client values or prove these laws.
   The [counterexample](test/boundaries.ml) shows how an invalid comparison
   can let contradictory evidence through.
-* Choose labels and representations appropriate to the mathematics.
-  Both supplied solvers scan a list with one representative per observed
-  class. For n histories and u classes this takes at most n times u
-  record comparisons and stores up to u representatives. The extracted
-  conversion to a table also uses stack space proportional to u.
-  There is no guarantee against resource exhaustion or callback exceptions.
+* Both supplied solvers return actual listed witnesses. An independently
+  submitted `Conflict (x, y)` can pass the check with equivalent witnesses.
+  If your measurements are defined only on the list, first obtain a listed
+  representative of `x` with `List.find_opt (e.equal_history x) e.histories`
+  and likewise for `y`. The checker does this internally.
+
+## Cost with equality alone
+
+For `n` histories and `u` observed record classes both supplied solvers
+use at most `n * u` record comparisons and keep up to `u` representatives.
+They search the newest class first. Both scans and the final table
+conversions use constant stack outside callbacks. The extracted conversion
+builds one temporary reversed list to preserve the original row order.
+
+For a proposed decoder of `m` rows the checker uses at most
+`m * (m - 1) / 2 + n * m` record comparisons and space proportional to
+`m`. It checks each pair of keys for duplication, then scans the histories
+once, marking the rows it uses. On success it measures each history once
+with each function. The number of search comparisons is then the sum of
+the one-based matching row positions. Putting common records first can save
+work. For a conflict, two membership searches cost at most `2 * n` history
+comparisons. A lookup searches at most `m` rows.
+
+These counts exclude the cost of callbacks. Exceptions propagate. The
+signature supplies no ordering or hash function and requires no particular
+search order of a replacement. For large inputs with a separate partition
+function on records, you can check smaller experiments if equivalent
+records always land in the same part. Every conflicting pair then occurs
+in one part. If every part decodes, concatenate their tables. Splitting one
+class across parts can hide a conflict.
 
 For a fuller example, [the circle](examples/circle.ml) adds parity to
 the first observation. It uses the four specified integer representatives
