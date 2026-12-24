@@ -1,6 +1,8 @@
 type 'h population = { members : 'h list; same : 'h -> 'h -> bool }
 type ('h, 'a) t = { read : 'h -> 'a; equal : 'a -> 'a -> bool }
 
+module Witness = Witness
+
 let experiment p a b = {
   Recovery.histories = p.members;
   equal_history = p.same;
@@ -119,4 +121,38 @@ module Decoder = struct
       match lookup ac x with
       | None -> Error (Missing_middle x)
       | Some z -> Ok (y, z))
+end
+
+module Recording = struct
+  type ('h, 'a) rows = ('h * 'a) list
+
+  type ('h, 'a) error =
+    | Missing of 'h
+    | Disagree of ('h * 'a) * ('h * 'a)
+
+  let take a histories =
+    List.rev (List.rev_map (fun h -> h, a.read h) histories)
+
+  let replay p ~equal rows =
+    let same = p.same in
+    let matches h (k, _) = same h k in
+    let rec audit accepted = function
+      | [] ->
+          let read h =
+            match List.find_opt (matches h) accepted with
+            | Some (_, value) -> value
+            | None -> invalid_arg "Observation.Recording.replay: history outside population"
+          in
+          Ok { read; equal }
+      | h :: rest when List.exists (matches h) accepted -> audit accepted rest
+      | h :: rest ->
+          match List.find_opt (matches h) rows with
+          | None -> Error (Missing h)
+          | Some ((_, x) as first) ->
+              let differs ((_, y) as row) = matches h row && not (equal x y) in
+              match List.find_opt differs rows with
+              | Some other -> Error (Disagree (first, other))
+              | None -> audit ((h, x) :: accepted) rest
+    in
+    audit [] p.members
 end

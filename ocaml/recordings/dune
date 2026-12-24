@@ -1,0 +1,9 @@
+(executable
+ (name parallel)
+ (enabled_if (>= %{ocaml_version} 5.0))
+ (libraries dovetail-recovery dovetail-recovery.observation))
+
+(rule
+ (alias runtest)
+ (enabled_if (>= %{ocaml_version} 5.0))
+ (action (run %{exe:parallel.exe})))

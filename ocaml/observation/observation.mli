@@ -8,6 +8,10 @@
 type 'h population = { members : 'h list; same : 'h -> 'h -> bool }
 type ('h, 'a) t = { read : 'h -> 'a; equal : 'a -> 'a -> bool }
 
+(** Attach a listed history to each proposed decoder row and check
+    disagreements between contributors on the recipient's experiment. *)
+module Witness = Witness
+
 (** [experiment p a b] asks to recover [b] from [a]. Use [Recovery.check]
     on this experiment to verify any answer without running a solver. *)
 val experiment : 'h population -> ('h, 'a) t -> ('h, 'b) t ->
@@ -104,4 +108,38 @@ module Decoder : sig
       instruments and comparisons accepting all proposed representatives. *)
   val pair : ('h, 'a, 'b * 'c) Recovery.experiment -> ('a, 'b) t -> ('a, 'c) t ->
     (('a, 'b * 'c) t, ('h, 'a, 'a, 'b * 'c) composition_error) result
+end
+
+(** Read one instrument now and use the submitted readings on a recipient's
+    population later. Values are shared. Keep them and the comparisons stable.
+    The recipient supplies the intended population and equivalences. *)
+module Recording : sig
+  type ('h, 'a) rows = ('h * 'a) list
+
+  type ('h, 'a) error =
+    | Missing of 'h
+    | Disagree of ('h * 'a) * ('h * 'a)
+
+  (** [take a histories] calls [a.read] once per supplied occurrence, in
+      order, preserving the contributor's representatives. The caller chooses
+      the list accepted by this reader. Concurrent callers must ensure their
+      callbacks and shared values are safe for concurrent use. *)
+  val take : ('h, 'a) t -> 'h list -> ('h, 'a) rows
+
+  (** [replay p ~equal rows] visits the classes of [p.members] in first
+      occurrence order. [Missing h] identifies an intended member with no
+      match under [p.same]. [Disagree (first, other)] gives the first matching
+      submission and the first later match with an unequal reading. Ignore
+      classes outside [p]. Comparisons must accept submitted representatives.
+
+      On success [read] returns the first submitted reading for each covered
+      class and raises [Invalid_argument] outside these classes. Use [equal]
+      when consuming replies. Equivalent readings can differ in representation.
+
+      Replay calls no measuring instrument. Coverage concerns classes only.
+      To distinguish scheduled occurrences include their identifiers in
+      histories and in [p.same]. The caller must justify the provenance of
+      the readings and any claim about live instruments. *)
+  val replay : 'h population -> equal:('a -> 'a -> bool) -> ('h, 'a) rows ->
+    (('h, 'a) t, ('h, 'a) error) result
 end

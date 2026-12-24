@@ -1,0 +1,3 @@
+(tests
+ (names witnesses destination)
+ (libraries dovetail-recovery dovetail-recovery.observation))
