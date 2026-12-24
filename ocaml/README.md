@@ -4,6 +4,10 @@ Give the library the possible histories, what can still be seen, and what
 you want to know. It returns a finite decoder or two histories that the
 observation leaves indistinguishable despite their different answers.
 
+To publish a measurement, compare two instruments or compose validated
+tables, see [Composable observations](OBSERVATIONS.md). The original
+recovery interface remains independently usable.
+
 This directory builds on its own. It uses the OCaml standard library
 and Dune language 3.0. We tested OCaml 5.5.2 and Dune 3.25.0. The use of
 `List.find_map` requires at least OCaml 4.10. We have not tested the
@@ -127,8 +131,11 @@ point NaN. Use `Float.equal` if all NaNs belong in one class.
 * Keep values and callbacks stable for the life of the experiment and
   its evidence. A function reading a changing buffer needs a snapshot.
   The library cannot copy arbitrary client values or prove these laws.
-  The [counterexample](test/boundaries.ml) shows how an invalid comparison
-  can let contradictory evidence through.
+  For example, declare targets equal if identical or either is 1.
+  On histories 0, 1 and 2 with constant observation and identity target,
+  a decoder returning 1 and the conflict (0,2) both pass. The missing
+  law is transitivity. See the [counterexample](test/boundaries.ml) and
+  the [finite audit](OBSERVATIONS.md#where-an-assumption-matters).
 * Both supplied solvers return actual listed witnesses. An independently
   submitted `Conflict (x, y)` can pass the check with equivalent witnesses.
   If your measurements are defined only on the list, first obtain a listed

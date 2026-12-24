@@ -2,6 +2,12 @@
 
 Use [source keys](sources/README.md). @ denotes the one-based PDF page. Replay of an external result opens a passage or exercises a consequence. It does not verify its proof. All curve claims below concern nonsingular integral models over Q.
 
+## Composable observations · 23 December 2026
+
+On each list of histories, refinement is inclusion of the two relations of agreement. [Lean](Dovetail/Composition.lean) and [Rocq](Dovetail/Composition.v) prove reflexivity, transitivity, mutual refinement and equality of induced blocks, the pairing laws, restriction, preservation of conflicts on enlargement and the implication for a transformation respecting reading equivalence. Under the stated equivalence laws the blocks are partitions. Lean proves that a join of valid tables for A to B and B to C on the same list succeeds and is valid. Rocq proves composition of partial decoders answering on all equivalent representatives. The [OCaml library](ocaml/OBSERVATIONS.md) revalidates the joined rows. Population identity, congruence, coverage and callback stability remain caller obligations.
+
+For all balanced binary rings with n beads of each colour, n positive, unordered clockwise photographs of positive width k with multiplicity determine the smallest aperture guaranteed to see both colours exactly when n < 2k. See the [elementary proof and witnesses](reports/composition/README.md#how-wide-must-the-photographs-be). This application has executable controls for n through six. The general threshold is a paper proof. Replay both experiments with `cd ocaml && dune runtest --root .`. Run `./scripts/check-recovery` and `./scripts/check.sh` from the repository root for installation and formal audits.
+
 ## Finite recovery in OCaml · 23 December 2026
 
 For every finite list of histories, fixed observation and target functions, and decidable equivalences on records and targets, [Rocq](Dovetail/Recovery.v) constructs a decoder exactly when equal observations imply equivalent targets on the list. Otherwise it returns two listed histories witnessing failure. With ordinary equality and complete enumeration this specializes at each date to [replay_good](Dovetail/Replay.v). [Lean](Dovetail/Recovery.lean) proves the alternative and exclusion independently. The [OCaml checker](ocaml/lib/checker.ml) also accepts representatives equivalent to actual histories, assuming the supplied history equality respects both functions.

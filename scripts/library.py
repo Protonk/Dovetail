@@ -133,7 +133,8 @@ def validate():
             if path.suffix == ".pdf" and not path.read_bytes().startswith(b"%PDF-"):
                 sys.exit("not PDF "+str(path))
             count += 1
-    docs = {Path("AGENTS.md"), Path("README.md"), Path("CLAIMS.md"), Path("ocaml/README.md"), INDEX}
+    docs = {Path("AGENTS.md"), Path("README.md"), Path("CLAIMS.md"), INDEX,
+            Path("ocaml/README.md"), Path("ocaml/OBSERVATIONS.md")}
     for folder in ("notes", "onboarding", "paper", "teaching", "experiments", "Dovetail", "clients"):
         docs.update(Path(folder).rglob("*.md"))
     # Check each sitting's own pages. Deeper folders contain unedited reader

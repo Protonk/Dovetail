@@ -12,6 +12,8 @@ The [Lean audit](../scripts/lean_audit.py) discovers all library, client and sta
 
 [Recovery in Rocq](Recovery.v) builds a table or returns two conflicting histories. [Recovery in Lean](Recovery.lean) proves the finite alternative independently. [Use the OCaml interface](../ocaml/README.md) or [compare the four accounts](../reports/ocaml/README.md).
 
+[Composition in Lean](Composition.lean) joins two valid tables. [Composition in Rocq](Composition.v) shows why the first reply can serve as the next query even when the representatives differ. Both prove the refinement laws. [Exchange instruments](../ocaml/OBSERVATIONS.md) or [check the first experiments](../reports/composition/README.md).
+
 [Replay](Replay.v) constructs a decoder from a finite list, prices a guess and dates the last return when records can only merge. [ReturnGap](ReturnGap.v) dates contact for a moving probe. [Again](Again.v) ties the two to a question about [ten pins](../clients/ReturnVisit.v).
 
 For a moving maximum, [CutPeak](CutPeak.lean) retains ties, [CutResponse](CutResponse.lean) bounds every step and [CutLimit](CutLimit.lean) gives a timetable for all winners. [Near](Near.v) tests what a reader can learn from four sites and three even modes. [Try the packet](../reports/near/card.md) or [follow the proofs](Connections.md#near_ruler) to the two stops on the lantern.
