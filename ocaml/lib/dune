@@ -1,0 +1,4 @@
+(library
+ (name recovery)
+ (public_name dovetail-recovery)
+ (private_modules contract checker reference recovery_core extracted))

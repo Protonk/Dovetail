@@ -1,0 +1,7 @@
+(executables
+ (names circle clocks)
+ (libraries dovetail-recovery))
+
+(rule
+ (alias runtest)
+ (action (progn (run %{exe:circle.exe}) (run %{exe:clocks.exe}))))

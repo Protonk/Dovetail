@@ -18,7 +18,7 @@ MODULES = ("Connections", "Paired", "Reflection", "Gaps", "Four",
            "TurnpikeJoin", "TurnpikeDiary", "TurnpikeChanges",
            "StepResponse", "CutWager", "CutScale", "CutString", "Near", "Again", "Seam", "Exact")
 # These are independently reusable and have no printed paper connections.
-LIBRARIES = ("Tallies", "RecordReader", "Replay", "ReturnGap", "Comparisons", "Elimination", "Scale", "ActiveRows", "RoundTrip", "RevisionCost")
+LIBRARIES = ("Tallies", "RecordReader", "Replay", "Recovery", "ReturnGap", "Comparisons", "Elimination", "Scale", "ActiveRows", "RoundTrip", "RevisionCost")
 CLIENTS = ("ThreeVisits", "HalfStep", "Carry", "Listen", "Album", "Printing", "SevenSlips",
            "ThreeFours", "Machine", "SteinScale", "Split", "CutDistance", "LastReading",
            "ReturnVisit", "SeamLog", "Stopping")
