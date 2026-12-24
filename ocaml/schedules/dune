@@ -1,0 +1,3 @@
+(test
+ (name schedules)
+ (libraries dovetail-recovery dovetail-recovery.observation contributions stock face optics))

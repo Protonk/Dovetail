@@ -1,0 +1,13 @@
+(library
+ (name context)
+ (modules context)
+ (libraries dovetail-recovery.observation))
+
+(executable
+ (name review)
+ (modules review evidence)
+ (libraries dovetail-recovery dovetail-recovery.observation context))
+
+(rule
+ (alias runtest)
+ (action (run %{exe:review.exe})))

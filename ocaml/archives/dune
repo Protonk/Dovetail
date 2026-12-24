@@ -1,0 +1,3 @@
+(tests
+ (names migration common)
+ (libraries dovetail-recovery dovetail-recovery.observation))
