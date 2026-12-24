@@ -4,16 +4,17 @@ Give the library the possible histories, what can still be seen, and what
 you want to know. It returns a finite decoder or two histories that the
 observation leaves indistinguishable despite their different answers.
 
-This directory builds on its own. The code uses OCaml's standard library
-including `List.find_map` (OCaml 4.10 or later) and Dune language 3.0.
-We tested OCaml 5.5.2 and Dune 3.25.0. From this directory run
+This directory builds on its own. It uses the OCaml standard library
+and Dune language 3.0. We tested OCaml 5.5.2 and Dune 3.25.0. The use of
+`List.find_map` requires at least OCaml 4.10. We have not tested the
+oldest compatible versions. From this directory run
 
 ~~~sh
-dune build
-dune runtest
-dune exec examples/circle.exe
-dune exec examples/clocks.exe
-dune exec interop/meeting.exe
+dune build --root .
+dune runtest --root .
+dune exec --root . examples/circle.exe
+dune exec --root . examples/clocks.exe
+dune exec --root . interop/meeting.exe
 ~~~
 
 To use it from a different Dune project, install it into your chosen
@@ -22,8 +23,8 @@ from this directory run
 
 ~~~sh
 prefix=$(mktemp -d)
-dune build @install
-dune install --prefix "$prefix"
+dune build --root . @install
+dune install --root . --prefix "$prefix"
 export OCAMLPATH="$prefix/lib${OCAMLPATH:+:$OCAMLPATH}"
 ~~~
 
@@ -60,17 +61,21 @@ let () =
   | Decoder _ -> failwith "The lengths should coincide"
 ~~~
 
-In that directory run
+Save this as `dune-project` in the same directory.
 
-~~~sh
-printf '%s\n' '(lang dune 3.0)' > dune-project
-printf '%s\n' '(executable (name sample) (libraries dovetail-recovery))' > dune
-dune exec ./sample.exe
+~~~dune
+(lang dune 3.0)
+~~~
+
+Save this as `dune` beside it and run `dune exec --root . ./sample.exe`.
+
+~~~dune
+(executable (name sample) (libraries dovetail-recovery))
 ~~~
 
 The three names all have length three. Any two distinct names certify
 failure. A first letter distinguishes them. Append this code to `sample.ml`
-and run `dune exec ./sample.exe` again.
+and run `dune exec --root . ./sample.exe` again.
 
 ~~~ocaml
 let by_initial = {
@@ -98,7 +103,7 @@ only open `Recovery` and define the polymorphic function `recover`. Pass
 meet in a [client](interop/meeting.ml). The third solver is a
 test participant and stays outside the installed library. To exercise a
 new solver, save it as `test/other.ml`, add `(module Other)` to `candidates`
-in [solvers.ml](test/solvers.ml) and run `dune runtest`. The controls
+in [solvers.ml](test/solvers.ml) and run `dune runtest --root .`. The controls
 include a solver that groups histories starting from the end of the list.
 
 Check an answer against the original experiment. If it is valid, its
@@ -130,22 +135,35 @@ point NaN. Use `Float.equal` if all NaNs belong in one class.
   representative of `x` with `List.find_opt (e.equal_history x) e.histories`
   and likewise for `y`. The checker does this internally.
 
+For a fuller example, [the circle](examples/circle.ml) adds parity to
+the first observation. It uses the four specified integer representatives
+in zero through 54. Adding 55 would change parity. The [two clocks](examples/clocks.ml)
+show how identical observations can support recovery on one list of times
+and fail on a longer one.
+
 ## Cost with equality alone
 
 For `n` histories and `u` observed record classes both supplied solvers
 use at most `n * u` record comparisons and keep up to `u` representatives.
 They search the newest class first. Both scans and the final table
 conversions use constant stack outside callbacks. The extracted conversion
-builds one temporary reversed list to preserve the original row order.
+builds a temporary reversed list to restore its newest-first order.
+Reference returns the oldest class first. Clients must accept any order.
 
-For a proposed decoder of `m` rows the checker uses at most
-`m * (m - 1) / 2 + n * m` record comparisons and space proportional to
-`m`. It checks each pair of keys for duplication, then scans the histories
-once, marking the rows it uses. On success it measures each history once
-with each function. The number of search comparisons is then the sum of
-the one-based matching row positions. Putting common records first can save
-work. For a conflict, two membership searches cost at most `2 * n` history
-comparisons. A lookup searches at most `m` rows.
+For a proposed decoder of `m` rows the checker marks the first matching
+row for each history and checks its reply. If any row is unused, the
+checker compares its key with the used keys to distinguish a duplicate
+from an unobserved key. A later duplicate can never receive a mark.
+
+On success each history is measured once with each function. The number
+of record comparisons is the sum of the one-based matching row positions,
+at most `n * m`. Putting common records first can save work. Failure can
+require up to `min(n, m)` extra comparisons to diagnose an unused row.
+Auxiliary space is proportional to the submitted row count even on
+failure. A valid table has `m = u`, so callers can reject more than `n`
+rows before checking if memory is limited. For a conflict, two membership
+searches cost at most `2 * n` history comparisons. A lookup searches at
+most `m` rows.
 
 These counts exclude the cost of callbacks. Exceptions propagate. The
 signature supplies no ordering or hash function and requires no particular
@@ -154,9 +172,3 @@ function on records, you can check smaller experiments if equivalent
 records always land in the same part. Every conflicting pair then occurs
 in one part. If every part decodes, concatenate their tables. Splitting one
 class across parts can hide a conflict.
-
-For a fuller example, [the circle](examples/circle.ml) adds parity to
-the first observation. It uses the four specified integer representatives
-in zero through 54. Adding 55 would change parity. The [two clocks](examples/clocks.ml)
-show how identical observations can support recovery on one list of times
-and fail on a longer one.

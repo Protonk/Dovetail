@@ -21,8 +21,17 @@ def extraction(work):
         source = Path("Dovetail") / (name + ".v")
         shutil.copyfile(ROOT / source, work / source)
         run(work, "rocq", "compile", *flags, source)
-    run(work, "rocq", "check", "-silent", "-Q", "Dovetail", "Dovetail",
-        "Dovetail.Recovery")
+    # Successful kernel replay alone permits an admitted lemma. Check the
+    # imported context of the recovery construction, including erased proofs.
+    summary = run(work, "rocq", "check", "-silent", "-o", "-Q", "Dovetail",
+                  "Dovetail", "Dovetail.Recovery", stdout=subprocess.PIPE,
+                  stderr=subprocess.STDOUT, text=True).stdout
+    expected = {"* Axioms: <none>",
+                "* Constants/Inductives relying on type-in-type: <none>",
+                "* Constants/Inductives relying on unsafe (co)fixpoints: <none>",
+                "* Inductives whose positivity is assumed: <none>"}
+    if not expected.issubset(line.strip() for line in summary.splitlines()):
+        raise SystemExit(f"Review the recovery context (Rocq 9.3.0 expected)\n{summary}")
     shutil.copyfile(LIBRARY / "extract/Extract.v", work / "Extract.v")
     run(work, "rocq", "compile", *flags, "-output-directory", ".", "Extract.v")
     for name in ("recovery_core.ml", "recovery_core.mli"):
@@ -48,18 +57,32 @@ def standalone(work):
     for name in ("alternative.ml", "experiment.ml", "meeting.ml"):
         shutil.copyfile(project / "interop" / name, client / name)
     (client / "dune-project").write_text("(lang dune 3.0)\n")
-    # Follow both stages of the README, including the change in record type.
-    blocks = (project / "README.md").read_text().split("~~~ocaml\n")[1:]
-    first, second = [block.split("\n~~~")[0] + "\n" for block in blocks]
     (client / "dune").write_text(
         "(executable (name meeting) (modules meeting alternative experiment)"
-        " (libraries dovetail-recovery))\n"
-        "(executable (name sample) (modules sample) (libraries dovetail-recovery))\n")
+        " (libraries dovetail-recovery))\n")
     env = dict(os.environ, OCAMLPATH=str(prefix / "lib"))
-    for sample in (first, first + second):
-        (client / "sample.ml").write_text(sample)
-        run(client, "dune", "exec", "--root", ".", "./sample.exe", env=env)
     run(client, "dune", "exec", "--root", ".", "./meeting.exe", env=env)
+
+    # Follow both stages in a separate client with the actual published
+    # build files. Read literal blocks without running shell from Markdown.
+    readme = (project / "README.md").read_text()
+
+    def blocks(language):
+        for block in readme.split(f"~~~{language}\n")[1:]:
+            body, end, _ = block.partition("\n~~~")
+            if not end:
+                raise SystemExit(f"Unclosed {language} block in ocaml/README.md")
+            yield body + "\n"
+
+    sample_dir = work / "sample"
+    sample_dir.mkdir()
+    project_file, stanza = blocks("dune")
+    (sample_dir / "dune-project").write_text(project_file)
+    (sample_dir / "dune").write_text(stanza)
+    first, second = blocks("ocaml")
+    for sample in (first, first + second):
+        (sample_dir / "sample.ml").write_text(sample)
+        run(sample_dir, "dune", "exec", "--root", ".", "./sample.exe", env=env)
     print("Independent client and both README stages ran against the temporary installation.")
 
 
