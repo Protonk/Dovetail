@@ -1,0 +1,63 @@
+**Verdict:** I found no existing breakage of the outside-consumer path at cea9c8e. Three coverage holes stand up, where `scripts/check-recovery` would stay green after a realistic regression. All of this is from reading the script, the Dune files and the sources; nothing was executed, so each "expected" result below is a prediction for you to confirm.
+
+## 1. Medium — coverage hole: nothing enforces that the evidence is literal or that the recipient runs no search
+
+**Promise:**
+- `ocaml/OBSERVATIONS.md:100` says the evidence client "runs without calling either search".
+- `ocaml/OBSERVATIONS.md:198-199` says the recipient "uses only the public interfaces, the instruments and the supplied evidence".
+- `scripts/check-recovery:79-80` says "Give the recipient just the microscope, its adapter and the submitted data. No search client."
+
+**What the build actually allows:**
+- The recipient stanza at `scripts/check-recovery:87-91` links `strip_evidence`, `receive`, `optics`, `experiment`, `face`, `stock` and all of `dovetail-recovery` into one executable. `Recovery.Reference`, `Recovery.Extracted` and `Experiment.run` are all in scope of both the evidence file and the recipient.
+- The in-tree stanza at `ocaml/exchange/dune:32-35` is the same: `strip_evidence` is a module of the recipient with `stock`, `face` and `optics` as libraries.
+- The verify stage at `scripts/check-recovery:70-76` copies in `alternative.ml` and `experiment.ml`, and `necklaces.ml:49-58` carries `run_all`, which calls three solvers.
+- No assertion anywhere counts or forbids a solver call. The property holds today only because the current source text does not make one.
+
+**Control A:** in `ocaml/exchange/strip_evidence.ml:6-17`, replace the literal `four` with:
+
+```ocaml
+let four =
+  match Observation.refines (module Recovery.Reference)
+          { Observation.members = strings 4 4; same = String.equal }
+          (Observation.pair Stock.instrument Face.instrument) Optics.rotation with
+  | Recovery.Decoder rows -> rows
+  | Recovery.Conflict _ -> []
+```
+
+**Expected A:** every stage stays green, including in-tree `dune runtest` (`receive.exe`), the recipient stage, and the "accepted reversed face convention" and "six tied classes" assertions in `receive.ml`. The submitted ten-row table is then no longer an independent submission.
+
+**Control B:** add `let () = Necklaces.run_all ()` at the top of `ocaml/exchange/verify.ml`.
+
+**Expected B:** the in-tree run and the outsider verify stage both pass, and the script still prints its success line.
+
+## 2. Medium — coverage hole: the check validates the working directory, not the commit
+
+**Where:** `scripts/check-recovery:49` copies `ocaml/` from disk with `shutil.copytree`, excluding only `_build` and `extract`. `ocaml/.gitignore` ignores only `_build/`. The script makes no reference to git, so untracked files take part in the build.
+
+**Why it is realistic:**
+- `ocaml/README.md:114-116` tells a contributor to create `test/other.ml` and edit `test/solvers.ml`.
+- `ocaml/test/dune:1-3` has no `(modules ...)` whitelist, so any file dropped there is compiled into the tests.
+- The outsider stages copy by name from that same on-disk copy (`scripts/check-recovery:58-59, 70-73, 83-85`).
+
+**Control:**
+1. Copy `ocaml/interop/alternative.ml` to `ocaml/test/other.ml`.
+2. Add `(module Other)` to `candidates` at `ocaml/test/solvers.ml:23`.
+3. Commit only `solvers.ml`.
+
+**Expected:** `scripts/check-recovery` in that working tree is green. The same script in a fresh clone or worktree of that commit fails at `dune runtest` with an unbound module `Other`.
+
+**Caveat:** `scripts/check.sh:12` runs `./scripts/connections` first, and that script is not in my packet. If it checks tree cleanliness, this hole is narrower for a full `check.sh` run, but it still applies to `check-recovery` run alone.
+
+## 3. Low — coverage hole: the opacity of `Decoder.t` is never tested
+
+**Promise:** `ocaml/observation/observation.mli:55-60` says "Only success creates a usable value". The guide's "checked decoder" language depends on that.
+
+**What is exercised:** every consumer the script builds only constructs decoders through `validate`, `restrict`, `compose` and `pair`. That covers the in-tree tests, `verify`, `receive` and the OBSERVATIONS.md sample. No stage contains a client that must fail to compile.
+
+**Control:** change `ocaml/observation/observation.mli:57` from the abstract `type ('a, 'b) t` to:
+
+```ocaml
+type ('a, 'b) t = { rows : ('a * 'b) list; decode : 'a -> 'b option }
+```
+
+**Expected:** every stage of `check-recovery` stays green. An outside file can then write `{ Observation.Decoder.rows = [0,1]; decode = (fun _ -> Some 1) }`, build it against the installed library, and pass it to `Decoder.compose`, `Decoder.pair` or `Decoder.lookup` as a checked decoder.

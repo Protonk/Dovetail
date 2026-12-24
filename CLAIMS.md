@@ -2,6 +2,10 @@
 
 Use [source keys](sources/README.md). @ denotes the one-based PDF page. Replay of an external result opens a passage or exercises a consequence. It does not verify its proof. All curve claims below concern nonsingular integral models over Q.
 
+## Independent software review · 24 December 2026
+
+On [the submitted OCaml package at cea9c8e](reports/ocaml-review/observations/README.md), both evidence clients made zero calls to the three instrumented solvers. In separate scratch copies, the installation check also passed after regenerating a table, adding a solver run, or exposing the checked decoder representation. An untracked test module changed the result between a working tree and its archive. These are software controls on specific inputs. See [the exact changes](reports/ocaml-review/observations/installation-reply.txt) and replay each separately with `./scripts/check-recovery`. The report separates the producer’s checks from Fable’s findings and proposals.
+
 ## Combining checked tables and the two work orders · 24 December 2026
 
 [Proofs by operation](reports/composition/README.md#correspondence-and-replay) · [Public interface](ocaml/OBSERVATIONS.md) · [Plan](reports/composition/strips/before.md) · [Original readings and witnesses](reports/composition/strips/first-run.txt). Run `./scripts/check-recovery` for the Rocq context, extraction and installed consumers, and `./scripts/check.sh` for both kernels and the full offline replay. From `ocaml/` use `dune runtest --root .` or the individual [exchange commands](reports/composition/strips/README.md#receiving-the-tables).

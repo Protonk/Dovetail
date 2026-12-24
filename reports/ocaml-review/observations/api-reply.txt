@@ -1,0 +1,46 @@
+**Verdict:** no defect under the documented contract held up. Every trace below is from reading the source at cea9c8e; nothing was executed. The four findings are contract gaps or caller violations, all low priority.
+
+## 1. Low — contract gap: `Decoder.restrict` re-runs the source measurement for every row
+
+- **Location:** `ocaml/observation/observation.ml:77-81` (`observed`); cost text in `ocaml/README.md:157-187`.
+- **Trigger:** a checked decoder with `m` rows and a destination with `n` histories, where one row's key is not observed in the destination. That row calls `e.observe` on all `n` histories. Each kept row re-measures histories up to its first match, and `validate` then measures every history once more.
+- **Advertised:** the README cost section says "On success each history is measured once with each function" and gives a bound for lookup. It gives none for `restrict`, `compose` or `pair`. OBSERVATIONS.md describes `restrict` as filtering, then "validates the remaining rows there".
+- **Actual:** up to `n * m + n` calls to `observe` and `n * m` extra record comparisons.
+- **Impact:** a recipient who sized work from the README's once-per-history figure gets a quadratic number of instrument reads when pruning a large table against an expensive reading.
+
+## 2. Low — contract gap: join diagnostics do not say which input table is at fault
+
+- **Location:** `ocaml/observation/observation.ml:83-105` (`join`, `compose`, `pair`); `observation.mli:74-93`.
+- **Trigger A:**
+  - `ab` valid for identity on `[0;1]` with rows `[0,0; 1,1]`.
+  - `bc` valid on `[0]` with rows `[0,0]`.
+  - Destination `ac` on `[0]`.
+  - `Decoder.compose ac ab bc` returns `Missing_middle 1`.
+- **Advertised vs actual A:** key 1 is not observed in `ac`, and the pruned table `[0,0]` is valid there. Reversing AB's row order still gives `Missing_middle 1`. The lookup pass over AB rows always finishes before the destination is consulted, so a missing middle masks every destination error. The "No priority among errors" disclaimer in `recovery.mli:65-66` covers `Recovery.error` only.
+- **Trigger B:** `Decoder.pair dest ab ac` with one wrong component returns `Invalid_result (Wrong_target (h, (y, z)))`.
+- **Advertised vs actual B:** the payload is the fused reply with no row key. A client cannot tell whether `ab` or `ac` supplied the wrong half without re-measuring `h` and repeating both lookups.
+- **Impact:** a third party combining tables from two contributors cannot assign a rejection to a contributor from the diagnostic alone. `Missing_middle` reads as a fault in BC when the triggering AB row is irrelevant to the destination.
+
+## 3. Low — contract gap: `Decoder.t` hides a closure, so structural equality raises depending on the data
+
+- **Location:** `ocaml/observation/observation.ml:64` (`decode` field); `observation.mli:55-57`.
+- **Trigger:**
+  - `Decoder.validate e rows = Decoder.validate e rows`, or `=` on two checked decoders: unequal rows give `false`; equal rows raise `Invalid_argument "compare: functional value"`.
+  - `Marshal` of a decoder also fails.
+- **Advertised:** the type is abstract and described as "a table validated with its input comparison". The warning against structural equality in `recovery.mli:52-53` is about raw `answer` evidence.
+- **Actual:** comparison succeeds or raises depending on whether the rows happen to match.
+- **Impact:** client code that compares results against an expected value works on every failing case and throws on the matching one. The package's own control at `test/composition.ml:54` uses this idiom on a `Decoder.restrict` result and is safe only because that call returns `Error`.
+
+## 4. Low — caller violation, amplified at the seam: argument order of `equal_record` differs between operations
+
+- **Location:**
+  - `ocaml/lib/checker.ml:24` calls `equal_record observed key`.
+  - `ocaml/lib/recovery.ml:7` calls `equal key query`.
+  - `ocaml/lib/reference.ml:12` and `recovery_core.ml:54` call it as new, stored.
+  - `ocaml/interop/alternative.ml:12` calls it as stored, new.
+- **Trigger:** `equal_record = (<=)`, histories `[0]`, identity observation and target, rows `[1,0]`.
+  - `Decoder.validate` succeeds, because `0 <= 1`.
+  - `Decoder.lookup d 0` returns `None`, because `1 <= 0` is false.
+- **Advertised:** "`None` means the record was unobserved" (`recovery.mli:83`), and a checked decoder "binds the input comparison".
+- **Actual:** the validated decoder denies the very record it was validated on. Under the same comparison, swapping solvers changes which rows are built and whether they pass `check`.
+- **Classification:** the caller broke the symmetry law, and `check_equivalence` on `[0;1]` reports it. The docs never state that orientation is unspecified. A client who skips the optional audit therefore sees a successful validation followed by a lookup result that reads as an unobserved record, not as a broken law.

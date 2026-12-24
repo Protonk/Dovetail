@@ -2,6 +2,10 @@
 
 [Library](../../ocaml/README.md) · [First submissions](../ocaml/README.md) · [Claim ledger](../../CLAIMS.md)
 
+The [follow-up on composable observations](observations/README.md)
+records three sittings with Fable 5.2 on 24 December, including the
+producer's independent checks of the proposed failure cases.
+
 ## Fable 5.2 on 8d95806
 
 [Invitation](fable-invitation.txt) · [First account](fable-reply.txt)

@@ -1,0 +1,66 @@
+Four small changes are worth making, one per priority; everything else I would leave alone. Nothing here was run, and the expected results are predictions from reading the sources.
+
+## 1. Verifier that regenerates evidence or calls a solver
+
+**Recommend:**
+- Add a corrupted-submission control to the recipient stage: a second evidence file with the same bindings as `exchange/strip_evidence.ml` but one wrong reply and one non-conflicting witness pair, which `receive.exe` must reject.
+- Compile the evidence file as its own unit, with only the constructors it names in scope (`Face`, the necklace type, `Recovery`). Leave `Stock`, `Optics` and `Observation` out of its stanza, in both `exchange/dune` and the script.
+- Move the solver-driving `run_all` code out of the instrument files (`necklaces.ml`, `room.ml`) so the verify stage no longer needs `alternative.ml`.
+
+**Leave alone:** `Recovery.Reference` and `Recovery.Extracted` stay inside `Recovery`. Link-level exclusion of solvers is therefore unavailable, and I would not pursue it.
+
+**Regression check:** swap the corrupted file into the recipient stage and require a non-zero exit. Separately, my earlier Control A (a computed `four`) must fail to compile because `Stock` is unbound.
+
+**Tradeoff:** one more build per run, and a second evidence file that must track the real one's shape.
+
+**Limit:** this shows the verdict depends on the submitted rows that were perturbed, and that the evidence file cannot read the cutting instrument. It does not prove the recipient made no solver call; a recipient that searches and then also checks still passes. Only a textual scan of the verifier sources for the solver names would touch that, and it is evadable.
+
+## 2. Loss of the checked decoder's abstraction
+
+**Recommend:**
+- Add a must-fail outsider client in the installed stage that builds a `Decoder.t` record literal using the current private field names and passes it to `Decoder.lookup`.
+- Add a text check that the installed copy of `observation.mli` declares `type ('a, 'b) t` in `Decoder` with no manifest.
+
+**Regression check:** exposing the record in `observation.mli:57` must turn the script red on both counts. The probe compiles when it should not, and the text check sees an `=`.
+
+**Tradeoff:** the probe names private fields, so it needs updating whenever the representation is renamed. Requiring the specific "unbound record field" error avoids passing for an unrelated compile failure.
+
+**Limit:** this catches exposure of the type in the installed interface. It does not catch a new public function that returns an unvalidated decoder, or a representation exposed under different field names if the text check is loosened.
+
+## 3. Working copy versus distributable snapshot
+
+**Recommend:**
+- When the directory is a Git checkout, have `check-recovery` copy only tracked files from the working tree into the build copy, and report untracked or ignored files under `ocaml/` and `Dovetail/`.
+- When there is no Git metadata, run exactly as now and print that the snapshot was not compared with any commit.
+
+**Leave alone:**
+- A hash manifest would work without Git but adds a file that goes stale.
+- A `(modules ...)` whitelist in `test/dune` would conflict with the README's `test/other.ml` instruction.
+
+**Regression check:** create an untracked `test/other.ml`, reference it from a committed `solvers.ml`, and require the script to fail with the unbound module in the checkout. The same content exported as a plain directory, without `other.ml`, must fail the same way.
+
+**Tradeoff:** the script gains a Git-optional branch, so there are two behaviours to keep honest. Uncommitted edits to tracked files are still built as they sit.
+
+**Limit:** this establishes that the tracked files alone build and pass. It says nothing about whether they are committed or pushed, and nothing at all in the plain-directory mode.
+
+## 4. Repeat measurements in `Decoder.restrict`
+
+Your 131,840 matches my reading: 131,328 measurements in the filter (512 × 513 / 2) plus 512 in validation.
+
+**Recommend:**
+- Measure each destination history once, keep those readings in history order, and filter rows against them with the same call, `e.equal_record reading key`, stopping at the first match.
+- Leave validation as it is, so it measures once more.
+- State the resulting bound in the README cost section.
+
+This keeps the documented behaviour when the destination changes its comparison. The same rows are kept in the same order, validation is unchanged, and so the errors are the same.
+
+**Leave alone:**
+- The operation's meaning, and `compose` and `pair`.
+- Deduplicating readings, which costs extra comparisons and leans on the destination's laws.
+- Avoiding the second measurement, which would mean bypassing `Recovery.check`.
+
+**Regression check:** use a counting instrument on the 512-row identity restriction and assert at most 2 × 512 source measurements with identical returned rows. Add one parity-destination case asserting the same outcome as today, with the existing "retain an equivalent key" and "retain order" controls kept.
+
+**Tradeoff:** memory proportional to the destination population. Callback order also changes: every history is measured before any comparison. A measurement that raises on a late history now raises even where the old code would have returned an early validation error first.
+
+**Limit:** this bounds measurements only. Record comparisons stay at up to rows × histories plus validation, and the count assertion pins one input shape, not the general cost.
