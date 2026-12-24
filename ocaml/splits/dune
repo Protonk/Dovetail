@@ -1,0 +1,3 @@
+(tests
+ (names split_cases alternative_cases)
+ (libraries dovetail-recovery dovetail-recovery.observation))

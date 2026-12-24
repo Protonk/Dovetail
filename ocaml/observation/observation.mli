@@ -12,6 +12,14 @@ type ('h, 'a) t = { read : 'h -> 'a; equal : 'a -> 'a -> bool }
     disagreements between contributors on the recipient's experiment. *)
 module Witness = Witness
 
+(** Certify which source readings settle the target and which histories
+    need more information. *)
+module Split = Split
+
+(** Check the complete set of possible replies at each source reading,
+    with a listed witness for every possibility. *)
+module Alternatives = Alternatives
+
 (** [experiment p a b] asks to recover [b] from [a]. Use [Recovery.check]
     on this experiment to verify any answer without running a solver. *)
 val experiment : 'h population -> ('h, 'a) t -> ('h, 'b) t ->

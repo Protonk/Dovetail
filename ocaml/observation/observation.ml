@@ -3,6 +3,10 @@ type ('h, 'a) t = { read : 'h -> 'a; equal : 'a -> 'a -> bool }
 
 module Witness = Witness
 
+module Split = Split
+
+module Alternatives = Alternatives
+
 let experiment p a b = {
   Recovery.histories = p.members;
   equal_history = p.same;

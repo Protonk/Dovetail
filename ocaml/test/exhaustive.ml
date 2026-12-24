@@ -222,4 +222,72 @@ let recordings () =
   require (!count = 65535) "incomplete recording enumeration";
   Printf.printf "Checked %d combinations of recordings and requests.\n" !count
 
-let () = enumeration (); quotient (); opaque (); constant (); recordings ()
+(* Here a history is its own (key, reply) pair. Build the expected
+   relation as a set before consulting the two evidence checkers. *)
+let partial () =
+  let open Observation in
+  let files = ref 0 and splits = ref 0 and alternatives = ref 0 in
+  let cells = cross [0;1] [0;1] in
+  let proposals = cross cells cells in
+  let every alphabet bound f =
+    for n = 0 to bound do words alphabet n f done
+  in
+  let inspect histories =
+    incr files;
+    let e = { histories; observe = fst; target = snd; equal_history = (=);
+              equal_record = Int.equal; equal_target = Int.equal } in
+    let graph = List.sort_uniq compare histories in
+    let ambiguous k = List.mem (k,0) graph && List.mem (k,1) graph in
+    let todo (k,_) = ambiguous k in
+    let settled = List.filter (fun h -> not (todo h)) graph in
+    let conflict (((k,x) as h), ((l,y) as g)) =
+      List.mem h graph && List.mem g graph && k = l && x <> y
+    in
+    let test_split raw =
+      let valid = List.sort compare raw.Split.settled = settled &&
+        List.for_all conflict raw.conflicts &&
+        List.for_all (fun k -> not (ambiguous k) ||
+          List.exists (fun ((r,_),_) -> k = r) raw.conflicts) [0;1] in
+      let result = Split.validate e raw in
+      require (Result.is_ok result = valid) "split disagrees with graph";
+      match result with
+      | Error _ -> ()
+      | Ok d ->
+          require (Split.outstanding d = List.filter todo histories) "wrong work order";
+          List.iter (fun k ->
+            let status = if ambiguous k then Split.Open else
+              match List.assoc_opt k graph with
+              | None -> Split.Unseen | Some v -> Split.Settled v in
+            require (Split.classify d k = status) "wrong status") [0;1;2]
+    in
+    let test_answers raw =
+      let valid = List.for_all (fun r -> r.Witness.history = (r.key,r.reply)) raw &&
+        List.sort compare (List.map (fun r -> r.Witness.history) raw) = graph in
+      let result = Alternatives.validate e raw in
+      require (Result.is_ok result = valid) "alternatives disagree with graph";
+      match result with
+      | Error _ -> ()
+      | Ok d -> List.iter (fun key ->
+          let expected = List.filter (fun r -> r.Witness.key = key) raw in
+          require (Alternatives.lookup d key = expected) "lost an alternative") [0;1;2]
+    in
+    every cells 2 (fun settled -> every proposals 2 (fun conflicts ->
+      incr splits; test_split { Split.settled; conflicts }));
+    every proposals 3 (fun rows ->
+      incr alternatives;
+      test_answers (List.map (fun (history,(key,reply)) ->
+        { Witness.history; key; reply }) rows));
+    List.iter (fun solver ->
+      let split = Result.get_ok (Split.propose solver e) in
+      let answers = Result.get_ok (Alternatives.propose solver e) in
+      require (Result.is_ok (Split.validate e split)) "solver split rejected";
+      require (Result.is_ok (Alternatives.validate e answers)) "solver report rejected";
+      test_split split; test_answers answers) Solvers.all
+  in
+  every cells 4 inspect;
+  require (!files = 341 && !splits = 1954953 && !alternatives = 1489829)
+    "incomplete partial recovery enumeration";
+  Printf.printf "Checked %d splits and %d alternative reports on %d files.\n"
+    !splits !alternatives !files
+
+let () = enumeration (); quotient (); opaque (); constant (); recordings (); partial ()
