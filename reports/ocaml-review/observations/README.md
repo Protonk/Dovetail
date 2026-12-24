@@ -73,3 +73,23 @@ Comparing an `Ok` against an `Error` never reaches the closure. The
 asymmetric comparison example reproduced the lookup miss and the
 optional audit rejected the comparison. It violates the caller's
 symmetry obligation.
+
+## After the review · 24 December 2026
+
+The table above records the earlier check. We repeated the controls after
+9a82638, 88a12b9, d0a723b and b8c4b3a. The unchanged recipients passed.
+Rebuilding the submitted table with Stock failed at compile time. Calling
+the necklace search tripped Reference. Each of the three solver calls
+hit its own exit, and a misdirected probe failed the check. Ignoring
+`five` or recomputing the replies in `four` let a corrupted submission
+through, so each change failed verification. Publishing the decoder record
+also failed the installed-client check. The archive check caught the
+missing module and passed on an earlier complete commit.
+
+From the root run [`./scripts/check-recovery`](../../../scripts/check-recovery)
+on a plain copy. Repeat the changes above individually in disposable copies.
+For the missing module, commit only the registration in a scratch repo and run
+[`./scripts/check-recovery-release HEAD`](../../../scripts/check-recovery-release).
+See the [verification instructions](../../../ocaml/README.md#verification-from-the-repository-root),
+[restriction costs](../../../ocaml/OBSERVATIONS.md#how-much-work-does-restriction-take)
+and [claim ledger](../../../CLAIMS.md#restricting-a-decoder-and-checking-a-release--24-december-2026).
