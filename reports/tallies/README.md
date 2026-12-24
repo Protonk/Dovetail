@@ -34,7 +34,7 @@ e_t=\sum_i(a_{it}-D\,1_{T_i=t}),\qquad
 f_t=\sum_i w_{T_i}(a_{it}-D\,1_{T_i=t}).
 $$
 
-The supervisor can discard the pairings. Each ticket with truth $x$
+The [replay](../../experiments/tallies.py) updates both columns on each trial, then keeps them together with the weights in one immutable record. A Boolean mark and an integer label have different types even when a programming language equates them. The supervisor can discard the pairings. Each ticket with truth $x$
 and return $y$ contributes $w_y^2-w_x^2$ to the first weighted sum
 and $-2w_x(w_y-w_x)$ to the second. Hence
 

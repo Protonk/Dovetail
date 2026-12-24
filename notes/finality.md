@@ -15,7 +15,7 @@ History | When is the equality question decided? | Last change of the pair | Whe
 Both stay at four | Friday, yes | Tuesday | Friday
 Bob drops to two | Thursday, no | Thursday | Friday
 
-The [replay](../experiments/walk.py) accepts the opposite bounds as additional hypotheses. It retains the first day of the current pair, carries the bounds forward and rejects a later contradiction. It never treats the end of the input as a promise. Run `python3 -B experiments/walk.py --thursday`. To see a jump, a delayed crossing and two different timeouts use `python3 -B experiments/walk.py --budget 4 --log`. Repeat with `--delay 1` or `--guard`. The latter explicitly assumes $a\le b$.
+The [replay](../experiments/walk.py) accepts the opposite bounds as additional hypotheses. It copies both entries before advancing the clock, retains the first day of the current pair, carries the bounds forward and rejects a later contradiction. It never treats the end of the input as a promise. Run `python3 -B experiments/walk.py --thursday`. To see a jump, a delayed crossing and two different timeouts use `python3 -B experiments/walk.py --budget 4 --log`. Repeat with `--delay 1` or `--guard`. The latter explicitly assumes $a\le b$.
 
 ## What is proved about reports
 

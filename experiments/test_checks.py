@@ -104,6 +104,9 @@ class Arithmetic(TestCase):
         e = Curve(-1, 0)
         log, answer = observe(e)
         self.assertEqual([r.p for r in log], [3, 5, 7, 11])
+        self.assertEqual(reader(log[:3]), 11)
+        self.assertRaises(ValueError, reader, log[:3][::-1])
+        self.assertRaises(ValueError, reader, log[:3]+(Reply(13, None),))
         self.assertEqual(reader((Reply(3, None),)+log[1:3]), 13)
         self.assertEqual(observe(foil(log)[1]), (log, answer))
         for transcript, expected in [((), 1), (log, 1155), (log+log, 1155)]:

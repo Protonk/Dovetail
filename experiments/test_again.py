@@ -13,6 +13,14 @@ from zero_seven import passes
 
 
 class Again(TestCase):
+    def test_single_pass_evidence(self):
+        self.assertEqual([''.join(map(str, b)) for b in a.working_bits(a.columns())],
+                         ["0111110000", "1000001111"])
+        self.assertEqual(a.working_bits(iter(c) for c in a.columns()),
+                         a.working_bits(tuple(a.columns())))
+        self.assertEqual(a.black_dates(iter(a.AUDIT)), [41])
+        self.assertEqual(a.black_dates(iter(())), [39, 40, 41, 42, 43])
+
     def test_figures(self):
         paper = Path(__file__).resolve().parents[1]/'paper'
         for name, draw in FIGURES.items():

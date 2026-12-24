@@ -77,8 +77,9 @@ def date_pairs(pairs, certificates, *, gap_bounds=None):
     """Compare reports to stipulated bounds. gap_bounds[t] bounds rank − order above."""
     upper, lower, gap = None, 0, None
     previous, since, known = None, None, None
-    for t, pair in enumerate(pairs):
-        a, b = pair
+    for t, (a, b) in enumerate(pairs):
+        # A producer can reuse one buffer. Retain the values at this tick.
+        pair = (a, b)
         if type(a) is not int or a < 0 or (b is not None and (type(b) is not int or b < 0)):
             raise ValueError("invalid report")
         if previous is not None:

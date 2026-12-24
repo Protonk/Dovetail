@@ -118,3 +118,42 @@ Proof.
   apply (NoDup_map_inv f). rewrite map_map.
   now rewrite (map_ext_in _ _ hits correct).
 Qed.
+
+(** Distinguish choosing a representative from certifying an answer.
+    This test also needs decidable equality of the targets. *)
+From Dovetail Require Import RecordReader.
+Section CertifiedReturn.
+Context {H R A : Type} (read : nat -> H -> R) (target : H -> A)
+        (eqR : forall x y : R, {x = y} + {x <> y})
+        (eqA : forall x y : A, {x = y} + {x <> y}).
+
+Definition replay_verdict t rows r :=
+  @lookup H R unit A eqR eqA rows (read t) (fun h _ => target h) r tt.
+
+Theorem replay_verdict_iff t rows r a :
+  replay_verdict t rows r = value a <->
+  (exists h, In h rows /\ read t h = r) /\
+  (forall h, In h rows -> read t h = r -> target h = a).
+Proof. exact (@lookup_iff H R unit A eqR eqA rows (read t) (fun h _ => target h) r tt a). Qed.
+
+Theorem replay_certified t rows h (full : forall x, In x rows) :
+  replay_verdict t rows (read t h) = value (target h) <->
+  replay_forced read target t h.
+Proof.
+  rewrite replay_verdict_iff. split.
+  - intros [_ agree] x same. symmetry. apply agree; [apply full|now symmetry].
+  - intro forced. split.
+    + exists h. split; [apply full|reflexivity].
+    + intros x _ same. symmetry. apply forced. now symmetry.
+Qed.
+End CertifiedReturn.
+
+From Stdlib Require Import PeanoNat.
+Example replay_disagreement :
+  let r := (fun _ _ : nat => 0) in
+  let ask := replay_verdict r (fun n => n) Nat.eq_dec Nat.eq_dec 0 in
+  let pick := replay_decode r (fun n => n) 0 in
+  ask (0::1::nil) 0 = ambiguous /\ ask (1::0::nil) 0 = ambiguous /\
+  ask nil 0 = unattained /\ ask (1::1::nil) 0 = value 1 /\
+  pick (0::1::nil) Nat.eq_dec 0 = Some 0 /\ pick (1::0::nil) Nat.eq_dec 0 = Some 1.
+Proof. repeat split. Qed.

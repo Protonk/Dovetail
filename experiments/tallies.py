@@ -1,5 +1,7 @@
 """Finite audits for the two books, pooled colour totals and closed torus boards."""
 from collections import Counter
+from dataclasses import dataclass
+from types import MappingProxyType
 from fractions import Fraction as F
 from itertools import product
 from math import ceil, floor
@@ -12,26 +14,35 @@ def _check_weights(weights):
         raise ValueError("each target needs a distinct weight")
 
 
-def tallies(trials, weights):
-    """Each pair is (truth, reply) for one history and one ticket of a fixed table."""
-    _check_weights(weights)
-    e, f = Counter(), Counter()
-    for x, y in trials:
-        if x not in weights or y not in weights:
-            raise ValueError("missing label in audit")
-        e[y] += 1
-        e[x] -= 1
-        f[y] += weights[x]
-        f[x] -= weights[x]
-    return e, f
+@dataclass(frozen=True)
+class Books:
+    """Both differences and the original weights from a single pass."""
+    ordinary: MappingProxyType
+    weighted: MappingProxyType
+    weights: MappingProxyType
+
+    def __init__(self, trials, weights):
+        weights = dict(weights)
+        _check_weights(weights)
+        labels = {(type(t), t) for t in weights}
+        e, f = Counter(), Counter()
+        for x, y in trials:
+            if (type(x), x) not in labels or (type(y), y) not in labels:
+                raise ValueError("missing label or wrong label type")
+            e[y] += 1
+            e[x] -= 1
+            f[y] += weights[x]
+            f[x] -= weights[x]
+        for name, column in (("ordinary", e), ("weighted", f), ("weights", weights)):
+            object.__setattr__(self, name, MappingProxyType(dict(column)))
 
 
-def score(e, f, weights):
-    """This part of the audit sees only signed column totals."""
-    _check_weights(weights)
-    if (e.keys() | f.keys()) - weights.keys():
-        raise ValueError("missing label in audit")
-    return sum(w*w*e.get(t, 0) - 2*w*f.get(t, 0) for t, w in weights.items())
+def score(books):
+    """The signed differences must come from the same trials."""
+    if type(books) is not Books:
+        raise TypeError("expected a single pair of books")
+    return sum(w*w*books.ordinary.get(t, 0) - 2*w*books.weighted.get(t, 0)
+               for t, w in books.weights.items())
 
 
 def pin_trials():
@@ -138,18 +149,18 @@ def wet_fraction(n, wet, start, finish, lines=True):
 def run():
     four = [(12*v, 12*u) for u, v in product((1, 2), repeat=2)]
     weights = {12: 1, 24: 2}
-    e, f = tallies(four, weights)
+    books = Books(four, weights)
     print("Four files, columns 12 and 24")
-    print("Ordinary", tuple(e[t] for t in weights), "weighted",
-          tuple(f[t] for t in weights), "errors", score(e, f, weights))
+    print("Ordinary", tuple(books.ordinary[t] for t in weights), "weighted",
+          tuple(books.weighted[t] for t in weights), "errors", score(books))
     pins = tuple(pin_trials())
     weights = {t: (t-28)//12+1 for t, _ in pins}
-    e, f = tallies(pins, weights)
-    print("Station 82, squared loss on ten labels", score(e, f, weights))
+    books = Books(pins, weights)
+    print("Station 82, squared loss on ten labels", score(books))
     sides = [(x > 82, y > 82) for x, y in pins]
     weights = {False: 1, True: 2}
-    e, f = tallies(sides, weights)
-    print("Side errors", score(e, f, weights), "in", len(sides), "trials")
+    books = Books(sides, weights)
+    print("Side errors", score(books), "in", len(sides), "trials")
     for p in (0, F(1, 4), F(1, 2), F(3, 4), 1):
         _, matches = pooled(p, *best_rows(p))
         print("Grey fraction", p, "best match", matches)

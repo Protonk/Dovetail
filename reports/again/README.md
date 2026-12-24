@@ -22,7 +22,9 @@ with decidable equality of records, take the first row with that record
 and return its answer. The search can return nothing off the file.
 [Replay.v](../../Dovetail/Replay.v) proves both directions for the
 global test. The enumeration must cover the histories. It can repeat
-rows. Counting correct *different* targets requires the distinctness
+rows. In the absence of agreement, `replay_decode` can return a different guess on reversing that list. With decidable equality of targets, `replay_verdict` distinguishes a missing record, a forced answer and ambiguity. The proof `replay_certified` relates its verdict to recovery under complete enumeration. The [finite searches](../../experiments/again.py) retain the same evidence for every candidate even when it arrives once.
+
+Counting correct *different* targets requires the distinctness
 condition in `replay_bound`.
 
 If equal records stay equal, supply a successful test on day $d$ and

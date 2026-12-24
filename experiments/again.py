@@ -43,6 +43,7 @@ def columns():
 
 
 def working_bits(cols):
+    cols = tuple(tuple(c) for c in cols)
     return [b for b in product((0, 1), repeat=10)
             if all(len(set(zip(c, b))) == 10 for c in cols)]
 
@@ -99,6 +100,7 @@ def last_day(states):
 
 
 def black_dates(evidence):
+    evidence = tuple((i, arrived) for i, arrived in evidence)
     return sorted({last_day(diary(t)) for t in TAILS
                    if all((i in t) == arrived for i, arrived in evidence)})
 

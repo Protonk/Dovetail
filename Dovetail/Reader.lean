@@ -1,7 +1,7 @@
 import Std
 
 /-!
-A decision rule only sees the transcript, newest first. A finite derivation
+A decision rule only sees the transcript, oldest first. A finite derivation
 records an actual halt. No time or query bound is assumed.
 -/
 namespace Dovetail.Reader
@@ -17,7 +17,7 @@ abbrev Rule (Q R : Type) := List (Q × R) → Move Q
 inductive Ends (next : Rule Q R) (reply : Q → R) : List (Q × R) → Bool → Prop where
   | done {h b} (atEnd : next h = .stop b) : Ends next reply h b
   | step {h q b} (atStep : next h = .ask q)
-      (rest : Ends next reply ((q, reply q) :: h) b) : Ends next reply h b
+      (rest : Ends next reply (h ++ [(q, reply q)]) b) : Ends next reply h b
 
 theorem finiteUse {next : Rule Q R} {reply : Q → R} {h b}
     (run : Ends next reply h b) :

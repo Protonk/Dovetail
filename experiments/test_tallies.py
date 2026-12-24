@@ -24,30 +24,34 @@ class Books(TestCase):
         weights = {1: 3, 2: 4, 3: 9}
         for replies in product(weights, repeat=4):
             pairs = tuple(zip(truths, replies))
-            e, f = t.tallies(pairs, weights)
+            books = t.Books(pairs, weights)
+            e, f = books.ordinary, books.weighted
             loss = sum((weights[x]-weights[y])**2 for x, y in pairs)
-            self.assertEqual(t.score(e, f, weights), loss)
+            self.assertEqual(t.score(books), loss)
             self.assertEqual(loss == 0, truths == replies)
             self.assertEqual(not any(e.values()) and not any(f.values()), loss == 0)
         with self.assertRaises(ValueError):
-            t.tallies([(1, 2)], {1: 1, 2: 1})
+            t.Books([(1, 2)], {1: 1, 2: 1})
         with self.assertRaises(ValueError):
-            t.tallies([(1, 2)], {1: 1})
+            t.Books([(1, 2)], {1: 1})
         with self.assertRaises(ValueError):
-            t.score({1: 1, 2: -1}, {}, {1: 1, 2: 1})
+            t.Books([(0, 1)], {False: 1, True: 2})
+        with self.assertRaises(ValueError):
+            t.Books([(False, True)], {0: 1, 1: 2})
 
     def test_one_bit_per_record(self):
         weights = {False: 1, True: 2}
 
         def count(pairs, mark):
-            e, f = t.tallies(((mark(x), mark(y)) for x, y in pairs), weights)
+            books = t.Books(((mark(x), mark(y)) for x, y in pairs), weights)
+            e, f = books.ordinary, books.weighted
             self.assertFalse(any(e.values()))
-            return t.score(e, f, weights)
+            return t.score(books)
 
         # Each first-visit answer has two positions of opposite parity.
         circle = [(x, y) for group in ((0, 1), (53, 54))
                   for x, y in product(group, repeat=2)]
-        self.assertEqual(count(circle, lambda x: x % 2), 4)
+        self.assertEqual(count(circle, lambda x: bool(x % 2)), 4)
 
         def mark(k):
             return 1 <= k <= 5
@@ -68,34 +72,40 @@ class Books(TestCase):
         weights = {1: 1, 2: 2}
         first = list(product(weights, (1, 1, 1, 2, 2, 2)))
         second = list(product(weights, (1, 1, 2, 2, 2, 2)))
-        e1, f1 = t.tallies(first, weights)
-        e2, f2 = t.tallies(second, weights)
-        self.assertEqual(t.score(e1, f1, weights), 6)
-        self.assertEqual(t.score(e2, f2, weights), 6)
-        self.assertFalse(any(e1.values()) or any(f2.values()))
-        self.assertEqual(t.score(e1, f2, weights), 0)
+        one, two = t.Books(first, weights), t.Books(second, weights)
+        weights[2] = 99
+        self.assertEqual((t.score(one), t.score(two)), (6, 6))
+        # Substitution would give a spurious zero.
+        self.assertFalse(any(one.ordinary.values()) or any(two.weighted.values()))
+        with self.assertRaises(TypeError):
+            t.score(one.ordinary, two.weighted, one.weights)
+        with self.assertRaises(TypeError):
+            one.weighted[1] = 0
 
     def test_gaps_and_pins(self):
         files = [(again.gap(h, 3, 0), 2*again.gap(h, 5, 1)) for h in again.FILES]
-        weights = {12: 1, 24: 2}
-        e, f = t.tallies(files, weights)
+        weights = {F(12): 1, F(24): 2}
+        books = t.Books(files, weights)
+        e, f = books.ordinary, books.weighted
         self.assertFalse(any(e.values()))
         self.assertEqual(f, {12: 1, 24: -1})
-        self.assertEqual(t.score(e, f, weights), 2)
+        self.assertEqual(t.score(books), 2)
         pins = tuple(t.pin_trials())
         self.assertEqual({x for x, _ in pins}, set(again.STRIPS))
         self.assertEqual(len(pins), 20)
         self.assertTrue(all(abs(x-82) == abs(y-82) for x, y in pins))
         self.assertTrue(all((x != y) == ((x <= 76) != (y <= 76)) for x, y in pins))
         labels = {q: (q-28)//12+1 for q in again.STRIPS}
-        e, f = t.tallies(pins, labels)
+        books = t.Books(pins, labels)
+        e, f = books.ordinary, books.weighted
         self.assertFalse(any(e.values()))
-        self.assertEqual(t.score(e, f, labels), 330)
+        self.assertEqual(t.score(books), 330)
         weights = {False: 1, True: 2}
-        e, f = t.tallies(((x > 82, y > 82) for x, y in pins), weights)
+        books = t.Books(((x > 82, y > 82) for x, y in pins), weights)
+        e, f = books.ordinary, books.weighted
         self.assertFalse(any(e.values()))
         self.assertEqual((f[False], f[True]), (5, -5))
-        self.assertEqual(t.score(e, f, weights), 10)
+        self.assertEqual(t.score(books), 10)
 
     def test_which_column_decides_the_copies(self):
         # Vary the two error counts independently. Weighting a whole trial

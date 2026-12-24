@@ -9,6 +9,23 @@ from walk import continuations, date_pairs, dates, reports, run
 
 
 class Finality(TestCase):
+    def test_dated_values_survive_reuse(self):
+        def reuse(start, later):
+            buf = list(start)
+            yield buf
+            buf[:] = later
+            yield buf
+            yield buf
+
+        rows = [(2, 6), (4, 4), (4, 4)]
+        for seq in (rows, reuse(*rows[:2]), [*rows[:2], [4, 4]]):
+            replay = list(date_pairs(seq, {2: (4, 4)}))
+            self.assertEqual([r[1] for r in replay], rows)
+            self.assertEqual(replay[-1][-1], (1, 2))
+        self.assertEqual(list(date_pairs([(4, 4), [4, 4]], {0: (4, 4)}))[-1][-1], (0, 0))
+        with self.assertRaisesRegex(ValueError, "lost evidence"):
+            list(date_pairs(reuse((1, 3), (0, 4)), {}))
+
     def test_unequal_final(self):
         _, history, extra = next(row for row in continuations() if row[0] == "unequal and final")
         self.assertEqual(run(history, 5, True)[2:4], (1, None))

@@ -28,10 +28,14 @@ def reader(record):
             (type(r.reduced) is not tuple or len(r.reduced) != 2 or
              any(type(x) is not int or not 0 <= x < r.p for x in r.reduced))):
             raise ValueError("unreduced input")
-    if len(record) < 3:
-        return (3, 5, 7)[len(record)]
-    if len(record) == 3:
-        return 11 if record[0].reduced == (2, 0) else 13
+    # Chronological prefixes, as in Reader.Ends.
+    order = (3, 5, 7)
+    if len(record) >= 3:
+        order += (11 if record[0].reduced == (2, 0) else 13,)
+    if tuple(r.p for r in record) != order[:len(record)]:
+        raise ValueError("transcript does not follow this reader's questions")
+    if len(record) < len(order):
+        return order[len(record)]
     return "no"  # candidate decision, deliberately fallible
 
 
