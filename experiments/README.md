@@ -29,7 +29,7 @@ Run these from the repository root with Python 3.9 or later. Each command prints
 | Can a convergent sequence of sheets write your word? | `python3 -B experiments/string_dates.py 10110100010` | [Change a letter](../reports/lantern/README.md#a-moving-question). Keep all earlier pins and strings. |
 | Can the clerk exchange an arrow? | `python3 -B experiments/counter_bill.py` | [Try the deal](../reports/counter/deal.md), then [check the bounds](../reports/counter/README.md). |
 | Can two zeros choose two directions? | `python3 -B experiments/split.py` | [Erase the product and try again](../reports/split/README.md). |
-| What did the paper ask Lean to verify? | `python3 -B experiments/printed.py --show how-deep` | [Read the clients](../paper/README.md#two-readings). Omit the option to check all 129 registered displays with Lean. |
+| What did the paper ask Lean to verify? | `python3 -B experiments/printed.py --show how-deep` | [Read the clients](../paper/README.md#two-readings). Omit the option to check all 148 [registered displays](printed.txt) and the five-day table with Lean. |
 | Which measurements could enter a proof on Stein? | `python3 -B experiments/scale_joint.py` | [Three investigators, a missing third and 451 empty annuli](../reports/scale/README.md). |
 | Can any smaller interval force zero? | `./scripts/certify demo --scale` | [Try your own comparisons](../reports/machine/README.md) or [check one witness for every precision](../reports/machine/scale.md). |
 | Can two lower bounds force order two? | `python3 -B experiments/three_fours.py --slip 50 9 --slip -50 9` | [Replace −50 by 175](../reports/sol-23/two.md) and [meet the detectives](../reports/sol-23/README.md). |
@@ -65,7 +65,7 @@ For the hypotheses and a control that should fail, open the [ledger](../CLAIMS.m
 python3 -B -m unittest discover -s experiments -p test_sheets.py -v
 ~~~
 
-[Proofs and Lean examples](../paper/README.md#using-an-operation) · [Other replays](../paper/README.md#what-to-replay) · [Full offline check](../README.md#reproduce)
+[Proofs and Lean examples](../paper/README.md#using-an-operation) · [Other replays](../paper/README.md#what-to-replay) · [Full offline check](../scripts/check.sh)
 
 ## One review for three files
 

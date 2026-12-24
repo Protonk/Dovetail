@@ -10,6 +10,7 @@ import re
 import shutil
 import subprocess
 import sys
+from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 os.chdir(ROOT)
@@ -51,6 +52,56 @@ The reader prints text by default. Rendering writes a PNG to the private cache a
 
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def prose(text):
+    """Ignore fenced examples and mathematics in the notation used in our sources."""
+    fence = None
+    lines = []
+    for line in text.splitlines():
+        if fence:
+            if re.fullmatch(r" {0,3}"+fence+r"\s*", line):
+                fence = None
+            continue
+        block = re.match(r" {0,3}(\x60{3,}|~{3,})", line)
+        if block:
+            fence = block[1][0]+"{"+str(len(block[1]))+",}"
+        else:
+            lines.append(line)
+    text = "\n".join(lines)
+    text = re.sub(r"(?ms)^\s*\\\[\s*$.*?^\s*\\\]\s*$", " ", text)
+    text = re.sub(r"(?ms)^\s*\$\$\s*$.*?^\s*\$\$\s*$", " ", text)
+    return re.sub(r"(\x60+).*?\1|(?<!\\)\$[^\n$]+\$|\\\(.*?\\\)", " ", text)
+
+
+def check_references(doc, text):
+    content = prose(text)
+    for bracket in re.findall(r"\[([^][\n]+)\]", content):
+        if re.fullmatch(r"[A-Z][A-Z0-9-]*", bracket) and bracket not in DB:
+            sys.exit(f"unknown reference {bracket} in {doc}")
+        for pin in re.finditer(r"\b([A-Z][A-Z0-9-]*)@(\d+(?:\s*[-–,]\s*\d+)*)", bracket):
+            key, pages = pin.groups()
+            files = DB.get(key, {}).get("files", [])
+            last = files[0].get("pages", 0) if files else 0
+            for span in pages.split(","):
+                ends = list(map(int, re.split("[-–]", span)))
+                if len(ends) > 2 or not 1 <= ends[0] <= ends[-1] <= last:
+                    sys.exit(f"unknown reference {key} {span} in {doc}")
+    for link in re.findall(r"\]\(([^)]+)\)", content):
+        if link.startswith("https://"):
+            continue
+        file, _, anchor = unquote(link).partition("#")
+        path = doc.parent/file if file else doc
+        if not path.exists():
+            sys.exit(f"broken link {link} in {doc}")
+        if anchor and path.suffix == ".md":
+            data = path.read_text()
+            titles = re.findall(r"^#{1,6} +(.+?) *$", data, re.M)
+            labels = (re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", t.lower()) for t in titles)
+            anchors = {re.sub(r"[^\w -]", "", t).replace(" ", "-") for t in labels}
+            anchors.update(re.findall(r'(?:id|name)="([^"]+)"', data))
+            if anchor not in anchors:
+                sys.exit(f"missing heading {link} in {doc}")
 
 
 def validate():
@@ -95,15 +146,7 @@ def validate():
     for doc in sorted(docs):
         if doc.parent == reports / "opus-01" and re.search(r'-\d+\.md$', doc.name):
             continue
-        content = doc.read_text()
-        for key, page in re.findall(r'\[([A-Z][A-Z0-9-]*)(?:@(\d+))?\]', content):
-            if key not in DB or (page and not 1 <= int(page) <= DB[key]["files"][0].get("pages", 0)):
-                sys.exit(f"unknown reference {key} {page} in {doc}")
-        # A displayed group-law expression such as [k]([m]P) is not a link.
-        prose = re.sub(r'(?ms)^\\\[[ \t]*\n.*?^\\\][ \t]*$', '', content)
-        for link in re.findall(r'\]\(([^)#]+)', prose):
-            if not link.startswith("https://") and not (doc.parent/link).exists():
-                sys.exit(f"broken link {link} in {doc}")
+        check_references(doc, doc.read_text())
     print(f"{len(DB)} source keys, {count}/{len(seen)} optional files matched SHA-256")
 
 

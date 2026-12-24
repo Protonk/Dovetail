@@ -13,6 +13,9 @@ theorem copy (x y : Int) : y^2-x^2-2*x*(y-x)=(x-y)^2 := by grind
 theorem account (a b A B : Int) :
     (a-b) - (A-B) = (a-A) + (B-b) := by omega
 
+theorem friday (a b : Int) :
+    (4 ≤ a ∧ b ≤ 4 ∧ a ≤ 4 ∧ b ≥ 4) → (a = 4 ∧ b = 4) := by omega
+
 open Lean.Grind
 variable {R : Type} [CommRing R] [LE R] [LT R] [Std.LawfulOrderLT R]
     [Std.IsLinearOrder R] [OrderedRing R]

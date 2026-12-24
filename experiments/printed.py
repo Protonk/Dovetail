@@ -1,199 +1,349 @@
-"""Read the displayed propositions on the registered pages as Lean goals.
+"""Compare registered manuscript displays and one timetable with Lean declarations.
 
-One small vocabulary. Only the binder names, single-letter variables,
-numerals, relations, polynomial operations, gcd, absolute values and
-the defined delivery, bill, Runge winner and integer contest predicates
-cross the boundary.
+printed.txt names each display by its proof and the TeX to find, independently
+of pagination. Edit that entry only after reviewing the new formula. The reader
+recognizes a small mathematical vocabulary. Lean checks the generated types.
 """
 import argparse
+from dataclasses import dataclass
+import json
 from pathlib import Path
 import re
 import subprocess
 
+if __package__:
+    from . import walk
+else:
+    import walk
+
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = {
-    "when-may-i-stop": ("Stop", {4: ("gaps", "splitGap"), 7: ("copy",), 10: ("account",)}),
-    "which-ten": ("Halves", {101: ("coordinate", "minor"), 102: ("old",),
-                             103: ("difference", "cyclic")}),
-    "start-at-the-other-end": ("Fifth", {32: ("readings", "price", "reprice"),
-                                         33: ("shared", "ratio"), 34: ("nearest",)}),
-    "how-deep": ("Rulers", {39: ("determinant", "price"), 40: ("column",),
-                            41: ("receipt",), 42: ("shear",)}),
-    "lift-the-string": ("Lantern", {3: ("slips",), 4: ("correction", "mirror"),
-                                   5: ("rate",), 6: ("nine",), 8: ("witch",),
-                                   9: ("accumulated",), 10: ("ticket",),
-                                   12: ("string", "writeBit")}),
-}
-
-SLIPS = {
-    "which-ten": ("SignSlip", {104: ("parity",), 105: ("centre",), 106: ("window",),
-                                107: ("factor",)}),
-    "start-at-the-other-end": ("GaugeSlip", {35: ("contrast",), 36: ("signed",), 37: ("window",),
-                                             38: ("precision",)}),
-    "how-deep": ("OrderSlip", {43: ("crossing",), 44: ("window",), 45: ("opening",),
-                                46: ("marks",), 47: ("factors",)}),
-    "lift-the-string": ("CutSlip", {15: ("reserve",), 16: ("lastPiece",),
-                                   17: ("window",), 18: ("share",), 19: ("marked",),
-                                   20: ("readShare",), 21: ("gap",)}),
-}
-TURN = {
-    "lift-the-string": ("Diary", {22: ("pencil",), 23: ("change",), 24: ("blocks",)}),
-    "which-ten": ("MarkFile", {108: ("centre",), 109: ("largest",)}),
-    "start-at-the-other-end": ("GridLabel", {39: ("residual",), 40: ("transfer",)}),
-    "how-deep": ("MarkBill", {48: ("classes",), 49: ("extension",)}),
-}
-
-
-CUTS = {
-    "lift-the-string": ("CutString", {25: ("difference",), 26: ("balance",), 27: ("bound",)}),
-    "which-ten": ("CutOrder", {110: ("cubic",), 111: ("receipts", "late"), 112: ("fee",)}),
-    "start-at-the-other-end": ("CutSum", {41: ("account",), 42: ("three",), 43: ("frequency",)}),
-    "how-deep": ("CutScale", {51: ("fold",), 52: ("rates",), 53: ("trial",),
-                              54: ("remainder",), 55: ("peak",)}),
-}
-
-
-NEAR = {
-    "which-ten": ("NearSheet", {113: ("ruler",), 114: ("rank",), 115: ("drop",),
-                                116: ("localStep",), 117: ("tail",), 118: ("quote",), 119: ("mask",)}),
-    "start-at-the-other-end": ("NearIndex", {44: ("lead",), 45: ("order",), 46: ("rise",),
-                                              47: ("back",), 48: ("crest", "errors")}),
-    "how-deep": ("NearScale", {56: ("slope",), 57: ("fourth",), 58: ("date",),
-                               59: ("peak",), 60: ("scale",), 61: ("retreat",)}),
-    "lift-the-string": ("NearPins", {28: ("steps",), 29: ("strip",), 30: ("rounding",),
-                                     31: ("bit",), 32: ("rehearsal",)}),
-}
-
-
-AGAIN = {
-    "which-ten": ("AgainTen", {120: ("path",), 121: ("side",), 122: ("rate",), 123: ("twice",)}),
-    "start-at-the-other-end": ("AgainSignal", {49: ("outside",), 50: ("touch",), 51: ("visit",), 52: ("repair",)}),
-    "how-deep": ("AgainDesk", {62: ("previous",), 63: ("first",), 64: ("blind",), 65: ("pooled",)}),
-    "lift-the-string": ("AgainPins", {33: ("pins",), 34: ("station",), 35: ("separate",), 36: ("rival",)}),
-}
-
-
-SEAM = {
-    "which-ten": ("SeamNames", {124: ("basis",), 125: ("bounds",), 126: ("dates",), 127: ("witness",)}),
-    "start-at-the-other-end": ("SeamSignal", {53: ("budget",), 54: ("pitch",), 55: ("width",), 56: ("mass",)}),
-    "how-deep": ("SeamGaps", {66: ("least",), 67: ("earlier",), 68: ("splitGap",), 69: ("shelf",)}),
-    "lift-the-string": ("SeamString", {37: ("meter",), 38: ("lifted",), 39: ("visit",), 40: ("charge",)}),
-}
-
-
-EXACT = {
-    "which-ten": ("ExactNames", {128: ("nine",), 129: ("pair",), 130: ("gap",), 131: ("errors",)}),
-    "start-at-the-other-end": ("ExactSignal", {57: ("arrows",), 58: ("debit",), 59: ("books",), 60: ("ray",)}),
-    "how-deep": ("ExactPrice", {70: ("desk",), 71: ("index",), 72: ("turn",), 73: ("strict",), 74: ("clock",), 75: ("mixture",)}),
-    "lift-the-string": ("ExactString", {41: ("root",), 42: ("pins",), 43: ("side",), 44: ("diagonal",)}),
-}
-
-
-def imports(paper):
-    if paper == "when-may-i-stop":
-        return (PAGES[paper],)
-    original = PAGES[paper], SLIPS[paper], TURN[paper], CUTS[paper], NEAR[paper], AGAIN[paper], SEAM[paper]
-    return original + ((EXACT[paper],) if paper in EXACT else ())
-
-
-BINDER = r"\\(forall|exists)\s+([A-Za-z](?:,[A-Za-z])*)\\in\\mathbb ([ZRN]),"
-OPERATORS = {r"\land": "∧", r"\mid": "∣", r"\iff": "↔", r"\Rightarrow": "→",
-             r"\ne": "≠", r"\le": "≤", r"\cdot": "*", r"\lor": "∨"}
-GCD = r"\\gcd\(([A-Za-z]),([A-Za-z])\)"
-TOKEN = re.compile(r"(?:" + BINDER + "|" + GCD + r")|\\mathcal\{R\}\(([a-z])\)|\\mathcal\{B\}\(([a-z]),([a-z])\)|"
-                   r"\\mathcal\{W\}\(([a-z]),([a-z])\)|\\mathcal\{C\}\(([0-9]+),([0-9]+),([0-9]+)\)|"
-                   r"\\[A-Za-z]+|[0-9]+|[A-Za-z]|[()+^=<>-]|\|[A-Za-z]\|")
 ORDER = """variable {R : Type} [Lean.Grind.CommRing R] [LE R] [LT R]
   [Std.LawfulOrderLT R] [Std.IsLinearOrder R] [Lean.Grind.OrderedRing R] [DecidableLT R]"""
+OPERATORS = {r"\land": "∧", r"\mid": "∣", r"\iff": "↔", r"\Rightarrow": "→",
+             r"\ne": "≠", r"\le": "≤", r"\cdot": "*", r"\lor": "∨"}
+DOMAINS = {"Z": "Int", "R": "R", "N": "Nat"}
+
+# Special notation belongs to a particular declaration. Moving a display or
+# renaming a manuscript must never switch the predicate being checked.
+PREDICATES = {
+    name+".window": ("R", "R", 1, "(Client."+name+".change {})")
+    for name in ("SignSlip", "OrderSlip", "GaugeSlip", "CutSlip")
+}
+PREDICATES.update({
+    "MarkBill.classes": ("B", "Int", 2, "(Client.MarkBill.bill {} {})"),
+    "NearScale.date": ("W", "Nat", 2, "(Dovetail.CutPeak.Wins {0} (Client.Runge.score {0}) {1})"),
+    "NearScale.retreat": ("C", "Nat", 3, "(Client.Packet.check {} {} {} = true)"),
+})
 
 
-def statement(source, paper=None):
-    """Preserve grouping and binder order. Leave type checking to Lean."""
+def tokens(source):
+    """Discard layout, retaining token boundaries, operators and subscripts."""
     s = source.strip()
     if s.startswith(r"\begin{gathered}") and s.endswith(r"\end{gathered}"):
         s = s[len(r"\begin{gathered}"):-len(r"\end{gathered}")].replace("\\\\", " ")
-    s = re.sub(r"\\quad\b", " ", s)
-    names, words = set(), []
-    multiply = False
-    while s.strip():
-        s = s.lstrip()
-        m = TOKEN.match(s)
-        if not m:
-            raise ValueError(f"unsupported display at {s[:30]!r}")
-        t, s = m.group(0), s[m.end():]
-        if m[1]:
-            variables = m[2].split(",")
-            if len(set(variables)) != len(variables) or names.intersection(variables):
-                raise ValueError("repeated binder")
-            names.update(variables)
-            quantifier = "∀" if m[1] == "forall" else "∃"
-            domain = {"Z": "Int", "R": "R", "N": "Nat"}[m[3]]
-            words.append(f"{quantifier} {' '.join(variables)} : {domain},")
-            multiply = False
+    # Only single symbols may lose braces. In particular x^12 is not x^{12}.
+    s = re.sub(r"(\\mathbb|\^|_)\s*\{\s*([A-Za-z0-9])\s*\}", r"\1 \2 ", s)
+    parts = re.findall(r"\\[A-Za-z]+|\\.|[0-9]+|\S", s)
+    aliases = {r"\leq": r"\le", r"\geq": r"\ge", r"\neq": r"\ne"}
+    layout = {r"\quad", r"\qquad", r"\,", r"\;", r"\!"}
+    return tuple(aliases.get(t, t) for t in parts if t not in layout)
+
+
+def registry(text):
+    papers, seen = {}, set()
+    current = None
+    for line in text.splitlines():
+        if not line or line.startswith("#"):
             continue
-        atom = t.isdigit() or t in names or t.startswith("|") or bool(m[4])
-        if multiply and (atom or t == "("):
-            words.append("*")
-        if m[6] and m[6] in names and paper in SLIPS:
-            words.append(f"(Client.{SLIPS[paper][0]}.change {m[6]})")
-        elif m[7] and m[7] in names and m[8] in names and paper == "how-deep":
-            words.append(f"(Client.MarkBill.bill {m[7]} {m[8]})")
-        elif m[9] in names and m[10] in names and paper == "how-deep":
-            words.append(f"(Dovetail.CutPeak.Wins {m[9]} (Client.Runge.score {m[9]}) {m[10]})")
-        elif m[11] and paper == "how-deep":
-            words.append(f"(Client.Packet.check {m[11]} {m[12]} {m[13]} = true)")
-        elif m[4] and m[4] in names and m[5] in names:
-            words.append(f"(Int.ofNat (Int.gcd {m[4]} {m[5]}))")
-        elif t.startswith("|") and t[1] in names:
-            words.append(f"(magnitude {t[1]})")
-        elif t in OPERATORS:
-            words.append(OPERATORS[t])
-        elif t in names or t.isdigit() or t in "()+^=<>-":
-            words.append(t)
+        if re.fullmatch(r"\[[a-z-]+\]", line):
+            current = line[1:-1]
+            if current in papers:
+                raise ValueError(f"duplicate manuscript {current}")
+            papers[current] = {}
+            continue
+        name, _, tex = line.partition(" ")
+        if (current is None or not re.fullmatch(r"[A-Za-z]+\.[A-Za-z]+", name)
+                or name in seen or not tex.strip()):
+            raise ValueError(f"invalid display registration {line!r}")
+        seen.add(name)
+        papers[current][name] = tex
+    return papers
+
+
+PAGES = registry(Path(__file__).with_suffix(".txt").read_text())
+
+
+def statement(source, proof=None):
+    """Translate one formula. A binder extends only to its closing parenthesis.
+
+    Each registered display uses a single scalar domain. A numeral takes that
+    domain even in a closed subexpression. Exponents are natural numbers.
+    """
+    parts = list(reversed(tokens(source)))
+    words, names, scopes = [], set(), []
+    domain = None
+    if proof in ("Stop.gaps", "Stop.splitGap", "Stop.copy", "Stop.account"):
+        domain = "Int"
+        if parts and parts[0] == ".":
+            parts.pop(0)
+        if proof == "Stop.copy":
+            names.update(("x", "y"))
+            words.append("∀ x y : Int,")
+        if proof == "Stop.account":
+            names.update(("a", "b", "A_t", "B_t", "D", "d_t"))
+            words.append("∀ a b A_t B_t : Int, let D := a-b; let d_t := A_t-B_t;")
+    if proof == "NearScale.retreat":
+        domain = "Nat"
+
+    def take(pattern):
+        if not parts or not re.fullmatch(pattern, parts[-1]):
+            raise ValueError(f"expected {pattern} at {parts[-1:]}")
+        return parts.pop()
+
+    def variable():
+        x = take("[a-zA-Z]")
+        if parts and parts[-1] == "_":
+            parts.pop()
+            x += "_" + take("t")
+        if x not in names:
+            raise ValueError(f"unbound variable {x}")
+        return x
+
+    def numeral():
+        if not domain:
+            raise ValueError("no declared domain for numeral")
+        return f"({take('[0-9]+')} : {domain})"
+
+    def call(symbol):
+        if symbol == r"\gcd":
+            scalar, count, fmt = "Int", 2, "(Int.ofNat (Int.gcd {} {}))"
         else:
-            raise ValueError(f"unknown token {t}")
-        multiply = atom or t == ")"
+            take(r"\{")
+            letter = take("[BRWC]")
+            take(r"\}")
+            if proof not in PREDICATES or PREDICATES[proof][0] != letter:
+                raise ValueError(f"predicate {letter} not defined for {proof}")
+            _, scalar, count, fmt = PREDICATES[proof]
+        if scalar != domain:
+            raise ValueError(f"expected {scalar} arguments to {symbol}")
+        take(r"\(")
+        args = []
+        for i in range(count):
+            if i:
+                take(",")
+            args.append(numeral() if proof == "NearScale.retreat" else variable())
+        take(r"\)")
+        return fmt.format(*args)
+
+    start, factor = True, False
+    while parts:
+        t = parts[-1]
+        if t in (r"\forall", r"\exists"):
+            if not start:
+                raise ValueError("put a nested quantifier in parentheses")
+            parts.pop()
+            bound = [take("[a-zA-Z]")]
+            while parts and parts[-1] == ",":
+                parts.pop()
+                bound.append(take("[a-zA-Z]"))
+            if names.intersection(bound) or len(bound) != len(set(bound)):
+                raise ValueError("repeated binder")
+            names.update(bound)
+            take(r"\\in")
+            take(r"\\mathbb")
+            scalar = DOMAINS[take("[ZRN]")]
+            if domain and domain != scalar:
+                raise ValueError("mixed scalar domains")
+            domain = scalar
+            take(",")
+            quantifier = "∀" if t == r"\forall" else "∃"
+            words.append(f"{quantifier} {' '.join(bound)} : {domain},")
+            continue
+        start = False
+        if t == ")":
+            parts.pop()
+            if not scopes:
+                raise ValueError("unexpected closing parenthesis")
+            names, domain = scopes.pop()
+            words.append(")")
+            factor = True
+        elif t == "^":
+            parts.pop()
+            exponent = take("[0-9]")
+            words.append(f"^ ({exponent} : Nat)")
+        elif t in OPERATORS or t in ("+", "-", "=", "<", ">"):
+            words.append(OPERATORS.get(t, t))
+            parts.pop()
+            factor = False
+        elif t == "," and proof == "Stop.gaps":
+            parts.pop()
+            words.append("∧")
+            factor = False
+        else:
+            if factor:
+                if t.isdigit():
+                    raise ValueError("write an explicit product before a numeral")
+                words.append("*")
+            factor = True
+            if t == "(":
+                parts.pop()
+                scopes.append((names.copy(), domain))
+                words.append("(")
+                start, factor = True, False
+            elif t in (r"\mathcal", r"\gcd"):
+                words.append(call(parts.pop()))
+            elif t == "|":
+                parts.pop()
+                words.append(f"(Dovetail.TwoReadings.magnitude {variable()})")
+                take(r"\|")
+            elif t.isdigit():
+                words.append(numeral())
+            else:
+                words.append(variable())
+    if scopes or not factor:
+        raise ValueError("incomplete expression")
     return " ".join(words)
 
 
-def client(paper, source):
-    pieces = source.split("<!-- page -->")
-    groups = imports(paper)
-    lines = ["import Client."+module for module, _ in groups]
-    lines.extend(["open Dovetail.TwoReadings", ORDER])
-    if paper == "how-deep":
-        # Compare the three printed arguments literally. Unfolding the
-        # contest on a changed index would retry a large integer computation.
+@dataclass(frozen=True)
+class Location:
+    page: int
+    line: int
+    tex: str
+
+
+def visible(source):
+    """Leave source line numbers intact while skipping comments and code fences."""
+    source = re.sub(r"<!--(?! page -->).*?-->", lambda m: "\n"*m[0].count("\n"),
+                    source, flags=re.S)
+    fence = None
+    lines = []
+    for line in source.splitlines():
+        marker = re.match(r"^ {0,3}(`{3,}|~{3,})", line)
+        if fence:
+            if re.fullmatch(r" {0,3}"+fence[0]+"{"+str(len(fence))+",} *", line):
+                fence = None
+            lines.append("")
+        elif marker:
+            fence = marker[1]
+            lines.append("")
+        else:
+            lines.append(line)
+    return "\n".join(lines)
+
+
+BLOCK = re.compile(r"^ {0,3}\$\$ *\n(.+?)\n {0,3}\$\$ *$", re.M | re.S)
+
+
+def locate(paper, source):
+    """Require exactly one real display per registered expression in this paper."""
+    wanted = {}
+    for name, tex in PAGES[paper].items():
+        key = tokens(tex)
+        if key in wanted:
+            raise ValueError(f"{name} duplicates {wanted[key]}")
+        wanted[key] = name
+    found = {}
+    for block in BLOCK.finditer(source):
+        name = wanted.get(tokens(block[1]))
+        if name is None:
+            continue
+        line = source.count("\n", 0, block.start(1))+1
+        page = source.count("<!-- page -->", 0, block.start(1))+1
+        if name in found:
+            raise ValueError(f"{paper}.md:{line}: duplicate {name} (also line {found[name].line})")
+        found[name] = Location(page, line, block[1])
+    missing = set(wanted.values()) - found.keys()
+    if missing:
+        raise ValueError("\n".join(
+            f"{paper}.md: missing or changed display {name}. Expected {PAGES[paper][name]}"
+            for name in sorted(missing)))
+    return found
+
+
+def friday(source):
+    """Read the dated rows independently of the example's closing sentence."""
+    lines = source.splitlines()
+    rows = [tuple(c.strip() for c in line.strip().split("|")[1:-1])
+            if line.strip().startswith("|") and line.strip().endswith("|") else ()
+            for line in lines]
+    header = ("Day", "Reports", "Additional evidence received that day")
+    if rows.count(header) != 1:
+        raise ValueError("expected one dated report table")
+    start = rows.index(header)
+    days = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday")
+    pairs, evidence = [], {}
+    end = start + 2 + len(days)
+    if (len(rows) < end or len(rows[start+1]) != 3
+            or not all(re.fullmatch(":?-+:?", c) for c in rows[start+1])
+            or (end < len(rows) and rows[end])):
+        raise ValueError("unexpected report table layout")
+    for t, day in enumerate(days):
+        row = rows[start+2+t]
+        if len(row) != 3 or row[0] != day:
+            raise ValueError(f"expected {day} report")
+        _, pair, proof = row
+        match = re.fullmatch(r"\$\(\s*([0-9]+)\s*,\s*([0-9]+)\s*\)\$", pair)
+        if not match:
+            raise ValueError(f"invalid {day} report")
+        pairs.append(tuple(map(int, match.groups())))
+        if t < 3:
+            if proof:
+                raise ValueError(f"unexpected {day} evidence")
+        else:
+            left = ("a", r"\le") if t == 3 else ("b", r"\ge")
+            parts = tokens(proof)
+            if (len(parts) != 5 or parts[0] != "$" or parts[-1] != "$"
+                    or parts[1:3] != left or not re.fullmatch("[0-9]+", parts[3])):
+                raise ValueError(f"invalid {day} evidence")
+            value = int(parts[3])
+            evidence[t] = (value, None) if t == 3 else (None, value)
+    records = list(walk.date_pairs(pairs, evidence))
+    if (pairs != [(2, 6)] + [(4, 4)]*4
+            or [r[-1] for r in records] != [None]*4+[(1, 4)]):
+        raise ValueError("expected Tuesday's pair first certified on Friday")
+    a, b = pairs[-1]
+    x, y = pairs[1]
+    cap, floor = records[-1][2]
+    goal = (f"∀ a b : Int, ({a} ≤ a ∧ b ≤ {b} ∧ a ≤ {cap} ∧ b ≥ {floor}) "
+            f"→ (a = {x} ∧ b = {y})")
+    return Location(source.count("<!-- page -->", 0, source.index(lines[start]))+1, start+1, goal)
+
+
+def imports(paper):
+    return tuple(dict.fromkeys(name.split(".")[0] for name in PAGES[paper]))
+
+
+def preamble(paper):
+    lines = ["import Client."+module for module in imports(paper)]
+    lines.extend(["set_option autoImplicit false", ORDER])
+    if "NearScale.retreat" in PAGES[paper]:
+        # An altered index must be compared literally, without unfolding a large contest.
         lines.append("attribute [local irreducible] Client.Packet.check")
-    for module, pages in groups:
-        lines.extend(goals(module, pages, paper, pieces))
     return "\n".join(lines)+"\n"
 
 
-def stop_statement(tex, name, page):
-    """The mark computations, copied trial and signed identity in When May I Stop?"""
-    tex = tex.removesuffix(".")
-    if name == "copy":
-        return statement(r"\forall x,y\in\mathbb Z, " + tex)
-    if name in ("gaps", "splitGap"):
-        code = statement(tex.replace(r",\qquad", r"\land "))
-        return re.sub(r"\b[0-9]+\b", r"(\g<0> : Int)", code)
-    if name != "account" or "$D=a-b$ and $d_t=A_t-B_t$" not in page:
-        raise ValueError("check signed differences")
-    expanded = tex.replace("D", "(a-b)").replace("d_t", "(A-B)")
-    expanded = expanded.replace("A_t", "A").replace("B_t", "B")
-    return statement(r"\forall a,b,A,B\in\mathbb Z, " + expanded)
-
-
-def goals(module, pages, paper, pieces):
-    for number, proofs in pages.items():
-        page = pieces[number-1]
-        displays = re.findall(r"^\$\$\n(.+?)\n\$\$$", page, re.M | re.S)
-        if len(displays) != len(proofs) or page.count("$$") != 2*len(proofs):
-            raise ValueError(f"check displays on {paper} p.{number}")
-        for tex, name in zip(displays, proofs):
-            goal = stop_statement(tex, name, page) if module == "Stop" else statement(tex, paper)
-            yield f"-- {paper} p.{number}\nexample : {goal} := Client.{module}.{name}"
+def client(paper, source):
+    text = visible(source)
+    found = locate(paper, text)
+    if paper == "when-may-i-stop":
+        # Only the paragraph introducing the signed display supplies its definitions.
+        prior = "\n".join(text.splitlines()[:found["Stop.account"].line-2])
+        paragraph = prior.rstrip().rsplit("\n\n", 1)[-1]
+        definitions = [tokens(t) for t in re.findall(r"\$([^$\n]+)\$", paragraph)]
+        for definition in ("D=a-b", "d_t=A_t-B_t"):
+            if tokens(definition) not in definitions:
+                raise ValueError(f"missing signed difference {definition}")
+        found["Stop.friday"] = friday(text)
+    lines = []
+    for proof, loc in found.items():
+        ref = f"{paper}.md:{loc.line} p.{loc.page} {proof}"
+        try:
+            goal = loc.tex if proof == "Stop.friday" else statement(loc.tex, proof)
+        except ValueError as exc:
+            raise ValueError(f"{ref}: {exc}") from exc
+        lines.extend([f"-- {ref}", f"example : {goal} := Client.{proof}"])
+    return preamble(paper)+"\n".join(lines)+"\n"
 
 
 def read(p):
@@ -201,8 +351,18 @@ def read(p):
 
 
 def verify(program):
-    subprocess.run(["lake", "env", "lean", "--stdin"], cwd=ROOT, check=True,
-                   text=True, input=program)
+    result = subprocess.run(["lake", "env", "lean", "--json", "--stdin"], cwd=ROOT,
+                            text=True, input=program, stdout=subprocess.PIPE)
+    if result.returncode:
+        lines = program.splitlines()
+        errors = []
+        for line in result.stdout.splitlines():
+            issue = json.loads(line)
+            if issue["severity"] == "error":
+                i = issue["pos"]["line"] - 1
+                loc = lines[i-1][3:] if i > 0 and lines[i-1].startswith("-- ") else f"Lean line {i+1}"
+                errors.append(f"{loc}: {issue['data']}")
+        raise ValueError("\n".join(errors) or result.stdout or "Lean failed")
 
 
 if __name__ == "__main__":
@@ -214,9 +374,9 @@ if __name__ == "__main__":
     if args.show:
         print(client(args.show, read(args.show)), end="")
     else:
-        targets = ([name for name, _ in imports(args.paper)] if args.paper
-                   else ["Lantern", "FourSlips", "Turnpike", "Diary", "CutJoin", "CutString", "NearJoin", "AgainJoin", "SeamJoin", "ExactJoin", "Stop"])
-        subprocess.run(["lake", "build", *("Client."+t for t in targets)], cwd=ROOT, check=True)
-        for title in ([args.paper] if args.paper else PAGES):
+        targets = ([args.paper] if args.paper else PAGES)
+        modules = [module for paper in targets for module in imports(paper)]
+        subprocess.run(["lake", "build", *("Client."+m for m in modules)], cwd=ROOT, check=True)
+        for title in targets:
             verify(client(title, read(title)))
             print("Checked", title)

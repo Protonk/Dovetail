@@ -1,0 +1,161 @@
+# One Client.<module>.<declaration> and its TeX per line.
+# Match by formula within a manuscript. Review any change against the named proof.
+# Layout, spacing, gathered line breaks and bracing of single exponents may vary.
+
+[when-may-i-stop]
+Stop.gaps 7\cdot16=2\cdot55+2,\qquad -24\cdot16=-7\cdot55+1.
+Stop.splitGap 31\cdot16=9\cdot55+1.
+Stop.copy y^2-x^2-2x(y-x)=(x-y)^2.
+Stop.account D-d_t=(a-A_t)+(B_t-b).
+
+[which-ten]
+Halves.coordinate \forall s,t\in\mathbb Z,\quad (\exists p,q\in\mathbb Z,\quad s=p+q\land t=p-q)\iff 2\mid(s-t)
+Halves.minor \forall i,j,k,l,r,s\in\mathbb Z, (il-jk\ne0\land ri+sk=0\land rj+sl=0)\Rightarrow(r=0\land s=0)
+Halves.old \forall i,j,k,l\in\mathbb Z,\quad 3\mid(i-j-k+l) \iff(\exists a,b,c,d\in\mathbb Z,\quad i=-a+c-d\land j=a+b-d\land k=c\land l=-a+b)
+Halves.difference \forall s,t,n\in\mathbb Z, (\exists p,q\in\mathbb Z,\quad s=p+q\land t=p-(n-1)q) \iff n\mid(s-t)
+Halves.cyclic \forall m,n,r,s\in\mathbb Z, (\exists k\in\mathbb Z,\quad n\mid(s-r-mk)) \iff \gcd(m,n)\mid(s-r)
+SignSlip.parity \forall i,j,k\in\mathbb Z,\quad (0\le i\land i\le1\land 0\le j\land j\le1\land i+j=2k) \Rightarrow i=j
+SignSlip.centre \forall l,h,x,c,u\in\mathbb R,\quad u=2x-l-h \Rightarrow ((h-c\le x\land x\le l+c)\iff h-l+|u|\le 2c)
+SignSlip.window \forall c\in\mathbb R,\quad \mathcal{R}(c)\iff(1\le 2c\land c<1)
+SignSlip.factor \forall m\in\mathbb Z,\quad 3\mid 9m\land(3\mid 16m\iff 3\mid m)
+MarkFile.centre \forall x\in\mathbb Z,\quad (x\le9\land17-x\le9)\iff(x=8\lor x=9)
+MarkFile.largest \forall x,y,l,m\in\mathbb Z,\quad (0\le x\land x\le y\land y\le l\land y-x=m\land l-x\le m) \Rightarrow (y=l\land x=l-m)
+CutOrder.cubic \forall a,b,c,d\in\mathbb Z,\quad 5d+15(a+b+c+d)-5(8a+4b+2c+d) +(27a+9b+3c+d)=2a+4b+8c+16d
+CutOrder.receipts \forall a,b,c\in\mathbb Z,\quad ((a=5\lor a=25\lor a=35)\land(b=5\lor b=25\lor b=35) \land(c=5\lor c=25\lor c=35)\land a+b+c=65) \Rightarrow(-290+11a-4b+c=0\iff ((a=35\land b=25\land c=5)\lor(a=25\land b=5\land c=35)))
+CutOrder.late \forall x,e\in\mathbb R,\quad (93-x\le e\land x-83\le e)\Rightarrow10\le2e
+CutOrder.fee \forall r,w,z,e\in\mathbb R,\quad (r-z\le e\land z-r\le e\land r+w-z\le e\land z-(r+w)\le e) \Rightarrow (-2e\le w\land w\le2e)
+NearSheet.ruler \forall m,j,x,s\in\mathbb R,\quad (mx=j\land s=1-2x^2)\Rightarrow m^2(1-s)=2j^2
+NearSheet.rank \forall a,b,c,d\in\mathbb R,\quad (192a+144b+124c+108d=0 \land 192a+208b+184c+162d=0 \land 64a+32b+32c+35d=0) \iff(61b=-1332a\land 61c=2400a\land 61d=-1088a)
+NearSheet.drop \forall z,e,B,x\in\mathbb R,\quad (0\le z\land 0<e\land eB\le1\land -Bz\le x) \Rightarrow z+e\le2z+e(1+x)
+NearSheet.localStep \forall v,w,s,t,d\in\mathbb R,\quad w=(s+t)d-v\Rightarrow w-t=(s+t)(d-1)-(v-s)
+NearSheet.tail \forall a,b,x\in\mathbb R,\quad (0\le x\land x\le b\land b\le a)\Rightarrow(0\le a-x\land a-x\le a)
+NearSheet.quote \forall x,e\in\mathbb R,\quad (x-1\le e\land3-x\le e)\Rightarrow1\le e
+NearSheet.mask \forall N,L,d,k\in\mathbb Z,\quad (0\le k\land k\le d\land N+d<2L) \Rightarrow(N<2L-k\land N<2L+k)
+AgainTen.path \forall a,b,c,d,e,f,g,h,i,j\in\mathbb Z, (a+b=1\land b+j=1\land j+c=1\land c+i=1\land i+d=1 \land d+h=1\land h+e=1\land e+g=1\land g+f=1) \Rightarrow (b=1-a\land c=b\land d=b\land e=b\land f=b \land g=a\land h=a\land i=a\land j=a)
+AgainTen.side \forall j,k,t\in\mathbb Z,\quad ((t=0\lor t=1)\land(j=k\lor j+k=t) \land (1\le j\iff1\le k))\Rightarrow j=k
+AgainTen.rate \forall s,p\in\mathbb R,\quad 2p=2s+1-s\Rightarrow s=2p-1
+AgainTen.twice \forall a,b,c,p,q\in\mathbb R,\quad (a+b+c=1\land 10p=10a+5b+c \land100q=100a+25b+c)\Rightarrow 9a=20q-12p+1
+SeamNames.basis \forall a,b,p,r,h,l\in\mathbb Z,\quad ar-bp=1\Rightarrow (a(rh-bl)+b(al-ph)=h\land p(rh-bl)+r(al-ph)=l)
+SeamNames.bounds \forall u,v\in\mathbb Z,\quad(-31<7u+24v\land7u+24v<24)\Rightarrow ((u<0\Rightarrow0\le v)\land(0\le u\Rightarrow v\le0))
+SeamNames.dates \forall i,n\in\mathbb Z,\quad(7\le i\land i<31)\Rightarrow (1\le i-6\land i+25\le55\land (i-6\le n\land n<i+25\iff i-7<n\land n\le i+24))
+SeamNames.witness \forall k\in\mathbb Z,\quad(1\le k\land k\le55)\Rightarrow (55\mid16(k+30)\iff k=25)
+ExactNames.nine \forall a,b,c,l\in\mathbb Z,\quad (a=73123755503 \land b=55788433282 \land c=6396526521 \land l=224959978394) \Rightarrow 3l-2(a+b+c)=404262504570
+ExactNames.pair \forall d,e,x,y\in\mathbb R,\quad (-d\le e \land e\le d) \Rightarrow -d(x^2+y^2)\le 2exy
+ExactNames.gap \forall u,v,x,e\in\mathbb R,\quad (7u\le 8 \land 2\le v \land x-u\le e \land v-x\le e) \Rightarrow 3\le7e
+ExactNames.errors \forall a,b,s,t\in\mathbb Z,\quad (s=b-a \land t=2b-a)\Rightarrow a+b=2t-3s
+
+[start-at-the-other-end]
+Fifth.readings \forall K,x,l,m,r\in\mathbb R,\quad (l=K+x\land m=K\land r=K+x) \Rightarrow(r-l=0\land l-2m+r=2x)
+Fifth.price \forall A,C,b,x\in\mathbb R,\quad b=2x\Rightarrow(A\le C|x|\iff 2A\le C|b|)
+Fifth.reprice \forall a,c,u,w,t\in\mathbb R,\quad (2a)(2u)+c(4w)+4t=4(au+cw+t)
+Fifth.shared \forall A,C,x,b,d,h,k\in\mathbb R, (h\ne0\land h^2=k^2\land b=2h^2x\land d=2k^2A) \Rightarrow(A\le C|x|\iff d\le C|b|)
+Fifth.ratio \forall A,C,x,b,d,h,k\in\mathbb R, (h\ne0\land k\ne0\land b=2h^2x\land d=2k^2A) \Rightarrow(A\le C|x|\iff h^2d\le Ck^2|b|)
+Fifth.nearest \forall a,b,u\in\mathbb R,\quad a<b\Rightarrow(2u\le a+b\iff(u-a)^2\le(u-b)^2)
+GaugeSlip.contrast \forall e,r\in\mathbb R, 2((1+(7-e)(1+r)^2+e(1+r)^2) \quad -(1+(7-e)(1-r)^2+e(1-r)^2))=56r
+GaugeSlip.signed \forall e,x,u\in\mathbb R,\quad(x=14-2e\land u=2e-1) \Rightarrow (|u|=1\iff(x=12\lor x=14))
+GaugeSlip.window \forall c\in\mathbb R,\quad \mathcal{R}(c)\iff (1\le 2c\land c<1)
+GaugeSlip.precision \forall p,q,u,x,e\in\mathbb R,\quad (p+u\le q\land x-p\le e\land q-x\le e) \Rightarrow u\le2e
+GridLabel.residual \forall r,s,e\in\mathbb R,\quad (6e<1\land(r=0\lor1\le|r|) \land r-3e\le s\land s\le r+3e) \Rightarrow (|s|\le3e\iff r=0)
+GridLabel.transfer \forall p,q,e\in\mathbb R,\quad (2e<1\land(q=9\lor q=10)\land q-e\le p\land p\le q+e) \Rightarrow (2p<19\iff q=9)
+CutSum.account \forall a,b,c,d\in\mathbb Z,\quad -16a+15(a+b)-5(a+b+c)+(a+b+c+d) =-5a+11b-4c+d
+CutSum.three \forall a,b,c\in\mathbb R,\quad (0<a\land0<b\land a+b+c=0)\Rightarrow(a<-c\land b<-c)
+CutSum.frequency \forall n,k\in\mathbb Z,\quad (0<n\land0\le k\land k<n) \Rightarrow(0<n-k\land n-k\le n)
+NearIndex.lead \forall a,b,h,d\in\mathbb R,\quad h=b-a\Rightarrow ((a+d<b\iff d<h)\land(a+d=b\iff d=h))
+NearIndex.order \forall m,i,A\in\mathbb R,\quad (m+i)(A-i^2)-(m-i+1)(A-(i-1)^2) =(2i-1)(A-i^2-(m-i+1))
+NearIndex.rise \forall u,v\in\mathbb R,\quad 2(u+v)\le2+u^2+v^2
+NearIndex.back \forall x,y,z,h,b,c\in\mathbb R,\quad (-h\le x\land x\le h\land -b\le y\land y\le b \land -c\le z\land z\le c) \Rightarrow (-(h+b+2c)\le x-y-2z \land x-y-2z\le h+b+2c)
+NearIndex.crest \forall n,u,s\in\mathbb R,\quad (0<n\land nu=1\land n^2s=1)\Rightarrow u=ns
+NearIndex.errors \forall x,y,z\in\mathbb R,\quad (12(x-y)\le1\land12(y-x)\le1 \land12(y-z)\le1\land12(z-y)\le1) \Rightarrow(6(x-z)\le1\land6(z-x)\le1)
+AgainSignal.outside \forall u,v,a,b\in\mathbb R,\quad (a=6u\land b=6(u-v)) \Rightarrow (2(a-b)=12v\land (2a=12v\iff u=v))
+AgainSignal.touch \forall a,b,h,e\in\mathbb R,\quad (a+2h=b\land0\le h) \Rightarrow ((\exists z\in\mathbb R,\quad a-e\le z\land z\le a+e \land b-e\le z\land z\le b+e)\iff h\le e)
+AgainSignal.visit \forall n\in\mathbb Z,\quad 1\le n\Rightarrow (4(n+1)^2<(2n+1)(n+8)\iff n\le4)
+AgainSignal.repair \forall x,e\in\mathbb R,\quad (x^2<1\land e=1-x^2)\Rightarrow e<3(1-x^2)
+SeamSignal.budget \forall q,w,v,t\in\mathbb R,\quad (qw\le v+t\land v<qw)\Rightarrow0<t
+SeamSignal.pitch \forall z,e,d\in\mathbb R,\quad (9<31z\land24z<7\land e=7z-2\land d=7-24z) \Rightarrow(0<d\land d<e\land e<1\land24e+7d=1)
+SeamSignal.width \forall g,e,y\in\mathbb R,\quad (0\le y\land g-e\le y\land(y=0\lor y=g-e)) \Rightarrow((y=0\iff g\le e)\land(0<y\iff e<g))
+SeamSignal.mass \forall c,h,w\in\mathbb R,\quad (h\le w\land1-h<c)\Rightarrow1<c+w
+ExactSignal.arrows \forall x,y,u,v\in\mathbb R,\quad (x^2+y^2=1 \land u^2+v^2=1) \Rightarrow (1-x+u)^2+(v-y)^2=3-2x+2u-2(xu+yv)
+ExactSignal.debit \forall v,s,d,K,l,p,w,y\in\mathbb R,\quad (0\le l \land l\le p \land 0\le w \land 2w\le 2v-2ds-d^2K \land 2v-2ds-d^2K\le 2y) \Rightarrow lw\le py
+ExactSignal.books \forall x,y\in\mathbb Z,\quad y^2-x^2-2x(y-x)=(x-y)^2
+ExactSignal.ray \forall m,E,T,r,z\in\mathbb R,\quad (r\le 3+zT \land mE\le 3r+4T) \Rightarrow mE\le 9+(4+3z)T
+
+[how-deep]
+Rulers.determinant \forall a,b,c\in\mathbb R, (2(a+2b+c))(2(a-2b+c))-(2(a-c))^2=16(ac-b^2)
+Rulers.price \forall A,B,y\in\mathbb R,\quad (0\le A\land 0\le B\land B^2=16A^2) \Rightarrow(2A\le y\iff B\le 2y)
+Rulers.column \forall a,b,c,d,n\in\mathbb Z,\quad a(b-nd)-b(a-nc)=-n(ad-bc)
+Rulers.receipt \forall a,b,d,z\in\mathbb R, (47<100a\land a\le b\land 3ab\le d\land (100b<77\Rightarrow1088639\le1000000d) \land 1000000z\le1082768)\Rightarrow z<d
+Rulers.shear \forall a,b,c,n\in\mathbb R,\quad a(c+2nb+n^2a)-(b+na)^2=ac-b^2
+OrderSlip.crossing \forall c\in\mathbb R,\quad (400-c\le144\land144\le16+c)\iff 256\le c
+OrderSlip.window \forall c\in\mathbb R,\quad \mathcal{R}(c)\iff (2\le 3c\land c<1)
+OrderSlip.opening \forall x\in\mathbb R,\quad (x\le400\lor484\le x)\Rightarrow(468\le x-16\lor468\le900-x)
+OrderSlip.marks \forall x,y\in\mathbb R,\quad ((x\le5\lor10\le x)\land(y\le8\lor10\le y)) \Rightarrow ((10\le17-x\lor10\le x)\land(9\le17-y\lor9\le y))
+OrderSlip.factors \forall x,y,g,h,s\in\mathbb R,\quad (g=1+x+x^3y\land h=(1+xy)(1+x^5y^2) \land s=1+x+xy+x^6y^2+x^6y^3+x^8y^3+x^9y^4) \Rightarrow (g(h-x^4y^2)=s+x^2y+x^3y \land g(h-x^2y)=s+x^4y^2+x^7y^3)
+MarkBill.classes \forall t,x\in\mathbb Z,\quad \mathcal{B}(t,x)\iff((t=0\land x=9)\lor(t=1\land x=10))
+MarkBill.extension \forall u,v,w,d,a,b,c,f\in\mathbb Z,\quad (u+v+w=d\land a+b+c=f\land d=f\land v=b) \Rightarrow(u=a\iff w=c)
+CutScale.fold \forall s,x\in\mathbb R,\quad s=1-2x^2\Rightarrow27-25s=2(1+25x^2)
+CutScale.rates \forall a,b,v\in\mathbb R,\quad (0<b\land b<a\land2a-1\le v\land v\le1) \Rightarrow(2b-1\le2b-v\land2b-v<1)
+CutScale.trial \forall m,h,p\in\mathbb R,\quad (64h^2\le m\land m-p\le4h^2)\Rightarrow15m\le16p
+CutScale.remainder \forall v,w,p,s,t,a,b\in\mathbb R,\quad (w=2pb-v\land2p=s+t) \Rightarrow w-tb=s(b-a)-(v-sa)
+CutScale.peak \forall x,y,u,v,e\in\mathbb R,\quad (v\le u\land u-x\le e\land y-v\le e)\Rightarrow y-x\le2e
+NearScale.slope \forall m,j,a,b\in\mathbb R,\quad (m+j)b=(m-j)a \Rightarrow(m+j)((2j+1)b-(2j-1)a)=2(m-2j^2)a
+NearScale.fourth \forall j\in\mathbb R,\quad 1\le j\Rightarrow j^4-(j-1)^4\le4j^3
+NearScale.date \forall m,j,r\in\mathbb N,\quad (1\le r\land(11500000r)^2\le m\land\mathcal{W}(m,j)) \Rightarrow(r<j\land rj<m\land 2rj^2\le(r+1)m \land rm\le2rj^2+m)
+NearScale.peak \forall p,x,y\in\mathbb R,\quad 2x^2=p-1\Rightarrow p-1-2y^2=2(x-y)(x+y)
+NearScale.scale \forall m,j,p,u\in\mathbb R,\quad (0<m\land mu=2j^2\land 12(2j^2-m(p-1))\le m \land12(m(p-1)-2j^2)\le m) \Rightarrow(12(u-(p-1))\le1\land12((p-1)-u)\le1)
+NearScale.retreat \mathcal{C}(63,13,9)\land\mathcal{C}(64,3,9)
+AgainDesk.previous \forall d,m,t\in\mathbb Z,\quad d+1=m\Rightarrow(t\le d\iff t<m)
+AgainDesk.first \forall a,b,c,d\in\mathbb Z,\quad ((a=1\land d=39)\lor(a=0\land b=1\land d=40) \lor(a=0\land b=0\land c=1\land d=41) \lor(a=0\land b=0\land c=0\land42\le d)) \Rightarrow (d=41\iff a=0\land b=0\land c=1)
+AgainDesk.blind \forall u,v\in\mathbb R,\quad (2u+v=1\land u+2v=1)\Rightarrow(3u=1\land3v=1)
+AgainDesk.pooled \forall a,b,c,x,y,z\in\mathbb R,\quad (0\le x\land0\le c \land3(a+x)=2\land3(b+y)=2\land3(c+z)=2) \Rightarrow(3(2a+b+y+2z)\le10 \land(3(2a+b+y+2z)=10\iff x=0\land c=0))
+SeamGaps.least \forall u,v,g\in\mathbb R,\quad (0<g\land0\le u\land u\le v\land(v=u-g\lor v=u-g+1)) \Rightarrow(1-g\le v\land(v=1-g\iff u=0))
+SeamGaps.earlier \forall d,e,x\in\mathbb R,\quad (0<d\land d<e\land2x=d) \Rightarrow(0<x\land x<e\land e<e+d-x)
+SeamGaps.splitGap \forall e,d\in\mathbb R,\quad(0<d\land d<e)\Rightarrow (0<e-d\land e-d<e\land(e-d)+d=e)
+SeamGaps.shelf \forall n,i\in\mathbb Z,\quad (31\le n\land n\le55\land7\le i\land i<31)\Rightarrow (7\le n-24\land n-24\le31\land (n\le i+24\iff n-24\le i)\land31-(n-24)=55-n)
+ExactPrice.desk \forall M,V,l,b\in\mathbb R,\quad (l\le M \land V\le b \land 3M\le 2V) \Rightarrow 3l\le 2b
+ExactPrice.index \forall I\in\mathbb Z,\quad (1\le I \land 3\cdot45^2I^2<64\cdot619)\Rightarrow I=1 \lor I=2
+ExactPrice.turn \forall x,d,b\in\mathbb R,\quad (0<x \land x<d \land d\le b) \Rightarrow 0<d-x \land d-x<b
+ExactPrice.strict \forall x,b,c,y\in\mathbb R,\quad (x<b \land b\le c \land c\le y)\Rightarrow x<y
+ExactPrice.clock \forall m,e,r\in\mathbb R,\quad (0\le m \land 0\le e \land 0\le r \land 256e^2\le 6561m \land 26r^2\le m) \Rightarrow re\le m
+ExactPrice.mixture \forall p,q,u,v\in\mathbb R,\quad (p\ne q \land (1+p)u+(2-p)v=1 \land (1+q)u+(2-q)v=1) \Rightarrow 3u=1 \land 3v=1
+
+[lift-the-string]
+Lantern.slips \forall i,j,k,l\in\mathbb Z, (i+k=0\land j+l=8\land i-k=-6\land j-l=0) \Rightarrow(i=-3\land j=4\land k=3\land l=4)
+Lantern.correction \forall p,c,q,t\in\mathbb R, (1+t)^2p-(p+2ct+qt^2)-t(p-2c+q)=t(1+t)(p-q)
+Lantern.mirror \forall a,h,t\in\mathbb R, (1+t)^2(a^2+h^2)-((t-1)^2a^2+(1+t)^2h^2)=t(2a)^2
+Lantern.rate \forall a,h,C\in\mathbb R,\quad 0<a\Rightarrow(2ah\le Ca\iff 2h\le C)
+Lantern.nine \forall t\in\mathbb R,\quad (0\le t\land t\le1) \Rightarrow(25+14t+25t^2\le81\land(25(1+t)^2\le81\iff 5t\le4))
+Lantern.witch \forall a,h,u,v\in\mathbb R,\quad (a=uh\land (1+u^2)v=1)\Rightarrow v(a^2+h^2)=h^2
+Lantern.accumulated \forall m,a,h\in\mathbb R,\quad m^2(a^2+h^2)-(mh)^2=(ma)^2
+Lantern.ticket \forall p,z,w,e\in\mathbb R, (0\le e\land e\le1\land 1-e\le p\land p\le1\land 0\le z \land z^2=1+w^2\land w^2\le 2e+e^2) \Rightarrow(1\le z\land z\le1+e\land 1-e\le pz\land pz\le1+e)
+Lantern.string \forall r\in\mathbb R,\quad (8+r)^2-64=r(16+r)
+Lantern.writeBit \forall u,r\in\mathbb R,\quad(0\le r\land r\le1) \Rightarrow(((0\le u\land 3u\le10)\Rightarrow u^2\le16+r) \land(6\le u\Rightarrow 16+r<u^2))
+CutSlip.reserve \forall p,q,w\in\mathbb R,\quad p+q+w=1\Rightarrow (1-q)-p=w
+CutSlip.lastPiece \forall a,u,x\in\mathbb R,\quad (0\le x\land x\le a+u\land u\le a) \Rightarrow(x-a\le a\land a-x\le a)
+CutSlip.window \forall c\in\mathbb R,\quad \mathcal{R}(c)\iff (15\le16c\land 256c<255)
+CutSlip.share \forall n,u,w\in\mathbb R,\quad (w=nu\land 0<u) \Rightarrow ((u\le w-u\iff 2\le n)\land n(w-u)=(n-1)w)
+CutSlip.marked \forall a,b,x,y\in\mathbb R,\quad (2x\le a\land b\le x\land 0<y)\Rightarrow b-y<a-x
+CutSlip.readShare \forall n,m\in\mathbb R,\quad (n-1)m=(m-1)n\iff n=m
+CutSlip.gap \forall r,x,y\in\mathbb R,\quad (0\le x\land x\le r\land 0\le y\land y\le r) \Rightarrow (14r\le15r+y-x\land15r+y-x\le16r)
+Diary.pencil \forall u,x,e\in\mathbb R,\quad (1-u-x\le e\land x-(1-16u)\le e)\Rightarrow15u\le2e
+Diary.change \forall x,y,a,b\in\mathbb Z,\quad (0\le x\land x\le1\land0\le y\land y\le1 \land0\le a\land a\le1\land0\le b\land b\le1) \Rightarrow((x=y\iff a=b)\iff ((x=a\land y=b)\lor(x=1-a\land y=1-b)))
+Diary.blocks \forall k,a,x,y\in\mathbb Z,\quad (2\le k\land1\le a\land1\le x\land x\le a \land(k-1)a<y\land y\le ka) \Rightarrow ((k-2)a+2\le y+1-x \land(y+1-x=(k-2)a+2\iff x=a\land y=(k-1)a+1))
+CutString.difference \forall a,b,c,j\in\mathbb Z,\quad (aj^2+bj+c)-(a(j-1)^2+b(j-1)+c) =a(2j-1)+b
+CutString.balance \forall a,b,c,d,e,f,g,h\in\mathbb R,\quad (a+2b+c+d+5e+2f+2g+3h=0 \land a+2b+5c+2d+2e+f+g+3h=0) \Rightarrow4c+d=3e+f+g
+CutString.bound \forall b,d,e,g,h,m\in\mathbb R,\quad (33e=-9b+5d+2g-8h \land -m\le b\land d\le m\land g\le m\land -m\le h) \Rightarrow11e\le8m
+NearPins.steps \forall n,d,S,L\in\mathbb R,\quad (S=n^2d\land L=n^4d)\Rightarrow L=n^2S
+NearPins.strip \forall n,b,h,S,L\in\mathbb R,\quad (4\le n\land27\le b\land b\le30\land nh=8 \land n^2S=h^2+b^2\land L=h^2+b^2) \Rightarrow(0<h\land h\le2\land S<81\land729\le L \land L\le904\land L=n^2S)
+NearPins.rounding \forall n,q,u,v\in\mathbb R,\quad (8\le n\land n^2 v=4q \land4q-n^2u\le4\land n^2u-4q\le4) \Rightarrow(12(v-u)\le1\land12(u-v)\le1)
+NearPins.bit \forall v,L,Y\in\mathbb R,\quad (729\le L\land L\le904\land16Y=v^2 L) \Rightarrow((5\le6v\land6v\le7\Rightarrow Y<81) \land(17\le6v\land6v\le19\Rightarrow81<Y))
+NearPins.rehearsal \forall L\in\mathbb R,\quad (729\le L\land L\le904) \Rightarrow (18^2 L<81\cdot256^2\land81\cdot256^2<162^2 L)
+AgainPins.pins \forall L\in\mathbb R,\quad (729\le L\land L\le904) \Rightarrow(76^2 L<81\cdot256^2\land81\cdot256^2<88^2 L)
+AgainPins.station \forall j,k,t\in\mathbb Z,\quad (88-12j=88-12k \lor(88-12j)+(88-12k)=2(88-6t)) \iff(j=k\lor j+k=t)
+AgainPins.separate \forall d,h,e\in\mathbb Z,\quad (h=3(2d+1)(d+8)\land e=12(d+1)^2) \Rightarrow(h\le e\iff (2d+1)(d+8)\le4(d+1)^2)
+AgainPins.rival \forall t,k\in\mathbb Z,\quad ((t=0\lor t=1)\land k=t-1) \Rightarrow(k\le0\land76+(88-12k)=2(88-6t))
+SeamString.meter \forall e,x,y\in\mathbb R,\quad y=10-e-x\Rightarrow ((y\le9\iff1-e\le x)\land(y<9\iff1-e<x))
+SeamString.lifted \forall a,h\in\mathbb R,\quad (0\le a\land256a\le30\land0\le h\land512h\le96) \Rightarrow a^2+h^2<1
+SeamString.visit \forall z,x,e,d\in\mathbb R,\quad (x=-30z\land e=7z-2\land d=7-24z)\Rightarrow (x+23z=-2-e\land x+30z=0\land x+54z=7-d)
+SeamString.charge \forall i,u,v\in\mathbb Z,\quad (7\le i\land i<31\land u=i-6\land v=i+25)\Rightarrow (v-u=31\land(v=55\iff u=24))
+ExactString.root \forall a,b,r,D\in\mathbb R,\quad (r^2=D)\Rightarrow (1-r)(a+br)=(a-bD)+(b-a)r
+ExactString.pins \forall L\in\mathbb R,\quad (729\le L \land L\le 904) \Rightarrow 74^2L<81\cdot256^2 \land 81\cdot256^2<128^2L
+ExactString.side \forall x,y\in\mathbb Z,\quad (x^2=y^2 \land ((x\le 0 \land y\le 0) \lor (0\le x \land 0\le y))) \Rightarrow x=y
+ExactString.diagonal \forall d,x\in\mathbb R,\quad (0<d \land 8d^2=1 \land (x\le d \lor 4x\le 1)) \Rightarrow 1-2d\le 1-2x
