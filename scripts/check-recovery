@@ -67,7 +67,7 @@ def standalone(work):
     # Check the original instrument files and evidence as another consumer.
     exchange = work / "exchange"
     exchange.mkdir()
-    for name in ("rings", "west", "south", "room", "necklaces", "verify"):
+    for name in ("rings", "west", "south", "room", "optics", "necklaces", "verify"):
         shutil.copyfile(project / "exchange" / f"{name}.ml", exchange / f"{name}.ml")
     for name in ("alternative", "experiment"):
         shutil.copyfile(project / "interop" / f"{name}.ml", exchange / f"{name}.ml")

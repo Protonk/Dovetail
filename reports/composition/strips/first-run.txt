@@ -1,0 +1,92 @@
+(4,4)  70 marked words
+stock -> rotation  conflict AAABABBB / AAABBBAB
+face -> rotation  conflict AAAABBBB / AAABBABB
+coarse stock -> rotation  conflict AAAABBBB / AAABABBB
+coarse face -> rotation  conflict AAAABBBB / AAABBABB
+stock + face -> rotation  10 rows
+  A [4] B [4] + tie -> AAAABBBB
+  A [1,3] B [1,3] + keep -> AAABABBB
+  A [1,3] B [2,2] + tie -> AAABBABB
+  A [1,3] B [1,3] + turn -> AAABBBAB
+  A [2,2] B [1,3] + tie -> AABAABBB
+  A [1,1,2] B [1,1,2] + keep -> AABABABB
+  A [1,1,2] B [1,1,2] + tie -> AABABBAB
+  A [2,2] B [2,2] + tie -> AABBAABB
+  A [1,1,2] B [1,1,2] + turn -> AABBABAB
+  A [1,1,1,1] B [1,1,1,1] + tie -> ABABABAB
+coarse stock + face -> rotation  conflict AAAABBBB / AAABBABB
+stock + coarse face -> rotation  conflict AAABABBB / AAABBBAB
+coarse stock + coarse face -> rotation  conflict AAAABBBB / AAABBABB
+reflection -> coarse face  8 rows
+width 1 -> stock  conflict AAAABBBB / AAABABBB
+width 1 -> face  conflict AAAABBBB / AAABABBB
+width 2 -> stock  conflict AAABABBB / AAABBABB
+width 2 -> face  conflict AAABABBB / AAABBABB
+width 3 -> stock  7 rows
+width 3 -> face  conflict AAABABBB / AAABBBAB
+width 4 -> stock  10 rows
+width 4 -> face  10 rows
+width 5 -> stock  10 rows
+width 5 -> face  10 rows
+width 6 -> stock  10 rows
+width 6 -> face  10 rows
+width 7 -> stock  10 rows
+width 7 -> face  10 rows
+width 8 -> stock  10 rows
+width 8 -> face  10 rows
+(3,3)  20 marked words
+stock -> rotation  conflict AABABB / AABBAB
+face -> rotation  conflict AAABBB / ABABAB
+coarse stock -> rotation  conflict AAABBB / AABABB
+coarse face -> rotation  conflict AABABB / AABBAB
+stock + face -> rotation  4 rows
+  A [3] B [3] + tie -> AAABBB
+  A [1,2] B [1,2] + keep -> AABABB
+  A [1,2] B [1,2] + turn -> AABBAB
+  A [1,1,1] B [1,1,1] + tie -> ABABAB
+coarse stock + face -> rotation  conflict AAABBB / ABABAB
+stock + coarse face -> rotation  conflict AABABB / AABBAB
+coarse stock + coarse face -> rotation  conflict AABABB / AABBAB
+reflection -> coarse face  3 rows
+width 1 -> stock  conflict AAABBB / AABABB
+width 1 -> face  conflict AAABBB / AABABB
+width 2 -> stock  3 rows
+width 2 -> face  conflict AABABB / AABBAB
+width 3 -> stock  3 rows
+width 3 -> face  conflict AABABB / AABBAB
+width 4 -> stock  4 rows
+width 4 -> face  4 rows
+width 5 -> stock  4 rows
+width 5 -> face  4 rows
+width 6 -> stock  4 rows
+width 6 -> face  4 rows
+(5,5)  252 marked words
+stock -> rotation  conflict AAAABBABBB / AAAABBBABB
+face -> rotation  conflict AAAABABBBB / AAAABBABBB
+coarse stock -> rotation  conflict AAAAABBBBB / AAAABABBBB
+coarse face -> rotation  conflict AAAABABBBB / AAAABBABBB
+stock + face -> rotation  conflict AABABABABB / AABABABBAB
+coarse stock + face -> rotation  conflict AAAABABBBB / AAAABBABBB
+stock + coarse face -> rotation  conflict AAAABBABBB / AAAABBBABB
+coarse stock + coarse face -> rotation  conflict AAAABABBBB / AAAABBABBB
+reflection -> coarse face  16 rows
+width 1 -> stock  conflict AAAAABBBBB / AAAABABBBB
+width 1 -> face  conflict AAAAABBBBB / AAAABABBBB
+width 2 -> stock  conflict AAAABABBBB / AAAABBABBB
+width 2 -> face  conflict AAAABABBBB / AAAABBBABB
+width 3 -> stock  11 rows
+width 3 -> face  conflict AAAABBABBB / AAAABBBABB
+width 4 -> stock  22 rows
+width 4 -> face  conflict AAAABBABBB / AAAABBBABB
+width 5 -> stock  24 rows
+width 5 -> face  conflict AAABBAABBB / AAABBBAABB
+width 6 -> stock  26 rows
+width 6 -> face  26 rows
+width 7 -> stock  26 rows
+width 7 -> face  26 rows
+width 8 -> stock  26 rows
+width 8 -> face  26 rows
+width 9 -> stock  26 rows
+width 9 -> face  26 rows
+width 10 -> stock  26 rows
+width 10 -> face  26 rows

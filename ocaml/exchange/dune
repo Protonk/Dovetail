@@ -1,15 +1,35 @@
 (library
+ (name face)
+ (modules face)
+ (libraries dovetail-recovery.observation))
+
+(library
+ (name stock)
+ (modules stock)
+ (libraries dovetail-recovery.observation))
+
+(library
+ (name optics)
+ (modules optics)
+ (libraries dovetail-recovery.observation contributions))
+
+(library
  (name instruments)
  (wrapped false)
  (modules rings south west room necklaces)
- (libraries dovetail-recovery.observation dovetail-recovery contributions))
+ (libraries dovetail-recovery.observation dovetail-recovery contributions optics))
 
 (executables
  (names visit verify aperture)
  (modules visit verify aperture)
- (libraries dovetail-recovery.observation dovetail-recovery contributions instruments))
+ (libraries dovetail-recovery.observation dovetail-recovery contributions instruments stock))
+
+(executable
+ (name strips)
+ (modules strips)
+ (libraries dovetail-recovery.observation dovetail-recovery contributions instruments face stock))
 
 (rule
  (alias runtest)
  (action (progn (run %{exe:visit.exe}) (run %{exe:verify.exe})
-                (run %{exe:aperture.exe}))))
+                (run %{exe:aperture.exe}) (run %{exe:strips.exe}))))
