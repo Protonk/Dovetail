@@ -1,0 +1,218 @@
+Full west and distance from centre
+  (0,0,0) and (2,0,0) agree on bay 0 tier 0 + distance 1
+Bay and column
+  bay 0 + column 0 -> (0,0)
+  bay 1 + column 0 -> (0,1)
+  bay 2 + column 0 -> (0,2)
+  bay 0 + column 1 -> (1,0)
+  bay 1 + column 1 -> (1,1)
+  bay 2 + column 1 -> (1,2)
+  bay 0 + column 2 -> (2,0)
+  bay 1 + column 2 -> (2,1)
+  bay 2 + column 2 -> (2,2)
+Full west and column
+  bay 0 tier 0 + column 0 -> (0,0)
+  bay 0 tier 1 + column 0 -> (0,0)
+  bay 1 tier 0 + column 0 -> (0,1)
+  bay 1 tier 1 + column 0 -> (0,1)
+  bay 2 tier 0 + column 0 -> (0,2)
+  bay 2 tier 1 + column 0 -> (0,2)
+  bay 0 tier 0 + column 1 -> (1,0)
+  bay 0 tier 1 + column 1 -> (1,0)
+  bay 1 tier 0 + column 1 -> (1,1)
+  bay 1 tier 1 + column 1 -> (1,1)
+  bay 2 tier 0 + column 1 -> (1,2)
+  bay 2 tier 1 + column 1 -> (1,2)
+  bay 0 tier 0 + column 2 -> (2,0)
+  bay 0 tier 1 + column 2 -> (2,0)
+  bay 1 tier 0 + column 2 -> (2,1)
+  bay 1 tier 1 + column 2 -> (2,1)
+  bay 2 tier 0 + column 2 -> (2,2)
+  bay 2 tier 1 + column 2 -> (2,2)
+Bay and full south
+  bay 0 + column 0, height 0 -> (0,0)
+  bay 0 + column 0, height 1 -> (0,0)
+  bay 1 + column 0, height 0 -> (0,1)
+  bay 1 + column 0, height 1 -> (0,1)
+  bay 2 + column 0, height 0 -> (0,2)
+  bay 2 + column 0, height 1 -> (0,2)
+  bay 0 + column 1, height 0 -> (1,0)
+  bay 0 + column 1, height 1 -> (1,0)
+  bay 1 + column 1, height 0 -> (1,1)
+  bay 1 + column 1, height 1 -> (1,1)
+  bay 2 + column 1, height 0 -> (1,2)
+  bay 2 + column 1, height 1 -> (1,2)
+  bay 0 + column 2, height 0 -> (2,0)
+  bay 0 + column 2, height 1 -> (2,0)
+  bay 1 + column 2, height 0 -> (2,1)
+  bay 1 + column 2, height 1 -> (2,1)
+  bay 2 + column 2, height 0 -> (2,2)
+  bay 2 + column 2, height 1 -> (2,2)
+Both full
+  bay 0 tier 0 + column 0, height 0 -> (0,0)
+  bay 0 tier 1 + column 0, height 1 -> (0,0)
+  bay 1 tier 0 + column 0, height 0 -> (0,1)
+  bay 1 tier 1 + column 0, height 1 -> (0,1)
+  bay 2 tier 0 + column 0, height 0 -> (0,2)
+  bay 2 tier 1 + column 0, height 1 -> (0,2)
+  bay 0 tier 0 + column 1, height 0 -> (1,0)
+  bay 0 tier 1 + column 1, height 1 -> (1,0)
+  bay 1 tier 0 + column 1, height 0 -> (1,1)
+  bay 1 tier 1 + column 1, height 1 -> (1,1)
+  bay 2 tier 0 + column 1, height 0 -> (1,2)
+  bay 2 tier 1 + column 1, height 1 -> (1,2)
+  bay 0 tier 0 + column 2, height 0 -> (2,0)
+  bay 0 tier 1 + column 2, height 1 -> (2,0)
+  bay 1 tier 0 + column 2, height 0 -> (2,1)
+  bay 1 tier 1 + column 2, height 1 -> (2,1)
+  bay 2 tier 0 + column 2, height 0 -> (2,2)
+  bay 2 tier 1 + column 2, height 1 -> (2,2)
+Column
+  (0,0,0) and (0,1,0) agree on column 0
+Bay
+  (0,0,0) and (1,0,0) agree on bay 0
+South
+  (0,0,0) and (0,1,0) agree on column 0, height 0
+West
+  (0,0,0) and (1,0,0) agree on bay 0 tier 0
+width 1 -> rotation  conflict AAABBB / AABABB
+rotation -> width 1  4 rows
+  AAABBB -> A A A B B B
+  AABABB -> A A A B B B
+  AABBAB -> A A A B B B
+  ABABAB -> A A A B B B
+width 1 -> reflection  conflict AAABBB / AABABB
+reflection -> width 1  3 rows
+  AAABBB -> A A A B B B
+  AABABB -> A A A B B B
+  ABABAB -> A A A B B B
+width 1 -> aperture  conflict AAABBB / AABABB
+aperture -> width 1  3 rows
+  4 -> A A A B B B
+  3 -> A A A B B B
+  2 -> A A A B B B
+width 2 -> rotation  conflict AABABB / AABBAB
+rotation -> width 2  4 rows
+  AAABBB -> AA AA AB BA BB BB
+  AABABB -> AA AB AB BA BA BB
+  AABBAB -> AA AB AB BA BA BB
+  ABABAB -> AB AB AB BA BA BA
+width 2 -> reflection  3 rows
+  AA AA AB BA BB BB -> AAABBB
+  AA AB AB BA BA BB -> AABABB
+  AB AB AB BA BA BA -> ABABAB
+reflection -> width 2  3 rows
+  AAABBB -> AA AA AB BA BB BB
+  AABABB -> AA AB AB BA BA BB
+  ABABAB -> AB AB AB BA BA BA
+width 2 -> aperture  3 rows
+  AA AA AB BA BB BB -> 4
+  AA AB AB BA BA BB -> 3
+  AB AB AB BA BA BA -> 2
+aperture -> width 2  3 rows
+  4 -> AA AA AB BA BB BB
+  3 -> AA AB AB BA BA BB
+  2 -> AB AB AB BA BA BA
+width 3 -> rotation  conflict AABABB / AABBAB
+rotation -> width 3  4 rows
+  AAABBB -> AAA AAB ABB BAA BBA BBB
+  AABABB -> AAB ABA ABB BAA BAB BBA
+  AABBAB -> AAB ABA ABB BAA BAB BBA
+  ABABAB -> ABA ABA ABA BAB BAB BAB
+width 3 -> reflection  3 rows
+  AAA AAB ABB BAA BBA BBB -> AAABBB
+  AAB ABA ABB BAA BAB BBA -> AABABB
+  ABA ABA ABA BAB BAB BAB -> ABABAB
+reflection -> width 3  3 rows
+  AAABBB -> AAA AAB ABB BAA BBA BBB
+  AABABB -> AAB ABA ABB BAA BAB BBA
+  ABABAB -> ABA ABA ABA BAB BAB BAB
+width 3 -> aperture  3 rows
+  AAA AAB ABB BAA BBA BBB -> 4
+  AAB ABA ABB BAA BAB BBA -> 3
+  ABA ABA ABA BAB BAB BAB -> 2
+aperture -> width 3  3 rows
+  4 -> AAA AAB ABB BAA BBA BBB
+  3 -> AAB ABA ABB BAA BAB BBA
+  2 -> ABA ABA ABA BAB BAB BAB
+width 4 -> rotation  4 rows
+  AAAB AABB ABBB BAAA BBAA BBBA -> AAABBB
+  AABA ABAB ABBA BAAB BABB BBAA -> AABABB
+  AABB ABAA ABBA BAAB BABA BBAB -> AABBAB
+  ABAB ABAB ABAB BABA BABA BABA -> ABABAB
+rotation -> width 4  4 rows
+  AAABBB -> AAAB AABB ABBB BAAA BBAA BBBA
+  AABABB -> AABA ABAB ABBA BAAB BABB BBAA
+  AABBAB -> AABB ABAA ABBA BAAB BABA BBAB
+  ABABAB -> ABAB ABAB ABAB BABA BABA BABA
+width 4 -> reflection  4 rows
+  AAAB AABB ABBB BAAA BBAA BBBA -> AAABBB
+  AABA ABAB ABBA BAAB BABB BBAA -> AABABB
+  AABB ABAA ABBA BAAB BABA BBAB -> AABBAB
+  ABAB ABAB ABAB BABA BABA BABA -> ABABAB
+reflection -> width 4  conflict AABABB / AABBAB
+width 4 -> aperture  4 rows
+  AAAB AABB ABBB BAAA BBAA BBBA -> 4
+  AABA ABAB ABBA BAAB BABB BBAA -> 3
+  AABB ABAA ABBA BAAB BABA BBAB -> 3
+  ABAB ABAB ABAB BABA BABA BABA -> 2
+aperture -> width 4  conflict AABABB / AABBAB
+width 5 -> rotation  4 rows
+  AAABB AABBB ABBBA BAAAB BBAAA BBBAA -> AAABBB
+  AABAB ABABB ABBAA BAABA BABBA BBAAB -> AABABB
+  AABBA ABAAB ABBAB BAABB BABAA BBABA -> AABBAB
+  ABABA ABABA ABABA BABAB BABAB BABAB -> ABABAB
+rotation -> width 5  4 rows
+  AAABBB -> AAABB AABBB ABBBA BAAAB BBAAA BBBAA
+  AABABB -> AABAB ABABB ABBAA BAABA BABBA BBAAB
+  AABBAB -> AABBA ABAAB ABBAB BAABB BABAA BBABA
+  ABABAB -> ABABA ABABA ABABA BABAB BABAB BABAB
+width 5 -> reflection  4 rows
+  AAABB AABBB ABBBA BAAAB BBAAA BBBAA -> AAABBB
+  AABAB ABABB ABBAA BAABA BABBA BBAAB -> AABABB
+  AABBA ABAAB ABBAB BAABB BABAA BBABA -> AABBAB
+  ABABA ABABA ABABA BABAB BABAB BABAB -> ABABAB
+reflection -> width 5  conflict AABABB / AABBAB
+width 5 -> aperture  4 rows
+  AAABB AABBB ABBBA BAAAB BBAAA BBBAA -> 4
+  AABAB ABABB ABBAA BAABA BABBA BBAAB -> 3
+  AABBA ABAAB ABBAB BAABB BABAA BBABA -> 3
+  ABABA ABABA ABABA BABAB BABAB BABAB -> 2
+aperture -> width 5  conflict AABABB / AABBAB
+width 6 -> rotation  4 rows
+  AAABBB AABBBA ABBBAA BAAABB BBAAAB BBBAAA -> AAABBB
+  AABABB ABABBA ABBAAB BAABAB BABBAA BBAABA -> AABABB
+  AABBAB ABAABB ABBABA BAABBA BABAAB BBABAA -> AABBAB
+  ABABAB ABABAB ABABAB BABABA BABABA BABABA -> ABABAB
+rotation -> width 6  4 rows
+  AAABBB -> AAABBB AABBBA ABBBAA BAAABB BBAAAB BBBAAA
+  AABABB -> AABABB ABABBA ABBAAB BAABAB BABBAA BBAABA
+  AABBAB -> AABBAB ABAABB ABBABA BAABBA BABAAB BBABAA
+  ABABAB -> ABABAB ABABAB ABABAB BABABA BABABA BABABA
+width 6 -> reflection  4 rows
+  AAABBB AABBBA ABBBAA BAAABB BBAAAB BBBAAA -> AAABBB
+  AABABB ABABBA ABBAAB BAABAB BABBAA BBAABA -> AABABB
+  AABBAB ABAABB ABBABA BAABBA BABAAB BBABAA -> AABBAB
+  ABABAB ABABAB ABABAB BABABA BABABA BABABA -> ABABAB
+reflection -> width 6  conflict AABABB / AABBAB
+width 6 -> aperture  4 rows
+  AAABBB AABBBA ABBBAA BAAABB BBAAAB BBBAAA -> 4
+  AABABB ABABBA ABBAAB BAABAB BABBAA BBAABA -> 3
+  AABBAB ABAABB ABBABA BAABBA BABAAB BBABAA -> 3
+  ABABAB ABABAB ABABAB BABABA BABABA BABABA -> 2
+aperture -> width 6  conflict AABABB / AABBAB
+Add all 70 balanced words of length eight
+width 2 -> aperture  conflict AAABABBB / AABBAABB
+aperture -> width 2  conflict AAABBB / AAABABBB
+width 3 -> aperture  10 rows
+  AAA AAB ABB BAA BBA BBB -> 4
+  AAB ABA ABB BAA BAB BBA -> 3
+  ABA ABA ABA BAB BAB BAB -> 2
+  AAA AAA AAB ABB BAA BBA BBB BBB -> 5
+  AAA AAB ABA ABB BAA BAB BBA BBB -> 4
+  AAA AAB ABB ABB BAA BAB BBA BBA -> 4
+  AAB AAB ABA ABB BAA BAA BBA BBB -> 4
+  AAB ABA ABA ABB BAA BAB BAB BBA -> 3
+  AAB AAB ABB ABB BAA BAA BBA BBA -> 3
+  ABA ABA ABA ABA BAB BAB BAB BAB -> 2
+aperture -> width 3  conflict AAABBB / AAABABBB

@@ -1,0 +1,14 @@
+(library
+ (name instruments)
+ (wrapped false)
+ (modules rings south west)
+ (libraries dovetail-recovery.observation))
+
+(executables
+ (names necklaces room)
+ (modules necklaces room)
+ (libraries dovetail-recovery.observation dovetail-recovery contributions instruments))
+
+(rule
+ (alias runtest)
+ (action (progn (run %{exe:necklaces.exe}) (run %{exe:room.exe}))))

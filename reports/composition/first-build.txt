@@ -1,0 +1,6 @@
+File "exchange/necklaces.ml", line 53, characters 28-36:
+53 |     let w = test "aperture" aperture Rings.show in
+                                 ^^^^^^^^
+Error: The value aperture has type (string, int option) t
+       but an expression was expected of type (string, Experiment.necklace) t
+       Type int option is not compatible with type Experiment.necklace
