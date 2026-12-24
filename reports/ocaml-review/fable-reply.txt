@@ -1,0 +1,124 @@
+I've finished reading the library, tests, scripts and proof files; this is the review.
+
+# dovetail-recovery (OCaml) at `8d95806`: pre-merge review
+
+**Bottom line.** I found no lawful experiment on which `Reference`, `Extracted`, `check` or `lookup` returns a wrong result. The one definite failure is in the README, whose second step does not compile. The larger risks are at scale and at the edges of the contract, and most repairs are a sentence or a few lines.
+
+**Method.** Nothing was built or run, so every reproduction below is a hand-derived prediction. I could not list directories, so I read the files your brief, the dune files, the README and the reports name; an unreferenced file would have escaped me. No files were changed.
+
+## 1. `check` is not bounded by the solver's work, and every scan depends on list order (limitation, undocumented)
+
+- **Memory.** `ocaml/lib/checker.ml:20-22` measures all n histories up front and keeps the n records. The solvers keep u representatives. At n = 10⁷ the list of pairs alone is roughly half a gigabyte.
+- **Time in `check`.** `checker.ml:42` scans that list from the front once per row, so a class that first appears late costs about n comparisons.
+- **Time in the solvers.** All three probe the newest class first (`reference.ml:13-14`, `recovery_core.ml:41`, `interop/alternative.ml:13`), so a common class seen early is found last.
+- **What the README says.** "At most n times u" (`ocaml/README.md:107-108`) is true, but it covers solvers only, and both extremes occur for the same multiset of histories.
+
+Control, as `cost.ml` with `(executable (name cost) (libraries dovetail-recovery))`:
+
+```ocaml
+open Recovery
+
+let () =
+  let n = 1_000_000 and u = 1_000 in
+  let calls = ref 0 in
+  let experiment histories = {
+    histories; observe = Fun.id; target = Fun.id;
+    equal_history = Int.equal;
+    equal_record = (fun a b -> incr calls; Int.equal a b);
+    equal_target = Int.equal;
+  } in
+  let counted f = calls := 0; let x = f () in x, !calls in
+  let report name histories =
+    let e = experiment histories in
+    let answer, solving = counted (fun () -> Reference.recover e) in
+    let verdict, checking = counted (fun () -> check e answer) in
+    assert (verdict = Ok ());
+    Printf.printf "%s: recover %d, check %d record comparisons\n%!" name solving checking
+  in
+  let common = List.init (n - u) (fun _ -> 0) and rare = List.init u (fun i -> i + 1) in
+  report "rare classes last " (common @ rare);
+  report "rare classes first" (0 :: rare @ List.tl common)
+```
+
+| Order | `recover` | `check` |
+|---|---|---|
+| Rare classes last | about 1.5 million | about 1.0 billion |
+| Rare classes first | about 1.0 billion | about 2.5 million |
+
+With `Extracted`, the second `check` also reaches about 1.0 billion, because its rows come out newest first.
+
+Repairs, smallest first:
+
+1. **Document the cost of `check` beside the solver bound.** One `observe` and one `target` per history, all n records held, up to about u²/2 + 2nu comparisons, and sensitivity to the order of histories and rows.
+2. **Optionally make the decoder check a single pass.** Keep the duplicate scan, then walk the histories once, mark each history's row as used, and report the first unused row as `Unobserved_record`. Under the equality laws the verdict is unchanged, and I traced every `test/defects.ml` case to the same clause. This drops memory to O(u), removes one n·u term and removes the `List.map`.
+3. **Give clients the way out in the README.** With a hash that agrees with `equal_record`, split the list by hash, run `recover` and `check` on `{ e with histories = bucket }`, concatenate the decoders and keep any conflict. Equal records share a bucket, so the verdict is the same; the hash law joins the laws the caller already owns.
+
+## 2. The README's second step does not compile (bug in shipped documentation, lawful input)
+
+`ocaml/README.md:70-71` says to change `observe` to `(fun s -> s.[0])` and `equal_record` to `Char.equal`. The sample still prints the record with `%d` at `README.md:54` and `:56`.
+
+- **Reproduction.** Make exactly those two edits to `sample.ml` and run `dune exec ./sample.exe`. Expect a type error at `(e.observe x)`: a `char` where `%d` wants an `int`.
+- **Why it slipped through.** `scripts/check-recovery:48-56` builds only the unedited block.
+- **Repair.** Tell the reader to change both `%d` to `%c`, and have the script build that variant too (three `str.replace` calls).
+
+## 3. A replacement solver has no single place to plug into the tests (test-suite gap)
+
+- **Three hard-coded lists.** The participants are named at `test/exhaustive.ml:5-6`, `test/boundaries.ml:37` and `interop/meeting.ml:6-8`, plus the `modules` field at `interop/dune:4`.
+- **One algorithm.** All three participants are the same first-witness scan, as `reports/ocaml/README.md:87-88` concedes. The suite has never been shown to accept a valid solver that chooses differently.
+
+Two controls to add to those lists:
+
+```ocaml
+module Backwards : RECOVERY = struct   (* valid: last representatives, other conflict *)
+  let recover e =
+    match Reference.recover { e with histories = List.rev e.histories } with
+    | Decoder rows -> Decoder rows
+    | Conflict (x, y) -> Conflict (y, x)
+end
+
+module Credulous : RECOVERY = struct   (* invalid: never reports a conflict *)
+  let recover e = Reference.recover { e with equal_target = (fun _ _ -> true) }
+end
+```
+
+`Backwards` should pass all three test programs. `Credulous` should fail `exhaustive` with "answer differs from graph" on the first conflicting list.
+
+- **Repair.** Keep one list in a shared `test/solvers.ml` and add a README sentence on how to add a candidate.
+- **Say what the signature rules out.** Because `RECOVERY` is polymorphic, a solver cannot fabricate a history, record or target, and swapping the callbacks in `extracted.ml:4-5` would not typecheck. The same fact means no replacement can hash or sort, so none can beat the equality-only cost. State that at `recovery.mli:55-57`, since "replacement" otherwise invites a faster one.
+
+## 4. Decisions that are cheap now and breaking later
+
+- **Module name.** The library's top-level module is `Recovery` (`lib/dune:2`). Any client stanza with its own `recovery.ml` shadows it. Control: add an empty `recovery.ml` beside the README's `sample.ml` and expect an unbound-field error at `histories`. Renaming to `dovetail_recovery` fixes this, at the cost that the interop sources beginning `open Recovery` no longer compile unchanged.
+- **OCaml floor.** `README.md:8-9` names tested versions only. From memory (please confirm both), `List.map` became tail-recursive in 5.1 and the default stack limit in OCaml 5 is 1 GiB.
+  - Below 5.1, `checker.ml:21` can overflow the stack on a long list whatever u is.
+  - Below 5.0, an 8 MiB system stack makes the documented `Extracted` stack use (`recovery_core.ml:16-18`) reachable near u = 250,000, after minutes of scanning.
+  - On OCaml 5 defaults I estimate it needs about 3×10⁷ classes, so time runs out first.
+  - Repair: state a floor; I would write 5.1.
+- **Install block.** `README.md:23-27` omits the build, and `dune install` copies only what was built. Add `dune build @install`, which is what `scripts/check-recovery:38` runs.
+
+## 5. Contract wording (unmet preconditions, not bugs)
+
+- **A rejected solver answer points at the experiment.** `README.md:87-88` says an invalid answer "says something about the proposal". When the answer came from `Reference` or `Extracted`, it says something about the experiment's laws. The likeliest case is `(=)` on floats:
+  ```ocaml
+  let e = { histories = [nan]; observe = Fun.id; target = Fun.id;
+            equal_history = (=); equal_record = (=); equal_target = (=) }
+  (* predicted: check e (Reference.recover e) = Error (Unobserved_record nan) *)
+  ```
+  Add that reading and name `Float.equal`.
+- **Measuring a witness.** `check` accepts representatives that are merely equal to list members (`checker.ml:5-9`, `test/defects.ml:67`), but `observe` need only accept list members (`recovery.mli:25`). The README sample measures a witness at `README.md:54`. That is safe only because a solver's witnesses are list members. State both facts at `recovery.mli:46-47`.
+- **`lookup` and memory.** `lookup` reads only `e.equal_record` (`recovery.ml:3-6`). A client that keeps `e` in order to decode keeps the whole history list alive. Mention `{ e with histories = [] }`.
+
+## 6. Pipeline fragility
+
+- **Extraction check.** `scripts/check-recovery:27-30` compares bytes from whatever `rocq` is on the path. A different extractor version would be reported as "stale extraction". Print `rocq --version` and the expected 9.3.0 in that message.
+- **Isolation.** Lines 38-40 and 55-56 call dune without `--root .`. If the temporary directory sits under another dune workspace, the "isolated" builds join it.
+- **A test of out-of-contract behaviour.** `test/boundaries.ml:25-34` asserts that both contradictory answers pass. A stricter checker would fail the suite, so label it a record, not a requirement.
+- **Untested claims.** Nothing pins exception propagation (`recovery.mli:28-29`), the comparison bound (`README.md:107-108`) or the README sample's output.
+
+## What held up
+
+- **Solvers.** All three are tail-recursive over the histories. `Reference` and `Alternative` use constant stack.
+- **Checker.** It is sound and complete under the stated laws. Its comparison orientations match Lean's `Valid` and Rocq's `recovery_valid`.
+- **Evidence strength.** An accepted `Conflict` is literal evidence from two measured list members and needs no equality law. An accepted `Decoder` leans on symmetry and transitivity, which is exactly what the `boundaries.ml` counterexample shows.
+- **Test arithmetic.** The counts 66,430 and 738,820 are right, and each `defects.ml` case fails exactly the clause it names.
+- **Interface.** The types in `reports/ocaml/first.mli` and `lib/recovery.mli` are identical.

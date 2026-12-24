@@ -8,6 +8,8 @@ For every finite list of histories, fixed observation and target functions, and 
 
 Run [the extraction and installation check](scripts/check-recovery) and `./scripts/check.sh`. The [first submissions and counterexamples](reports/ocaml/README.md) include the two clock periods, a client using unordered photographs, an exhaustive finite graph comparison and two simultaneous local successes under a nontransitive comparison. Proofs concern the stated mathematics and the Rocq construction. Extraction, compilation, adaptation, executable checking, the lawfulness of callbacks and coverage of an intended population remain separate obligations.
 
+For a finite table with m rows and n listed histories under the same laws, the [checker](ocaml/lib/checker.ml) marks only first matches. Every duplicate leaves a row unmarked. After every history has a correct match, an unmarked key is either equivalent to a marked one or unobserved. Successful checks use exactly the sum of the one-based matching positions in record comparisons. Any check of a table uses at most n times m plus the smaller of n and m. This is a [code argument with finite controls](reports/ocaml-review/README.md). Rocq's `recovery_entries_map` separately proves that the revised table conversion preserves row order. The standalone check requires an axiom-free recovery context and builds both stages of the published client.
+
 ## What evidence survived the replay? · 23 December 2026
 
 | Status | Inputs and conclusion | Controls and limits |

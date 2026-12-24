@@ -1,6 +1,6 @@
 # Does the record suffice?
 
-[Use the library](../../ocaml/README.md) · [Public contract](../../ocaml/lib/recovery.mli) · [First contract](first.mli) · [Claim ledger](../../CLAIMS.md)
+[Use the library](../../ocaml/README.md) · [Public contract](../../ocaml/lib/recovery.mli) · [First contract](first.mli) · [Software review](../ocaml-review/README.md) · [Claim ledger](../../CLAIMS.md)
 
 ## Four accounts of recovery
 
@@ -84,7 +84,7 @@ callbacks must handle. The original client and replacement still compile.
 
 ## Limits and replay
 
-All three authors chose a scan by representative. Independent authorship
+All three original authors chose a scan by representative. Independent authorship
 gave little algorithmic diversity. A separate [finite control](../../ocaml/test/exhaustive.ml)
 compares every pair of histories and sorts the graph on a small integer
 domain. With three records and three targets it checks all 66,430 lists
@@ -92,6 +92,9 @@ through length five. On lists through length three it judges 738,820
 proposals, including every table through length three and every pair in
 the nine-element domain. [Further controls](../../ocaml/test/defects.ml)
 use functions as labels and exercise every rejection.
+The [subsequent review](../ocaml-review/README.md) added a fourth
+solver, an exhaustive check of equivalent representatives and a test of
+independently proposed tables. The original submissions remain unchanged.
 
 One failure survives all local evidence checks if a caller breaks an
 equality law. Give the histories 1, 0 and 2 one constant record. Declare
@@ -109,7 +112,8 @@ lake build +Client.Recovery
 ~~~
 
 The [first command](../../scripts/check-recovery) compiles the Rocq
-dependencies in a fresh directory, replays the kernel, runs the
+dependencies in a fresh directory, replays the kernel, checks the
+recovery context for axioms and runs the
 [extraction driver](../../ocaml/extract/Extract.v) and compares both
 generated files byte for byte. It then builds a standalone copy without
 the extraction driver, installs the library under a temporary prefix

@@ -1,0 +1,55 @@
+I read the code and traced it by hand. I did not build or run anything, because the brief allowed only Read, Glob and Grep.
+
+## Verdict
+
+**I found no lawful counterexample.** Under the stated laws (equivalence relations, measurements that respect history equivalence, stable callbacks), `check` accepts exactly the valid evidence:
+
+- **Decoder:** the duplicate pass (`checker.ml:28-33`) makes the keys pairwise inequivalent. So the first matching row in `search` is the only matching row, and checking the target there is complete. Every row being "used" rules out extra rows. No history is skipped.
+- **Conflict:** `resolve` (`checker.ml:41-42`) measures only listed members. Because measurements respect history equivalence, an outside representative cannot change the result. Callbacks only ever receive listed histories, as `recovery.mli:26` promises.
+- **Lookup:** after `Ok`, keys match observed record classes one-to-one, so the first match is the correct one, and an unobserved record gets `None`.
+- **Supplied solvers:** both stay within `n*u` record comparisons. The Reference solver returns rows oldest first. The Extracted solver returns them newest first, as `Recovery.v:262` proves, and puts its conflict witnesses in the opposite order. The contract allows both.
+
+## What a client may do after `Ok`
+
+- **Decoder:** treat the row count as the number of record classes, and call `lookup e` with the same `equal_record`. Replies and keys are correct only up to equivalence. A key may lie outside the range of `observe` (see `visit 3` in `defects.ml:83`).
+- **Conflict:** the witnesses are correct only up to equivalence and may not be in the list. Resolve each one to a listed member before measuring it.
+- **Not entitled to:** claims about any history outside the list, structural equality on the evidence, or reusing the evidence with a different list or different comparisons. The documentation says all of this.
+
+## Findings (no bugs; documentation and test gaps)
+
+1. **Error payloads don't say where their values come from (docs and tests).**
+   - `Different_records` and `Equal_targets` carry the resolved listed members, not the submitted witnesses (`checker.ml:49,51`).
+   - `Missing_history` carries the submitted value, which by definition is not listed.
+   - `Duplicate_record` and `Unobserved_record` carry proposed keys.
+   - The `.mli` documents only `Wrong_target`. A client that reports a diagnostic by calling `observe` on it is safe only in some cases, and the docs don't say which.
+   - `same_error` (`defects.ml:22-32`) compares up to equivalence, so a checker that returned the submitted witnesses would still pass. For example, `conflict 56 108` would yield `(start 56, start 108)`, which is outside the list.
+   - **Repair:** state, constructor by constructor, which payloads are listed members. Add a test that the conflict payloads are physically list members (`List.memq`), or that they pass a `measured` guard.
+
+2. **The negative control never runs `check` (test gap).**
+   - At `exhaustive.ml:59-62`, the Credulous solver's output is only tested against the graph, which is trivially false whenever `possible` is false.
+   - For lists of length 4 and 5, `check` is therefore only ever seen accepting.
+   - **Repair:** add `require (Result.is_error (check e (Credulous.recover e))) "checker accepted credulous"`.
+
+3. **The exhaustive sweep has no nontrivial equivalence classes (test gap).**
+   - The 738,820 proposals use `Int.equal` records and structural equality on history pairs (`exhaustive.ml:28-29`).
+   - Representatives get only hand-picked cases (`defects.ml`) and solver output (`opaque`). A checker that compared keys literally would fail `defects.ml`, but nothing systematic covers, say, a duplicate pair or a conflict made of mod-equivalent values.
+   - **Repair:** rerun the `n ≤ 3` proposal sweep with labels 0–3, `equal_record`/`equal_target` set to `mod 2`, and a graph built modulo that equivalence.
+
+4. **`lookup` is never tried on independently supplied tables (test gap).**
+   - Lookup is tested only on solver tables. After the `Ok` at `defects.ml:82-83`, add `lookup smaller table (visit 1)` and check the result with `same_position` against `position 53`.
+
+5. **The decoder cost bound is correct but depends on the submitter (docs).**
+   - The README bound `m(m-1)/2 + n*m` holds exactly. In `defects.ml:127` it is reached with n=520 and m=8: 28 + 4096 + 36 = 4160.
+   - But `m` is chosen by whoever submits the evidence. A valid decoder has `m = u ≤ n` rows, yet a submission with `m > n` costs about `m²/2` comparisons before the first measurement.
+   - **Smallest control:** document that callers handling untrusted evidence should reject proposals longer than `n` before calling `check`.
+   - **Optional code repair:** when `m > n`, scan the histories first. Fewer than `m` rows can be used, so some row is unused; compare it with the used rows (at most `n` comparisons) to report `Duplicate_record` or `Unobserved_record`. The cost then stays within `n*m + n`.
+   - The cost bound is tested only on two successful decoders, not on failure paths.
+
+6. **The callback-domain guard is incomplete (minor test gap).**
+   - `defects.ml:76` checks the `unlisted` flag before the decoder cases run, and it compares against the global `starts` list rather than each experiment's own list (`one`, `three`).
+   - **Repair:** check the flag again at the end, and track membership per experiment.
+
+7. **One README wording issue (docs nit).**
+   - `README.md:139` says the Extracted conversion preserves "the original row order". That order is its internal newest-first order, the opposite of what Reference returns. Saying so prevents a client from relying on row order.
+
+**Costs as stated:** on success, `observe`, `target` and `equal_target` are each called exactly `n` times (`defects.ml:121`). All scans are tail-recursive. The `checker.ml` claims hold.

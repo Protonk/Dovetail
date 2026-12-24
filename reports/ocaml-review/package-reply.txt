@@ -1,0 +1,32 @@
+I reviewed this by reading the files only. I ran no builds and no proof checks, so the reproductions below are predictions to try, not results I saw. Overall, a new client following the README can get to a working build, and the extraction check is real. But there is one gap in the proof check that matters, and the install check doesn't test the README's own build-file line.
+
+## Defects
+
+**1. A theorem changed to `Admitted` would still pass `scripts/check-recovery`.** In Rocq, `Admitted` accepts a statement without a proof. The script (`scripts/check-recovery:23-33`) compiles the Rocq files, runs `rocq check -silent` on `Dovetail.Recovery`, and compares the extracted OCaml byte for byte. None of that reacts to `Admitted`:
+- proofs don't affect the extracted code, so the byte comparison still matches;
+- `rocq compile` only warns about it;
+- `rocq check` only lists unproved statements when given `-o`.
+
+So `lib/recovery.mli:89` ("a Rocq construction proved for equivalence relations") would stay true in name only. `scripts/connections` isn't in my copy and might catch this; nothing I can see does.
+- *Try:* in `Dovetail/Recovery.v`, replace the proof of `recovery_scan_correct` (`:111-152`) with `Admitted.`, then run `scripts/check-recovery`. I expect it to pass.
+- *Fix:* after the compile step, compile a small `Audit.v` containing `From Dovetail Require Import Recovery. Print Assumptions recover_correct. Print Assumptions recover_decoder_iff.` Fail unless the output contains "Closed under the global context" twice.
+
+**2. The README's client build-file line is never tested.** The script takes the two OCaml code blocks from the README, but writes its own build files (`check-recovery:54-57`). It never runs the README's `printf` lines (`ocaml/README.md:66-67`). A likely slip would therefore pass: writing the internal library name instead of the public one, i.e. `(libraries recovery)` instead of `dovetail-recovery`.
+- *Try:* make that edit to README line 67 and run the script. I expect it to pass, while a reader following the README gets "Library "recovery" not found".
+- *Fix:* build the sample in its own directory. Collect the README lines that start with `printf '%s\n' '(`, run each with `sh -c` there, then run `dune exec --root . ./sample.exe`. Keep the current directory for `meeting`.
+
+**3. The extraction check copies a file Recovery doesn't use.** The script copies and compiles `Dovetail/RecordReader.v` (`check-recovery:20`), but `Recovery.v` imports only `Replay`, and `Replay.v` imports only the standard `List` as far as I read. That file isn't in this copy, so here the script stops at the copy step. In the full repository, a broken `RecordReader.v` would fail the OCaml check for an unrelated reason. *Fix:* loop over `("Replay", "Recovery")` only.
+
+## Unchecked claims and design choices
+
+- **Minimum versions.** The README says OCaml 4.10 and Dune 3.0 are enough (`README.md:8`). I found no standard-library call newer than 4.10 in `lib/`, `test/`, `examples/` or `interop/`. But no check uses those versions, and `ocaml/dune-project` declares no `depends`, no version and no opam file, so `opam pin` cannot install it. That's fine if `dune install --prefix` is the only supported route. Otherwise add `(depends (ocaml (>= 4.10)) (dune (>= 3.0)))` and generate an opam file.
+- **`--root .`.** The script passes `--root .` to dune, but the README commands don't. If the full repository has a `dune-project` or `dune-workspace` above `ocaml/`, the README commands may pick a different workspace root. I couldn't see the repository root, so this is untested.
+- **Constant stack.** The README's "constant stack" claim (`README.md:137`) holds by my reading: every loop in `reference.ml`, `checker.ml` and `recovery_core.ml` is tail-recursive. No test exercises it, though, and OCaml 5's default large stack would hide a regression anyway.
+- **Exception test covers only the shipped solvers.** `test/boundaries.ml:60` uses `Solvers.supplied`. So a candidate like `try Reference.recover e with _ -> Decoder []` passes `dune runtest`. Since the contract assumes callbacks terminate normally, this is a preference: switch to `Solvers.all` if propagating exceptions is meant to be part of `RECOVERY`.
+
+## What holds up (by reading)
+
+- **Adding a new solver works as documented.** `test/dune` has no `(modules)` field, so a new `test/other.ml` is linked into all three test runners. Registered candidates go through the exhaustive enumeration, the opaque and constant cases, and the necklace checks. The opaque cases use closures, which would break any solver that relied on `(=)`, `==`-style identity tests or ordering.
+- **The adapter can't swap arguments.** In `lib/extracted.ml`, `observe`/`target` and the two comparisons have distinct type variables, so passing them in the wrong order wouldn't compile.
+- **The extraction comparison is byte-exact**, and the installed-library test runs against a temporary prefix through `OCAMLPATH`.
+- **What I couldn't verify:** that compiled `.vo` files and the toolchain match Rocq 9.3.0 and OCaml 5.5.2, and how `rocq check` reports axioms on your installed version.
