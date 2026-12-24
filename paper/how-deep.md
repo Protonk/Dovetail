@@ -1863,7 +1863,7 @@ $$
 \mathcal{C}(63,13,9)\land\mathcal{C}(64,3,9)
 $$
 
-The limit permits me to retire each fixed cut eventually. What receipt did I have for retiring three on the first of these two days?
+Replace nine by zero in the first test. The bills still balance but the cut at nine beats zero on $G$. The test fails. What receipt did I have for retiring three on $F$ that day?
 
 [^near_leads]: If the lead over a rival exceeds 2521 millionths of a positive winning magnitude, errors of at most one thousandth of that magnitude in each estimate preserve the order. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#near_leads) · [Which Ten? p.119](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#let-me-choose-the-questions) · [Other End p.44](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#35-leave-the-coefficient-file-open) · [String p.32](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#a-rehearsal-without-the-receipt)
 
@@ -2177,7 +2177,7 @@ On p.60 I could supply a day for two sheets. On the fourth power I could only pr
 | $1/(1+25t^2)$ | 1 | 1969 | 30 | 1970 | 31 |
 | $1-t^4$ | 3 | 3266 | 69 | 3267 | 70 |
 
-On the last sheet try stopping at 3264. You have had ninety-one successes in a row. The [exact calculation](https://github.com/Protonk/Dovetail/blob/main/reports/exact-cuts/README.md) continues through 4095. What lets it stop there?
+On the last sheet try stopping at 3264. You have had ninety-one successes in a row. The [exact calculation](https://github.com/Protonk/Dovetail/blob/main/reports/exact-cuts/README.md) continues through 4095. A second count checks every cut, including P, and finds the same winners and ties. What lets us stop there?
 
 **Come in from both ends.** Take $m\ge100$, $a=m-1/2$ as on p.52, $d_i=a^2/(a^2-i^2)$. Start $t_0=v_0=1$ and use $t_i=t_{i-1}(m-i)/(m+i)$, $v_i=(t_{i-1}+t_i)d_i-v_{i-1}$ for $1\le i<m$. I want a price between $t_j d_j$ and $t_j d_{j+1}$, strictly below the latter.
 

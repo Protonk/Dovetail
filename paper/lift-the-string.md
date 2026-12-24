@@ -1221,7 +1221,9 @@ $$
 \forall a,b,r,D\in\mathbb R,\quad (r^2=D)\Rightarrow (1-r)(a+br)=(a-bD)+(b-a)r
 $$
 
-Check signs before squaring to compare magnitudes. At $(9,12)$ [this test](https://github.com/Protonk/Dovetail/blob/main/experiments/exact_string.py) gives short. With six and eight as before, give me ten units instead. At $(3,2)$ I reach by equality. At $(8,2)$ the very same $x=1/2$ gives $U_2=0$ and $U_7=1$. Reading just the last sign would send the string back.
+For $b>0$ accept $a+b\sqrt D\le0$ just when $a\le0$ and $a^2\ge b^2D$. For $b<0$ accept if $a\le0$ or $a^2\le b^2D$. For $b=0$ read $a$ alone.
+
+At $(9,12)$ [this test](https://github.com/Protonk/Dovetail/blob/main/experiments/exact_string.py) gives short. With six and eight as before, give me ten units instead. At $(3,2)$ I reach by equality. At $(8,2)$ the very same $x=1/2$ gives $U_2=0$ and $U_7=1$. Reading just the last sign would send the string back.
 
 [^exact_root]: If $r^2=D$, multiplying the pair $(a,b)$ by $1-r$ gives $(a-bD,b-a)$. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#exact_root) · [Which Ten? p.129](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#how-many-of-the-eight-did-you-need) · [Other End p.57](https://github.com/Protonk/Dovetail/blob/main/paper/start-at-the-other-end.md#38-can-the-unmeasured-part-do-that) · [How Deep? p.73](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#watch-the-two-shortened-gaps)
 
@@ -1229,7 +1231,7 @@ Check signs before squaring to compare magnitudes. At $(9,12)$ [this test](https
 
 ## The fifth appointment
 
-Now take the sixteen places and 4096 strips of p.31. Keep the nine units on the paper. The maker has to put the pin at the nearest even strip $q$ to $64u$, ties earlier. I have let her use the bottom itself for zero.
+Now take the sixteen places and 4096 strips of p.31. Keep the nine units on the paper. The maker has to put the pin at the nearest even strip $q$ to $64u$, ties earlier. Thus $q-1<64u\le q+1$. Try the rounding alone at $m=128,j=1$. The pin goes to zero. The price comparison below works even if I allow either pin at a tie.
 
 I shall buy the following [calculation from the maker](https://github.com/Protonk/Dovetail/blob/main/reports/exact-cuts/README.md). She has three possible sheets. On day $m$ she interpolates at $i/m$, $-m\le i\le m$, in degree at most $2m$ and reads at $1-1/(2m)$. She wants the largest charge in magnitude. Add the weights in opposite pairs outwards from the centre and multiply each running sum by the drop to the next radius, including the probe with weight $-1$. Number the gaps from zero. At any winning gap $j$ she reads $u=2j^2/m$, numbering the cut at the probe $m$.
 

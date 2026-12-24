@@ -99,7 +99,7 @@ R(h)=R(k)\quad\Longrightarrow\quad T(h)=T(k)
 $$
 Indeed, any rule must return the same answer on identical records. Conversely, for each record that occurs, take the common value of $T$ over the histories giving that record. The implication makes this value unique. The rule is defined on every record that can be presented.
 
-There is an algorithm when we have a complete finite list of histories, can compute both entries for each history and can decide equality of records. Search the list for the first matching record and return the corresponding observation. The proof of uniqueness permits us to stop at the first match. Exhaustion detects an impossible record. An effective enumeration of an infinite list still works on a promised possible record. On an impossible input that search may run forever.
+There is an algorithm when we have a complete finite list of histories, can compute both entries for each history and can decide equality of records. Search the list for the first matching record and return the corresponding observation. Prior proof of agreement permits us to stop at the first match. Otherwise the answer may depend on the order of the list. If equality of observations is also decidable, compare each further match with the first. Two different values prove ambiguity. Exhaustion with one value certifies it, and exhaustion without a match establishes that the record is impossible. An effective enumeration of an infinite list still works on a promised possible record. On an impossible input that search may run forever.
 
 For a particular record we only need agreement among the histories giving that record. For instance, if we keep the service date for one start and ask for the boundary convention, a start outside the 24 exceptional positions gives no information. The date for 15 suffices.
 
@@ -228,7 +228,7 @@ The qualification “exact” matters. With a bound strictly above $D$, waiting 
 
 ## Dating a final pair
 
-Once finality has been proved, the last change can be dated by finding the first occurrence of the final pair. Between two equal pairs every intermediate pair is the same, by monotonicity of each coordinate. If the final pair was present at the outset, use date zero. Keeping the first date of the current pair is enough. Keeping only its current values loses this information.
+Once finality has been proved, the last change can be dated by finding the first occurrence of the final pair. Between two equal pairs every intermediate pair is the same, by monotonicity of each coordinate. If the final pair was present at the outset, use date zero. It suffices to retain the current pair and the date it first appeared. Compare each new pair with the saved values before replacing them. Overwriting yesterday's entries first would make every comparison report equality.
 
 For example, let $a=b=4$ and suppose the reports and supporting evidence arrive on the following schedule. The observer has no prior relation between the two integers.
 
@@ -240,7 +240,7 @@ For example, let $a=b=4$ and suppose the reports and supporting evidence arrive 
 | Thursday | $(4,4)$ | $a\le4$ |
 | Friday | $(4,4)$ | $b\ge4$ |
 
-The pair first became correct on Tuesday. Thursday's proof prevents a further increase of the first entry. A decrease of the second entry to two is still compatible with everything received through Thursday. Friday's proof rules it out. Friday is thus the first day on which the observer can certify Tuesday as the last change. If only Friday's pair and the two proofs survived, the second entry might first have reached four on Friday itself.
+The pair first became correct on Tuesday. Thursday's proof prevents a further increase of the first entry. A decrease to three remains possible through Thursday. Even a proof of $b\ge3$ would allow it. Friday's proof excludes that change and every larger decrease. Friday is thus the first day on which the observer can certify Tuesday as the last change. If only Friday's pair and the two proofs survived, the second entry might first have reached four on Friday itself.
 
 Deciding whether $a=b$ need not require dating the final pair. If $A_t>B_t$, then $a\ge A_t>B_t\ge b$. The answer is already negative even if both reports subsequently change. At a meeting $A_t=B_t=k$, the information obtained from the two reports alone is $b\le k\le a$. A proof of $a\le b$ would settle both entries immediately.
 

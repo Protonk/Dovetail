@@ -4112,7 +4112,7 @@ $$
 \end{gathered}
 $$
 
-On B the right side of the necessary inequality $3l\le2(a+b+c)$ falls short by 404262504570. Cross out nine. The answer is ten. You did not have to wait for line 38.
+B must pay $3l\le2(a+b+c)$. The clerk records what is left after paying, $2(a+b+c)-3l=-404262504570$. The positive number above is the shortfall. Cross out nine. The answer is ten, a line before 38.
 
 **When could you have recovered all eight?** Use all 4,704 choices $|1\pm z^j\pm z^k|^2$, $1\le j<k\le49$. Together with the first tests they leave A alone at 33. Put back the three covers at 13, 17 and 19. It takes 112 lines. In each trial the [account](https://github.com/Protonk/Dovetail/blob/main/reports/zero-editor/joint.md) keeps a second row through the preceding line.
 

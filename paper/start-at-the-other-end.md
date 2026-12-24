@@ -1785,7 +1785,7 @@ Add down the file. The resulting sum is zero precisely when every line is right.
 
 If you have a table of replies indexed by record and ticket, try every ticket on every file. A table giving zero is possible just when the record determines the answer. Otherwise some ticket on a shared record would owe two replies.
 
-**Change clerks between accounts.** The first can copy the first proportions with two tickets and the second the new proportions with three. Use six for both. They pass both totals while seeing nothing. The square used the same $y$ twice.
+**Change clerks between accounts.** Give each six tickets per file. On every file the first returns three twelves and three twenty-fours, the second two twelves and four twenty-fours. Each makes twelve errors in 24 trials. Yet the first ordinary totals are $12,12$ and the second weighted totals are $12,24$. Both match the originals. The square needed the same $y$ twice.
 
 [^exact_books]: On a trial with labels $x,y$, the two changes in weighted totals recover the squared error. [Proof](https://github.com/Protonk/Dovetail/blob/main/Dovetail/Connections.md#exact_books) · [Which Ten? p.131](https://github.com/Protonk/Dovetail/blob/main/paper/which-ten.md#two-visits-without-drawing-lots) · [How Deep? p.75](https://github.com/Protonk/Dovetail/blob/main/paper/how-deep.md#47-did-i-need-a-fair-coin) · [String p.43](https://github.com/Protonk/Dovetail/blob/main/paper/lift-the-string.md#the-attendant-hands-back-ten-pins)
 
