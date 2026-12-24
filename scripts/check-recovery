@@ -44,6 +44,29 @@ def extraction(work):
     print("Both shipped OCaml files match fresh Rocq extraction.", flush=True)
 
 
+def opacity(client, prefix):
+    """Compile both clients against the same installed interfaces."""
+    client.mkdir()
+    lib = prefix / "lib/dovetail-recovery"
+    compiler = ("ocamlc", "-I", lib, "-I", lib / "observation", "-c")
+    (client / "use.ml").write_text("""open Observation
+let checked e rows key =
+  let d : (int, int) Decoder.t = Result.get_ok (Decoder.validate e rows) in
+  Decoder.lookup d key
+""")
+    run(client, *compiler, "use.ml")
+    (client / "forge.ml").write_text("""open Observation
+let forged : (int, int) Decoder.t =
+  { rows = []; decode = (fun _ -> Some 1) }
+let answer = Decoder.lookup forged 999
+""")
+    probe = subprocess.run((*compiler, "forge.ml"), cwd=client,
+                           capture_output=True, text=True, env=dict(os.environ, OCAML_COLOR="never"))
+    if probe.returncode == 0 or "Unbound record field rows" not in probe.stderr:
+        raise SystemExit(f"Expected Decoder.t to hide the rows field\n{probe.stderr}")
+    print("Installed Decoder.t accepts validated use and rejects record construction.")
+
+
 def standalone(work):
     project = work / "library"
     shutil.copytree(LIBRARY, project, ignore=shutil.ignore_patterns("_build", "extract"))
@@ -51,6 +74,7 @@ def standalone(work):
     run(project, "dune", "build", "--root", ".", "@install")
     run(project, "dune", "runtest", "--root", ".")
     run(project, "dune", "install", "--root", ".", "--prefix", prefix)
+    opacity(work / "outsider", prefix)
     # Build the unedited contributions as outsiders, with no private modules
     # or Dovetail workspace on their source path.
     client = work / "client"
