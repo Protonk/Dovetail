@@ -1,0 +1,19 @@
+(library
+ (name packet)
+ (modules packet)
+ (libraries dovetail-recovery.observation))
+
+(executable
+ (name capture)
+ (modules capture)
+ (libraries dovetail-recovery dovetail-recovery.observation
+            packet optics instruments face))
+
+(executable
+ (name replay)
+ (modules replay)
+ (libraries dovetail-recovery dovetail-recovery.observation packet))
+
+(rule
+ (alias runtest)
+ (action (progn (run %{exe:capture.exe}) (run %{exe:replay.exe}))))

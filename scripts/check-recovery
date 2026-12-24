@@ -119,6 +119,17 @@ def standalone(work):
         " experiment face stock strip_evidence))\n")
     run(recipient, "dune", "exec", "--root", ".", "./receive.exe", env=env)
 
+    # The replay recipient knows the job list. Give it only the submitted
+    # data and installed package, without the code that made the readings.
+    replay = work / "replay"
+    replay.mkdir()
+    for name in ("packet.ml", "replay.ml"):
+        shutil.copyfile(project / "transfer" / name, replay / name)
+    (replay / "dune-project").write_text("(lang dune 3.0)\n")
+    (replay / "dune").write_text(
+        "(executable (name replay) (libraries dovetail-recovery dovetail-recovery.observation))\n")
+    run(replay, "dune", "exec", "--root", ".", "./replay.exe", env=env)
+
     # Keep the two-stage recovery client independent of the new library.
     published_sample(work / "sample", project / "README.md", 2, env)
     published_sample(work / "instruments", project / "OBSERVATIONS.md", 1, env)
@@ -137,8 +148,8 @@ def verification_only(project):
                    " (libraries dovetail-recovery contributions))\n")
 
     def build(name):
-        run(project, "dune", "build", "--root", ".", f"exchange/{name}.exe")
-        return project / "_build/default/exchange" / f"{name}.exe"
+        run(project, "dune", "build", "--root", ".", f"{name}.exe")
+        return project / "_build/default" / f"{name}.exe"
 
     traps = [("Reference", "lib/reference.ml", 81),
              ("Extracted", "lib/extracted.ml", 82),
@@ -146,24 +157,42 @@ def verification_only(project):
     for solver, path, code in traps:
         (project / path).write_text(
             f'let recover _ = prerr_endline "forbidden solver: {solver}"; exit {code}\n')
-    probe = build("solver_probe")
+    probe = build("exchange/solver_probe")
     for solver, _, code in traps:
         result = subprocess.run([probe, solver], capture_output=True, text=True)
         if result.returncode != code or result.stderr.strip() != f"forbidden solver: {solver}":
             raise SystemExit(f"Inactive or misdirected solver trap: {solver}\n{result.stderr}")
-    run(project, build("verify"))
-    run(project, build("receive"))
+    for name in ("exchange/verify", "exchange/receive", "transfer/replay",
+                 "diagnostics/destination", "diagnostics/witnesses"):
+        run(project, build(name))
 
     # Build first. Only the recipient's specific runtime rejection counts.
+    def rejected(program, name, reason):
+        result = subprocess.run([build(program)], capture_output=True, text=True)
+        if result.returncode != 2 or f'Failure("{reason}")' not in result.stderr:
+            raise SystemExit(f"Expected rejection of {name}: {reason}\n{result.stderr}")
+
     submission = exchange / "strip_evidence.ml"
     submitted = submission.read_text()
     for name, reason in [("bad_row", "wrong target in four"),
                          ("false_conflict", "equal targets in five")]:
         submission.write_text(submitted + "\n" + (fixtures / f"{name}.ml").read_text())
-        result = subprocess.run([build("receive")], capture_output=True, text=True)
-        if result.returncode != 2 or f'Failure("{reason}")' not in result.stderr:
-            raise SystemExit(f"Expected rejection of {name}: {reason}\n{result.stderr}")
-    print("Both recipients passed with live traps. Both corruptions were rejected.")
+        rejected("exchange/receive", name, reason)
+
+    packet = project / "transfer/packet.ml"
+    original = packet.read_text()
+    for name, reason in [("lost_job", "missing reading for aaabbb"),
+                         ("false_row", "invalid face witnesses")]:
+        packet.write_text(original + "\n" + (fixtures / f"{name}.ml").read_text())
+        rejected("transfer/replay", name, reason)
+
+    # A consistent substitution passes replay. The live audit must catch
+    # it before the capture program reaches either of its local solvers.
+    packet.write_text(original + "\n" + (fixtures / "false_measurement.ml").read_text())
+    run(project, build("transfer/replay"))
+    rejected("transfer/capture", "false_measurement", "live disagreement for aaabbb")
+    print("All three recipients and both diagnostics passed with live solver traps.")
+    print("Four submissions rejected. A consistent substitution passed replay and failed live.")
 
 
 def published_sample(sample_dir, path, count, env):
