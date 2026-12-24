@@ -26,7 +26,9 @@ Dovetail’s [OCaml library](ocaml/README.md) lets contributors [build and combi
 
 One contributor built a microscope to identify rotating strips. In an [exchange of instruments](reports/composition/README.md), another used the same photographs to determine how wide an opening would guarantee a view of both colours.
 
-For a given list of histories, recovery returns either a decoder or two histories that give the same reading but require different answers. A third party can check either result independently. Even when recovery fails, a contributor can [identify the cases that need another measurement](ocaml/PARTIAL.md).
+For a given list of histories, recovery returns either a decoder or two histories that give the same reading but require different answers. A third party can check either result independently.
+
+A contributor can also [set aside the cases that need another measurement](ocaml/PARTIAL.md). In [one experiment with 252 ten-bead strips](ocaml/EXPERIMENTS.md), cutting lists and the printer’s choice of face settled 212 cases. Only the remaining 40 went under the microscope.
 
 The examples range from [reading two clocks](ocaml/examples/clocks.ml) to [deciding whether more digits could settle a question](reports/machine/README.md#could-greater-precision-ever-suffice).
 
