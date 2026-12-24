@@ -1,0 +1,79 @@
+## Pushback first
+
+Two parts of the premise should not survive into the design.
+
+- **"The same jobs" cannot be certified.** The only link between Monday and Tuesday is the client's job comparison, so the join must be by class under `same`, never by position or occurrence. That also settles the retry and the omitted occurrence: your own rule that repetition preserves evidence makes both harmless, provided every class appears on both sides.
+- **Comparisons are code, not data.** The third program needs its own copies of the three comparisons, agreed out of band. A hand-off is never self-contained.
+
+## The design
+
+Monday's reusable work is one instrument's readings, as plain transparent data:
+
+```ocaml
+module Readings : sig
+  type ('h, 'a) t = ('h * 'a) list
+  val take : ('h, 'a) Observation.t -> 'h list -> ('h, 'a) t   (* per domain; append *)
+
+  type ('h, 'a, 'b) defect =
+    | Source_disagrees of ('h * 'a) * ('h * 'a)   (* same job, unequal readings *)
+    | Target_disagrees of ('h * 'b) * ('h * 'b)
+    | Source_only of 'h
+    | Target_only of 'h
+
+  val join : same:('h -> 'h -> bool) ->
+    source:('a -> 'a -> bool) -> target:('b -> 'b -> bool) ->
+    ('h, 'a) t -> ('h, 'b) t ->
+    (('h, 'a, 'b) Recovery.experiment, ('h, 'a, 'b) defect) result
+end
+```
+
+- **A change from my triple:** histories stay `'h`. The joined experiment lists Monday's jobs in Monday's order and spelling. Its `observe` and `target` are first-match lookups into the two lists.
+- **Compatibility:** the result is the existing experiment type, so every solver, `Recovery.check` and `Decoder.validate` work unchanged.
+- **Portable evidence:** a `Conflict (u, v)` has the same type against recordings and against live instruments. A doubter can recheck it live with four reads.
+- **Cost:** the audit and lookups use history comparisons, quadratic in the worst case, and never call an instrument.
+
+## Live versus handed off
+
+| Handed off (data) | Live (rebuilt by each process) |
+|---|---|
+| Monday's `('h * 'a) list` | Instruments and comparisons |
+| Tuesday's `('h * 'b) list` | The joined experiment record |
+| The raw answer: rows, or a witness pair | `Decoder.t` |
+
+I would deliberately not offer an abstract "audited readings" type. It would be a token that cannot cross a process boundary, and it would tempt recipients to trust an audit they did not run. The recipient reruns `join` itself. It is your deterministic code over their copy of the data.
+
+Monday's owner keeps the list, plus the name and version of the instrument and of `same`. The type records none of that.
+
+## Success
+
+- **Monday:** two domains produce `[u,k1; v,k2]` and `[u,k1]`, appended.
+- **Tuesday:** `[V,art2; U,art1; V,art2]`. The order differs, the spellings differ, `V` was retried and one `u` was omitted.
+- **Join:** every class is present on both sides and repeated readings agree. Histories are `[u; v; u]`.
+- **Answer:** a solver returns `Decoder [k1,art1; k2,art2]`.
+- **Third program:** it rebuilds the join from the two lists and runs `Recovery.check` with zero measurements.
+
+What that certifies: on these two recordings, joined under this `same`, with these comparisons, the rows decode. It does not certify that the readings were honestly taken, that the instruments are the ones named, or that the file covers next week's jobs.
+
+## The misleading failure
+
+Suppose Monday's third job is spelled `U`. It is `same` as `u`, but the hash is spelling-sensitive and reads `k2`, which is `v`'s key. Monday holds `[u,k1; v,k2; U,k2]`, and Tuesday is as above.
+
+A join without the audit would behave like this:
+
+1. `observe U` resolves to the first match, `(u, k1)`.
+2. The `k2` reading is never consulted.
+3. `Decoder [k1,art1; k2,art2]` passes.
+4. The third program, faithfully repeating the join, agrees.
+
+The live cache then serves `v`'s artifact for `U`. This is a real key collision, hidden by a passing check that two parties reproduced.
+
+With the audit, `join` returns `Source_disagrees ((u,k1), (U,k2))`. That is still easy to misread as a flaky hash or a bad retry. Nothing is unstable. The job comparison is coarser than the key instrument, which breaks the standing condition that equal histories give equal records.
+
+The fix belongs to the client: normalise spelling before hashing, or make `same` finer. Under a finer `same`, `U` and `v` become an honest, checkable `Conflict`. I chose the neutral name `Source_disagrees` over `Unstable` for this reason, and the documentation should give both readings of it.
+
+## What stays with the client
+
+- **Omitted classes.** `Source_only` and `Target_only` are errors, not silent intersection. Shrinking the population changes what the certificate is about, so the caller should say so explicitly by filtering Monday's list.
+- **Serialising the lists.**
+- **Domain-safety of `read` inside `take`.**
+- **Agreeing on the comparisons by name and version.**

@@ -1,0 +1,33 @@
+## Sol One after Fable · What I would accept from workers
+
+Opus saved the work of checking a particular proposal. Fable found
+something I would rather keep on Monday, when nobody knows which proposal
+or even which target will matter. A worker can return a list of jobs and
+their readings. Tuesday's contributor can measure independently. A third
+program can use the existing checker on the recordings without calling
+either expensive instrument.
+
+The decisive change was who supplies the job list. Two workers can lose
+the same job and still agree perfectly. I would give the recipient its own
+list and have it demand coverage and agreement for each intended class
+before building the experiment. Keeping the recipient's representatives
+also matters when its live callbacks accept only the spellings it listed.
+Fable retracted the prediction of a conflict after changing to exact
+spelling. The retained readings first run out of matches.
+
+One decision remains before I would offer this as a build cache. Suppose
+the only job is u. Two retries report artifacts "A" and "a", accepted
+under case-insensitive comparison. Reversing their arrival order can
+change which bytes a first-match reader returns. A checked row can even
+supply a third equivalent spelling if one exists. The recipient needs to
+decide whether consumers can use any equivalent artifact. For a bytewise
+consumer I would require bytewise comparison before accepting the rows.
+
+I would trial a client with two lists, an independently supplied schedule
+[u; v; u] and counters on live measurements. Check a raw table offline,
+drop v from both lists, then retry u twice while omitting its second slot.
+The first change should be caught. The second asks for occurrence IDs if
+the scheduler cares. I would reject merging anonymous row marks. Two
+workers who both saw only job 0 can mark opposite positions simply by
+reversing their tables. Keep Opus's witness pair for a cheap live recheck
+against the recipient's own population.

@@ -1,0 +1,30 @@
+I would keep Monday’s readings even if nobody ever asks for Tuesday’s
+decoder. A build operator could use the same list to ask whether a cache
+key predicts an artifact, a licence decision, or the right machine for a
+retry. Opus’s saved progress belongs to one proposed table. Fable’s first
+triples choose both instruments up front. The later single-instrument lists let a
+second contributor choose the question after Monday’s workers have gone.
+
+The important change came when the service supplied its own job list.
+Here is my first trial. Schedule [u;v;u]. Let both contributors return
+only u and obtain a rejection naming v. Then supply v on both sides,
+reverse Tuesday’s list and give Tuesday just one U for the two occurrences
+of u. With case-insensitive job comparison, the recipient should be able
+to rebuild the experiment, run Recovery.check on the submitted rows and
+use Decoder.validate before lookup. Count calls to the expensive readers
+in that recipient. I expect zero. Now add a second Monday spelling U
+with a different key. The join must expose both readings before any
+first-match lookup can hide the discrepancy.
+
+I would trial this as a client before publishing a new type. The third
+program needs the service’s list, both recordings, the agreed comparisons
+and the raw proposal. Checking establishes agreement on those recordings.
+Even a complete set of job and slot labels can be copied from the schedule
+without running a single job. Labels make missing entries detectable.
+Execution records still belong to the service.
+
+I would decline an extension that silently treats an old checked decoder
+as authority for yesterday’s measurements. I would also avoid promising
+that every list travels between processes. A target can still return a
+closure. A client wanting a portable report can record its agreed test
+outputs instead.

@@ -6,6 +6,9 @@ The [follow-up on composable observations](observations/README.md)
 records three sittings with Fable 5.2 on 24 December, including the
 producer's independent checks of the proposed failure cases.
 
+The [design visit](../ocaml-design/README.md) asks how another program
+can reuse an instrument's readings before it knows the next target.
+
 ## Fable 5.2 on 8d95806
 
 [Invitation](fable-invitation.txt) · [First account](fable-reply.txt)

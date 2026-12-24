@@ -2,6 +2,10 @@
 
 Use [source keys](sources/README.md). @ denotes the one-based PDF page. Replay of an external result opens a passage or exercises a consequence. It does not verify its proof. All curve claims below concern nonsingular integral models over Q.
 
+## Reusing recorded readings · 24 December 2026
+
+In the [OCaml design visit](reports/ocaml-design/README.md), a client reused one recording for an artifact table and a licence table with zero additional live measurements. For each requested history the client required a matching entry in each recording and agreement among all its matches under the supplied comparisons. Removing the same job from both submissions passed on the reduced list and failed on the independently supplied list. These are executable controls on the listed fixtures under the existing callback and equality assumptions. They establish neither execution of the scheduled jobs nor authenticity of the recordings. [Replay both clients](reports/ocaml-design/README.md#replay) against the installed library.
+
 ## Restricting a decoder and checking a release · 24 December 2026
 
 For $m$ old rows and $n$ listed destination histories, [`Decoder.restrict`](ocaml/observation/observation.ml) makes at most $2n$ source and $n$ target measurements, including validation. Assume stable terminating callbacks, equivalence comparisons and agreement on equal histories. One pass marks **every** matching row with at most $mn$ record comparisons and $O(m)$ auxiliary space. The [checker](ocaml/lib/checker.ml) then reads the destination again using the retained rows in original order. This counts callback invocations, excluding their internal cost. The [controls](ocaml/test/composition.ml) compare rows and errors with the old filter, including a change to parity that exposes a duplicate. On ordered keys 0 through 511 the source count falls from 131,840 to 1,024. This is a code argument with executable controls.

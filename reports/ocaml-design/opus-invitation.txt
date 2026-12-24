@@ -1,0 +1,19 @@
+Please be our single exploratory OCaml designer for Dovetail at cc84456. We want to learn from unexpected client programs. Software design only. Please set mathematics, formalization and their assessment entirely aside. No edits, shell, builds, network, delegation or other actions. Use only Read, Glob and Grep on the supplied ocaml/ files and scripts/check-recovery* as useful. Return your answer here. Berman records the visit and we may publish the invitation and reply.
+
+Here are the small questions the host and two Sol readers settled on before your visit. Trawl through them against the actual code. Separate a supported use, a tempting misuse and an implementation accident. Brevity on settled points is welcome.
+
+1. Validate () -> 2 on histories [0;2] with replies compared by parity. Can a client feed the lookup back into a new reader and use exact integer identity to observe what the original reader would have produced?
+2. The target itself is an int -> int callback, compared only at 0 and 1. What is the recipient buying when it invokes a checked reply at 10?
+3. With optional replies, can an adapter to an observation distinguish "unknown key" from "known no answer" without turning a failed lookup into a valid reading?
+4. Put Decoder.rows for "A" -> 1 in an ordinary Hashtbl. Does a lookup at "a" still work as it did under case-insensitive validation?
+5. Reverse equivalent requests ["a";"A"] on members ["A";"a"] under case-insensitive equality. What can a downstream audit log reconstruct from Observation.restrict alone?
+6. On [0;1], validate one table with exact keys 0,1 and another with parity keys 2,3. Both give the corresponding 0,1 replies. Can Decoder.pair in the two orders give different outcomes against corresponding parity-keyed destinations?
+7. Keep only Decoder.lookup d from a local scope. Can a Weak pointer to a large history payload clear if neither rows nor comparisons refer to it?
+8. Run two checks of the same immutable identity rows [0,0;1,1] on [0;1] and [0] in separate domains. Can their usage marks interfere? What if one check resumes after a nested check inside a measurement?
+9. Pair two readers that each append a name to a private trace. Is the order of callbacks a client contract?
+10. Share an expensive source across two targets by forcing one Lazy.t per history. Does the sequential recipe survive concurrent first use?
+11. Workers return parity-keyed 0 -> "red" and 2 -> "red" from disjoint files. What can a coordinator preserve when combining those rows?
+12. Change the second reply to "blue", with histories opaque to the coordinator. Can the coordinator produce a checkable cross-worker conflict solely from the replies? What should each worker have saved?
+13. Your own unexpected reuse case. What OCaml-native value or operation would let us see a different way to offer this instrument to a caller?
+
+Give us your best design ideas, including something an ordinary client can try now, a small signature or client sketch if worth adding, and a reason to leave something out. Distinguish concurrent independent checks from cooperating on one result. Keep today's equality-only contract and ability for a third party to check evidence independently. Please prioritize ideas by what an outside program could learn or do. Aim for about 1500 words.

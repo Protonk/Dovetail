@@ -1,0 +1,90 @@
+I read `ocaml/` and both `scripts/check-recovery*` and changed nothing. I didn't build or run anything, so what I say about behaviour comes from the code and the existing tests. **S** marks a supported use, **M** a tempting misuse and **A** an implementation accident.
+
+## The thirteen questions
+
+**1. No.** `[(), 2]` passes on [0;2], but a reader built as `forget src ~map:(fun r -> Option.get (Decoder.lookup d r)) ~equal:Int.equal` always reads 2. It obeys `forget`'s law, so nothing flags it. Yet it reads 2 at history 0, where the target read 0, and `Recovery.check (experiment p decoded exact) (Conflict (0,2))` passes. Exact identity shows you who made the proposal, not what the history was. Reference would propose 0, and the test-only `By_class` proposes the last member, 2 (`ocaml/test/solvers.ml:6-17`). **S:** compare replies with the comparison they were validated under. **M:** `Int.equal`. **A:** which representative you happen to get. The root cause is that `Decoder.t` stores only the rows and the input comparison (`ocaml/observation/observation.ml:64`). Every adapter has to supply a reply comparison again, and that is where `Int.equal` gets in.
+
+**2. Nothing the check vouches for.** Validation looked at `f 0` and `f 1` only. At 10 the recipient gets the representative's private behaviour. It is unvalidated, may have side effects, and can't be sent elsewhere because closures don't marshal by default. With the supplied solvers the reply is the first listed member's own target closure (`ocaml/lib/reference.ml:8-14`). That is an **A**, and it makes the value at 10 look meaningful. **S:** use a reply only through what the comparison inspects. If 10 matters, compare at 10 and validate again. Better still, publish `forget target ~map:(fun f -> f 0, f 1) ~equal:( = )`. `equivalent` can confirm it matches the function target, and its rows can be sent.
+
+**3. Yes, the types already separate them.** With `'t = 'x option`, `Decoder.lookup` returns `None` for an unknown key and `Some None` for a known no-answer. **M:** `Option.join` turns an unknown key into a reading, and that reading validates wherever the adapter is used beyond its own file. Keeping the outer `None` as a reading is less harmful, but two unknown keys still compare equal. **S:** raise an exception on the outer `None`. Measurements only have to accept listed histories, and exceptions propagate (`ocaml/lib/recovery.mli:26-30`). So a failed lookup becomes a failed run, never evidence. For a new file, build the adapter from `Decoder.restrict` on that file. If that succeeds, the exception can't fire there.
+
+**4. No.** A polymorphic `Hashtbl` uses structural equality and `Hashtbl.hash`, so `"a"` misses `"A"`. The table returns `None` where the checked decoder returns `Some 1`. **A:** it works when the stored key happens to have the query's spelling. **S:** use `Hashtbl.Make` with the validated comparison and a hash of `String.lowercase_ascii`. Check it against `Decoder.lookup` on every key and every planned query. The rule that equal keys hash alike is the client's to uphold, and it is never part of the evidence.
+
+**5. Very little.** The result's histories are `["A";"A"]` (`ocaml/observation/observation.ml:26-34`). A log can recover how many requests there were, their order by class, and the first listed representative of each, which is documented behaviour (**S**). It can't recover the spellings or the order within a class: `["A";"a"]` gives the same result. It also can't tell that the member `"a"` exists. Only `Error x` returns a raw request. **M:** treating the restricted experiment as the audit trail. A client can log `(request, member index)` pairs itself. Indices are exact, and they still work when two members are identical.
+
+**6. Yes, and the tests already pin this (`ocaml/test/composition.ml:62-68`).** `pair dest ab ac` asks the parity table AC for keys 0 and 1, which succeeds. `pair dest' ac ab` asks the exact table AB for key 2 and stops with `Missing_middle 2` before any destination is checked. This is documented (**S**): keys come from the first table, the lookup comparison from the second, and validation from the destination. **M:** reading `Missing_middle` as proof the instruments are incompatible. **Try now:** `Decoder.restrict (experiment p mod2 b) ab` moves the exact table onto parity, and then both orders succeed.
+
+**7. Today, yes.** `Decoder.lookup d` is the closure built in `Recovery.lookup`, and it captures only `e.equal_record` and the rows (`ocaml/lib/recovery.ml:3-8`). **A:** the docs promise that the decoder keeps its comparison and rows. They don't promise it keeps nothing else. Reading `e.equal_record` inside that closure would hold on to the whole file. To test this, allocate the payload on the heap with `Bytes.create`, since literals may be static and never freed. Build it in a separate function, because bytecode keeps a frame's locals alive, then call `Gc.full_major`.
+
+**8. No interference.** Every call builds fresh `{key; reply; used}` records from the immutable rows (`ocaml/lib/checker.ml:3-9`). `Decoder.restrict` also keeps its marks per call. The two domains return `Ok ()` and `Error (Unobserved_record 1)`. A nested check has its own marks. So does a check that an effect handler runs before it resumes a suspended measurement. The outer check carries on unchanged, and OCaml 5 continuations can be resumed only once, so a check can't be forked. Only shared client state can race, such as the `ref` counters in the tests. None of this re-entrancy is documented. One sentence would make it **S**.
+
+**9. No.** Callbacks may run "more than once and in any order" (`ocaml/lib/recovery.mli:29-30`). In `pair`, OCaml doesn't specify the evaluation order of the tuple (in practice it is right to left, so b logs first: **A**). Its `equal` uses `&&`, so b's comparison is skipped when a's fails (`ocaml/observation/observation.ml:21-24`). **M:** treating the trace as a protocol. If one reading needs a fixed order, the client should write its own pair and sequence the calls with `let`.
+
+**10. No.** In OCaml 5, forcing the same suspension from two domains at once can raise `Lazy.Undefined`, and that exception propagates out of `check`. The result is a run that fails nondeterministically rather than a wrong verdict. **S:** force every suspension before starting the domains, or memoise with a `Mutex` or an `Atomic` cell. Because only the comparisons matter, the cheap `Atomic` cell is sound: a racing domain may compute twice, and either reading will do. Look cells up with the population's `same`, not `List.assoc`.
+
+**11. A valid merged table, but not both representatives.** Simply concatenating the rows fails on the union with `Duplicate_record 2`. That is the correct verdict on the workers' combined proposal (`ocaml/OBSERVATIONS.md:147-150`). The coordinator can instead propose its own table: group keys by `equal_record`, require the replies to agree under `equal_target`, and keep one row per class. If both parts were validated, that table is valid on the union even though the class was split between files. The README's advice on partitions (`ocaml/README.md:183-187`) is missing exactly this agreement check. The merged table keeps the class, the reply (up to the comparison) and one representative. The other representative and the record of which worker supplied what have to be stored separately. Confirming the merge independently still needs both files.
+
+**12. Not from the replies alone.** Keys and replies only show that two tables disagree: `0 ≡ 2` but `"red" ≠ "blue"`. That refutes recovery on the union only if you trust both workers' tables. Each worker should have saved one listed history per row as a witness. The supplied solvers already hold that history and throw it away (`ocaml/lib/reference.ml:8`, `ocaml/lib/recovery_core.ml:41`). With witnesses, the coordinator can pass on `Conflict (w1, w2)` without opening any file. Anyone with the instruments can check it on the two-member population `[w1; w2]`, and it still holds on any larger file that contains both. A refutation fits in two histories; a confirmation needs every file.
+
+**13.** See idea 2.
+
+## Ideas, ranked by what an outside program could do with them
+
+**1. Rows with witnesses, so a refutation travels on its own (can try now):**
+
+```ocaml
+let witnessed e rows =                    (* after validating rows on e *)
+  let seen = List.map (fun h -> h, e.Recovery.observe h) e.histories in
+  List.map (fun (k, t) ->
+    match List.find_opt (fun (_, r) -> e.equal_record r k) seen with
+    | Some (h, _) -> h, k, t
+    | None -> invalid_arg "validate first") rows
+
+let cross e (h1, k1, t1) (h2, k2, t2) =
+  if e.Recovery.equal_record k1 k2 && not (e.equal_target t1 t2)
+  then Some (Recovery.check { e with Recovery.histories = [h1; h2] }
+               (Recovery.Conflict (h1, h2)))
+  else None
+```
+
+Inside the library, the checker could record the first history that uses each row while it marks rows, which costs no extra callbacks. Each witnessed row can then be checked alone on `[h]`.
+
+**2. The check as a stored value (my own reuse case).** A service receives histories one at a time and needs to know when a published table stops being valid. The natural OCaml form is an immutable value folded over a `Seq.t`:
+
+```ocaml
+module Progress : sig
+  type ('r, 't) t                (* rows + used row positions, immutable *)
+  val start  : ('r * 't) list -> ('r, 't) t
+  val step   : ('h, 'r, 't) Recovery.experiment -> ('r, 't) t -> 'h ->
+               (('r, 't) t, ('h, 'r, 't) Recovery.error) result
+  val merge  : ('r, 't) t -> ('r, 't) t -> ('r, 't) t   (* same start *)
+  val finish : ('h, 'r, 't) Recovery.experiment -> ('r, 't) t ->
+               (unit, ('h, 'r, 't) Recovery.error) result
+end
+```
+
+Stepping through `e.histories` and then calling `finish` succeeds exactly when `Recovery.check e (Decoder rows)` does, so the evidence and third-party checks don't change. In return:
+
+- **Monitoring:** an error from `step` is a permanent refutation, while an unused row is only pending. A monitor can therefore report "refuted" separately from "not yet exercised".
+- **Growing files:** the saved progress of a validated file accepts new histories at the cost of those histories alone.
+- **Shared work:** slices folded in separate domains can be merged by taking the union of used positions. That is sound for any split, because which row a history matches first doesn't depend on other histories.
+
+Row positions are exact integers, which is the one place where exact identity belongs (compare question 1), and they can pass between domains and processes as plain data.
+
+**3. Keep the reply comparison in the decoder and offer a reader.** The decoder would store `e.equal_target` at validation.
+
+```ocaml
+exception Unknown_key
+val reader : ('h, 'a) Observation.t -> ('a, 'b) Observation.Decoder.t ->
+             ('h, 'b) Observation.t
+(* the validated reply for a.read h, compared with the target comparison
+   bound at validation; raises Unknown_key if no row matches *)
+```
+
+This makes the supported answers to questions 1 and 3 the shortest code to write, and it gives question 11's coordinator the right comparison to use.
+
+**4. Small steps.** A client can already try moving a table onto a shared comparison with `Decoder.restrict` before `pair` or `compose` (question 6). Two accidents are worth turning into documented promises: "a checked decoder keeps only its rows and input comparison", backed by a Weak test (question 7), and "the library keeps no global state or locks across callbacks" (question 8).
+
+**Independent checks versus cooperating on one result.** Independent checks already work in separate domains, nested inside each other, or suspended by effect handlers, as long as the client's callbacks and memo tables are safe across domains (question 10). Several workers can't yet produce one verdict together, except through the README's split by record. If histories are split arbitrarily, a part that lacks some class reports `Unobserved_record` even when the whole table is valid, because "every row is used" is a property of the whole file. Either `Progress.merge` or witnessed rows plus the merge from question 11 would fix this using only equality. Neither needs a hash or an ordering.
+
+**Leave out** any hashing or ordering in `RECOVERY` and `Decoder`. A hash brings a rule that no recipient can check from the evidence, and `Hashtbl.Make` is five lines of client code when speed matters. For the same reason, return merged tables as raw rows rather than as a `Decoder.t`. The rule that only validation creates a usable value is what lets a recipient trust that type.

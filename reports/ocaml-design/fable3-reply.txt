@@ -1,0 +1,72 @@
+## Your first test: no, and I was wrong
+
+Under exact spelling on those lists, the classes are these:
+
+- Monday: `u`, `v`, `U`.
+- Tuesday: `V`, `U`.
+
+`u` and `v` have no Tuesday reading and `V` has no Monday reading. `join` stops at `Source_only u`, so no `Conflict (U, v)` is ever reached. The comparison that would produce it (`v` same as `V`, `u` distinct from `U`) still leaves `u` unread on Tuesday.
+
+My claim described the live instruments, not the recordings. A finer `same` turns one defect into coverage defects, and only a new Tuesday measurement can turn it into evidence. The fix is still the client's, but it costs a re-measurement, and the documentation should say so.
+
+## Your second test: the job list must be an input
+
+The previous `join` took its population from Monday's list, so the workers defined the file they were judged on. The smallest change I would defend is to replace `~same` with the service's own population:
+
+```ocaml
+type ('h, 'a, 'b) defect =
+  | Source_missing of 'h      (* intended job with no Monday reading *)
+  | Target_missing of 'h
+  | Source_disagrees of ('h * 'a) * ('h * 'a)
+  | Target_disagrees of ('h * 'b) * ('h * 'b)
+
+val join : 'h Observation.population ->
+  source:('a -> 'a -> bool) -> target:('b -> 'b -> bool) ->
+  ('h, 'a) t -> ('h, 'b) t ->
+  (('h, 'a, 'b) Recovery.experiment, ('h, 'a, 'b) defect) result
+```
+
+Three consequences follow.
+
+- **Histories are exactly `p.members`.** The joined experiment lists `[u; v; u]` in the service's order and spelling, with its multiplicity. The certificate now reads "for every job in this list".
+- **Witnesses are callback-safe.** A solver's conflict names members of the intended list. `Recovery.check` resolves submitted witnesses to listed members, as it already does. So a live recheck only ever hands the service's callbacks representatives they accept. The contributor's spellings stay inside the reading lists, touched only by `p.same`.
+- **Stray readings are ignored.** Readings matching no intended job are neither audited nor rejected. This is what makes Monday's work reusable: one expensive list can serve many job lists. A misspelled intended job still surfaces as `…_missing`.
+
+## One exact rejected case
+
+- Intended list: `[u; v; u]`, with a case-insensitive `same`.
+- After the cancelled domain, Monday is `[u,k1; u,k1]` and Tuesday is `[U,art1]`.
+- Before this change, the join succeeded and `Decoder [k1,art1]` passed, reproducibly.
+- Now `join` returns `Source_missing v`.
+
+The original lists under the same comparison still give `Source_disagrees ((u,k1), (U,k2))`.
+
+## One case I would leave to the caller
+
+Per-occurrence processing. Readings carry no occurrence identity, so any count I returned would mislead. A retry of the first `u` plus an omission of the second gives two `u` readings for two scheduled occurrences.
+
+The caller who needs this already has the tool, which is to make occurrences the histories:
+
+1. Use `(job, slot)` as `'h`.
+2. Compare both parts in `same`.
+3. Wrap the callbacks as `fun (job, _) -> read job`.
+
+The same `join` then reports `Source_missing (u, 2)` exactly. This needs no new API, and the reusable per-job answer stays cheap for everyone else.
+
+## What another program must receive
+
+| Received | From whom |
+|---|---|
+| The intended job list | The service, not the workers |
+| Both reading lists | The two contributors |
+| The raw answer: rows, or a witness pair | Whoever ran the solver |
+| The three comparisons, as code | Agreed by name and version |
+
+The first row is where the boundary sits. If the job list travels with the readings, the cancelled-domain problem returns.
+
+## What it can still check independently
+
+- **With no measurement:** it reruns `join` and `Recovery.check`. That confirms that every listed job has agreeing readings on both sides and that the rows or the conflict hold on them.
+- **With the live instruments:** a conflict costs four reads on listed representatives. A decoder costs a full re-measurement.
+
+It cannot check that the readings were honestly taken, that the list is what was actually scheduled, or anything about occurrences unless the histories are occurrences.

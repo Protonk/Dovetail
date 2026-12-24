@@ -1,0 +1,101 @@
+I read `ocaml/lib`, `ocaml/observation`, the two docs and `test/composition.ml`. Nothing was built or run, so the behaviour below is traced from source and the sketches are untested.
+
+## Your three clients
+
+**1. Feeding a reply back in.** A lookup returns the stored representative of a reply class, not a measurement. The checker accepts a row when `equal_target (target h) row.reply` holds, so any function agreeing at 0 and 1 is a valid reply.
+
+- **Function replies:** `forget ~map:(fun f -> f 2)` compiles, but its output depends on which solver or contributor supplied the row. Later clients can no longer rely on valid tables being interchangeable.
+- **Optional replies:** `Decoder.lookup` gives `'c option option`. `Some None` means "observed, the reply is None"; `None` means "no key represents the query". `Option.join` and `Option.value ~default` erase that difference.
+- **What works today:** `{ read = (fun h -> Decoder.lookup d (a.read h)); equal = Option.equal b.equal }` is a lawful instrument. Client conditions are that `map` respects `b.equal`, and that `(=)` is never used on function replies, where it raises.
+
+**2. Swapping the pair.** `Decoder.pair` is keyed by its first table and queries the second under the second's comparison. Your own control shows the asymmetry (`test/composition.ml:63-68`): exact first with parity second succeeds, and the swap gives `Missing_middle 2`. That error is about representatives, not about the listed inputs 0 and 1.
+
+The caller wants "both answers at every listed input", so the join should be keyed by the destination's readings. A client can write this today in about eight lines:
+
+1. Read each destination history.
+2. Look the reading up in each table under that table's own comparison.
+3. Deduplicate keys with the destination comparison.
+4. Call `Decoder.validate`.
+
+I would offer that as a symmetric join, with an error naming which side lacked the key. Keep the current `pair` for compatibility.
+
+**3. Domains.** On a file containing only history 0, both workers must reject the identity rows as given, with `Unobserved_record 1`, in either row order. The "no extra rows" clause is global and a shard cannot discharge it. What each worker can hold is a checked `[0 -> 0]`.
+
+- **What the coordinator can conclude:** `[0 -> 0]` holds on `[0;0]`, because your table of travelling conclusions says repetition preserves evidence. That is an inference from client conditions: same instruments, deterministic and domain-safe callbacks. It is not a promise of your code.
+- **What the types allow:** `Decoder.t` forgets which experiment validated it, so two workers' decoders are indistinguishable from tables checked against different instruments. The only route to a checked decoder for `[0;0]` is `Decoder.validate`, which re-measures.
+- **What a recipient can check:** only raw rows, with `Recovery.check` on the combined experiment, at two source and two target reads. A worker's "ok" is not evidence.
+- **Why not ship per-shard "used" marks:** take parity keys and rows `[0 -> 0; 2 -> 0]`. One worker marks the first row; the worker with reversed rows marks the other. OR-ing the marks shows every row used and hides the duplicate that each full check would report.
+
+If each worker proposes its own rows, the cases split:
+
+- **Conflicts travel.** Enlargement keeps them, and rechecking on the union costs four reads.
+- **Decoders do not travel.** The README already warns that splitting one record class across parts can hide a conflict, and that is exactly this situation.
+- **A merge without histories is stuck.** It can compare replies at overlapping keys with no measurement. If they disagree it has no histories to offer, because rows are `('r * 't)`, and both solvers drop the witness they held during the scan.
+- **Disagreement on the same history is not a conflict.** If both workers disagree about history 0 itself, `Conflict (0,0)` correctly fails as `Equal_targets`. A callback broke its conditions.
+- **Equivalent but different representatives race.** If the replies are equivalent but not identical, which one survives depends on scheduling. That is harmless unless a client uses the unlawful adapter from client 1.
+
+## What I would offer
+
+Workers should ship readings, not verdicts. This is the packaging that changed how I see the instrument. The experiment record looks like callbacks, but every piece of evidence concerns a finite table of readings. Measuring is the client's part: effectful, expensive and parallel. Deciding and checking is yours: comparisons over data, in one domain.
+
+This works today as client code, with no library change:
+
+```ocaml
+let take a b shard =                       (* one per Domain.spawn *)
+  List.map (fun h -> h, a.Observation.read h, b.Observation.read h) shard
+
+let recorded same a b readings = {
+  Recovery.histories = readings;
+  observe = (fun (_, r, _) -> r);
+  target = (fun (_, _, t) -> t);
+  equal_history = (fun (h, _, _) (k, _, _) -> same h k);
+  equal_record = a.Observation.equal;
+  equal_target = b.Observation.equal;
+}
+```
+
+The coordinator concatenates the shards and runs any solver plus `Recovery.check` with zero new measurements. A recipient checks the raw rows against the published readings using comparisons only, or re-measures for full independence. I would package it as `Observation.Readings`, with the raw triples left public and sendable.
+
+**The case that should make you hesitate.** Suppose the workers' readings of history 0 disagree: `(0,0,0)` and `(0,0,1)`.
+
+- A solver truthfully returns that pair as a conflict.
+- `check` resolves both witnesses through `equal_history` to the first listed triple and reports `Equal_targets`.
+- The table `[0 -> 0]` fails with `Wrong_target`.
+
+So no evidence of either kind passes. That is correct, but it is opaque. I would add an audit that returns `Unstable of 'h * 'h` as a third outcome. I would not key histories by position, because that would certify "history 0 conflicts with itself" as a fact about the instruments.
+
+## A client of my own
+
+A build cache asks whether keying on a content hash (A) is safe for a stored artifact (B) across last month's job log.
+
+- A decoder is the cache itself.
+- A conflict is two concrete jobs to show the team.
+- Each night's log is an enlargement. Your table says exactly what survives, but no call does it.
+
+The call worth trying:
+
+```ocaml
+val extend : ('h, 'a, 'b) Recovery.experiment -> ('a, 'b) Decoder.t ->
+  'h list -> (('a, 'b) Decoder.t * ('a * 'b) list, ('h, 'a, 'b) Recovery.error) result
+```
+
+It measures only the new histories and returns the appended rows. I would hesitate here too: the result is only as good as the unrecorded claim that the old decoder was validated on that experiment's old file. I would ship it only alongside recorded readings, so a recipient can still check the whole table.
+
+## Promises and conditions
+
+**Your code, as I read it:**
+
+- `checker.ml` and `Decoder.restrict` keep their marks private per call, and `Decoder.t` is immutable. Concurrent calls add no shared state of yours.
+- Joins and checks run no solver.
+- Client values are touched only through the supplied comparisons.
+- A checked decoder uses the comparison it was validated with.
+
+**The client's callbacks:**
+
+- Determinism and domain-safety. Your own counting instruments in `test/composition.ml` would race under domains.
+- Equivalence laws on every representative that will ever be offered.
+- Adapters that respect reply equality.
+- Coverage of the intended population.
+- Serialisation of rows and readings.
+
+One sentence on domains in `observation.mli` would put that line where OCaml 5 callers will look for it.

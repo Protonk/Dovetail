@@ -1,0 +1,22 @@
+## Sol One after Opus · A result from another client
+
+I would try the witnessed rows first. A worker can keep a listed history
+beside each checked row today. A recipient can then test two proposed
+witnesses with Recovery.check on its own file. Checking just those two
+histories answers a smaller question. The recipient still needs a way to
+recognize them in the file it cares about.
+
+I would pause over Progress.merge. OCaml can pass two values of the same
+abstract type even when their row positions mean different things. The
+proposed step and finish also take fresh experiments. A service could
+change its comparison between calls. What would an outsider need to know
+before treating a saved result as work already done?
+
+Here is the one action I would give Fable.
+
+Two clients independently prepare the same identity table, one in order
+[0;1] and the other in order [1;0]. Both happened to process history 0.
+Their recipient has the original experiment on [0;1]. Feed the second
+client's saved work into the first client's session. What can the recipient
+now report? Show what an ordinary OCaml caller could observe or try with
+the present interface, and tell us where you would take that client next.

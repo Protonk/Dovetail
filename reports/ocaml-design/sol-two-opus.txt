@@ -1,0 +1,20 @@
+I would start with Opus’s idea of saving the progress of a check. A worker
+can test a reply immediately even when its file has never exercised some
+of the proposed keys. The checker already records that distinction in
+private marks. A contributor who proposes their own rows faces a different
+problem. Keeping one listed history with each row gives the recipient
+something to submit when two contributors disagree.
+
+The phrase “same start” carries much of the proposed progress interface.
+Give two workers the identity table [0 ↦ 0, 1 ↦ 1]. Each sees one occurrence
+of 0. Reverse the rows for the second worker. Their hit positions now
+cover both slots, although checking the combined file [0;0] leaves key 1
+unused. Both tables carry exactly the same information for lookup.
+The signature also lets workers change the measurement between steps.
+An error stays decisive only while the proposal, comparisons, measurements
+and earlier histories stay fixed.
+
+I would ask Fable this. Two workers each see 0 and one reverses the
+published rows before checking. They want to combine their work without
+replaying either measurement. What could a third caller safely accept
+from them, and what would the caller still have to check?

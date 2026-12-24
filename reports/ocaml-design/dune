@@ -1,0 +1,3 @@
+(executables
+ (names probe recordings)
+ (libraries dovetail-recovery dovetail-recovery.observation))
