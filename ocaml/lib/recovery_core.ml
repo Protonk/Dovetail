@@ -11,11 +11,19 @@ let snd = function
 
 
 
-(** val map : ('a1 -> 'a2) -> 'a1 list -> 'a2 list **)
+(** val rev_append : 'a1 list -> 'a1 list -> 'a1 list **)
 
-let rec map f = function
-| [] -> []
-| a :: l0 -> (f a) :: (map f l0)
+let rec rev_append l l' =
+  match l with
+  | [] -> l'
+  | a :: l0 -> rev_append l0 (a :: l')
+
+(** val fold_left : ('a1 -> 'a2 -> 'a1) -> 'a2 list -> 'a1 -> 'a1 **)
+
+let rec fold_left f l a0 =
+  match l with
+  | [] -> a0
+  | b :: l0 -> fold_left f l0 (f a0 b)
 
 (** val find : ('a1 -> bool) -> 'a1 list -> 'a1 option **)
 
@@ -27,6 +35,11 @@ type ('h, 'r, 't) recovery_answer =
 | Recovery_decoder of ('r * 't) list
 | Recovery_conflict of 'h * 'h
 
+(** val recovery_entries : ('a1 * ('a2 * 'a3)) list -> ('a2 * 'a3) list **)
+
+let recovery_entries seen =
+  rev_append (fold_left (fun acc item -> (snd item) :: acc) seen []) []
+
 (** val recovery_scan :
     ('a1 -> 'a2) -> ('a1 -> 'a3) -> ('a2 -> 'a2 -> bool) -> ('a3 -> 'a3 ->
     bool) -> 'a1 list -> ('a1 * ('a2 * 'a3)) list -> ('a1, 'a2, 'a3)
@@ -34,7 +47,7 @@ type ('h, 'r, 't) recovery_answer =
 
 let rec recovery_scan observe target equal_record equal_target todo seen =
   match todo with
-  | [] -> Recovery_decoder (map snd seen)
+  | [] -> Recovery_decoder (recovery_entries seen)
   | h :: rest ->
     let r = observe h in
     let t = target h in

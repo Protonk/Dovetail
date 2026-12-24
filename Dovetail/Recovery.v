@@ -20,11 +20,25 @@ Context {H R T : Type}
         (observe : H -> R) (target : H -> T)
         (equal_record : R -> R -> bool) (equal_target : T -> T -> bool).
 
+(** Drop the witness from each row without growing the extracted call stack.
+    Accumulate the entries backwards, then restore the order of [seen]. *)
+Definition recovery_entries (seen : list (H * (R * T))) :=
+  rev_append (fold_left (fun acc item => snd item :: acc) seen []) [].
+
+Lemma recovery_entries_map seen : recovery_entries seen = map snd seen.
+Proof.
+  unfold recovery_entries.
+  assert (step : forall acc, fold_left (fun acc item => snd item :: acc) seen acc =
+                             rev_append (map snd seen) acc).
+  { induction seen as [|item rest ih]; intro acc; cbn; [reflexivity|apply ih]. }
+  now rewrite step, <- !rev_alt, rev_involutive.
+Qed.
+
 (** Keep one listed witness beside each entry until the last comparison.
     A repeated class either agrees with that witness or refutes recovery. *)
 Fixpoint recovery_scan (todo : list H) (seen : list (H * (R * T))) : recovery_answer H R T :=
   match todo with
-  | [] => Recovery_decoder (map snd seen)
+  | [] => Recovery_decoder (recovery_entries seen)
   | h :: rest =>
       let r := observe h in
       let t := target h in
@@ -98,7 +112,8 @@ Proof.
   destruct record_laws as [rr rs rt].
   destruct target_laws as [tr ts tt].
   revert seen. induction todo as [|h todo ih]; intros seen incls distinct from_rows cover.
-  - cbn [recovery_scan recovery_valid]. split; [assumption|]. split.
+  - cbn [recovery_scan]. rewrite recovery_entries_map.
+    cbn [recovery_valid]. split; [assumption|]. split.
     + intros p mem. apply in_map_iff in mem as [item [<- mem]].
       exists (fst item). now apply from_rows.
     + split.
@@ -241,3 +256,10 @@ Proof.
   specialize (good 0 1 (or_introl eq_refl) (or_intror (or_intror (or_introl eq_refl))) eq_refl).
   discriminate.
 Qed.
+
+(** Dropping witnesses preserves newest class first, even when a history
+    from the earliest class occurs again at the end. *)
+Example recovery_entry_order :
+  recover (fun b => b) negb Bool.eqb Bool.eqb [false;true;false] =
+    Recovery_decoder [(true,false);(false,true)].
+Proof. reflexivity. Qed.
