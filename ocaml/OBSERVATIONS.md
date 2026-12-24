@@ -9,6 +9,8 @@ The [public interface](observation/observation.mli) is in the Dune library
 To save one instrument’s readings before a target is known, see
 [recording and replay](RECORDINGS.md). The same guide shows how to
 attach a history to a row and check two workers’ disagreeing answers.
+If full recovery fails, [check what remains possible](PARTIAL.md)
+with `Split` and `Alternatives`.
 
 After [installing the package](README.md) and setting `OCAMLPATH`, put
 three files in a fresh directory. Save this as `dune-project`.

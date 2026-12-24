@@ -7,6 +7,8 @@ anyone chooses a target. A recipient supplies the histories it cares about,
 their comparison and the comparison on readings. Replay turns the column
 back into an observation for those histories. Two independently recorded
 columns can play either role in an ordinary experiment.
+To request readings only for jobs that remain unresolved, see
+[the screen reader example](PARTIAL.md#what-to-send-another-contributor).
 
 ## A complete client
 

@@ -45,7 +45,7 @@ def extraction(work):
 
 
 def opacity(client, prefix):
-    """Compile both clients against the same installed interfaces."""
+    """Try validated use and direct construction against the same installation."""
     client.mkdir()
     lib = prefix / "lib/dovetail-recovery"
     compiler = ("ocamlc", "-I", lib, "-I", lib / "observation", "-c")
@@ -53,18 +53,27 @@ def opacity(client, prefix):
 let checked e rows key =
   let d : (int, int) Decoder.t = Result.get_ok (Decoder.validate e rows) in
   Decoder.lookup d key
+let status e raw key =
+  let d : (int, int, int) Split.t = Result.get_ok (Split.validate e raw) in
+  Split.classify d key, Split.outstanding d
+let possible e rows key =
+  let d : (int, int, int) Alternatives.t = Result.get_ok (Alternatives.validate e rows) in
+  Alternatives.lookup d key
 """)
     run(client, *compiler, "use.ml")
-    (client / "forge.ml").write_text("""open Observation
-let forged : (int, int) Decoder.t =
-  { rows = []; decode = (fun _ -> Some 1) }
-let answer = Decoder.lookup forged 999
-""")
-    probe = subprocess.run((*compiler, "forge.ml"), cwd=client,
-                           capture_output=True, text=True, env=dict(os.environ, OCAML_COLOR="never"))
-    if probe.returncode == 0 or "Unbound record field rows" not in probe.stderr:
-        raise SystemExit(f"Expected Decoder.t to hide the rows field\n{probe.stderr}")
-    print("Installed Decoder.t accepts validated use and rejects record construction.")
+
+    def hidden(typename, field, body):
+        (client / "forge.ml").write_text(
+            f"open Observation\nlet forged : {typename} = {{ {field} = {body} }}\n")
+        probe = subprocess.run((*compiler, "forge.ml"), cwd=client, capture_output=True,
+                               text=True, env=dict(os.environ, OCAML_COLOR="never"))
+        if probe.returncode == 0 or f"Unbound record field {field}" not in probe.stderr:
+            raise SystemExit(f"Expected {typename} to hide {field}\n{probe.stderr}")
+
+    hidden("(int, int) Decoder.t", "rows", "[]; decode = (fun _ -> Some 1)")
+    hidden("(int, int, int) Split.t", "classify", "(fun _ -> Split.Open); outstanding = []")
+    hidden("(int, int, int) Alternatives.t", "rows", "[]; equal = Int.equal")
+    print("Installed Decoder, Split and Alternatives accept validated use and hide checked records.")
 
 
 def standalone(work):
@@ -130,10 +139,19 @@ def standalone(work):
         "(executable (name replay) (libraries dovetail-recovery dovetail-recovery.observation))\n")
     run(replay, "dune", "exec", "--root", ".", "./replay.exe", env=env)
 
+    # The heading provider compiles without the recipient's labels or actions.
+    orders = work / "orders"
+    orders.mkdir()
+    for name in ("dune", "context.ml", "evidence.ml", "review.ml"):
+        shutil.copyfile(project / "orders" / name, orders / name)
+    (orders / "dune-project").write_text("(lang dune 3.0)\n")
+    run(orders, "dune", "exec", "--root", ".", "./review.exe", env=env)
+
     # Keep the two-stage recovery client independent of the new library.
     published_sample(work / "sample", project / "README.md", 2, env)
     published_sample(work / "instruments", project / "OBSERVATIONS.md", 1, env)
     published_sample(work / "recordings", project / "RECORDINGS.md", 1, env)
+    published_sample(work / "partial", project / "PARTIAL.md", 1, env)
     print("Installed recovery clients and observation examples passed.", flush=True)
     verification_only(work / "verification")
 
@@ -163,7 +181,7 @@ def verification_only(project):
         result = subprocess.run([probe, solver], capture_output=True, text=True)
         if result.returncode != code or result.stderr.strip() != f"forbidden solver: {solver}":
             raise SystemExit(f"Inactive or misdirected solver trap: {solver}\n{result.stderr}")
-    for name in ("exchange/verify", "exchange/receive", "transfer/replay",
+    for name in ("exchange/verify", "exchange/receive", "transfer/replay", "orders/review",
                  "diagnostics/destination", "diagnostics/witnesses"):
         run(project, build(name))
 
@@ -180,6 +198,13 @@ def verification_only(project):
         submission.write_text(submitted + "\n" + (fixtures / f"{name}.ml").read_text())
         rejected("exchange/receive", name, reason)
 
+    evidence = project / "orders/evidence.ml"
+    original = evidence.read_text()
+    for name, reason in [("hidden_open", "invalid split"),
+                         ("hidden_alternative", "incomplete or invalid alternatives")]:
+        evidence.write_text(original + "\n" + (fixtures / f"{name}.ml").read_text())
+        rejected("orders/review", name, reason)
+
     packet = project / "transfer/packet.ml"
     original = packet.read_text()
     for name, reason in [("lost_job", "missing reading for aaabbb"),
@@ -192,8 +217,8 @@ def verification_only(project):
     packet.write_text(original + "\n" + (fixtures / "false_measurement.ml").read_text())
     run(project, build("transfer/replay"))
     rejected("transfer/capture", "false_measurement", "live disagreement for aaabbb")
-    print("All three recipients and both diagnostics passed with live solver traps.")
-    print("Four submissions rejected. A consistent substitution passed replay and failed live.")
+    print("All four recipients and both diagnostics passed with live solver traps.")
+    print("Six submissions rejected. A consistent substitution passed replay and failed live.")
 
 
 def published_sample(sample_dir, path, count, env):

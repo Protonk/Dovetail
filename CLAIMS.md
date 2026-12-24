@@ -2,6 +2,18 @@
 
 Use [source keys](sources/README.md). @ denotes the one-based PDF page. Replay of an external result opens a passage or exercises a consequence. It does not verify its proof. All curve claims below concern nonsingular integral models over Q.
 
+## Following up an ambiguous reading · 24 December 2026
+
+[Client guide and replay](ocaml/PARTIAL.md) · [Split](ocaml/observation/split.ml) · [Alternatives](ocaml/observation/alternatives.ml) · [Four client experiments](ocaml/EXPERIMENTS.md)
+
+On a supplied finite list assume stable data and deterministic terminating callbacks, equivalence on all representatives used, and equivalent readings and targets on equivalent histories. For each observed reading a checked split gives either a reply agreeing with every listed instance or a checked conflict there. Checking the decoder on the complement of all witnessed classes forces coverage. The work list contains every occurrence in those classes in recipient order. With a conforming solver, removing one whole conflicting class per call leaves a final decoder after one more call. A separate alternatives report checks one witness per observed (reading, target) pair and exact coverage by a decoder on pairs. These are OCaml code arguments and finite tests. The existing Lean and Rocq guarantees concern the underlying constructions.
+
+The [independent comparison](ocaml/test/exhaustive.ml) uses every list of up to four pairs of bits as a file, taking the first bit as record and the second as target. Across 341 files it checks 1,954,953 splits (up to two settled rows and two conflict pairs) and 1,489,829 reports (up to three witnessed rows) against the set of pairs in each file. Proposals from [four solvers](ocaml/test/solvers.ml) also pass. In the [screen experiment](ocaml/orders/review.ml), changing b’s heading makes b and c conflict. One example per answer misses this conflict and the full work list exposes it. This requires the intended file and trustworthy measurements.
+
+On all 252 marked ten-bead strips with five beads of each colour, [three schedules](ocaml/schedules/schedules.ml) recover rotation with (Stock, Face, width-four deck) call counts (252,240,40), (0,80,252) and (252,220,40). Each decision including stopping decodes from prior replies. Counts cover execution on the same labelled file after training, with no claim of optimality or transfer. Both installed solvers also exhibit a twelve-bead conflict. The [settings](ocaml/archives/migration.ml) table preserves default-on behaviour and fails under exact spelling or a default of off. On [five accessions](ocaml/archives/common.ml) the most informative report recoverable from both catalogues has two groups, certified by both tables and a chain of shared readings. For [the supplied action menu](ocaml/actions/actions.ml), each pair of red jobs admits a common choice and the triple excludes every choice. That conclusion assumes a complete menu and complete acceptance lists that agree on equivalent jobs.
+
+Run `(cd ocaml && dune runtest --root .)` and `./scripts/check-recovery` from the root. The latter includes a separate installation, four recipients with fatal solver substitutes, and six rejected submissions including a missing conflict and an omitted alternative. A seventh, internally consistent substitution passes replay and fails live.
+
 ## Recording an instrument and checking contributed rows · 24 December 2026
 
 [Client guide and replay](ocaml/RECORDINGS.md) · [Recording](ocaml/observation/observation.ml) · [Witness](ocaml/observation/witness.ml)

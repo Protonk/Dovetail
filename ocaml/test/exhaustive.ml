@@ -158,6 +158,17 @@ let opaque () =
     List.iter (fun (module S : RECOVERY) ->
       let result = S.recover e in
       require (Result.is_ok (check e result)) "bad opaque evidence";
+      let open Observation in
+      let split = Result.get_ok (Split.propose (module S) e) in
+      let d = Result.get_ok (Split.validate e split) in
+      let rows = Result.get_ok (Alternatives.propose (module S) e) in
+      let report = Result.get_ok (Alternatives.validate e rows) in
+      List.iter (fun h ->
+        let key = wrap (h () + 2) in
+        match Split.classify d key, Alternatives.lookup report key with
+        | Split.Settled x, [row] when e.equal_target x row.reply -> ()
+        | Split.Open, [a;b] when not (e.equal_target a.reply b.reply) -> ()
+        | _ -> failwith "opaque split and alternatives disagree") e.histories;
       match result, classes with
       | Conflict _, None -> ()
       | Decoder t, Some n when List.length t = n ->
@@ -170,6 +181,7 @@ let opaque () =
   run [] Fun.id (Some 0);
   run [0; 2; 8; 2] (fun _ -> 5) (Some 1);
   run [0; 2; 1; 3; 8] Fun.id (Some 2);
+  run [0; 2; 1; 8] (fun h -> h / 2) None;
   run [0; 2; 1; 3; 8] (fun h -> h / 2) None
 
 let constant () =

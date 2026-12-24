@@ -9,6 +9,8 @@ tables, see [Composable observations](OBSERVATIONS.md). The original
 recovery interface remains independently usable.
 To reuse measurements in a later experiment or diagnose disagreement
 between workers, see [recording and replay](RECORDINGS.md).
+If one reading admits several answers, [find the cases to revisit](PARTIAL.md)
+or [try different measurement schedules](EXPERIMENTS.md).
 
 This directory builds on its own. It uses the OCaml standard library
 and Dune language 3.0. We tested OCaml 5.5.2 and Dune 3.25.0. The use of
@@ -195,17 +197,19 @@ class across parts can hide a conflict.
 ## Verification from the repository root
 
 Run `./scripts/check-recovery` offline in a plain copy with Rocq 9.3.0,
-OCaml and Dune. It checks extraction and installation, including an external
-client using a validated decoder and a second client that must fail to
-compile when it tries to build the private record directly. This probe
-targets the current field names.
+OCaml and Dune. It checks extraction and installation, including the
+literal guide examples. An external client can use validated decoders,
+splits and reports of alternatives. Separate attempts to build each
+private record directly must fail to compile. These probes target the
+current field names.
 
 In a second disposable build the check replaces Reference, Extracted and
 Alternative with distinct fatal exits. It exercises each entry point,
-then runs `verify`, `receive`, [the replay recipient](transfer/replay.ml)
-and the two [diagnostic clients](diagnostics/) with those traps live.
-Four further builds separately change a reply, a conflict, the coverage
-of all recordings and the key of a witnessed row. Each must compile and
+then runs `verify`, `receive`, [the replay recipient](transfer/replay.ml),
+[the screen reader](orders/review.ml) and the two [diagnostic clients](diagnostics/)
+with those traps live. Six further builds separately change a reply, a
+conflict, the coverage of all recordings and the key of a witnessed row,
+or hide an open reading or a possible answer. Each must compile and
 fail at the corresponding check. Changing an aperture and its proposed
 reply together must pass replay and fail a live comparison. These controls
 cover those calls and proposals on the tested inputs. Other implementations
