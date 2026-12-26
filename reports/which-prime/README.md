@@ -21,6 +21,32 @@ To check the joint answer by hand, take the two lists of pairs on page 3. Each s
 
 The bit is the strict test $F(x,y)>0$ at the original real point. We count total degree, with a constant answer costing zero. Coefficient size, the length of a description and the work of decoding are free. Each reduction is affine, using least nonnegative coordinates. No averaging or sampling assumption enters the answer.
 
+## A separate check that no cubic works
+
+Take just eight rows from page 2, in increasing order of $t$.
+
+| Pin | 3 | 6 | 9 | 2 | 5 | 8 | 11 | 4 |
+|---|---|---|---|---|---|---|---|---|
+| Sign of weight | − | + | − | + | − | + | − | + |
+
+For each listed pin $i$, form a weight using just these eight parameters.
+
+$$
+w_i=\frac{(1+t_i^2)^3}{\prod_{j\ne i}(t_i-t_j)}.
+$$
+
+Check the signs above and the ten identities
+
+$$
+\sum_i w_i x_i^a y_i^b = 0 \qquad (a,b\in\mathbb Z_{\ge 0},\ a+b\le 3).
+$$
+
+The [test](../../experiments/test_prime_article.py) reads the printed fractions and does these ten sums exactly. As a control, the sum for $x^4$ is nonzero.
+
+Every real polynomial of total degree at most three therefore has weighted sum zero. A polynomial giving yes at the even pins would have strictly positive contributions there and nonnegative contributions at the odd pins. Its sum would be positive. Reversing the answers makes the sum negative. This rules out both markings, including any zeros on the no pins.
+
+To find the weights, substitute the circle parameter in a cubic and multiply by $(1+t^2)^3$. This gives a polynomial of degree at most six. Interpolate it at eight parameters and read the coefficient of $t^7$. It must vanish. A reader checking the ten sums can skip the interpolation argument.
+
 ## How the example grew
 
 On 24 December 2026 the [first account](first/construction.md) prescribed the pairs and angular order in blocks of six. The search used angular windows to find the twelve small fractions. The [programs and replay](first/README.md) preserve that choice. All subsequent checks start from the fractions. For example, the OCaml client sorts by half-plane and determinant while Python sorts by the rational circle parameter. The two sorts agree without consulting the original angles.

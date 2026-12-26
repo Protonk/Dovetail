@@ -1,6 +1,7 @@
 """Read the actual circle article and the parameter list shipped in the game."""
 from fractions import Fraction
 from itertools import combinations
+from math import prod
 import json
 from pathlib import Path
 import re
@@ -22,6 +23,27 @@ def pin_table(page):
 
 
 class PrimeArticle(unittest.TestCase):
+    def test_no_cubic(self):
+        # Only the printed table enters this certificate. Check the signs
+        # and the ten monomials directly, without a graph or a root count.
+        rows = {int(i): (Fraction(t), Fraction(x), Fraction(y))
+                for i, t, x, y, _, _ in pin_table(PAGES[1])}
+        pins = [3, 6, 9, 2, 5, 8, 11, 4]
+        terms = []
+        for i in pins:
+            t, x, y = rows[i]
+            w = (1 + t*t)**3 / prod(t - rows[j][0] for j in pins if i != j)
+            self.assertGreater(w * (-1)**i, 0)
+            terms.append((w, x, y))
+
+        def moment(a, b):
+            return sum(w * x**a * y**b for w, x, y in terms)
+
+        for degree in range(4):
+            for a in range(degree + 1):
+                self.assertEqual(moment(a, degree - a), 0)
+        self.assertNotEqual(moment(4, 0), 0)
+
     def test_printed_points(self):
         self.assertEqual(len(PAGES), 8)
         rows = pin_table(PAGES[1])
