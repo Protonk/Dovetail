@@ -53,7 +53,7 @@ On 24 December 2026 the [first account](first/construction.md) prescribed the pa
 
 The 25 December draft gives a deterministic construction for all positive $k$. The first family has $6k$ pins and costs $2k$ in advance. The twelve original pins realize its order and pairs at $k=2$. Running the general construction at $k=2$ produces different fractions and primes.
 
-In the second family the southwest quadrant visits offset 6 before 1. This makes all $8k$ gaps change, so the price reaches $4k$. Exchange those two offsets in a single block of eight. The same two coordinate tests still work separately, the pairs still force parity, and the price drops to three. This is a way to check which part of the argument uses the geometry.
+In the second family the southwest quadrant visits offset 6 before 1. This makes all $8k$ gaps change, so the price reaches $4k$. Take $k=1$ and exchange offsets 6 and 1. The same two coordinate tests still work separately, the pairs still force parity, and the price drops from four to three. This is a way to check which part of the argument uses the geometry.
 
 The primes and heights may grow. No claim is made for arbitrary populations on the same curve. In fact adding just $t=77$ to the original file produces a third pin in the $(1,0)$ class at 7. Even a question chosen after learning that prime fails.
 
