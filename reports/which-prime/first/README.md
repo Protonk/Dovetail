@@ -1,0 +1,7 @@
+# Twelve marks on 24 December 2026
+
+The question was whether a single bit could distinguish the same marked point under either of two reductions, and what polynomial degree that would cost. We fixed the unit circle, the two matchings at 7 and 11 and the intended counterclockwise order before looking for small fractions. The six-place construction and twelve fractions in [the first account](construction.md) are the circle section of the original notes. The eight-place construction came later.
+
+[The first search](circle.py) selected parameters using floating-point angles. It chose the least pair (sum of squares, parameter) in each search window, with numerator between −300 and 300 and denominator between 1 and 199. The angle tolerance was 0.105 radians. The resulting coordinates are rational. The [first OCaml trial](circle.ml) used the proposed order directly and worked on a 64-bit machine. Both programs are preserved as run.
+
+[This replay](replay.txt) was captured on 25 December from the original Python program and the retained OCaml binary. It reproduces the first results. The two identical last lines are Reference and Extracted in that order. The later [exact control](../../../experiments/which_prime.py) uses rational order and checks the positions afresh. The [independent client](../../../ocaml/which_prime/which_prime.ml) orders by half-plane and determinant. Neither needs the search windows.

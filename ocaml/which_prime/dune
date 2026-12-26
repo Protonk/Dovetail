@@ -1,0 +1,7 @@
+(executable
+ (name which_prime)
+ (libraries dovetail-recovery dovetail-recovery.observation))
+
+(rule
+ (alias runtest)
+ (action (run %{exe:which_prime.exe})))
