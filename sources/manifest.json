@@ -1,6 +1,6 @@
 {
   "retrieved": "2026-12-18",
-  "updated": "2026-12-23",
+  "updated": "2026-12-25",
   "sources": {
     "MANIN": {
       "author": "Ju. I. Manin",
@@ -2932,6 +2932,26 @@
           "sha256": "e008de87e5168e524bdee76152f8469dbc52a1ea495e6175a9c28c08f991dd5a",
           "role": "text",
           "pages": 32,
+          "ocr": false
+        }
+      ]
+    },
+    "PRIMECODE": {
+      "author": "Prashant Koulgi, Ertem Tuncel, Shankar L. Regunathan and Kenneth Rose",
+      "title": "On Zero-Error Source Coding With Decoder Side Information",
+      "version": "IEEE Transactions on Information Theory 49(1), January 2003, 99–111. DOI 10.1109/TIT.2002.806154",
+      "url": "https://scl.ece.ucsb.edu/sites/default/files/publications/d03_3_0.pdf#page=2",
+      "passage": "Introduction printed 99 = PDF 1. Confusability and characteristic graph, §II printed 100 = PDF 2",
+      "pdf_page": 2,
+      "question": "Which pairs must receive different answers when the decoder also gets the prime and the reduction?",
+      "status": "pdf",
+      "files": [
+        {
+          "path": "sources/local/PRIMECODE.pdf",
+          "url": "https://scl.ece.ucsb.edu/sites/default/files/publications/d03_3_0.pdf",
+          "sha256": "8262bf5d40fd4f1b51b044c708bb1b6b183e25ef67957224abb9448aec55ae65",
+          "role": "text",
+          "pages": 13,
           "ocr": false
         }
       ]

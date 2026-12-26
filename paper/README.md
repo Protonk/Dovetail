@@ -1,10 +1,14 @@
-# Four papers
+# The papers
 
 **Introduction** · [When May I Stop?](when-may-i-stop.pdf) · [Manuscript](when-may-i-stop.md) · [Calculations and proofs](../reports/stop/README.md)
 
-The introduction assumes elementary algebra. It can be read independently of the four papers below.
+The introduction assumes elementary algebra. It can be read independently of the papers below.
 
-[Which Ten?](which-ten.pdf) · [Start at the Other End](start-at-the-other-end.pdf) · [How Deep?](how-deep.pdf) · [May I Lift the String?](lift-the-string.pdf)
+[Which Ten?](which-ten.pdf) · [Start at the Other End](start-at-the-other-end.pdf) · [How Deep?](how-deep.pdf) · [May I Lift the String?](lift-the-string.pdf) · [Which Prime Did You Use?](which-prime.pdf)
+
+## Which Prime Did You Use?
+
+[Try the twelve pins](https://protonk.github.io/Dovetail/which-prime.html) with 7, then 11. Keep the prime in the letter and move the choice of question to the morning. The [manuscript](which-prime.md) works out how expensive that change can be. The [first trial and exact checks](../reports/which-prime/README.md) include two ways to build larger examples.
 
 ## May I lift the string?
 
@@ -457,6 +461,6 @@ The [offline script](../scripts/check.sh) builds the client, checks modules and 
 
 ## Rebuilding the typeset papers
 
-From the repository root, run `python3 paper/typeset.py` for *Which Ten?*. Add `start-at-the-other-end`, `how-deep`, `lift-the-string` or `when-may-i-stop` to select another paper. Several names in one command share a single Rocq audit. Each build compiles the connections with Rocq 9.3.0 and its standard library, then checks the selected manuscript's displayed propositions in Lean 4.33.1. The PDF build uses Python 3.9+, Pandoc 3.12.1, XeLaTeX (TeX Live 2026), `rsvg-convert` and Poppler’s `pdffonts` and `pdfinfo`. If TeX cannot find the four DejaVu Sans Mono faces, set `DEJAVU_FONT_DIR` to the directory containing the TrueType files.
+From the repository root, run `python3 paper/typeset.py` for *Which Ten?*. Add `start-at-the-other-end`, `how-deep`, `lift-the-string`, `when-may-i-stop` or `which-prime` to select another paper. Several names in one command share a single Rocq audit. Each build compiles the connections with Rocq 9.3.0 and its standard library, then checks the selected manuscript's registered displays in Lean 4.33.1. The PDF build uses Python 3.9+, Pandoc 3.12.1, XeLaTeX (TeX Live 2026), `rsvg-convert` and Poppler’s `pdffonts` and `pdfinfo`. If TeX cannot find the four DejaVu Sans Mono faces, set `DEJAVU_FONT_DIR` to the directory containing the TrueType files.
 
 Each manuscript supplies the title, subtitle, linked byline, figures and page breaks. The build follows [Toromi’s article format](https://github.com/Protonk/toromi/blob/main/paper/build-lifetime.sh). It checks the page count against the manuscript and rejects missing characters, overflowing boxes and unembedded fonts before replacing the PDF.

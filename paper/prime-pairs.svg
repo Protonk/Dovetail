@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="334" viewBox="0 0 800 334" role="img" aria-labelledby="title desc">
+<title id="title">The same pins at 7 and 11</title><desc id="desc">Each chord crosses the vertical line at 7 or the horizontal line at 11.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+<text x="208.00" y="24.00" fill="#006966" font-size="22" font-weight="bold">Modulo 7</text>
+<circle cx="208.00" cy="184.00" r="117" stroke="#173047" stroke-width="2" fill="white"/>
+<line x1="94.02" y1="210.40" x2="242.15" y2="295.91" stroke="#006966" stroke-width="2.3"/>
+<line x1="319.94" y1="149.97" x2="116.65" y2="257.10" stroke="#006966" stroke-width="2.3"/>
+<line x1="156.08" y1="79.15" x2="306.98" y2="121.61" stroke="#006966" stroke-width="2.3"/>
+<line x1="152.94" y1="287.24" x2="315.27" y2="230.72" stroke="#006966" stroke-width="2.3"/>
+<line x1="265.28" y1="81.98" x2="193.43" y2="300.09" stroke="#006966" stroke-width="2.3"/>
+<line x1="96.03" y1="150.08" x2="228.49" y2="68.81" stroke="#006966" stroke-width="2.3"/>
+<line x1="208.00" y1="301.00" x2="208.00" y2="67.00" stroke="#aa4324" stroke-width="2.5" stroke-dasharray="6 5"/>
+<circle cx="94.02" cy="210.40" r="5.5" stroke="#173047" stroke-width="2" fill="#173047"/>
+<text x="73.56" y="221.14" fill="#173047" font-size="19" font-weight="bold">0</text>
+<circle cx="242.15" cy="295.91" r="5.5" stroke="#173047" stroke-width="2" fill="#173047"/>
+<text x="248.28" y="321.99" fill="#173047" font-size="19" font-weight="bold">1</text>
+<circle cx="319.94" cy="149.97" r="5.5" stroke="#173047" stroke-width="2" fill="#173047"/>
+<text x="340.03" y="149.86" fill="#173047" font-size="19" font-weight="bold">2</text>
+<circle cx="116.65" cy="257.10" r="5.5" stroke="#173047" stroke-width="2" fill="#173047"/>
+<text x="100.25" y="276.23" fill="#173047" font-size="19" font-weight="bold">3</text>
+<circle cx="156.08" cy="79.15" r="5.5" stroke="#173047" stroke-width="2" fill="#173047"/>
+<text x="146.76" y="66.33" fill="#173047" font-size="19" font-weight="bold">4</text>
+<circle cx="306.98" cy="121.61" r="5.5" stroke="#173047" stroke-width="2" fill="#173047"/>
+<text x="324.74" y="116.41" fill="#173047" font-size="19" font-weight="bold">5</text>
+<circle cx="152.94" cy="287.24" r="5.5" stroke="#173047" stroke-width="2" fill="#173047"/>
+<text x="143.06" y="311.76" fill="#173047" font-size="19" font-weight="bold">6</text>
+<circle cx="315.27" cy="230.72" r="5.5" stroke="#173047" stroke-width="2" fill="#173047"/>
+<text x="334.52" y="245.11" fill="#173047" font-size="19" font-weight="bold">7</text>
+<circle cx="265.28" cy="81.98" r="5.5" stroke="#173047" stroke-width="2" fill="#173047"/>
+<text x="275.56" y="69.67" fill="#173047" font-size="19" font-weight="bold">8</text>
+<circle cx="193.43" cy="300.09" r="5.5" stroke="#173047" stroke-width="2" fill="#173047"/>
+<text x="190.82" y="326.93" fill="#173047" font-size="19" font-weight="bold">9</text>
+<circle cx="96.03" cy="150.08" r="5.5" stroke="#173047" stroke-width="2" fill="#173047"/>
+<text x="75.93" y="149.99" fill="#173047" font-size="19" font-weight="bold">10</text>
+<circle cx="228.49" cy="68.81" r="5.5" stroke="#173047" stroke-width="2" fill="#173047"/>
+<text x="232.16" y="54.13" fill="#173047" font-size="19" font-weight="bold">11</text>
+<text x="592.00" y="24.00" fill="#006966" font-size="22" font-weight="bold">Modulo 11</text>
+<circle cx="592.00" cy="184.00" r="117" stroke="#173047" stroke-width="2" fill="white"/>
+<line x1="478.02" y1="210.40" x2="612.49" y2="68.81" stroke="#006966" stroke-width="2.3"/>
+<line x1="626.15" y1="295.91" x2="703.94" y2="149.97" stroke="#006966" stroke-width="2.3"/>
+<line x1="500.65" y1="257.10" x2="540.08" y2="79.15" stroke="#006966" stroke-width="2.3"/>
+<line x1="690.98" y1="121.61" x2="536.94" y2="287.24" stroke="#006966" stroke-width="2.3"/>
+<line x1="699.27" y1="230.72" x2="649.28" y2="81.98" stroke="#006966" stroke-width="2.3"/>
+<line x1="577.43" y1="300.09" x2="480.03" y2="150.08" stroke="#006966" stroke-width="2.3"/>
+<line x1="709.00" y1="184.00" x2="475.00" y2="184.00" stroke="#aa4324" stroke-width="2.5" stroke-dasharray="6 5"/>
+<circle cx="478.02" cy="210.40" r="5.5" stroke="#173047" stroke-width="2" fill="#173047"/>
+<text x="457.56" y="221.14" fill="#173047" font-size="19" font-weight="bold">0</text>
+<circle cx="626.15" cy="295.91" r="5.5" stroke="#173047" stroke-width="2" fill="#173047"/>
+<text x="632.28" y="321.99" fill="#173047" font-size="19" font-weight="bold">1</text>
+<circle cx="703.94" cy="149.97" r="5.5" stroke="#173047" stroke-width="2" fill="#173047"/>
+<text x="724.03" y="149.86" fill="#173047" font-size="19" font-weight="bold">2</text>
+<circle cx="500.65" cy="257.10" r="5.5" stroke="#173047" stroke-width="2" fill="#173047"/>
+<text x="484.25" y="276.23" fill="#173047" font-size="19" font-weight="bold">3</text>
+<circle cx="540.08" cy="79.15" r="5.5" stroke="#173047" stroke-width="2" fill="#173047"/>
+<text x="530.76" y="66.33" fill="#173047" font-size="19" font-weight="bold">4</text>
+<circle cx="690.98" cy="121.61" r="5.5" stroke="#173047" stroke-width="2" fill="#173047"/>
+<text x="708.74" y="116.41" fill="#173047" font-size="19" font-weight="bold">5</text>
+<circle cx="536.94" cy="287.24" r="5.5" stroke="#173047" stroke-width="2" fill="#173047"/>
+<text x="527.06" y="311.76" fill="#173047" font-size="19" font-weight="bold">6</text>
+<circle cx="699.27" cy="230.72" r="5.5" stroke="#173047" stroke-width="2" fill="#173047"/>
+<text x="718.52" y="245.11" fill="#173047" font-size="19" font-weight="bold">7</text>
+<circle cx="649.28" cy="81.98" r="5.5" stroke="#173047" stroke-width="2" fill="#173047"/>
+<text x="659.56" y="69.67" fill="#173047" font-size="19" font-weight="bold">8</text>
+<circle cx="577.43" cy="300.09" r="5.5" stroke="#173047" stroke-width="2" fill="#173047"/>
+<text x="574.82" y="326.93" fill="#173047" font-size="19" font-weight="bold">9</text>
+<circle cx="480.03" cy="150.08" r="5.5" stroke="#173047" stroke-width="2" fill="#173047"/>
+<text x="459.93" y="149.99" fill="#173047" font-size="19" font-weight="bold">10</text>
+<circle cx="612.49" cy="68.81" r="5.5" stroke="#173047" stroke-width="2" fill="#173047"/>
+<text x="616.16" y="54.13" fill="#173047" font-size="19" font-weight="bold">11</text>
+</g>
+</svg>

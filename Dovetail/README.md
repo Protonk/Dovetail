@@ -4,6 +4,8 @@
 
 The [Lean audit](../scripts/lean_audit.py) discovers all library, client and standalone reader modules, builds them, checks kernel replay for each and inspects the imported declarations with `Lean.collectAxioms`. It allows only `propext`, `Quot.sound` and `Classical.choice`. Run `lake env python3 -B scripts/lean_audit.py` from the repository root. The [Rocq audit](Connections.md#use-the-proofs) records its own assumptions.
 
+[PrimeChoice](PrimeChoice.lean) counts the changes forced by two lists of pairs in two different circular orders. The [client](../clients/Client/PrimeChoice.lean) takes the sign-change bound from [the circle argument](../paper/which-prime.md#3-how-much-does-a-marking-cost) as a hypothesis.
+
 [Stopping](Stopping.lean) proves the two sharp thresholds for keeping the current maximizing index and the best possible error of a numerical estimate. [Finality](Finality.lean) dates two accumulating reports. See [the introduction](../paper/when-may-i-stop.md).
 
 [Tallies](Tallies.v) computes the total squared error from two signed counts and characterizes when a binary mark counts every wrong return. [Exact](Exact.v) checks the [eighteen footnotes](../paper/README.md#what-could-you-have-settled-already) on the information needed for a decision.

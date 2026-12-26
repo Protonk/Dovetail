@@ -1,6 +1,16 @@
 # Claim ledger
 
-Use [source keys](sources/README.md). @ denotes the one-based PDF page. Replay of an external result opens a passage or exercises a consequence. It does not verify its proof. All curve claims below concern nonsingular integral models over Q.
+Use [source keys](sources/README.md). @ denotes the one-based PDF page. Replay of an external result opens a passage or exercises a consequence. It does not verify its proof. All elliptic curve claims below concern nonsingular integral models over Q.
+
+## Which Prime Did You Use? · 25 December 2026
+
+[Manuscript](paper/which-prime.md) · [First trial, checks and replay](reports/which-prime/README.md) · [Lean proof](Dovetail/PrimeChoice.lean) · [Client](clients/Client/PrimeChoice.lean)
+
+Fix a nonempty finite list of distinct rational points of the unit circle and a nonempty finite set of primes admitting affine reduction at every listed point. The receiver gets the prime, both reduced coordinates and the bit $F(x,y)>0$ at the original point. Choose one real polynomial before learning the prime, or one per prime before learning the residues. Success means recovering the point for every possible letter. A marking works in advance exactly when it separates every pair agreeing at any one prime. Its least total degree is half the number of circular changes, including the return gap. The manuscript proves both directions, including ties and realization with integer coefficients. PRIMECODE@2 supplies the graph terminology.
+
+For the twelve parameters of 24 December at 7 and 11 the separate minima are one and the joint minimum is four. Among 4,096 markings, 64 work for each prime separately and two work jointly. Erasing the prime leaves none. For every positive integer $k$ the manuscript constructs examples on $6k$ and $8k$ points with separate minima one and joint minima $2k$ and $4k$ respectively. The latter attains the largest possible finite price for that size. Primes and heights may vary. Two individually solvable columns always admit a common bit on the circle. The parameters $0,7,18$ at $7,11,3$ defeat that assertion for three columns.
+
+Lean proves the combinatorial counts for all sizes. The client assumes the degree bound on changes. Geometry and the simultaneous placement of rational points are proved on paper. Python checks both families for $1\le k\le10$ and constructs a product for every marking of the original twelve. Both OCaml solvers submit their twelve-point results to the evidence checker. Run the [replay commands](reports/which-prime/README.md#replay) from the repository root.
 
 ## Following up an ambiguous reading · 24 December 2026
 

@@ -18,6 +18,8 @@ These papers explore what can be established from incomplete observations and ho
 
 **[*May I Lift the String?*](paper/lift-the-string.pdf)** One copy of a marked sheet is folded and the other rolled. Every measurement along the paper agrees. Lifting one end of a string allows a traveller to distinguish the two shapes. [Manuscript](paper/lift-the-string.md)
 
+**[*Which Prime Did You Use?*](paper/which-prime.pdf)** A point on a circle is reported modulo 7 or 11. On a list of twelve points, one extra bit identifies the point. If the prime is announced first, a line gives the bit. Asking the same question for both primes takes a quartic. [Manuscript](paper/which-prime.md) · [Try the circle](https://protonk.github.io/Dovetail/which-prime.html)
+
 [Calculations and sources](paper/README.md) · [Claims and hypotheses](CLAIMS.md) · [Shorter readings](teaching/README.md)
 
 ## The instruments

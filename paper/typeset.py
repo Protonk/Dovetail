@@ -11,7 +11,8 @@ import tempfile
 from textwrap import indent
 
 ROOT = Path(__file__).resolve().parent
-ARTICLES = ("which-ten", "start-at-the-other-end", "how-deep", "lift-the-string", "when-may-i-stop")
+ARTICLES = ("which-ten", "start-at-the-other-end", "how-deep", "lift-the-string",
+            "when-may-i-stop", "which-prime")
 
 # Same article dimensions, title, links and typefaces as Toromi's lifetime paper.
 HEADER = r"""
@@ -78,7 +79,8 @@ def build(work, name):
     original = manuscript.read_text(encoding="utf-8")
     source, pages, figures = article(original)
     # Fix the timestamp at noon UTC on the draft date for reproducible local builds.
-    env = dict(os.environ, SOURCE_DATE_EPOCH="1798027200", FORCE_SOURCE_DATE="1", TZ="UTC")
+    stamp = "1798200000" if name == "which-prime" else "1798027200"
+    env = dict(os.environ, SOURCE_DATE_EPOCH=stamp, FORCE_SOURCE_DATE="1", TZ="UTC")
     if "DEJAVU_FONT_DIR" in env:
         for style in ("", "-Bold", "-Oblique", "-BoldOblique"):
             shutil.copy(Path(env["DEJAVU_FONT_DIR"]) / f"DejaVuSansMono{style}.ttf", work)

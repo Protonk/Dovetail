@@ -4,6 +4,7 @@ Run these from the repository root with Python 3.9 or later. Each command prints
 
 | Question | Command | Work with the answer |
 |---|---|---|
+| Which prime did you use? | `python3 -B experiments/which_prime.py` | [Twelve rational pins, two families and a change of timing](../reports/which-prime/README.md). |
 | When may I stop? | `python3 -B experiments/stop.py` | [Opening calculations, time of certification and the curve](../reports/stop/README.md). |
 | Can one remainder pay every account? | `python3 -B experiments/zero_joint.py` and `python3 -B experiments/zero_squares.py` | [Sharp prefixes and positive rivals](../reports/zero-editor/joint.md) and [a reader with only the packet](../reports/zero-editor/joint.md#a-reader-with-only-the-packet). |
 | What can cancel on the twist? | `python3 -B experiments/twist_index.py` | [The equation and the height bound](../paper/how-deep.md#may-i-have-the-equation-back). |

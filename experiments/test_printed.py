@@ -8,6 +8,7 @@ import printed
 # Key the negative controls independently of the generated examples, page order and
 # source offsets. Change exactly one occurrence in each named registry expression.
 MUTATIONS = [
+    ("PrimeChoice.cost", r"2k\le d", r"3k\le d"),
     # when-may-i-stop
     ("Stop.gaps", r"2\cdot55+2", r"2\cdot55+1"),
     ("Stop.splitGap", r"9\cdot55+1", r"9\cdot55+2"),
@@ -169,6 +170,7 @@ MUTATIONS = [
 # Independent expectations for the manuscripts and the displayed declarations.
 # Friday is a table and has a separate control.
 MANUSCRIPTS = {
+    "which-prime": (1, "PrimeChoice"),
     "when-may-i-stop": (4, "Stop"),
     "which-ten": (34, "Halves SignSlip MarkFile CutOrder NearSheet AgainTen SeamNames ExactNames"),
     "start-at-the-other-end": (33, "Fifth GaugeSlip GridLabel CutSum NearIndex AgainSignal SeamSignal ExactSignal"),

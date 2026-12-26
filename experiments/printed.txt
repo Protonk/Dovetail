@@ -2,6 +2,9 @@
 # Match by formula within a manuscript. Review any change against the named proof.
 # Layout, spacing, gathered line breaks and bracing of single exponents may vary.
 
+[which-prime]
+PrimeChoice.cost \forall k,d\in\mathbb N,\quad 4k\le2d\Rightarrow 2k\le d
+
 [when-may-i-stop]
 Stop.gaps 7\cdot16=2\cdot55+2,\qquad -24\cdot16=-7\cdot55+1.
 Stop.splitGap 31\cdot16=9\cdot55+1.

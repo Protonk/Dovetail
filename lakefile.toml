@@ -6,7 +6,7 @@ name = "Dovetail"
 roots = ["Dovetail.Connections", "Dovetail.Depth", "Dovetail.Meeting", "Dovetail.Diagonals", "Dovetail.AfterReading", "Dovetail.RoundOdd", "Dovetail.GramError", "Dovetail.GramTests", "Dovetail.ThirdDirection", "Dovetail.Origin", "Dovetail.CommonEstimate", "Dovetail.Chase", "Dovetail.Finality", "Dovetail.Completeness", "Dovetail.Revision", "Dovetail.Reader", "Dovetail.Recovery", "Dovetail.Composition", "Dovetail.Recognition", "Dovetail.Signs", "Dovetail.Unsigned",
     "Dovetail.SignRows", "Dovetail.LocalSigns", "Dovetail.JointImage", "Dovetail.VanishingTests", "Dovetail.Continuation", "Dovetail.Exchange", "Dovetail.PublicHints", "Dovetail.JointMoves", "Dovetail.Anonymous", "Dovetail.Request", "Dovetail.Interchange", "Dovetail.Promises", "Dovetail.ResidualChord", "Dovetail.LocalCosets", "Dovetail.VisibleDimension", "Dovetail.Deletion",
     "Dovetail.ActiveRows", "Dovetail.TwoReadings", "Dovetail.Lantern", "Dovetail.Commission",
-    "Dovetail.Stopping", "Dovetail.CutPeak", "Dovetail.CutLimit", "Dovetail.CutResponse"]
+    "Dovetail.Stopping", "Dovetail.CutPeak", "Dovetail.CutLimit", "Dovetail.CutResponse", "Dovetail.PrimeChoice"]
 
 [[lean_lib]]
 name = "Client"

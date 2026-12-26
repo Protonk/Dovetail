@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which Prime Did You Use? · Dovetail</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--paper:#fbf9f0;--ink:#163330;--green:#006558;--border:#becbc2;--faint:#53645e;--red:#af391d}
+body{max-width:1050px;margin:auto;padding:34px clamp(18px,4vw,48px);font:17px/1.54 system-ui,sans-serif;background:var(--paper);color:var(--ink)}
+header{max-width:770px} header span,.label{display:block;letter-spacing:1.6px;font:600 12px/1.5 system-ui;color:var(--green);text-transform:uppercase}
+h1,h2{line-height:1.1;font-family:Georgia,serif;font-weight:normal;margin:.25em 0}
+h1{font-size:clamp(40px,5vw,62px)}h2{font-size:28px}
+p{margin:9px 0 16px} .lede{font:21px/1.45 Georgia,serif}
+main{display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:center;border-block:1px solid var(--border);margin:24px 0;padding:16px 0}
+svg{width:100%;height:auto;display:block;touch-action:manipulation}
+g[role=button]{cursor:pointer;outline:none} g[role=button]:hover .ring,g[role=button]:focus-visible .ring{stroke:var(--ink);stroke-width:2;stroke-dasharray:2 3}
+text{font:600 14px system-ui;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+figure{margin:0}figcaption{font-size:14px;text-align:center;color:var(--faint);max-width:440px;margin:auto}
+fieldset{border:0;padding:0;margin:0 0 20px;min-width:0}legend{padding:0;margin-bottom:9px}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+button{background:transparent;border:1px solid var(--border);border-radius:7px;padding:9px 13px;cursor:pointer;font:500 15px system-ui;color:var(--ink)}
+button:hover{border-color:var(--green)}button[aria-pressed=true]{color:#fff;background:var(--green);border-color:var(--green)}
+#status{background:#edf0e7;border-radius:10px;padding:16px}
+#status b{font-family:Georgia,serif;font-size:23px;font-weight:normal;line-height:1.35}
+#status div{margin-top:6px;font-size:15px}
+#cost{padding-top:10px;border-top:1px solid var(--border)}
+details{border-bottom:1px solid var(--border);padding:14px 0}
+summary{cursor:pointer;font:22px Georgia,serif} details p{max-width:760px}
+code{font-size:15px;word-wrap:anywhere}table{font-size:15px;max-width:640px;border-collapse:collapse}
+td,th{text-align:left;border-bottom:1px solid var(--border);padding:5px 15px 5px 0}
+small{display:block;color:var(--faint);margin-top:20px}a{color:var(--green);text-underline-offset:.16em}
+@media(max-width:740px){main{grid-template-columns:1fr;gap:18px}figure{max-width:460px;margin:auto}body{padding-top:24px}}
+</style>
+<header>
+<span>Dovetail &nbsp; / &nbsp; A circle experiment</span>
+<h1>Which Prime Did You Use?</h1>
+<p class="lede">I choose one of twelve rational points on the circle. You get both coordinates modulo a prime and one yes-or-no answer. Can you always name my point?</p>
+<p>Try 7 first. The vertical line gives a yes to the points east of the centre. Now keep that line and let me choose either prime. I’ll tell you which I used when I send the readings. Can you find marks that work whichever prime I choose?</p>
+</header>
+<main>
+<figure>
+<svg id="plot" viewBox="0 0 460 460" aria-label="Twelve rational points on a unit circle. Select any point to reverse its answer."></svg>
+<figcaption>Filled means yes. Select a point to flip it. Red chords join points that still give identical answers for at least one allowed prime.</figcaption>
+</figure>
+<section>
+<fieldset><legend class="label">Which prime may I use?</legend>
+<div class="row"><button data-mode="7">7 only</button><button data-mode="11">11 only</button><button data-mode="both">Either one</button></div>
+</fieldset>
+<fieldset><legend class="label">Your marks</legend>
+<div class="row"><button data-rule="x">x &gt; 0</button><button data-rule="y">y &gt; 0</button><button data-rule="none">All no</button><button data-rule="quartic">Try four lines</button></div>
+</fieldset>
+<div id="status" aria-live="polite">
+<b id="result"></b><div id="first"></div><div id="cost"></div>
+</div>
+<p style="font-size:15px">Choose a preset or change individual marks. Your question asks whether a polynomial is positive at the point. Can you keep its degree down?</p>
+</section>
+</main>
+<details>
+<summary>Where did the points come from?</summary>
+<p>Take a rational parameter <i>t</i>. Write <i>x</i> = (1 − <i>t</i>²)/(1 + <i>t</i>²) and <i>y</i> = 2<i>t</i>/(1 + <i>t</i>²). Both primes allow division by every denominator here. The point determines the parameter by <i>t</i> = <i>y</i>/(1 + <i>x</i>) in either residue field. You can check the pairs directly in these last two columns.</p>
+<table><thead><tr><th>Point</th><th>Parameter <i>t</i></th><th><i>t</i> mod 7</th><th><i>t</i> mod 11</th></tr></thead><tbody id="data"></tbody></table>
+</details>
+<details>
+<summary>What does a question cost?</summary>
+<p>A question asks whether a real polynomial in the two coordinates is positive. Its price is its total degree. This is one particular rule for pricing the question. Each question still returns one bit.</p>
+<p>Count the changes of answer as you go around the circle, including the last gap back to the start. If there are 2<i>d</i> changes, the least degree is <i>d</i>. For an upper bound, put a point in every changing gap. Pair those points and multiply the equations of the joining lines, choosing the overall sign to match the first mark.</p>
+<p>For the lower bound, subtract a tiny positive constant if any marked point gives zero. This preserves every answer. The polynomial must vanish between successive unlike marks. On substituting the parameter above and clearing the denominator, a polynomial of degree <i>d</i> has at most 2<i>d</i> zeros on the circle unless it vanishes identically. Count the parameter at infinity too, or start the parametrisation at a point where the polynomial is nonzero.</p>
+</details>
+<details>
+<summary>Why do four lines work?</summary>
+<p>The pairs modulo 7 are (0,1), (2,3), …, (10,11). The pairs modulo 11 are (1,2), (3,4), …, (11,0). Together they force alternating answers in number order. Around the circle from the positive horizontal axis, the numbers come in this order.</p>
+<p><code>2 5 8 11 &nbsp;|&nbsp; 4 10 &nbsp;|&nbsp; 0 3 6 9 &nbsp;|&nbsp; 1 7</code></p>
+<p>Either alternating answer has eight changes in that order. The “Try four lines” button uses the test</p>
+<p><code>(x − 2y)(x − y)(3x − y)(x + y − 1) &gt; 0.</code></p>
+<p>The lines appear dashed. This gives yes exactly at the even numbers. Reversing every answer is the only other solution for both primes.</p>
+</details>
+<small>12 points · 2 possible primes · 4,096 possible markings<br>
+<a href="https://github.com/Protonk/Dovetail/blob/main/paper/which-prime.pdf">Read the paper</a> · <a href="https://github.com/Protonk/Dovetail/tree/main/reports/which-prime">Check the calculations</a></small>
+<script>
+const ts=[[-35,4],[-77,104],[11,74],[-57,20],[29,18],[13,45],[-5,3],[-5,24],[24,41],[-17,15],[27,4],[31,37]];
+const mod=(a,p)=>(a%p+p)%p;
+function residue(a,b,p){for(let j=0;j<p;j++)if(mod(a-j*b,p)===0)return j;throw Error("denominator")}
+const pts=ts.map(([a,b],i)=>{
+ const x=b*b-a*a,y=2*a*b,z=a*a+b*b;
+ return {x,y,z,i,a,b,7:residue(a,b,7),11:residue(a,b,11)}
+});
+// The parameter increases on each semicircle. Compare the small fractions
+// by cross multiplication. Drawing positions alone use rounded division.
+const order=pts.slice().sort((u,v)=>Number(u.a<0)-Number(v.a<0)||u.a*v.b-v.a*u.b).map(v=>v.i);
+const rules={none:()=>false,x:p=>p.x>0,y:p=>p.y>0,
+ quartic:({x,y,z})=>[x-2*y,x-y,3*x-y,x+y-z].reduce((s,v)=>s*Math.sign(v),1)>0};
+function trial(mode,marks){
+ const bad=[];
+ for(const p of mode==='both'?[7,11]:[Number(mode)])
+  for(const u of pts)for(const v of pts)if(u.i<v.i && u[p]===v[p] && marks[u.i]===marks[v.i])bad.push([p,u.i,v.i]);
+ const flips=order.filter((id,j)=>marks[id]!==marks[order[(j+1)%order.length]]).length;
+ return {bad,flips};
+}
+let mode='7',rule='x',marks=pts.map(rules.x);
+const byId=id=>document.getElementById(id);
+const pos=(i,r=174)=>[230+r*pts[i].x/pts[i].z,230-r*pts[i].y/pts[i].z];
+function paint(){
+ const {bad,flips}=trial(mode,marks);
+ for(const b of document.querySelectorAll('[data-mode]')) b.setAttribute('aria-pressed',b.dataset.mode===mode);
+ for(const b of document.querySelectorAll('[data-rule]')) b.setAttribute('aria-pressed',b.dataset.rule===rule);
+ byId('cost').textContent=flips+' changes around the circle. Least degree for these marks is '+(flips/2)+'.';
+ byId('result').textContent=bad.length?(bad.length===1?'One unresolved pair':bad.length+' unresolved pairs'):'Every point is identified';
+ if(bad.length){
+  let [p,u,v]=bad[0];
+  const {x,y,z}=pts[u];
+  byId('first').textContent='Points '+u+' and '+v+' both read ('+residue(x,z,p)+', '+residue(y,z,p)+') modulo '+p+' and both answer '+(marks[u]?'yes.':'no.');
+ }else byId('first').textContent=mode==='both'?'The same question works either way.':'Now let me choose the prime.';
+ let s='<circle cx="230" cy="230" r="174" fill="#fffef8" stroke="#728d82" stroke-width="1.5"/><path d="M 42 230 H418 M230 42 V418" stroke="#d3dcd7" stroke-width="1"/>';
+ const lines=rule==='quartic'?[[1,-2,0],[1,-1,0],[3,-1,0],[1,1,-1]]:rule==='x'?[[1,0,0]]:rule==='y'?[[0,1,0]]:[];
+ function line(x,y,u,v,style){s+='<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" '+style+'/>'}
+ for(const [a,b,c] of lines){
+    const m=a*a+b*b,l=Math.sqrt(m-c*c)/m;
+    line(230+174*(-a*c/m+b*l),230-174*(-b*c/m-a*l),230+174*(-a*c/m-b*l),230-174*(-b*c/m+a*l),'stroke="#527f76" stroke-dasharray="5 4" stroke-width="1.5"');
+ }
+ for(const [p,i,j] of bad)line(...pos(i),...pos(j),'stroke="#af391d" stroke-width="2.4" opacity=".82"');
+ for(const {i} of pts){
+   const [x,y]=pos(i),[u,v]=pos(i,205);
+   s+='<g role="button" tabindex="0" aria-label="Point '+i+'" aria-pressed="'+marks[i]+'" data-i="'+i+'"><circle class="ring" cx="'+x+'" cy="'+y+'" r="18" fill="transparent"/><circle cx="'+x+'" cy="'+y+'" r="10.5" fill="'+(marks[i]?'#006558':'#fffef8')+'" stroke="#006558" stroke-width="2.6"/><text x="'+u+'" y="'+v+'">'+i+'</text></g>';
+ }
+ byId('plot').innerHTML=s;
+}
+byId('data').innerHTML=pts.map(p=>'<tr><td>'+p.i+'</td><td>'+p.a+'/'+p.b+'</td><td>'+p[7]+'</td><td>'+p[11]+'</td></tr>').join('');
+for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>{mode=b.dataset.mode;paint()};
+for(const b of document.querySelectorAll('[data-rule]'))b.onclick=()=>{rule=b.dataset.rule;marks=pts.map(rules[rule]);paint()};
+function flip(e){
+ const g=e.target.closest('[data-i]');if(!g)return;
+ const i=Number(g.dataset.i);marks[i]=!marks[i];rule='';paint();
+ if(e.type==='keydown')document.querySelector('[data-i="'+i+'"]').focus();
+}
+byId('plot').onclick=flip;
+byId('plot').onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();flip(e)}};
+paint();
+</script>
+</html>
